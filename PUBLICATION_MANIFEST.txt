@@ -1,15 +1,15 @@
 invest-agent sanitised export
-source commit: 84e9ed34cb8a97bf9d5c1d989b802bedfa7ab6c7
+source commit: ea18e6dba0164c30f62c1602b1434dd3d8d0f1bf
 built: 2026-10-19
 gitleaks: no leaks found
-tests: Ran 88 tests in 3.668s |  | OK (skipped=4)
+tests: Ran 88 tests in 3.918s |  | OK (skipped=4)
 files kept: 75
 files excluded: 14
 
 ccad4199ceaac58083ad69c3539ff619eef952da34d43a413986bd6d28143368  .env.example
 3d5c6324462c341863f6a16358949ee3c35a1f21aa56b1d7d81f038adbf7f6f3  .gitignore
 23f4319f0de31d2fae1eab97749069fe6dfdb64babc971e6e230aa22638633e0  PROJECT_STATUS.md
-6e81dbc155dabca311b56ac2e21210ff5abcb4ec80b56c1941d188780788ce58  PUBLISH_PLAN.md
+0855d29c6fb5f1fa7aa37186efd7f8f6642c142501dd4c31cf913ce84b723179  PUBLISH_PLAN.md
 cd15955802ad0ff2baa19602f45edbc269b3d623f103d650d5cc89e99f22b4e6  README.md
 3d503207ee6504b3245c1cc444c5119f7b92d9031b04a0e10a270c4213c8eaf7  SECURITY.md
 bc0fb3366c12865f0f7f0cdb27a8626370971f8513c8a317477e737a76809817  agent/__init__.py

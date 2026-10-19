@@ -72,3 +72,9 @@ Publishing an update:
 3. `/workspace/tools/gitleaks git --log-opts=publish/main .` (or equivalent): no leaks.
 4. Push `publish/main:main` with a one-shot credential helper (never a token in the URL or config).
 5. Verify the remote tree against `PUBLICATION_MANIFEST.txt`.
+
+Local safety guards (box only, not versioned):
+- `remote.origin.push = refs/heads/publish/main:refs/heads/main`, so a plain `git push` can only push the sanitised branch.
+- `.git/hooks/pre-push` refuses any ref other than `publish/main` → `main`, and refuses a `publish/main` that shares history with private `main`.
+
+First publication: commit `66a58f7` (orphan, 76 files = 75 exported + `PUBLICATION_MANIFEST.txt`), built from private commit `84e9ed3`.
