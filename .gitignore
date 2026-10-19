@@ -1,0 +1,26 @@
+# environments / caches
+.venv/
+__pycache__/
+*.pyc
+scratch/
+# secrets & personal data: never commit
+config.local.env
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*token*
+credentials*
+personal/
+portfolio_private/
+# runtime
+*.jsonl.lock
+*.tmp
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+*.log
+# local-only outputs (may contain box paths); kept out of publication by scripts/build_publication.py
+exports/

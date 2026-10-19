@@ -1,0 +1,11 @@
+{
+  "assumption_set_id": "A:TST:test",
+  "status": "TEST assumptions for synthetic company",
+  "years_stage1": 2,
+  "years_fade": 2,
+  "scenarios": {
+    "bear": {"growth_stage1": 0.0, "terminal_growth": 0.01, "equity_risk_premium": 0.06, "rationale": "test"},
+    "base": {"growth_stage1": 0.05, "terminal_growth": 0.02, "equity_risk_premium": 0.05, "rationale": "test"},
+    "bull": {"growth_stage1": 0.10, "terminal_growth": 0.03, "equity_risk_premium": 0.04, "rationale": "test"}
+  }
+}
