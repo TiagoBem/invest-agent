@@ -1,0 +1,414 @@
+{
+ "code": "6d94220",
+ "disclosure": {
+  "n_trials_total": 4,
+  "registry": "studies/experiments.jsonl"
+ },
+ "generated_lisbon": "2026-10-20T21:04:25+01:00",
+ "horizon": 21,
+ "k": 5,
+ "lookback": 21,
+ "rule": "accept a model only if (a) purged-CV mean Brier difference vs coin < 0 with the 90% block-bootstrap CI upper bound < 0 AND (b) the single forward hold-out mean Brier difference < 0. Otherwise: no evidence of skill.",
+ "series": {
+  "10Yr": {
+   "n_samples": 2657,
+   "range": [
+    "2016-02-04",
+    "2026-09-18"
+   ],
+   "trials": [
+    {
+     "accepted": false,
+     "cv": {
+      "ci": {
+       "block": 21,
+       "hi": 0.007002378066485864,
+       "level": 0.9,
+       "lo": 0.0010492846153641456,
+       "mean": 0.004182293728200282,
+       "n_boot": 2000,
+       "seed": 7
+      },
+      "folds": [
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.2495451595887481,
+        "n_test": 479,
+        "n_train": 1895,
+        "test": [
+         "2016-02-04",
+         "2017-12-30"
+        ]
+       },
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.2570734047093697,
+        "n_test": 479,
+        "n_train": 1874,
+        "test": [
+         "2018-01-03",
+         "2019-12-03"
+        ]
+       },
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.24938255566067846,
+        "n_test": 479,
+        "n_train": 1874,
+        "test": [
+         "2019-12-04",
+         "2021-10-29"
+        ]
+       },
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.25522492213200176,
+        "n_test": 479,
+        "n_train": 1874,
+        "test": [
+         "2021-10-30",
+         "2023-09-29"
+        ]
+       },
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.2596854265502034,
+        "n_test": 479,
+        "n_train": 1895,
+        "test": [
+         "2023-09-30",
+         "2025-08-30"
+        ]
+       }
+      ],
+      "label": "cross-validated (purged k-fold + embargo); NOT forward out-of-sample",
+      "mean_loss_diff": 0.004182293728200282,
+      "n": 2395
+     },
+     "experiment_id": "STUDY-UST10Yr-DIR21-base_rate-vs-coin",
+     "holdout": {
+      "ci": {
+       "block": 21,
+       "hi": -0.003874455631439541,
+       "level": 0.9,
+       "lo": -0.012506683618506235,
+       "mean": -0.00896130426667527,
+       "n_boot": 2000,
+       "seed": 7
+      },
+      "label": "forward hold-out (single look); overlapping labels -> effective n ~ n_test / horizon",
+      "loss_baseline": 0.25,
+      "loss_model": 0.24103869573332473,
+      "mean_loss_diff": -0.00896130426667527,
+      "n_test": 220,
+      "n_train": 2416,
+      "test": [
+       "2025-11-01",
+       "2026-09-18"
+      ],
+      "train": [
+       "2016-02-04",
+       "2025-10-01"
+      ]
+     }
+    },
+    {
+     "accepted": false,
+     "cv": {
+      "ci": {
+       "block": 21,
+       "hi": 0.007091514469522392,
+       "level": 0.9,
+       "lo": 0.0007634928087104672,
+       "mean": 0.0040545771449841655,
+       "n_boot": 2000,
+       "seed": 7
+      },
+      "folds": [
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.252520257504411,
+        "n_test": 479,
+        "n_train": 1895,
+        "test": [
+         "2016-02-04",
+         "2017-12-30"
+        ]
+       },
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.2564297960771304,
+        "n_test": 479,
+        "n_train": 1874,
+        "test": [
+         "2018-01-03",
+         "2019-12-03"
+        ]
+       },
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.24811123049956638,
+        "n_test": 479,
+        "n_train": 1874,
+        "test": [
+         "2019-12-04",
+         "2021-10-29"
+        ]
+       },
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.25305520037100737,
+        "n_test": 479,
+        "n_train": 1874,
+        "test": [
+         "2021-10-30",
+         "2023-09-29"
+        ]
+       },
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.2601564012728057,
+        "n_test": 479,
+        "n_train": 1895,
+        "test": [
+         "2023-09-30",
+         "2025-08-30"
+        ]
+       }
+      ],
+      "label": "cross-validated (purged k-fold + embargo); NOT forward out-of-sample",
+      "mean_loss_diff": 0.0040545771449841655,
+      "n": 2395
+     },
+     "experiment_id": "STUDY-UST10Yr-DIR21-sign_conditional-vs-coin",
+     "holdout": {
+      "ci": {
+       "block": 21,
+       "hi": 0.0014422770957177213,
+       "level": 0.9,
+       "lo": -0.017907609130122244,
+       "mean": -0.010083527900623626,
+       "n_boot": 2000,
+       "seed": 7
+      },
+      "label": "forward hold-out (single look); overlapping labels -> effective n ~ n_test / horizon",
+      "loss_baseline": 0.25,
+      "loss_model": 0.2399164720993764,
+      "mean_loss_diff": -0.010083527900623626,
+      "n_test": 220,
+      "n_train": 2416,
+      "test": [
+       "2025-11-01",
+       "2026-09-18"
+      ],
+      "train": [
+       "2016-02-04",
+       "2025-10-01"
+      ]
+     }
+    }
+   ],
+   "up_share": 0.5385773428678962
+  },
+  "2Yr": {
+   "n_samples": 2657,
+   "range": [
+    "2016-02-04",
+    "2026-09-18"
+   ],
+   "trials": [
+    {
+     "accepted": false,
+     "cv": {
+      "ci": {
+       "block": 21,
+       "hi": 0.01730852263534886,
+       "level": 0.9,
+       "lo": 0.007961594441118294,
+       "mean": 0.012889869218412044,
+       "n_boot": 2000,
+       "seed": 7
+      },
+      "folds": [
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.25736530890414316,
+        "n_test": 479,
+        "n_train": 1895,
+        "test": [
+         "2016-02-04",
+         "2017-12-30"
+        ]
+       },
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.2518989529497063,
+        "n_test": 479,
+        "n_train": 1874,
+        "test": [
+         "2018-01-03",
+         "2019-12-03"
+        ]
+       },
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.26833752669706046,
+        "n_test": 479,
+        "n_train": 1874,
+        "test": [
+         "2019-12-04",
+         "2021-10-29"
+        ]
+       },
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.26398896923452525,
+        "n_test": 479,
+        "n_train": 1874,
+        "test": [
+         "2021-10-30",
+         "2023-09-29"
+        ]
+       },
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.27285858830662507,
+        "n_test": 479,
+        "n_train": 1895,
+        "test": [
+         "2023-09-30",
+         "2025-08-30"
+        ]
+       }
+      ],
+      "label": "cross-validated (purged k-fold + embargo); NOT forward out-of-sample",
+      "mean_loss_diff": 0.012889869218412044,
+      "n": 2395
+     },
+     "experiment_id": "STUDY-UST2Yr-DIR21-base_rate-vs-coin",
+     "holdout": {
+      "ci": {
+       "block": 21,
+       "hi": -0.003056580371876927,
+       "level": 0.9,
+       "lo": -0.01459128222915942,
+       "mean": -0.008335172747243491,
+       "n_boot": 2000,
+       "seed": 7
+      },
+      "label": "forward hold-out (single look); overlapping labels -> effective n ~ n_test / horizon",
+      "loss_baseline": 0.25,
+      "loss_model": 0.2416648272527565,
+      "mean_loss_diff": -0.008335172747243491,
+      "n_test": 220,
+      "n_train": 2416,
+      "test": [
+       "2025-11-01",
+       "2026-09-18"
+      ],
+      "train": [
+       "2016-02-04",
+       "2025-10-01"
+      ]
+     }
+    },
+    {
+     "accepted": false,
+     "cv": {
+      "ci": {
+       "block": 21,
+       "hi": 0.01072701012850819,
+       "level": 0.9,
+       "lo": -0.0028476854006874185,
+       "mean": 0.00441979103950588,
+       "n_boot": 2000,
+       "seed": 7
+      },
+      "folds": [
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.26616658058774545,
+        "n_test": 479,
+        "n_train": 1895,
+        "test": [
+         "2016-02-04",
+         "2017-12-30"
+        ]
+       },
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.23948437989620375,
+        "n_test": 479,
+        "n_train": 1874,
+        "test": [
+         "2018-01-03",
+         "2019-12-03"
+        ]
+       },
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.26061886930639855,
+        "n_test": 479,
+        "n_train": 1874,
+        "test": [
+         "2019-12-04",
+         "2021-10-29"
+        ]
+       },
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.24674695124927354,
+        "n_test": 479,
+        "n_train": 1874,
+        "test": [
+         "2021-10-30",
+         "2023-09-29"
+        ]
+       },
+       {
+        "loss_baseline": 0.25,
+        "loss_model": 0.25908217415790813,
+        "n_test": 479,
+        "n_train": 1895,
+        "test": [
+         "2023-09-30",
+         "2025-08-30"
+        ]
+       }
+      ],
+      "label": "cross-validated (purged k-fold + embargo); NOT forward out-of-sample",
+      "mean_loss_diff": 0.00441979103950588,
+      "n": 2395
+     },
+     "experiment_id": "STUDY-UST2Yr-DIR21-sign_conditional-vs-coin",
+     "holdout": {
+      "ci": {
+       "block": 21,
+       "hi": 0.01788336269336601,
+       "level": 0.9,
+       "lo": -0.027652318827577873,
+       "mean": -0.004715318960771517,
+       "n_boot": 2000,
+       "seed": 7
+      },
+      "label": "forward hold-out (single look); overlapping labels -> effective n ~ n_test / horizon",
+      "loss_baseline": 0.25,
+      "loss_model": 0.24528468103922849,
+      "mean_loss_diff": -0.004715318960771517,
+      "n_test": 220,
+      "n_train": 2416,
+      "test": [
+       "2025-11-01",
+       "2026-09-18"
+      ],
+      "train": [
+       "2016-02-04",
+       "2025-10-01"
+      ]
+     }
+    }
+   ],
+   "up_share": 0.5366955212645841
+  }
+ }
+}

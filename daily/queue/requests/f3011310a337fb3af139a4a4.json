@@ -1,0 +1,950 @@
+{
+  "answer_to": "/workspace/invest-agent/daily/queue/responses/f3011310a337fb3af139a4a4.json",
+  "attempt": 0,
+  "output_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "abstention_detail": {
+        "type": "string"
+      },
+      "abstention_reason": {
+        "enum": [
+          "provider_unavailable",
+          "provider_timeout",
+          "insufficient_evidence",
+          "required_evidence_missing",
+          "licence_excluded_evidence",
+          "out_of_scope",
+          "invalid_output_after_retry"
+        ]
+      },
+      "claims": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "claim_id": {
+              "minLength": 3,
+              "type": "string"
+            },
+            "claim_type": {
+              "enum": [
+                "observed_fact",
+                "source_reported_estimate",
+                "model_derived_estimate",
+                "assumption",
+                "interpretation",
+                "recommendation",
+                "unknown"
+              ]
+            },
+            "confidence": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "contradicts": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "derived_from": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "source_refs": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "statement": {
+              "minLength": 10,
+              "type": "string"
+            },
+            "unknown_reason": {
+              "type": "string"
+            },
+            "value_refs": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "claim_id",
+            "claim_type",
+            "statement",
+            "value_refs",
+            "source_refs",
+            "derived_from",
+            "confidence"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "conflicts_surfaced": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "claim_a": {
+              "type": "string"
+            },
+            "claim_b": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "resolution": {
+              "enum": [
+                "unresolved",
+                "a_supported",
+                "b_supported",
+                "both_partially"
+              ]
+            }
+          },
+          "required": [
+            "claim_a",
+            "claim_b",
+            "resolution"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "forecast_decision": {
+        "type": "object"
+      },
+      "role": {
+        "type": "string"
+      },
+      "spec_version": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "ok",
+          "abstain"
+        ]
+      }
+    },
+    "required": [
+      "role",
+      "spec_version",
+      "status",
+      "claims"
+    ],
+    "type": "object"
+  },
+  "packet": {
+    "as_of": "2026-10-20",
+    "evidence": [
+      {
+        "available_at": null,
+        "content": {
+          "explanation": "No validated, licence-cleared market price source is configured. Yahoo chart data are unvalidated and excluded from agents; Stooq timed out for an honest User-Agent; FRED terms do not permit storage or AI use here. Consequences: no valuation multiples, no expected returns, no technical analysis, no price-based opportunity or entry/exit statement is possible in this run.",
+          "missing": "prices"
+        },
+        "evidence_id": "E:missing:prices",
+        "kind": "missing_data",
+        "sources": [
+          "internal"
+        ]
+      },
+      {
+        "available_at": null,
+        "content": {
+          "explanation": "No licence-cleared news or event source is integrated (candidates under review in docs/DATA_SOURCES.md). Geopolitical and news-verification roles cannot run; no statement about current events is made.",
+          "missing": "news"
+        },
+        "evidence_id": "E:missing:news",
+        "kind": "missing_data",
+        "sources": [
+          "internal"
+        ]
+      },
+      {
+        "available_at": null,
+        "content": {
+          "explanation": "The owner has not supplied holdings. Exposure, concentration and constraint checks exist as research tools but have nothing to analyse; no position statement is possible.",
+          "missing": "portfolio"
+        },
+        "evidence_id": "E:missing:portfolio",
+        "kind": "missing_data",
+        "sources": [
+          "internal"
+        ]
+      },
+      {
+        "available_at": null,
+        "content": {
+          "ai_use": true,
+          "name": "US Treasury daily par yield curve rates (CSV)",
+          "notes": "data.gov catalogue lists licence CC0 / public domain. Treasury names/marks must not imply endorsement.",
+          "source_id": "us_treasury",
+          "storage": true,
+          "terms_status": "read",
+          "validated_outcome_source": true
+        },
+        "evidence_id": "E:source_status:us_treasury",
+        "kind": "source_status",
+        "sources": [
+          "internal"
+        ]
+      },
+      {
+        "available_at": null,
+        "content": {
+          "ai_use": null,
+          "name": "ECB euro foreign exchange reference rates (eurofxref XML)",
+          "notes": "ECB pages state reproduction is permitted with source acknowledged; rates are for information only, use for transactions strongly discouraged. AI use not addressed -> None.",
+          "source_id": "ecb_eurofxref",
+          "storage": true,
+          "terms_status": "partially_read",
+          "validated_outcome_source": true
+        },
+        "evidence_id": "E:source_status:ecb_eurofxref",
+        "kind": "source_status",
+        "sources": [
+          "internal"
+        ]
+      },
+      {
+        "available_at": null,
+        "content": {
+          "ai_use": true,
+          "name": "SEC EDGAR (data.sec.gov companyfacts/submissions)",
+          "notes": "US-government data; declared User-Agent required; <=10 requests/s.",
+          "source_id": "sec_edgar",
+          "storage": true,
+          "terms_status": "read",
+          "validated_outcome_source": true
+        },
+        "evidence_id": "E:source_status:sec_edgar",
+        "kind": "source_status",
+        "sources": [
+          "internal"
+        ]
+      },
+      {
+        "available_at": null,
+        "content": {
+          "ai_use": null,
+          "name": "Yahoo Finance chart endpoint (unofficial)",
+          "notes": "Undocumented endpoint, unvalidated. Redistribution set False conservatively (consumer terms typically forbid it; not read). Storage needs explicit override reason.",
+          "source_id": "yahoo_chart",
+          "storage": null,
+          "terms_status": "not_read",
+          "validated_outcome_source": false
+        },
+        "evidence_id": "E:source_status:yahoo_chart",
+        "kind": "source_status",
+        "sources": [
+          "internal"
+        ]
+      },
+      {
+        "available_at": null,
+        "content": {
+          "ai_use": false,
+          "name": "FRED (St. Louis Fed)",
+          "notes": "Terms forbid storing/caching/archiving FRED content and use in connection with AI/ML systems. Legacy snapshots from 2026-10-19 remain in local git history pending Tiago's decision (ADR-0001). No new code path fetches FRED.",
+          "source_id": "fred",
+          "storage": false,
+          "terms_status": "read",
+          "validated_outcome_source": false
+        },
+        "evidence_id": "E:source_status:fred",
+        "kind": "source_status",
+        "sources": [
+          "internal"
+        ]
+      },
+      {
+        "available_at": null,
+        "content": {
+          "ai_use": null,
+          "name": "Stooq CSV",
+          "notes": "Serves a JavaScript bot challenge; not circumvented.",
+          "source_id": "stooq",
+          "storage": null,
+          "terms_status": "not_read",
+          "validated_outcome_source": false
+        },
+        "evidence_id": "E:source_status:stooq",
+        "kind": "source_status",
+        "sources": [
+          "internal"
+        ]
+      },
+      {
+        "available_at": null,
+        "content": {
+          "rates_fx_nulls": []
+        },
+        "evidence_id": "E:missing:nulls",
+        "kind": "missing_data",
+        "sources": [
+          "internal"
+        ]
+      }
+    ],
+    "excluded": [
+      {
+        "id": "T:fx:obs:USD:2026-10-20",
+        "reason": "licence_ai_use",
+        "source_id": "ecb_eurofxref"
+      },
+      {
+        "id": "T:fx:chg:USD:1w",
+        "reason": "licence_ai_use",
+        "source_id": "ecb_eurofxref"
+      },
+      {
+        "id": "T:fx:chg:USD:1m",
+        "reason": "licence_ai_use",
+        "source_id": "ecb_eurofxref"
+      },
+      {
+        "id": "T:fx:obs:GBP:2026-10-20",
+        "reason": "licence_ai_use",
+        "source_id": "ecb_eurofxref"
+      },
+      {
+        "id": "T:fx:chg:GBP:1w",
+        "reason": "licence_ai_use",
+        "source_id": "ecb_eurofxref"
+      },
+      {
+        "id": "T:fx:chg:GBP:1m",
+        "reason": "licence_ai_use",
+        "source_id": "ecb_eurofxref"
+      },
+      {
+        "id": "T:fx:obs:JPY:2026-10-20",
+        "reason": "licence_ai_use",
+        "source_id": "ecb_eurofxref"
+      },
+      {
+        "id": "T:fx:chg:JPY:1w",
+        "reason": "licence_ai_use",
+        "source_id": "ecb_eurofxref"
+      },
+      {
+        "id": "T:fx:chg:JPY:1m",
+        "reason": "licence_ai_use",
+        "source_id": "ecb_eurofxref"
+      },
+      {
+        "id": "T:fx:obs:CHF:2026-10-20",
+        "reason": "licence_ai_use",
+        "source_id": "ecb_eurofxref"
+      },
+      {
+        "id": "T:fx:chg:CHF:1w",
+        "reason": "licence_ai_use",
+        "source_id": "ecb_eurofxref"
+      },
+      {
+        "id": "T:fx:chg:CHF:1m",
+        "reason": "licence_ai_use",
+        "source_id": "ecb_eurofxref"
+      }
+    ],
+    "information_cutoff": "2026-10-20T15:46:21+01:00",
+    "licence_decisions": [
+      {
+        "basis": "read",
+        "decision": "allowed",
+        "permission": "ai_use",
+        "source_id": "us_treasury"
+      },
+      {
+        "decision": "refused",
+        "reason": "ecb_eurofxref: ai_use not verified (terms partially_read); refused without explicit override",
+        "source_id": "ecb_eurofxref"
+      },
+      {
+        "basis": "read",
+        "decision": "allowed",
+        "permission": "ai_use",
+        "source_id": "internal"
+      }
+    ],
+    "missing_required_evidence": [],
+    "packet_sha256": "2f04ca2fc226008597206c0201e7f8ad27e3d5ed9a3a72181ca269afa795ee8b",
+    "prior_outputs": [],
+    "question": "Daily intelligence: describe today's official macro data and the SEC-based fundamental screen; state explicitly what cannot be concluded without validated prices, news and holdings.",
+    "role": "macro_analyst",
+    "schema": "evidence_packet/1",
+    "ticker": "DAILY",
+    "tool_outputs": [
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:1Mo@2026-10-19"
+        ],
+        "label": "US Treasury par yield, one-month tenor (2026-10-19)",
+        "meta": {
+          "series": "UST:PAR:1Mo",
+          "snapshot_id": "S:us_treasury_par_yield_2026:0c314f652a544690"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:obs:1Mo:2026-10-19",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa",
+        "value": 0.041100000000000005
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:1Mo@2026-10-19",
+          "UST:PAR:1Mo@2026-10-09"
+        ],
+        "label": "Change in one-month par yield over one week (to 2026-10-19, from 2026-10-09)",
+        "meta": {
+          "formula": "yield_end - yield_start"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:chg:1Mo:1w",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa_change",
+        "value": -0.00019999999999999573
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:1Mo@2026-10-19",
+          "UST:PAR:1Mo@2026-09-18"
+        ],
+        "label": "Change in one-month par yield over one month (to 2026-10-19, from 2026-09-18)",
+        "meta": {
+          "formula": "yield_end - yield_start"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:chg:1Mo:1m",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa_change",
+        "value": 0.0014000000000000013
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:3Mo@2026-10-19"
+        ],
+        "label": "US Treasury par yield, three-month tenor (2026-10-19)",
+        "meta": {
+          "series": "UST:PAR:3Mo",
+          "snapshot_id": "S:us_treasury_par_yield_2026:0c314f652a544690"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:obs:3Mo:2026-10-19",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa",
+        "value": 0.042699999999999995
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:3Mo@2026-10-19",
+          "UST:PAR:3Mo@2026-10-09"
+        ],
+        "label": "Change in three-month par yield over one week (to 2026-10-19, from 2026-10-09)",
+        "meta": {
+          "formula": "yield_end - yield_start"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:chg:3Mo:1w",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa_change",
+        "value": 0.00019999999999999573
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:3Mo@2026-10-19",
+          "UST:PAR:3Mo@2026-09-18"
+        ],
+        "label": "Change in three-month par yield over one month (to 2026-10-19, from 2026-09-18)",
+        "meta": {
+          "formula": "yield_end - yield_start"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:chg:3Mo:1m",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa_change",
+        "value": 0.0012999999999999989
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:6Mo@2026-10-19"
+        ],
+        "label": "US Treasury par yield, six-month tenor (2026-10-19)",
+        "meta": {
+          "series": "UST:PAR:6Mo",
+          "snapshot_id": "S:us_treasury_par_yield_2026:0c314f652a544690"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:obs:6Mo:2026-10-19",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa",
+        "value": 0.0437
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:6Mo@2026-10-19",
+          "UST:PAR:6Mo@2026-10-09"
+        ],
+        "label": "Change in six-month par yield over one week (to 2026-10-19, from 2026-10-09)",
+        "meta": {
+          "formula": "yield_end - yield_start"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:chg:6Mo:1w",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa_change",
+        "value": 0.0004999999999999983
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:6Mo@2026-10-19",
+          "UST:PAR:6Mo@2026-09-18"
+        ],
+        "label": "Change in six-month par yield over one month (to 2026-10-19, from 2026-09-18)",
+        "meta": {
+          "formula": "yield_end - yield_start"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:chg:6Mo:1m",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa_change",
+        "value": 0.0012999999999999989
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:1Yr@2026-10-19"
+        ],
+        "label": "US Treasury par yield, one-year tenor (2026-10-19)",
+        "meta": {
+          "series": "UST:PAR:1Yr",
+          "snapshot_id": "S:us_treasury_par_yield_2026:0c314f652a544690"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:obs:1Yr:2026-10-19",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa",
+        "value": 0.045
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:1Yr@2026-10-19",
+          "UST:PAR:1Yr@2026-10-09"
+        ],
+        "label": "Change in one-year par yield over one week (to 2026-10-19, from 2026-10-09)",
+        "meta": {
+          "formula": "yield_end - yield_start"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:chg:1Yr:1w",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa_change",
+        "value": 0.00030000000000000247
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:1Yr@2026-10-19",
+          "UST:PAR:1Yr@2026-09-18"
+        ],
+        "label": "Change in one-year par yield over one month (to 2026-10-19, from 2026-09-18)",
+        "meta": {
+          "formula": "yield_end - yield_start"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:chg:1Yr:1m",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa_change",
+        "value": 0.000599999999999996
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:2Yr@2026-10-19"
+        ],
+        "label": "US Treasury par yield, two-year tenor (2026-10-19)",
+        "meta": {
+          "series": "UST:PAR:2Yr",
+          "snapshot_id": "S:us_treasury_par_yield_2026:0c314f652a544690"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:obs:2Yr:2026-10-19",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa",
+        "value": 0.04769999999999999
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:2Yr@2026-10-19",
+          "UST:PAR:2Yr@2026-10-09"
+        ],
+        "label": "Change in two-year par yield over one week (to 2026-10-19, from 2026-10-09)",
+        "meta": {
+          "formula": "yield_end - yield_start"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:chg:2Yr:1w",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa_change",
+        "value": -0.00030000000000000247
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:2Yr@2026-10-19",
+          "UST:PAR:2Yr@2026-09-18"
+        ],
+        "label": "Change in two-year par yield over one month (to 2026-10-19, from 2026-09-18)",
+        "meta": {
+          "formula": "yield_end - yield_start"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:chg:2Yr:1m",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa_change",
+        "value": 9.999999999999786e-05
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:5Yr@2026-10-19"
+        ],
+        "label": "US Treasury par yield, five-year tenor (2026-10-19)",
+        "meta": {
+          "series": "UST:PAR:5Yr",
+          "snapshot_id": "S:us_treasury_par_yield_2026:0c314f652a544690"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:obs:5Yr:2026-10-19",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa",
+        "value": 0.049400000000000006
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:5Yr@2026-10-19",
+          "UST:PAR:5Yr@2026-10-09"
+        ],
+        "label": "Change in five-year par yield over one week (to 2026-10-19, from 2026-10-09)",
+        "meta": {
+          "formula": "yield_end - yield_start"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:chg:5Yr:1w",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa_change",
+        "value": -0.0007999999999999918
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:5Yr@2026-10-19",
+          "UST:PAR:5Yr@2026-09-18"
+        ],
+        "label": "Change in five-year par yield over one month (to 2026-10-19, from 2026-09-18)",
+        "meta": {
+          "formula": "yield_end - yield_start"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:chg:5Yr:1m",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa_change",
+        "value": 0.0008000000000000007
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:10Yr@2026-10-19"
+        ],
+        "label": "US Treasury par yield, ten-year tenor (2026-10-19)",
+        "meta": {
+          "series": "UST:PAR:10Yr",
+          "snapshot_id": "S:us_treasury_par_yield_2026:0c314f652a544690"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:obs:10Yr:2026-10-19",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa",
+        "value": 0.051500000000000004
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:10Yr@2026-10-19",
+          "UST:PAR:10Yr@2026-10-09"
+        ],
+        "label": "Change in ten-year par yield over one week (to 2026-10-19, from 2026-10-09)",
+        "meta": {
+          "formula": "yield_end - yield_start"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:chg:10Yr:1w",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa_change",
+        "value": -0.0008999999999999986
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:10Yr@2026-10-19",
+          "UST:PAR:10Yr@2026-09-18"
+        ],
+        "label": "Change in ten-year par yield over one month (to 2026-10-19, from 2026-09-18)",
+        "meta": {
+          "formula": "yield_end - yield_start"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:chg:10Yr:1m",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa_change",
+        "value": 0.0014000000000000056
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:30Yr@2026-10-19"
+        ],
+        "label": "US Treasury par yield, thirty-year tenor (2026-10-19)",
+        "meta": {
+          "series": "UST:PAR:30Yr",
+          "snapshot_id": "S:us_treasury_par_yield_2026:0c314f652a544690"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:obs:30Yr:2026-10-19",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa",
+        "value": 0.0548
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:30Yr@2026-10-19",
+          "UST:PAR:30Yr@2026-10-09"
+        ],
+        "label": "Change in thirty-year par yield over one week (to 2026-10-19, from 2026-10-09)",
+        "meta": {
+          "formula": "yield_end - yield_start"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:chg:30Yr:1w",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa_change",
+        "value": -0.001199999999999992
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:30Yr@2026-10-19",
+          "UST:PAR:30Yr@2026-09-18"
+        ],
+        "label": "Change in thirty-year par yield over one month (to 2026-10-19, from 2026-09-18)",
+        "meta": {
+          "formula": "yield_end - yield_start"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:chg:30Yr:1m",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa_change",
+        "value": 0.0014000000000000056
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:10Yr@2026-10-19",
+          "UST:PAR:2Yr@2026-10-19"
+        ],
+        "label": "Curve spread, ten-year minus two-year (2026-10-19)",
+        "meta": {
+          "formula": "10 Yr - 2 Yr"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:spread:10y2y:2026-10-19",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa",
+        "value": 0.003800000000000008
+      },
+      {
+        "available_at": "2026-10-20T00:00:00-04:00",
+        "inputs": [
+          "UST:PAR:10Yr@2026-10-19",
+          "UST:PAR:3Mo@2026-10-19"
+        ],
+        "label": "Curve spread, ten-year minus three-month (2026-10-19)",
+        "meta": {
+          "formula": "10 Yr - 3 Mo"
+        },
+        "null_reason": null,
+        "output_id": "T:rates:spread:10y3m:2026-10-19",
+        "sources": [
+          "us_treasury"
+        ],
+        "tool": "rates",
+        "unit": "decimal_pa",
+        "value": 0.008800000000000007
+      },
+      {
+        "available_at": null,
+        "inputs": [],
+        "label": "Companies in the screening universe",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:dq:universe:size",
+        "sources": [
+          "internal"
+        ],
+        "tool": "data_quality",
+        "unit": "count",
+        "value": 25
+      },
+      {
+        "available_at": null,
+        "inputs": [],
+        "label": "Companies ranked (enough screen metrics)",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:dq:rank:ranked",
+        "sources": [
+          "internal"
+        ],
+        "tool": "data_quality",
+        "unit": "count",
+        "value": 17
+      },
+      {
+        "available_at": null,
+        "inputs": [],
+        "label": "Companies excluded from the ranking",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:dq:rank:excluded",
+        "sources": [
+          "internal"
+        ],
+        "tool": "data_quality",
+        "unit": "count",
+        "value": 8
+      },
+      {
+        "available_at": null,
+        "inputs": [],
+        "label": "Input fetch failures in this run",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:dq:fetch:failures",
+        "sources": [
+          "internal"
+        ],
+        "tool": "data_quality",
+        "unit": "count",
+        "value": 0
+      }
+    ]
+  },
+  "previous_errors": [],
+  "prompt": "You are the macro analyst in a research team. Scope: Describe the US Treasury par curve and ECB euro reference rates as of the cutoff: levels, curve shape, recent changes. No rate or FX forecasts; causes are interpretation, not fact. Use ONLY the evidence packet. Every quantity must be a value_ref to a tool output; never write digits in statements (dates and identifiers excepted). Label each claim with its claim type; interpretations are not facts. If the evidence is insufficient, abstain or make an 'unknown' claim with its reason. Never give trade instructions, price targets or position sizes. Official observations may be stated as observed_fact; spreads and changes are model_derived_estimate.",
+  "prompt_version": "p1",
+  "request_id": "f3011310a337fb3af139a4a4",
+  "role": "macro_analyst",
+  "spec_version": "1.0.0",
+  "written_at_lisbon": "2026-10-20T15:46:22+01:00",
+  "written_at_utc": "2026-10-20T14:46:22Z"
+}

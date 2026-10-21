@@ -1,0 +1,3 @@
+ALPHAVANTAGE_API_KEY (origin process_env): files containing the value: 1 (expected locations: 1 = ['/home/box/sand-data/box-secrets.json']; unexpected: 0)
+git history occurrences (all refs + reflog + stash): 0
+export /workspace/invest-agent/scratch/pubcheck/invest-agent-sanitised-2026-10-20.zip: members containing the value: 0

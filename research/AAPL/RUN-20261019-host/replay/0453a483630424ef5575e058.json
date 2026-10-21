@@ -1,0 +1,45 @@
+{
+  "output": {
+    "role": "forecast_auditor",
+    "spec_version": "1.0.0",
+    "status": "ok",
+    "claims": [
+      {
+        "claim_id": "AUD-1",
+        "claim_type": "observed_fact",
+        "statement": "The proposed forecast defines question, outcome, horizon, evaluation date, baseline, benchmark and scoring method, but its outcome source is not validated, so the deterministic gate decided to abstain.",
+        "value_refs": [],
+        "source_refs": [],
+        "derived_from": [],
+        "confidence": "high"
+      },
+      {
+        "claim_id": "AUD-2",
+        "claim_type": "interpretation",
+        "statement": "Registering this forecast would create a record whose outcome cannot be measured reliably on the evaluation date; it should be recorded as unscorable until a validated, storable price and benchmark source exists.",
+        "value_refs": [],
+        "source_refs": [],
+        "derived_from": [
+          "AUD-1",
+          "RSK-4"
+        ],
+        "confidence": "high"
+      }
+    ],
+    "forecast_decision": {
+      "decision": "abstain",
+      "reasons": [
+        "outcome source yahoo_chart is not validated or licence-cleared, so the outcome cannot be measured reliably",
+        "benchmark instrument not chosen: no licence-cleared index data",
+        "no probability was proposed, so a calibrated score would be impossible even with a valid source"
+      ]
+    }
+  },
+  "provenance": {
+    "provider": "grok-bot-host-session",
+    "model": "unreported",
+    "produced_by": "Grok Bot executor subagent session (answered the queued request manually, from the evidence packet only)",
+    "produced_at_utc": "2026-10-19T22:26:53+00:00",
+    "produced_at_lisbon": "2026-10-19T23:26:53+01:00"
+  }
+}

@@ -34,6 +34,20 @@ Also in force [repo]:
 | Data caches outside the repo | `/workspace/data-cache/` (e.g. `cftc`) |
 | Local settings (secrets) | `~/.config/invest-agent/env` (600). AV key only in the platform secret store. **Never print keys** |
 
+## Publication (standing sync, D-085)
+Tiago (t16u, 21 Oct 10:51) gave standing permission to keep private `TiagoBem/invest-agent` up to date with the full system and all intelligence. **After every work session run:**
+```bash
+scripts/sync_github.sh
+# or, to also commit pending work-session changes with a detailed message:
+scripts/sync_github.sh -m "$(cat <<'MSG'
+Detailed subject
+
+Body covering what changed, why, and what was verified.
+MSG
+)"
+```
+The script refuses (and pushes nothing) inside the 07:15–09:30 quiet window, while a daily lock is held, if any gate fails, if the remote is not private / not owned by user TiagoBem, or if the push would not be a fast-forward. Never force. Never print tokens. Not wired into the daily routine before 27 Oct. Rules and exclusions: D-085, `reports/publication_audit_2026-10-21.md`, `PUBLISH_PLAN.md`.
+
 ## Experiments and calendar in progress
 - **Pilot**: 20–26 Oct 2026, 07:30 Lisbon (D-001).
 - **Daily routine test week**: 21–27 Oct 2026, 07:30 Lisbon. Unattended; do not change its behaviour.

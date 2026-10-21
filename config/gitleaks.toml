@@ -1,0 +1,7 @@
+# gitleaks config for the publication gates (D-085): default rules + a narrow allowlist of known false positives.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Deterministic forecast-family identifiers stored under a JSON 'key' field (not secrets)"
+regexes = ['''^(rates_10y_above|fx_eurusd_interval80)$''']

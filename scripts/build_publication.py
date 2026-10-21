@@ -15,6 +15,7 @@ Usage:
 import argparse
 import fnmatch
 import hashlib
+import json
 import io
 import os
 import re
@@ -29,20 +30,122 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 
-# Excluded from ANY publication (reason in PUBLISH_PLAN.md)
-EXCLUDE = [
-    "data/*",                         # raw snapshots + manifest (FRED/Yahoo/Stooq in history; even cleared data kept out by default)
-    "analyses/*",                     # real AAPL analysis: contains Yahoo-derived prices and a FRED value
-    "registry/*",                     # real analysis/forecast records: same derived values
-    "config/assumptions_AAPL_v1.json",  # tied to the real analysis (hashed in the registry)
-    "config/assumptions_AAPL_v2.json",  # tied to the real agent research record RES:AAPL:agent_research:v1
-    "reports/*",                      # local test-run outputs with box paths
-    "research/*",                     # real agent research runs, host-session queue and replay fixtures (real-data derived)
-    "learning/*",                     # learning log of real forecasts/evaluations/memory (real-data derived)
-    "daily/*",                        # real daily reports, manifests, queues
-    "studies/*",                      # standalone studies: real snapshots (incl. GDELT headlines, G-09), queues, registries
-    "scratch/*", "exports/*",
+# Publication rules (D-085): first match wins. Action PUBLISH / REDACT (publish after JSON redaction) / EXCLUDE.
+# Licence basis: docs/DATA_SOURCES_AND_LICENSES.md. Run `--audit` for the file-by-file classification.
+RULES = [
+    ("scratch/*", "EXCLUDE", "local scratch space"),
+    ("exports/*", "EXCLUDE", "build outputs"),
+    ("analyses/*", "EXCLUDE", "AAPL v1 analysis embeds Yahoo-derived prices and a FRED value (redistribution not cleared / FRED forbids storage)"),
+    ("data/snapshots/manifest.jsonl", "PUBLISH", "snapshot metadata only (source, URL, time, sha256); no data values"),
+    ("data/*", "EXCLUDE", "raw snapshot cache (incl. FRED/Yahoo/Stooq/GDELT raw); not bulk-redistributed; re-fetchable, manifest + sha256 published"),
+    ("studies/data/snapshots/manifest.jsonl", "PUBLISH", "snapshot metadata only; no data values"),
+    ("studies/data/*", "EXCLUDE", "raw study snapshot cache (incl. GDELT article lists with publisher headlines, G-09; JKP/BLS/ECB/BIS raw files)"),
+    ("studies/news/*", "EXCLUDE", "GDELT article lists: third-party publisher headlines (G-09); metadata-only rule covers storage, not redistribution"),
+    ("reports/news_metadata_note_*", "EXCLUDE", "quotes GDELT publisher headlines (G-09)"),
+    ("registry/*", "REDACT", "forecast/analysis registry; Yahoo/FRED-derived values redacted (reference_price etc.)"),
+    ("daily/*", "REDACT", "daily reports/bundles/queues: SEC, Treasury, ECB (attribution), BLS derived; Yahoo/Stooq/FRED appear only as source status, any value redacted"),
+    ("research/*", "REDACT", "AAPL host-session research (SEC + Treasury derived); restricted-source values redacted"),
+    ("learning/*", "PUBLISH", "learning log of public-domain-derived evaluations"),
+    ("studies/*", "REDACT", "hypothesis/experiment registries: derived statistics from public-domain, ECB/BIS (attribution) and JKP (CC BY-NC) data"),
+    ("reports/*", "REDACT", "study results, red teams, audits, AV check metadata (no AV values), test logs"),
+    ("config/assumptions_AAPL_*", "PUBLISH", "assumption numbers chosen by the agent; no third-party values"),
 ]
+RESTRICTED_SOURCE = re.compile(r"yahoo|stooq|fred|alphavantage|alpha_vantage|eodhd|eodhistorical|tiingo", re.I)
+REDACTED = "[REDACTED: value from a source whose redistribution is not cleared]"
+MAX_BYTES = 5_000_000
+# request/check metadata, never data values
+METADATA_KEYS = {"index", "bytes", "attempts", "elapsed_ms", "http_status", "latency_ms", "rows", "network", "key_length",
+                 "requests", "last_request_epoch", "version", "status_code"}
+SECRET_ENV = ("ALPHAVANTAGE_API_KEY", "SEC_CONTACT_EMAIL", "GITHUB_INVEST_AGENT_TOKEN")
+
+
+def classify(p: str):
+    for pat, action, reason in RULES:
+        if fnmatch.fnmatch(p, pat):
+            return action, reason
+    return "PUBLISH", "code/docs/tests"
+
+
+def _redact_obj(o, n):
+    """Redact numbers inside any dict that names a restricted source (snapshot_id/source/source_id/url)."""
+    if isinstance(o, dict):
+        tag = " ".join(str(o.get(k, "")) for k in ("snapshot_id", "source", "source_id", "url", "provider"))
+        hit = bool(RESTRICTED_SOURCE.search(tag))
+        out = {}
+        for k, v in o.items():
+            if hit and isinstance(v, (int, float)) and not isinstance(v, bool) and k not in METADATA_KEYS:
+                out[k] = REDACTED
+                n[0] += 1
+            else:
+                out[k] = _redact_obj(v, n)
+        return out
+    if isinstance(o, list):
+        return [_redact_obj(v, n) for v in o]
+    return o
+
+
+def redact_bytes(p: str, data: bytes):
+    """Return (bytes, n_redacted). JSON/JSONL only; other files unchanged."""
+    n = [0]
+    if p.endswith(".jsonl"):
+        lines = []
+        for line in data.decode("utf-8").splitlines():
+            if line.strip():
+                o = json.loads(line)
+                r = _redact_obj(o, n)
+                lines.append(line if r == o else json.dumps(r, sort_keys=True, separators=(",", ":")))
+            else:
+                lines.append(line)
+        out = ("\n".join(lines) + ("\n" if data.endswith(b"\n") else "")).encode()
+        return (data if n[0] == 0 else out), n[0]
+    if p.endswith(".json"):
+        try:
+            o = json.loads(data)
+        except ValueError:
+            return data, 0
+        r = _redact_obj(o, n)
+        return (data if n[0] == 0 else (json.dumps(r, indent=2, sort_keys=True) + "\n").encode()), n[0]
+    return data, 0
+
+
+def secret_values():
+    vals = {k: os.environ.get(k) for k in SECRET_ENV}
+    envf = Path.home() / ".config/invest-agent/env"
+    if envf.exists():
+        for line in envf.read_text().splitlines():
+            k, _, v = line.partition("=")
+            if k.strip() in SECRET_ENV and not vals.get(k.strip()):
+                vals[k.strip()] = v.strip().strip("'\"")
+    return {k: v for k, v in vals.items() if v and len(v) >= 6}
+
+
+def export_message(prev_export, commit, kept, dropped, redactions):
+    """Detailed export commit message: what changed in the private history since the previous export."""
+    prev_src = ""
+    r = sh("git", "show", f"{prev_export}:PUBLICATION_MANIFEST.txt", check=False)
+    for line in r.stdout.decode(errors="replace").splitlines():
+        if line.startswith("source commit:"):
+            prev_src = line.split(":", 1)[1].strip()
+    rng = f"{prev_src}..{commit}" if prev_src else commit
+    log = sh("git", "log", "--reverse", "--format=* %h %ad %an%n  %s%n%w(100,4,4)%b", "--date=format:%Y-%m-%d %H:%M %z", rng,
+             check=False).stdout.decode(errors="replace").strip()
+    log = re.sub(r"\n{3,}", "\n\n", log)
+    bad = [e for e in EMAIL.findall(log) if not ALLOWED_EMAIL.search(e) and e not in PUBLIC_ORG_EMAILS and "unittest" not in e]
+    bad += [f"secret value of {k}" for k, v in secret_values().items() if v in log]
+    bad += [f"secret-like pattern" for pat in SECRET_PATTERNS if pat.search(log)]
+    if bad:
+        raise SystemExit(f"REFUSED: private commit messages contain {len(bad)} disallowed item(s) (emails/secrets); not shown")
+    return (f"Sanitised export of private {commit[:7]} (previous export source {prev_src[:7] or 'none'})\n\n"
+            f"Built by scripts/build_publication.py: gitleaks, secret-value, email and licence gates passed; test suite green inside the export.\n"
+            f"Files published: {len(kept)}; excluded: {len(dropped)}; restricted-source values redacted: {sum(redactions.values())} "
+            f"in {len(redactions)} files. Rules and reasons: D-085 / PUBLICATION_MANIFEST.txt.\n\n"
+            f"Private commits included in this export:\n\n{log}\n")
+
+
+def excluded(p: str) -> bool:
+    return classify(p)[0] == "EXCLUDE"
+
+
 ALLOWED_EMAIL = re.compile(r"@(example\.invalid|localhost\.invalid)$")
 # Public organisational contact addresses quoted from providers' own terms pages (not personal data).
 PUBLIC_ORG_EMAILS = {"copyright@imf.org", "support@alphavantage.co", "premium@alphavantage.co"}
@@ -51,10 +154,6 @@ SECRET_PATTERNS = [re.compile(p) for p in (
     r"AKIA[0-9A-Z]{16}", r"gh[pousr]_[A-Za-z0-9]{36,}", r"github_pat_[A-Za-z0-9_]{50,}", r"xox[baprs]-[A-Za-z0-9-]{10,}",
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----", r"sk-[A-Za-z0-9]{32,}", r"(?i)(api[_-]?key|secret|password)\s*[:=]\s*['\"][^'\"]{8,}['\"]")]
 FORBIDDEN_SUFFIX = (".gz", ".sqlite", ".sqlite3", ".db", ".log", ".pem", ".key")
-
-
-def excluded(p: str) -> bool:
-    return any(fnmatch.fnmatch(p, pat) for pat in EXCLUDE)
 
 
 def sh(*a, cwd=REPO, check=True, **kw):
@@ -66,25 +165,44 @@ def main():
     ap.add_argument("--ref", default="HEAD")
     ap.add_argument("--out", default="/workspace/exports")
     ap.add_argument("--make-branch", default=None)
+    ap.add_argument("--audit", default=None, help="write the file-by-file classification (markdown) to this path and exit")
     a = ap.parse_args()
     commit = sh("git", "rev-parse", a.ref).stdout.decode().strip()
     tar = sh("git", "archive", "--format=tar", commit).stdout
     tmp = Path(tempfile.mkdtemp(prefix="invest-agent-pub-"))
     root = tmp / "invest-agent"
     root.mkdir()
-    kept, dropped = [], []
+    kept, dropped, redactions, audit = [], [], {}, []
+    problems = []
     with tarfile.open(fileobj=io.BytesIO(tar)) as tf:
         for m in tf.getmembers():
             if not m.isfile():
                 continue
-            if excluded(m.name):
+            action, reason = classify(m.name)
+            if action != "EXCLUDE" and m.size > MAX_BYTES:
+                action, reason = "EXCLUDE", f"larger than {MAX_BYTES // 1_000_000} MB"
+            data = b"" if action == "EXCLUDE" else tf.extractfile(m).read()
+            nred = 0
+            if action == "REDACT":
+                data, nred = redact_bytes(m.name, data)
+                if nred:
+                    redactions[m.name] = nred
+            audit.append((m.name, m.size, action if (action != "REDACT" or nred) else "PUBLISH", reason, nred))
+            if action == "EXCLUDE":
                 dropped.append(m.name)
                 continue
             dest = root / m.name
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(tf.extractfile(m).read())
+            dest.write_bytes(data)
             kept.append(m.name)
-    problems = []
+    if a.audit:
+        rows = ["| Path | Bytes | Decision | Values redacted | Reason |", "|---|---|---|---|---|"]
+        rows += [f"| `{p}` | {b} | {act if act != 'REDACT' else 'PUBLISH-REDACTED'} | {n or ''} | {r} |" for p, b, act, r, n in sorted(audit)]
+        Path(a.audit).write_text(f"# Publication audit of `{commit[:7]}`\n\nGenerated by `scripts/build_publication.py --audit`. Rules: D-085.\n\n" + "\n".join(rows) + "\n")
+        print(f"audit written: {a.audit} ({len(audit)} files)")
+        shutil.rmtree(tmp)
+        return 0
+    secrets = secret_values()
     for p in kept:
         if p.endswith(FORBIDDEN_SUFFIX):
             problems.append(f"forbidden file type: {p}")
@@ -92,6 +210,9 @@ def main():
         for e in EMAIL.findall(txt):
             if not ALLOWED_EMAIL.search(e) and not e.startswith("@") and "unittest" not in e and e not in PUBLIC_ORG_EMAILS:
                 problems.append(f"email {e} in {p}")
+        for name, val in secrets.items():
+            if val in txt:
+                problems.append(f"secret value of {name} in {p}")
         for pat in SECRET_PATTERNS:
             if pat.search(txt):
                 problems.append(f"secret-like pattern {pat.pattern} in {p}")
@@ -100,7 +221,8 @@ def main():
     gl = shutil.which("gitleaks") or ("/workspace/tools/gitleaks" if os.path.exists("/workspace/tools/gitleaks") else None)
     gitleaks = "not run (binary not found)"
     if gl:
-        r = subprocess.run([gl, "dir", str(root), "--no-banner", "--exit-code", "1"], capture_output=True, text=True)
+        r = subprocess.run([gl, "dir", str(root), "--no-banner", "--exit-code", "1", "--config", str(REPO / "config/gitleaks.toml")],
+                           capture_output=True, text=True)
         gitleaks = "no leaks found" if r.returncode == 0 else "LEAKS FOUND"
         if r.returncode != 0:
             problems.append("gitleaks reported leaks")
@@ -110,9 +232,11 @@ def main():
     if t.returncode != 0:
         problems.append("tests fail inside the export")
     lines = [f"invest-agent sanitised export", f"source commit: {commit}", f"built: {date.today().isoformat()}",
-             f"gitleaks: {gitleaks}", f"tests: {' | '.join(test_tail)}", f"files kept: {len(kept)}", f"files excluded: {len(dropped)}", ""]
+             f"gitleaks: {gitleaks}", f"tests: {' | '.join(test_tail)}", f"files kept: {len(kept)}", f"files excluded: {len(dropped)}",
+             f"secret-value scan: {len(secrets)} values checked", f"redacted values: {sum(redactions.values())} in {len(redactions)} files", ""]
     for p in sorted(kept):
         lines.append(f"{hashlib.sha256((root / p).read_bytes()).hexdigest()}  {p}")
+    lines += ["", "REDACTED (file: values):"] + [f"  {p}: {n}" for p, n in sorted(redactions.items())]
     lines += ["", "EXCLUDED:"] + [f"  {p}" for p in sorted(dropped)]
     (root / "PUBLICATION_MANIFEST.txt").write_text("\n".join(lines) + "\n")
     for d in root.rglob("__pycache__"):
@@ -129,7 +253,7 @@ def main():
             if f.is_file():
                 z.write(f, f.relative_to(tmp).as_posix())
     print(f"ZIP {zp} sha256 {hashlib.sha256(zp.read_bytes()).hexdigest()}")
-    print("\n".join(lines[:8]))
+    print("\n".join(lines[:10]))
     if a.make_branch:
         env = dict(os.environ, GIT_INDEX_FILE=str(tmp / "index"))
         sh("git", "--work-tree", str(root), "add", "-A", ".", env=env)
@@ -141,7 +265,8 @@ def main():
                 print(f"BRANCH {a.make_branch} unchanged at {prev} (identical tree)")
             else:
                 # fast-forward update: new export commit on top of the previous export (never parented on private history)
-                c = sh("git", "commit-tree", tree, "-p", prev, "-m", f"Sanitised export of {commit[:7]}").stdout.decode().strip()
+                msg = export_message(prev, commit, kept, dropped, redactions)
+                c = sh("git", "commit-tree", tree, "-p", prev, "-F", "-", input=msg.encode()).stdout.decode().strip()
                 sh("git", "update-ref", f"refs/heads/{a.make_branch}", c, prev)
                 print(f"BRANCH {a.make_branch} -> {c} (parent {prev[:7]}; local only, not pushed)")
         else:

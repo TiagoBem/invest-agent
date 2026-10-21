@@ -1,0 +1,141 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "RKO-1",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [
+          "QNT-8"
+        ],
+        "source_refs": [
+          "E:missing:prices",
+          "E:source_status:yahoo_chart",
+          "E:source_status:stooq",
+          "E:source_status:fred"
+        ],
+        "statement": "Valuation, expected returns, technical signals and any entry or exit timing are ruled out for this run.",
+        "unknown_reason": "no validated, licence-cleared price source is configured",
+        "value_refs": []
+      },
+      {
+        "claim_id": "RKO-2",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [
+          "MAC-8"
+        ],
+        "source_refs": [
+          "E:missing:news"
+        ],
+        "statement": "Event, geopolitical and news-driven risks, and the causes of the observed rate and exchange-rate moves, are not assessed.",
+        "unknown_reason": "no licence-cleared news source is integrated",
+        "value_refs": []
+      },
+      {
+        "claim_id": "RKO-3",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [
+          "MAC-9"
+        ],
+        "source_refs": [
+          "E:missing:portfolio"
+        ],
+        "statement": "Exposure, concentration and suitability relative to the owner's holdings are not assessed.",
+        "unknown_reason": "holdings have not been supplied",
+        "value_refs": []
+      },
+      {
+        "claim_id": "RKO-4",
+        "claim_type": "interpretation",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:source_status:us_treasury",
+          "E:source_status:ecb_eurofxref",
+          "E:source_status:sec_edgar",
+          "E:source_status:yahoo_chart",
+          "E:source_status:fred",
+          "E:source_status:stooq"
+        ],
+        "statement": "Provenance risk for the inputs used is low: Treasury, ECB and SEC sources are recorded with terms read and AI use allowed, while unvalidated or uncleared sources were kept out of the agents' evidence.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "RKO-5",
+        "claim_type": "interpretation",
+        "confidence": "high",
+        "derived_from": [
+          "QNT-7"
+        ],
+        "source_refs": [
+          "E:universe:rule"
+        ],
+        "statement": "The screen carries look-ahead and survivorship risk: the frames universe reflects the latest filed values and current filers only, and fiscal years are not aligned across companies, so it must not be used to backtest anything.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "RKO-6",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "QNT-2",
+          "QNT-4",
+          "QNT-5"
+        ],
+        "source_refs": [
+          "E:ranking:rule",
+          "E:company:1618921"
+        ],
+        "statement": "Model risk is material: the equal-weight percentile composite is sensitive to outlier ratios, to missing metrics that change the basis of each score and to a stale fiscal year, so rank positions are fragile.",
+        "value_refs": [
+          "T:dq:rank:ranked",
+          "T:dq:rank:excluded"
+        ]
+      },
+      {
+        "claim_id": "RKO-7",
+        "claim_type": "interpretation",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:universe:rule",
+          "E:ranking:rule"
+        ],
+        "statement": "The run's conclusions would be invalidated by a new or amended annual filing for any ranked company, a revision of the published Treasury or ECB figures, or a change to rule `R/1` or `U/1`; none of these can be ruled out from the packet.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "RKO-8",
+        "claim_type": "model_derived_estimate",
+        "confidence": "high",
+        "derived_from": [
+          "MAC-10",
+          "QNT-6"
+        ],
+        "source_refs": [
+          "E:missing:nulls",
+          "E:ranking:rule"
+        ],
+        "statement": "Data coverage for this run is complete for rates and exchange rates, with no fetch failures and no nulls, but partial for the fundamental screen, where a part of the universe was excluded.",
+        "value_refs": [
+          "T:dq:fetch:failures",
+          "T:dq:universe:size",
+          "T:dq:rank:excluded"
+        ]
+      }
+    ],
+    "role": "risk_officer",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-10-21T08:35:18+01:00",
+    "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+    "provider": "grok-bot-host-session",
+    "request_id": "1e2d0797e9bf053cb817305e"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "output": {
+    "role": "risk_manager",
+    "spec_version": "1.0.0",
+    "status": "ok",
+    "claims": [
+      {
+        "claim_id": "RSK-1",
+        "claim_type": "model_derived_estimate",
+        "statement": "Discount rates are the ten-year US Treasury par yield plus an assumed equity risk premium with no company-specific beta, so the valuation inherits rate risk directly; the base-case rate is shown.",
+        "value_refs": [
+          "T:risk_free:UST:PAR:10Yr:2026-10-16",
+          "T:dcf:base:discount_rate"
+        ],
+        "source_refs": [
+          "E:assumption:A:AAPL:v2"
+        ],
+        "derived_from": [
+          "RED-2"
+        ],
+        "confidence": "high"
+      },
+      {
+        "claim_id": "RSK-2",
+        "claim_type": "assumption",
+        "statement": "All scenario growth and risk-premium inputs belong to a draft assumption set that the owner has not reviewed; every DCF output should be read as conditional on those drafts.",
+        "value_refs": [],
+        "source_refs": [
+          "E:assumption:A:AAPL:v2"
+        ],
+        "derived_from": [
+          "RED-1"
+        ],
+        "confidence": "high"
+      },
+      {
+        "claim_id": "RSK-3",
+        "claim_type": "model_derived_estimate",
+        "statement": "Inputs come from different dates: free cash flow from the last fiscal year, net cash from a later quarterly balance sheet and the share count from a still later cover page; this timing mismatch is a modelling simplification, not an error, but it adds uncertainty.",
+        "value_refs": [
+          "T:balance_sheet:net_cash:2026-06-27",
+          "T:balance_sheet:shares:F:AAPL:shares_outstanding_cover:2026-07-17"
+        ],
+        "source_refs": [],
+        "derived_from": [
+          "FAN-3"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "claim_id": "RSK-4",
+        "claim_type": "interpretation",
+        "statement": "Provenance risk: no price evidence reached the agents (licence gate) and the only price source is unvalidated, so neither a valuation-versus-price judgement nor any price forecast can be made or later scored reliably.",
+        "value_refs": [],
+        "source_refs": [],
+        "derived_from": [
+          "RED-5"
+        ],
+        "confidence": "high"
+      },
+      {
+        "claim_id": "RSK-5",
+        "claim_type": "interpretation",
+        "statement": "Invalidation conditions: a newer annual filing replacing the fiscal-year base, a material move in the ten-year Treasury yield, revisions to the reported cash-flow facts, or the owner changing the draft assumptions would each require re-running the analysis.",
+        "value_refs": [
+          "T:data_quality:warn"
+        ],
+        "source_refs": [
+          "E:quality:pit.revisions_present"
+        ],
+        "derived_from": [
+          "RSK-1",
+          "RSK-2"
+        ],
+        "confidence": "medium"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "grok-bot-host-session",
+    "model": "unreported",
+    "produced_by": "Grok Bot executor subagent session (answered the queued request manually, from the evidence packet only)",
+    "produced_at_utc": "2026-10-19T22:26:38+00:00",
+    "produced_at_lisbon": "2026-10-19T23:26:38+01:00"
+  }
+}

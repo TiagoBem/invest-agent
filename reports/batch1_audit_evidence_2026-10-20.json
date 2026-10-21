@@ -1,0 +1,168 @@
+{
+ "registry": {
+  "ok": true,
+  "entries": 50,
+  "holdout_touch_records": 0,
+  "trial_windows": [
+   "development"
+  ],
+  "record_types": [
+   "hypothesis",
+   "plan",
+   "trial",
+   "verdict"
+  ]
+ },
+ "holdout_independence": {
+  "trials_recomputed_on_sealed_panels": 25,
+  "identical": 25,
+  "different": [],
+  "sealed_at": {
+   "rates": "2024-09",
+   "fx": "2024-09"
+  }
+ },
+ "pit_batch1_access_pattern": {
+  "H-R1": {
+   "trials_with_violation": 0,
+   "first": null
+  },
+  "H-R2": {
+   "trials_with_violation": 0,
+   "first": null
+  },
+  "H-R3": {
+   "trials_with_violation": 0,
+   "first": null
+  },
+  "H-R4": {
+   "trials_with_violation": 0,
+   "first": null
+  },
+  "H-R5": {
+   "trials_with_violation": 0,
+   "first": null
+  },
+  "H-R6": {
+   "trials_with_violation": 0,
+   "first": null
+  },
+  "H-F1": {
+   "trials_with_violation": 0,
+   "first": null
+  },
+  "H-F2": {
+   "trials_with_violation": 2,
+   "first": "rate[2004-02] available 2004-03-01T00:00:00+00:00 > decision 2004-02-27T13:15:00+00:00 for 2004-03"
+  },
+  "H-F3": {
+   "trials_with_violation": 0,
+   "first": null
+  },
+  "H-F4": {
+   "trials_with_violation": 0,
+   "first": null
+  },
+  "H-F5": {
+   "trials_with_violation": 0,
+   "first": null
+  }
+ },
+ "pit_checks_total": 363482,
+ "bond_v1_vs_exact": {
+  "10Yr": {
+   "n": 416,
+   "mean_diff_ann": 0.0054562828097188265,
+   "rmse_monthly": 0.0007109207876999504,
+   "max_abs_monthly": 0.0017914777216278543,
+   "exact_mean_ann": 0.059291051805329134,
+   "v1_mean_ann": 0.05383476899561032
+  },
+  "2Yr": {
+   "n": 416,
+   "mean_diff_ann": 0.004022162634479104,
+   "rmse_monthly": 0.0006403848813744362,
+   "max_abs_monthly": 0.0018776848172148315,
+   "exact_mean_ann": 0.03866166296771514,
+   "v1_mean_ann": 0.03463950033323602
+  }
+ },
+ "fx_v1_vs_v2": {
+  "USD": {
+   "n": 308,
+   "mean_diff_ann": 5.000737043786491e-05,
+   "max_abs_monthly": 0.0004592767352087357
+  },
+  "JPY": {
+   "n": 192,
+   "mean_diff_ann": -0.0001748469490973209,
+   "max_abs_monthly": 0.0007756168425205878
+  },
+  "GBP": {
+   "n": 308,
+   "mean_diff_ann": -0.00022987787865010314,
+   "max_abs_monthly": 0.00034334026571658516
+  },
+  "CHF": {
+   "n": 308,
+   "mean_diff_ann": -0.00016451928848069033,
+   "max_abs_monthly": 0.00028135945875384927
+  },
+  "SEK": {
+   "n": 308,
+   "mean_diff_ann": 1.8457029186338635e-05,
+   "max_abs_monthly": 0.00015720229868765312
+  },
+  "NOK": {
+   "n": 308,
+   "mean_diff_ann": 0.00013248258724396934,
+   "max_abs_monthly": 0.0002636326533088651
+  },
+  "AUD": {
+   "n": 308,
+   "mean_diff_ann": -0.00025312199063571677,
+   "max_abs_monthly": 0.00023985047416341665
+  },
+  "CAD": {
+   "n": 308,
+   "mean_diff_ann": -0.0002379127381028324,
+   "max_abs_monthly": 0.00023550830024132718
+  },
+  "NZD": {
+   "n": 308,
+   "mean_diff_ann": -0.00026364500768319383,
+   "max_abs_monthly": 0.0002604003026731583
+  }
+ },
+ "fx_inversion_check": {
+  "S0": 1.1,
+  "S1": 1.0,
+  "rx": 0.10000000000000009,
+  "expected_sign": "+ (USD appreciated)"
+ },
+ "mt_calibration": {
+  "iid": {
+   "rc05": 0.05333333333333334,
+   "rc10": 0.13333333333333333,
+   "spa05": 0.08,
+   "spa10": 0.13333333333333333,
+   "rw05": 0.08333333333333333,
+   "rw10": 0.14333333333333334,
+   "dsr95": 0.0033333333333333335,
+   "R": 300,
+   "n_boot": 499
+  },
+  "ar1_corr": {
+   "rc05": 0.08666666666666667,
+   "rc10": 0.16666666666666666,
+   "spa05": 0.11,
+   "spa10": 0.17666666666666667,
+   "rw05": 0.11,
+   "rw10": 0.18,
+   "dsr95": 0.06666666666666667,
+   "R": 300,
+   "n_boot": 499
+  },
+  "power_rw10_sr0.25pp": 0.96
+ }
+}

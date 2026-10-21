@@ -1,0 +1,90 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "CHL-1",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "contradicts": [
+          "MAC-4"
+        ],
+        "derived_from": [],
+        "source_refs": [],
+        "statement": "Describing the weekly move as a flattening reads too much into it: it is an endpoint difference of single closing observations, the packet contains no estimate of normal weekly variation, and an equally valid reading is that the two-to-ten-year slope was unchanged within noise.",
+        "value_refs": [
+          "T:rates:chg:2Yr:1w",
+          "T:rates:chg:10Yr:1w"
+        ]
+      },
+      {
+        "claim_id": "CHL-2",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "contradicts": [
+          "QNT-4"
+        ],
+        "derived_from": [],
+        "source_refs": [
+          "E:ranking:rule"
+        ],
+        "statement": "The claim that Meta Platforms and Alphabet do not depend on an outlier metric is weaker than stated: free cash flow and the return-on-capital approximation exclude share-based compensation as a cost, and these two companies have the highest share-based compensation relative to revenue in the screen.",
+        "value_refs": [
+          "T:screen:1326801:sbc_to_revenue",
+          "T:screen:1652044:sbc_to_revenue"
+        ]
+      },
+      {
+        "claim_id": "CHL-3",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "QNT-2"
+        ],
+        "source_refs": [
+          "E:company:1467858"
+        ],
+        "statement": "The fragility of the General Motors result is also visible in its three-year free-cash-flow growth, the highest in the screen; two outlier cash-flow ratios plus a buyback-driven share count decline can lift a low-margin company to the top of an equal-weight composite.",
+        "value_refs": [
+          "T:screen:1467858:fcf_cagr_3y",
+          "T:screen:1467858:fcf_conversion"
+        ]
+      },
+      {
+        "claim_id": "CHL-4",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "QNT-3"
+        ],
+        "source_refs": [
+          "E:universe:rule",
+          "E:ranking:rule"
+        ],
+        "statement": "Because the universe is chosen by revenue, it is dominated by drug distributors, health insurers and retailers with structurally thin margins; percentiles computed across industries mostly sort companies by business model, not by quality within an industry.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "CHL-5",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:ranking:rule"
+        ],
+        "statement": "Whether any of these rankings is stable over time is untested in this run.",
+        "unknown_reason": "only one point-in-time screen exists; no history of rankings or of their relation to later outcomes",
+        "value_refs": []
+      }
+    ],
+    "role": "challenger",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "model": "unreported",
+    "produced_at_lisbon": "2026-10-20T15:48:28+01:00",
+    "produced_by": "Grok Bot executor subagent session (answered strictly from the queued packet)",
+    "provider": "grok-bot-host-session",
+    "request_id": "3c8ef6e9d41e1822a0b59809"
+  }
+}

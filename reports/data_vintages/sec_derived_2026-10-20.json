@@ -1,0 +1,25 @@
+{
+ "location": "/workspace/data-cache/sec/derived (outside git)",
+ "files": {
+  "annual_v1.jsonl.gz": {
+   "bytes": 17219052,
+   "sha256": "40baec032fd65e631953c90be96d07addc888a4a41da66aa67b72db3c5b7bc79",
+   "lines": 16582
+  },
+  "f1_rows.jsonl.gz": {
+   "bytes": 3562898,
+   "sha256": "148338d81eda650f3ca2409ff81e9394917a3d6284819f9f00a04af3e52fa03d",
+   "lines": 43763
+  },
+  "insider_events_v1.jsonl.gz": {
+   "bytes": 15960326,
+   "sha256": "03acb6b9664f1118a351fdc8538776bf73fa29f62f60c85e14d21b4ffa8b6191",
+   "lines": 900998
+  },
+  "corporate_events_v1.jsonl.gz": {
+   "bytes": 977768,
+   "sha256": "3f2fa807eeede01a4a628c4f1719505a75cc74f0b6429db5100652dc3fb6a8cb",
+   "lines": 43763
+  }
+ }
+}

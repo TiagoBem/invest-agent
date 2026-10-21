@@ -11,7 +11,7 @@
 9. `ROADMAP.md` → `IMPLEMENTATION_ROADMAP.md`, `EXPERIMENT_MATRIX.md`, `PLAN_10_DAYS.md`.
 10. `CHANGELOG.md`; operational: `DAILY_ROUTINE_RUNBOOK.md`, `COSTS_AND_LIMITS.md`, `RISK_REGISTER.md`, `CAPABILITY_MATRIX.md` (generated), `VALIDATION_STATUS.md`, `FORECAST_EVALUATION.md`, `HYPOTHESIS_FACTORY.md`, `WEB_COLLECTION.md`, `MODEL_CAPABILITY.md`, `adr/`.
 
-Consistency check: `.venv/bin/python scripts/docs_ledger.py --check` (also `tests/test_docs_consistency.py`). It verifies that the ledger is current, that every registry hypothesis is in it, and that `CURRENT_STATE.md` uses valid status levels.
+**After every work session:** `scripts/sync_github.sh` (standing sync of the private GitHub repo, D-085). Consistency check: `.venv/bin/python scripts/docs_ledger.py --check` (also `tests/test_docs_consistency.py`). It verifies that the ledger is current, that every registry hypothesis is in it, and that `CURRENT_STATE.md` uses valid status levels.
 
 ## Provenance tags used in these docs
 **[repo]** = verified in repository files or commits. **[chat]** = recovered from the ChatGPT chats below. **[handoff]** = `cursor_investment_agent_handoff.zip` (19 Oct 2026). **[inference]** = the agent's interpretation or proposal.

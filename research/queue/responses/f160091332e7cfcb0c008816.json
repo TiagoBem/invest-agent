@@ -1,0 +1,90 @@
+{
+  "output": {
+    "role": "coordinator",
+    "spec_version": "1.0.0",
+    "status": "ok",
+    "claims": [
+      {
+        "claim_id": "COO-1",
+        "claim_type": "interpretation",
+        "statement": "Supported by the filings: large scale, high margins and strong cash generation in the last fiscal year, with a falling share count and material share-based compensation.",
+        "value_refs": [],
+        "source_refs": [],
+        "derived_from": [
+          "FAN-1",
+          "FAN-3",
+          "FAN-4",
+          "FAN-7"
+        ],
+        "confidence": "high"
+      },
+      {
+        "claim_id": "COO-2",
+        "claim_type": "interpretation",
+        "statement": "Contested: how to characterise the growth trend. The analyst calls it a slowdown; the red team argues the recent trend is flat-to-declining. Both read the same growth figures, so the disagreement is about emphasis, not data.",
+        "value_refs": [],
+        "source_refs": [],
+        "derived_from": [
+          "FAN-6",
+          "RED-3"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "claim_id": "COO-3",
+        "claim_type": "interpretation",
+        "statement": "The DCF range rests on unreviewed draft assumptions, is dominated by terminal value and is sensitive to the discount rate and to treating share-based compensation as a cost; it is a conditional model output, not a fair-value finding.",
+        "value_refs": [],
+        "source_refs": [],
+        "derived_from": [
+          "RED-1",
+          "RED-2",
+          "RED-4",
+          "RSK-1",
+          "RSK-2"
+        ],
+        "confidence": "high"
+      },
+      {
+        "claim_id": "COO-4",
+        "claim_type": "unknown",
+        "statement": "Whether the shares look cheap or expensive relative to these models is unknown in this run.",
+        "value_refs": [],
+        "source_refs": [],
+        "derived_from": [
+          "RED-5",
+          "RSK-4"
+        ],
+        "confidence": "low",
+        "unknown_reason": "price evidence was excluded by the licence gate and the only price source is unvalidated"
+      },
+      {
+        "claim_id": "COO-5",
+        "claim_type": "recommendation",
+        "statement": "Research-only next steps, no position action: have the owner review the draft assumption set, and obtain a validated, licence-cleared price and benchmark source before any valuation-versus-price judgement or forecast registration.",
+        "value_refs": [],
+        "source_refs": [],
+        "derived_from": [
+          "RSK-2",
+          "AUD-2"
+        ],
+        "confidence": "high"
+      }
+    ],
+    "conflicts_surfaced": [
+      {
+        "claim_a": "FAN-6",
+        "claim_b": "RED-3",
+        "resolution": "both_partially",
+        "note": "Both cite the same growth outputs; the analyst emphasises profitability with slowing growth, the red team emphasises the flat-to-declining recent trend. Unresolved by additional evidence."
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "grok-bot-host-session",
+    "model": "unreported",
+    "produced_by": "Grok Bot executor subagent session (answered the queued request manually, from the evidence packet only)",
+    "produced_at_utc": "2026-10-19T22:27:15+00:00",
+    "produced_at_lisbon": "2026-10-19T23:27:15+01:00"
+  }
+}

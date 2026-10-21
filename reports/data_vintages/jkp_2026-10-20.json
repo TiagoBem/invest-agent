@@ -1,0 +1,45 @@
+{
+ "source": "jkp_factors",
+ "licence": "CC BY-NC 4.0",
+ "attribution": "Jensen, Kelly & Pedersen (2023), jkpfactors.com",
+ "retrieved_at_utc": "2026-10-20T21:24:38Z",
+ "location": "/workspace/data-cache/jkp/2026-10-20",
+ "files": [
+  {
+   "file": "all_countries__all_factors__monthly__vw_cap.zip",
+   "bytes": 45548226,
+   "sha256": "c0c68ebfc6122a3b1f6e937fa2e55a55dd869b822e70399a1ae689c054f90d8e",
+   "s3_last_modified": "Tue, 04 Aug 2026 05:21:36 GMT"
+  },
+  {
+   "file": "all_countries__all_themes__monthly__vw_cap.zip",
+   "bytes": 3840766,
+   "sha256": "fa761c3e405d3998929dec6b31bb39b21da738fc4e502b16b1489381a3e48e73",
+   "s3_last_modified": "Tue, 04 Aug 2026 05:21:36 GMT"
+  },
+  {
+   "file": "all_countries__mkt__monthly__vw_cap.zip",
+   "bytes": 544532,
+   "sha256": "5e2c34a8e0112cc4e97c8b3bcd5abca82ca794d7d9efdde87dfb3297a37bb935",
+   "s3_last_modified": "Tue, 04 Aug 2026 05:21:45 GMT"
+  },
+  {
+   "file": "all_regions__all_factors__monthly__vw_cap.zip",
+   "bytes": 5198181,
+   "sha256": "e9c7f3149ad8f5ba1535e77d97435a92416a08574b6f55c5694170fcdf1c7038",
+   "s3_last_modified": "Tue, 04 Aug 2026 05:21:55 GMT"
+  },
+  {
+   "file": "all_regions__all_themes__monthly__vw_cap.zip",
+   "bytes": 510343,
+   "sha256": "e3882ba706c61312a792514ecba527b6d49e17ea9561bf4881ff0efdca8514ae",
+   "s3_last_modified": "Tue, 04 Aug 2026 05:21:55 GMT"
+  },
+  {
+   "file": "all_regions__mkt__monthly__vw_cap.zip",
+   "bytes": 33983,
+   "sha256": "0e6655d1f1804dbdfc70130698203437cd32f0bb28a3b0431eca48937c9d6368",
+   "s3_last_modified": "Tue, 04 Aug 2026 05:22:01 GMT"
+  }
+ ]
+}

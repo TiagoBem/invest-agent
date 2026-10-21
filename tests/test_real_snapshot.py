@@ -12,7 +12,8 @@ REPO = Path(__file__).resolve().parent.parent
 REG = REPO / "registry" / "registry.jsonl"
 
 
-@unittest.skipUnless(REG.exists(), "no registry committed")
+@unittest.skipUnless(REG.exists() and any((REPO / "data" / "snapshots").rglob("*.gz")),
+                     "no registry or raw snapshot cache (e.g. publication export, D-085)")
 class RealSnapshotRegression(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

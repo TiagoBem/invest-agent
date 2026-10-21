@@ -1,0 +1,100 @@
+{
+  "analysis_record": "DAILY:2026-10-20:v1",
+  "as_of": "2026-10-20",
+  "bundle_sha256": "d64f9749c13a836d7d6c7fc0492007e6c48223870638e138048d2d5e218e4102",
+  "code_dirty": false,
+  "code_git_commit": "934dcb18b7c07ec887302c8884b07bead3407972",
+  "finished_at_lisbon": "2026-10-20T15:50:55+01:00",
+  "health": "ok",
+  "information_cutoff": "2026-10-20T15:46:21+01:00",
+  "memory": "MEM-00001",
+  "provider": "grok-bot-host-session",
+  "run_id": "daily-2026-10-20",
+  "schema": "daily_manifest/1",
+  "stages": [
+    {
+      "at_lisbon": "2026-10-20T15:50:54+01:00",
+      "failures": [],
+      "reused": true,
+      "stage": "inputs",
+      "status": "ok"
+    },
+    {
+      "at_lisbon": "2026-10-20T15:50:54+01:00",
+      "evidence": 37,
+      "stage": "bundle",
+      "status": "ok",
+      "tool_outputs": 236
+    },
+    {
+      "at_lisbon": "2026-10-20T15:50:54+01:00",
+      "layers": [
+        [
+          "macro_analyst",
+          "quant_analyst",
+          "technical_analyst",
+          "geopolitical_analyst",
+          "news_verifier",
+          "portfolio_analyst"
+        ],
+        [
+          "challenger",
+          "risk_officer"
+        ],
+        [
+          "forecast_auditor"
+        ],
+        [
+          "executive_synthesis"
+        ]
+      ],
+      "memories": [],
+      "pending": [],
+      "stage": "agents",
+      "status": "complete"
+    },
+    {
+      "at_lisbon": "2026-10-20T15:50:54+01:00",
+      "results": [
+        [
+          "rates_10y_above",
+          "registered",
+          "FC:UST10Y:above_latest:2026-10-20:v1"
+        ],
+        [
+          "fx_eurusd_interval80",
+          "registered",
+          "FC:EURUSD:interval80:2026-10-20:v1"
+        ]
+      ],
+      "skipped": [],
+      "stage": "forecasts",
+      "status": "ok"
+    },
+    {
+      "actions": [
+        {
+          "action": "none",
+          "forecast": "FC:EURUSD:interval80:2026-10-20:v1",
+          "state": "open"
+        },
+        {
+          "action": "none",
+          "forecast": "FC:UST10Y:above_latest:2026-10-20:v1",
+          "state": "open"
+        }
+      ],
+      "at_lisbon": "2026-10-20T15:50:54+01:00",
+      "stage": "evaluation",
+      "status": "ok"
+    },
+    {
+      "at_lisbon": "2026-10-20T15:50:55+01:00",
+      "lint_problems": [],
+      "stage": "report",
+      "status": "ok"
+    }
+  ],
+  "started_at_lisbon": "2026-10-20T15:50:54+01:00",
+  "status": "complete"
+}

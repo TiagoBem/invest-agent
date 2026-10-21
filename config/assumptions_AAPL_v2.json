@@ -1,0 +1,38 @@
+{
+  "assumption_set_id": "A:AAPL:v2",
+  "status": "DRAFT analyst assumptions (Grok Bot), not derived automatically from data; require Tiago's review before any use",
+  "created": "2026-10-19",
+  "valuation_model": "fcf_dcf_two_stage_fade (agent/valuation.py, methodology m0.2.0)",
+  "fcf_base": "latest fiscal-year FCF = operating_cash_flow - capex (M:<ticker>:fcf:<latest FY end>)",
+  "net_cash_definition": "cash + securities_current + securities_noncurrent - total debt, from the latest balance sheet (10-K or 10-Q) filed on/before as_of",
+  "share_count": "latest cover-page shares outstanding (dei:EntityCommonStockSharesOutstanding) filed on/before as_of",
+  "risk_free": "latest US Treasury 10-year par yield on or before as_of (agent/adapters/treasury.py), percent / 100 (ADR-0001)",
+  "years_stage1": 5,
+  "years_fade": 5,
+  "scenarios": {
+    "bear": {
+      "growth_stage1": 0.01,
+      "terminal_growth": 0.02,
+      "equity_risk_premium": 0.06,
+      "rationale": "Assumption: free cash flow roughly flat, consistent with the weak three-year FCF and revenue history; higher required return."
+    },
+    "base": {
+      "growth_stage1": 0.05,
+      "terminal_growth": 0.025,
+      "equity_risk_premium": 0.05,
+      "rationale": "Assumption: growth between the three-year and five-year historical revenue/FCF CAGRs; the equity risk premium is a conventional round figure, not an estimate."
+    },
+    "bull": {
+      "growth_stage1": 0.09,
+      "terminal_growth": 0.03,
+      "equity_risk_premium": 0.04,
+      "rationale": "Assumption: growth returns towards the five-year historical revenue CAGR; lower required return."
+    }
+  },
+  "sensitivity": {
+    "sbc_deducted_variant": true
+  },
+  "notes": "Historical CAGRs are computed in the metrics output of the same analysis and shown next to these assumptions in the report; they informed, but do not mechanically set, these numbers.",
+  "supersedes": "A:AAPL:v1",
+  "change_note": "Identical scenario numbers to v1; only the risk-free source description changed (FRED -> US Treasury). Still DRAFT, not reviewed by Tiago."
+}

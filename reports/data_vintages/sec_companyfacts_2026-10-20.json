@@ -1,0 +1,11 @@
+{
+ "source": "sec_edgar",
+ "file": "companyfacts.zip",
+ "url": "https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip",
+ "retrieved_at_utc": "2026-10-20T21:13:36Z",
+ "bytes": 1410727880,
+ "sha256": "01e4045aa34d7224d1ba33522c9026401621181309c01bec1789c75526e459d1",
+ "server_last_modified": "Tue, 20 Oct 2026 04:52:50 GMT",
+ "requests": 2,
+ "note": "one HEAD + one GET; stored outside the repo"
+}

@@ -1,0 +1,153 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "EXS-1",
+        "claim_type": "interpretation",
+        "confidence": "high",
+        "derived_from": [
+          "RKO-1",
+          "RKO-2",
+          "RKO-3"
+        ],
+        "source_refs": [
+          "E:missing:prices",
+          "E:missing:news",
+          "E:missing:portfolio"
+        ],
+        "statement": "Nothing in today's run is actionable: without validated prices, news or holdings, no valuation, return, timing or position statement is supported, and none is made.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "EXS-2",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [
+          "MAC-3",
+          "MAC-4",
+          "MAC-5",
+          "CHL-1"
+        ],
+        "source_refs": [],
+        "statement": "Rates: the Treasury par curve is upward sloping; over the week the long end fell, over the month every tenor rose. Whether the weekly change is a meaningful flattening is disputed and unresolved.",
+        "value_refs": [
+          "T:rates:spread:10y2y:2026-10-19",
+          "T:rates:chg:10Yr:1w",
+          "T:rates:chg:10Yr:1m"
+        ]
+      },
+      {
+        "claim_id": "EXS-3",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "QNT-1",
+          "QNT-2",
+          "QNT-4",
+          "CHL-2",
+          "CHL-3",
+          "CHL-4"
+        ],
+        "source_refs": [
+          "E:ranking:rule"
+        ],
+        "statement": "Fundamentals: General Motors, Meta Platforms and Alphabet lead the reported-fundamentals ranking, but the leader's position rests on outlier cash-flow ratios, the robustness of the next two is contested because share-based compensation is not treated as a cost, and the cross-industry universe mostly sorts business models.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "EXS-4",
+        "claim_type": "interpretation",
+        "confidence": "high",
+        "derived_from": [
+          "QNT-5",
+          "QNT-6",
+          "RKO-4",
+          "RKO-5"
+        ],
+        "source_refs": [
+          "E:universe:rule"
+        ],
+        "statement": "Coverage gaps: several of the largest filers are unranked, fiscal years are not aligned, and the screen is not point-in-time, so it must not be used for backtests or group-level conclusions.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "EXS-5",
+        "claim_type": "recommendation",
+        "confidence": "high",
+        "derived_from": [
+          "RKO-1"
+        ],
+        "source_refs": [
+          "E:missing:prices"
+        ],
+        "statement": "Research action: choose a validated, licence-cleared price source; until then keep every price-dependent section abstained.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "EXS-6",
+        "claim_type": "recommendation",
+        "confidence": "medium",
+        "derived_from": [
+          "CHL-2",
+          "CHL-4"
+        ],
+        "source_refs": [
+          "E:ranking:rule"
+        ],
+        "statement": "Research action: add a sector-relative ranking variant and a share-based-compensation-adjusted cash-flow metric, pre-registered as an experiment against the current rule, before reading anything into rank order.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "EXS-7",
+        "claim_type": "recommendation",
+        "confidence": "high",
+        "derived_from": [
+          "RKO-6"
+        ],
+        "source_refs": [
+          "E:source_status:ecb_eurofxref"
+        ],
+        "statement": "Research action: decide whether ECB reference rates may be used in agent reasoning; today they appear only in the deterministic section.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "EXS-8",
+        "claim_type": "interpretation",
+        "confidence": "high",
+        "derived_from": [
+          "AUD-2",
+          "AUD-4"
+        ],
+        "source_refs": [
+          "E:gate:forecast"
+        ],
+        "statement": "The two registered forecasts are learning-loop exercises on official outcomes with no claim of skill; they will be scored against their baselines after maturity.",
+        "value_refs": []
+      }
+    ],
+    "conflicts_surfaced": [
+      {
+        "claim_a": "CHL-1",
+        "claim_b": "MAC-4",
+        "note": "The arithmetic flattening is correct; its significance is not established because no variation estimate exists.",
+        "resolution": "both_partially"
+      },
+      {
+        "claim_a": "CHL-2",
+        "claim_b": "QNT-4",
+        "note": "Needs an SBC-adjusted metric to settle.",
+        "resolution": "unresolved"
+      }
+    ],
+    "role": "executive_synthesis",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "model": "unreported",
+    "produced_at_lisbon": "2026-10-20T15:50:53+01:00",
+    "produced_by": "Grok Bot executor subagent session (answered strictly from the queued packet)",
+    "provider": "grok-bot-host-session",
+    "request_id": "90e713bfbf802d9a17b2b26d"
+  }
+}

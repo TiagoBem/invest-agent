@@ -13,7 +13,9 @@ REPO = Path(__file__).resolve().parent.parent
 RUN = REPO / "daily" / "2026-10-20"
 
 
-@unittest.skipUnless((RUN / "replay").exists() and (RUN / "inputs.json").exists(), "daily run artefacts absent")
+@unittest.skipUnless((RUN / "replay").exists() and (RUN / "inputs.json").exists()
+                     and any((REPO / "data" / "snapshots").rglob("*.gz")),
+                     "daily run artefacts or raw snapshot cache absent (e.g. publication export, D-085)")
 class DailyReplay(unittest.TestCase):
     def test_replay_reproduces_agent_outputs(self):
         d = Path(tempfile.mkdtemp(prefix="daily-replay-"))

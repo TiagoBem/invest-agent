@@ -1,0 +1,792 @@
+{
+  "answer_to": "/workspace/invest-agent/daily/queue/responses/e535021f0f7d954e4e437ad9.json",
+  "attempt": 0,
+  "output_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "abstention_detail": {
+        "type": "string"
+      },
+      "abstention_reason": {
+        "enum": [
+          "provider_unavailable",
+          "provider_timeout",
+          "insufficient_evidence",
+          "required_evidence_missing",
+          "licence_excluded_evidence",
+          "out_of_scope",
+          "invalid_output_after_retry"
+        ]
+      },
+      "claims": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "claim_id": {
+              "minLength": 3,
+              "type": "string"
+            },
+            "claim_type": {
+              "enum": [
+                "observed_fact",
+                "source_reported_estimate",
+                "model_derived_estimate",
+                "assumption",
+                "interpretation",
+                "recommendation",
+                "unknown"
+              ]
+            },
+            "confidence": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "contradicts": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "derived_from": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "source_refs": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "statement": {
+              "minLength": 10,
+              "type": "string"
+            },
+            "unknown_reason": {
+              "type": "string"
+            },
+            "value_refs": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "claim_id",
+            "claim_type",
+            "statement",
+            "value_refs",
+            "source_refs",
+            "derived_from",
+            "confidence"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "conflicts_surfaced": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "claim_a": {
+              "type": "string"
+            },
+            "claim_b": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "resolution": {
+              "enum": [
+                "unresolved",
+                "a_supported",
+                "b_supported",
+                "both_partially"
+              ]
+            }
+          },
+          "required": [
+            "claim_a",
+            "claim_b",
+            "resolution"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "forecast_decision": {
+        "type": "object"
+      },
+      "role": {
+        "type": "string"
+      },
+      "spec_version": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "ok",
+          "abstain"
+        ]
+      }
+    },
+    "required": [
+      "role",
+      "spec_version",
+      "status",
+      "claims"
+    ],
+    "type": "object"
+  },
+  "packet": {
+    "as_of": "2026-10-20",
+    "evidence": [
+      {
+        "available_at": null,
+        "content": {
+          "explanation": "No validated, licence-cleared market price source is configured. Yahoo chart data are unvalidated and excluded from agents; Stooq timed out for an honest User-Agent; FRED terms do not permit storage or AI use here. Consequences: no valuation multiples, no expected returns, no technical analysis, no price-based opportunity or entry/exit statement is possible in this run.",
+          "missing": "prices"
+        },
+        "evidence_id": "E:missing:prices",
+        "kind": "missing_data",
+        "sources": [
+          "internal"
+        ]
+      },
+      {
+        "available_at": null,
+        "content": {
+          "explanation": "No licence-cleared news or event source is integrated (candidates under review in docs/DATA_SOURCES.md). Geopolitical and news-verification roles cannot run; no statement about current events is made.",
+          "missing": "news"
+        },
+        "evidence_id": "E:missing:news",
+        "kind": "missing_data",
+        "sources": [
+          "internal"
+        ]
+      },
+      {
+        "available_at": null,
+        "content": {
+          "explanation": "The owner has not supplied holdings. Exposure, concentration and constraint checks exist as research tools but have nothing to analyse; no position statement is possible.",
+          "missing": "portfolio"
+        },
+        "evidence_id": "E:missing:portfolio",
+        "kind": "missing_data",
+        "sources": [
+          "internal"
+        ]
+      },
+      {
+        "available_at": null,
+        "content": {
+          "rates_fx_nulls": []
+        },
+        "evidence_id": "E:missing:nulls",
+        "kind": "missing_data",
+        "sources": [
+          "internal"
+        ]
+      },
+      {
+        "available_at": null,
+        "content": {
+          "checks": {},
+          "decision": "per_proposal",
+          "items": [
+            {
+              "checks": {
+                "baseline_defined": true,
+                "benchmark_defined": true,
+                "evaluation_date_defined": true,
+                "horizon_defined": true,
+                "outcome_definition_defined": true,
+                "outcome_source_id_defined": true,
+                "outcome_source_validated": true,
+                "question_defined": true,
+                "scoring_method_defined": true
+              },
+              "decision": "register",
+              "key": "rates_10y_above",
+              "reasons": []
+            },
+            {
+              "checks": {
+                "baseline_defined": true,
+                "benchmark_defined": true,
+                "evaluation_date_defined": true,
+                "horizon_defined": true,
+                "outcome_definition_defined": true,
+                "outcome_source_id_defined": true,
+                "outcome_source_validated": true,
+                "question_defined": true,
+                "scoring_method_defined": true
+              },
+              "decision": "register",
+              "key": "fx_eurusd_interval80",
+              "reasons": []
+            }
+          ],
+          "reasons": [
+            "rates_10y_above: register",
+            "fx_eurusd_interval80: register"
+          ]
+        },
+        "evidence_id": "E:gate:forecast",
+        "kind": "forecast_gate",
+        "sources": [
+          "internal"
+        ]
+      }
+    ],
+    "excluded": [],
+    "forecast_gate": {
+      "checks": {},
+      "decision": "per_proposal",
+      "items": [
+        {
+          "checks": {
+            "baseline_defined": true,
+            "benchmark_defined": true,
+            "evaluation_date_defined": true,
+            "horizon_defined": true,
+            "outcome_definition_defined": true,
+            "outcome_source_id_defined": true,
+            "outcome_source_validated": true,
+            "question_defined": true,
+            "scoring_method_defined": true
+          },
+          "decision": "register",
+          "key": "rates_10y_above",
+          "reasons": []
+        },
+        {
+          "checks": {
+            "baseline_defined": true,
+            "benchmark_defined": true,
+            "evaluation_date_defined": true,
+            "horizon_defined": true,
+            "outcome_definition_defined": true,
+            "outcome_source_id_defined": true,
+            "outcome_source_validated": true,
+            "question_defined": true,
+            "scoring_method_defined": true
+          },
+          "decision": "register",
+          "key": "fx_eurusd_interval80",
+          "reasons": []
+        }
+      ],
+      "reasons": [
+        "rates_10y_above: register",
+        "fx_eurusd_interval80: register"
+      ]
+    },
+    "forecast_proposal": [
+      {
+        "baseline": "random walk: p = 0.5",
+        "baseline_forecast": {
+          "probability": 0.5
+        },
+        "benchmark": "random-walk baseline (no market benchmark applies)",
+        "evaluation_date": "2026-11-19",
+        "horizon": "30 calendar days",
+        "key": "rates_10y_above",
+        "method_detail": {
+          "caveat": "overlapping windows; heuristic with no evidence of skill; exercises the learning loop",
+          "horizon_rows": 21,
+          "positive_changes": 136,
+          "smoothing": "Laplace (k+1)/(n+2)",
+          "windows": 179
+        },
+        "outcome_definition": "1 if UST:PAR:10Yr (last observation dated <= evaluation_date, from the official Treasury CSV) > threshold, else 0",
+        "outcome_source_id": "us_treasury",
+        "outcome_spec": {
+          "series": "UST:PAR:10Yr",
+          "source_id": "us_treasury",
+          "threshold": 5.15,
+          "type": "binary_above"
+        },
+        "probability": 0.7569060773480663,
+        "question": "Will the US Treasury ten-year par yield on the last published date on or before 2026-11-19 be above its 2026-10-19 value?",
+        "reference": {
+          "date": "2026-10-19",
+          "series": "UST:PAR:10Yr",
+          "snapshot_id": "S:us_treasury_par_yield_2026:0c314f652a544690",
+          "value_percent": 5.15
+        },
+        "rule": "DF-RATES/1",
+        "scoring_method": "brier"
+      },
+      {
+        "baseline": "min-max range of the pinned 90-day ECB window",
+        "baseline_forecast": {
+          "interval_alpha": 0.2,
+          "price_interval": [
+            1.1177,
+            1.1699
+          ]
+        },
+        "benchmark": "naive historical-range band",
+        "evaluation_date": "2026-11-19",
+        "horizon": "30 calendar days",
+        "interval_alpha": 0.2,
+        "key": "fx_eurusd_interval80",
+        "method_detail": {
+          "caveat": "zero-drift lognormal from short realised volatility; no evidence of skill",
+          "daily_log_change_stdev": 0.0030115456663226204,
+          "horizon_rows": 21,
+          "observations": 64,
+          "z": 1.2815515655446004
+        },
+        "outcome_definition": "FX:EURUSD ECB reference rate (USD per EUR), last observation dated <= evaluation_date",
+        "outcome_source_id": "ecb_eurofxref",
+        "outcome_spec": {
+          "series": "FX:EURUSD",
+          "source_id": "ecb_eurofxref",
+          "type": "level"
+        },
+        "price_interval": [
+          1.1018392713669443,
+          1.1415115459077958
+        ],
+        "question": "What central interval (eighty percent nominal coverage) contains the ECB EUR/USD reference rate on the last published date on or before 2026-11-19?",
+        "reference": {
+          "date": "2026-10-20",
+          "series": "FX:EURUSD",
+          "snapshot_id": "S:ecb_eurofxref_hist90d:357924d11b1adc81",
+          "value": 1.1215
+        },
+        "rule": "DF-FX/1",
+        "scoring_method": "interval_coverage"
+      }
+    ],
+    "information_cutoff": "2026-10-20T15:46:21+01:00",
+    "licence_decisions": [
+      {
+        "basis": "read",
+        "decision": "allowed",
+        "permission": "ai_use",
+        "source_id": "internal"
+      }
+    ],
+    "missing_required_evidence": [],
+    "packet_sha256": "7906d3e551953fbc08389d5c1eff8132b596731decac4a5d11f4268dcfd8e5b2",
+    "prior_outputs": [
+      {
+        "abstention_detail": null,
+        "abstention_reason": null,
+        "claims": [
+          {
+            "claim_id": "MAC-1",
+            "claim_type": "observed_fact",
+            "confidence": "high",
+            "derived_from": [],
+            "source_refs": [
+              "E:source_status:us_treasury"
+            ],
+            "statement": "US Treasury par yields on the latest published date (2026-10-19) at the two-year, five-year, ten-year and thirty-year tenors.",
+            "value_refs": [
+              "T:rates:obs:2Yr:2026-10-19",
+              "T:rates:obs:5Yr:2026-10-19",
+              "T:rates:obs:10Yr:2026-10-19",
+              "T:rates:obs:30Yr:2026-10-19"
+            ]
+          },
+          {
+            "claim_id": "MAC-2",
+            "claim_type": "observed_fact",
+            "confidence": "high",
+            "derived_from": [],
+            "source_refs": [],
+            "statement": "Bill yields on the same date at the one-month, three-month and six-month tenors.",
+            "value_refs": [
+              "T:rates:obs:1Mo:2026-10-19",
+              "T:rates:obs:3Mo:2026-10-19",
+              "T:rates:obs:6Mo:2026-10-19"
+            ]
+          },
+          {
+            "claim_id": "MAC-3",
+            "claim_type": "model_derived_estimate",
+            "confidence": "high",
+            "derived_from": [
+              "MAC-1",
+              "MAC-2"
+            ],
+            "source_refs": [],
+            "statement": "The par curve slopes upward: the ten-year yield is above both the two-year and the three-month yield.",
+            "value_refs": [
+              "T:rates:spread:10y2y:2026-10-19",
+              "T:rates:spread:10y3m:2026-10-19"
+            ]
+          },
+          {
+            "claim_id": "MAC-4",
+            "claim_type": "model_derived_estimate",
+            "confidence": "high",
+            "derived_from": [],
+            "source_refs": [],
+            "statement": "Over the last week the long end fell more than the front end (the ten-year and thirty-year yields declined most), so the two-to-ten-year segment flattened slightly.",
+            "value_refs": [
+              "T:rates:chg:2Yr:1w",
+              "T:rates:chg:10Yr:1w",
+              "T:rates:chg:30Yr:1w"
+            ]
+          },
+          {
+            "claim_id": "MAC-5",
+            "claim_type": "model_derived_estimate",
+            "confidence": "high",
+            "derived_from": [],
+            "source_refs": [],
+            "statement": "Over the last month every listed tenor rose, the two-year only marginally, so the two-to-ten-year segment steepened over the month.",
+            "value_refs": [
+              "T:rates:chg:1Mo:1m",
+              "T:rates:chg:2Yr:1m",
+              "T:rates:chg:10Yr:1m",
+              "T:rates:chg:30Yr:1m"
+            ]
+          },
+          {
+            "claim_id": "MAC-6",
+            "claim_type": "interpretation",
+            "confidence": "medium",
+            "derived_from": [
+              "MAC-4",
+              "MAC-5"
+            ],
+            "source_refs": [],
+            "statement": "These are short-window moves in official closing data; the weekly decline at the long end partly reversed a monthly rise, and nothing in the evidence indicates whether either move persists.",
+            "value_refs": []
+          },
+          {
+            "claim_id": "MAC-7",
+            "claim_type": "unknown",
+            "confidence": "high",
+            "derived_from": [],
+            "source_refs": [
+              "E:missing:news"
+            ],
+            "statement": "The drivers of these moves (policy expectations, inflation releases, issuance) cannot be assessed in this run.",
+            "unknown_reason": "no licence-cleared news or macro-release source is integrated",
+            "value_refs": []
+          },
+          {
+            "claim_id": "MAC-8",
+            "claim_type": "unknown",
+            "confidence": "high",
+            "derived_from": [],
+            "source_refs": [
+              "E:source_status:ecb_eurofxref"
+            ],
+            "statement": "Euro reference rates were not available to this role, so no currency statement is made.",
+            "unknown_reason": "the ECB terms do not address AI use, so the licence gate excluded ECB outputs from agent packets",
+            "value_refs": []
+          }
+        ],
+        "conflicts_surfaced": null,
+        "forecast_decision": null,
+        "produced_for_cutoff": "2026-10-20T15:46:21+01:00",
+        "role": "macro_analyst",
+        "status": "ok"
+      },
+      {
+        "abstention_detail": null,
+        "abstention_reason": null,
+        "claims": [
+          {
+            "claim_id": "QNT-1",
+            "claim_type": "model_derived_estimate",
+            "confidence": "high",
+            "derived_from": [],
+            "source_refs": [
+              "E:ranking:rule"
+            ],
+            "statement": "Under rule `R/1` the three highest composite scores belong to General Motors, Meta Platforms and Alphabet.",
+            "value_refs": [
+              "T:rank:1467858:composite",
+              "T:rank:1326801:composite",
+              "T:rank:1652044:composite"
+            ]
+          },
+          {
+            "claim_id": "QNT-2",
+            "claim_type": "interpretation",
+            "confidence": "medium",
+            "derived_from": [
+              "QNT-1"
+            ],
+            "source_refs": [
+              "E:company:1467858"
+            ],
+            "statement": "The first place for General Motors is fragile: it rests on an extreme ratio of free cash flow to net income and a large share-count reduction, while its operating margin is the weakest among the leaders and its return-on-capital approximation could not be computed.",
+            "value_refs": [
+              "T:screen:1467858:fcf_conversion",
+              "T:screen:1467858:share_change_yoy",
+              "T:screen:1467858:operating_margin"
+            ]
+          },
+          {
+            "claim_id": "QNT-3",
+            "claim_type": "interpretation",
+            "confidence": "medium",
+            "derived_from": [
+              "QNT-2"
+            ],
+            "source_refs": [
+              "E:ranking:rule",
+              "E:universe:rule"
+            ],
+            "statement": "A mean-of-percentiles composite gives an outlier ratio the same weight as any other metric and ignores business-model differences such as captive finance arms, so rank order near the top should not be read as a quality ordering without checking the components.",
+            "value_refs": []
+          },
+          {
+            "claim_id": "QNT-4",
+            "claim_type": "model_derived_estimate",
+            "confidence": "medium",
+            "derived_from": [
+              "QNT-1"
+            ],
+            "source_refs": [],
+            "statement": "Meta Platforms and Alphabet combine high operating margins with high return-on-capital approximations; their positions do not depend on a single outlier metric.",
+            "value_refs": [
+              "T:screen:1326801:operating_margin",
+              "T:screen:1326801:roic_approx",
+              "T:screen:1652044:operating_margin",
+              "T:screen:1652044:roic_approx"
+            ]
+          },
+          {
+            "claim_id": "QNT-5",
+            "claim_type": "model_derived_estimate",
+            "confidence": "medium",
+            "derived_from": [],
+            "source_refs": [
+              "E:company:1618921"
+            ],
+            "statement": "Walgreens Boots Alliance ranks last with negative operating margin and negative return-on-capital approximation; its latest fiscal year in the screen ends earlier than those of most peers, so the comparison is not period-aligned.",
+            "value_refs": [
+              "T:rank:1618921:position",
+              "T:screen:1618921:operating_margin",
+              "T:screen:1618921:roic_approx"
+            ]
+          },
+          {
+            "claim_id": "QNT-6",
+            "claim_type": "unknown",
+            "confidence": "high",
+            "derived_from": [],
+            "source_refs": [
+              "E:ranking:rule"
+            ],
+            "statement": "Several of the largest filers, including Berkshire Hathaway, JPMorgan Chase and Chevron, are not ranked because too few screen metrics could be computed; the ranking therefore under-represents financials, conglomerates and energy.",
+            "unknown_reason": "industrial screen metrics are not defined or not reported for these business models in the extracted facts",
+            "value_refs": [
+              "T:dq:rank:excluded"
+            ]
+          },
+          {
+            "claim_id": "QNT-7",
+            "claim_type": "interpretation",
+            "confidence": "high",
+            "derived_from": [
+              "QNT-1"
+            ],
+            "source_refs": [
+              "E:missing:prices"
+            ],
+            "statement": "The ranking measures reported fundamentals only; with no validated price it says nothing about valuation or expected return, and no company here should be described as attractive on this basis.",
+            "value_refs": []
+          }
+        ],
+        "conflicts_surfaced": null,
+        "forecast_decision": null,
+        "produced_for_cutoff": "2026-10-20T15:46:21+01:00",
+        "role": "quant_analyst",
+        "status": "ok"
+      },
+      {
+        "abstention_detail": null,
+        "abstention_reason": null,
+        "claims": [
+          {
+            "claim_id": "RKO-1",
+            "claim_type": "unknown",
+            "confidence": "high",
+            "derived_from": [],
+            "source_refs": [
+              "E:missing:prices",
+              "E:source_status:yahoo_chart",
+              "E:source_status:stooq"
+            ],
+            "statement": "Valuation, expected returns, technical signals and any entry or exit timing are ruled out for this run.",
+            "unknown_reason": "no validated, licence-cleared price source is configured",
+            "value_refs": []
+          },
+          {
+            "claim_id": "RKO-2",
+            "claim_type": "unknown",
+            "confidence": "high",
+            "derived_from": [
+              "MAC-7"
+            ],
+            "source_refs": [
+              "E:missing:news"
+            ],
+            "statement": "Event, geopolitical and news-driven risks, and the causes of the observed rate moves, are not assessed.",
+            "unknown_reason": "no licence-cleared news source is integrated",
+            "value_refs": []
+          },
+          {
+            "claim_id": "RKO-3",
+            "claim_type": "unknown",
+            "confidence": "high",
+            "derived_from": [],
+            "source_refs": [
+              "E:missing:portfolio"
+            ],
+            "statement": "Exposure, concentration and suitability relative to the owner's holdings are not assessed.",
+            "unknown_reason": "holdings have not been supplied",
+            "value_refs": []
+          },
+          {
+            "claim_id": "RKO-4",
+            "claim_type": "interpretation",
+            "confidence": "high",
+            "derived_from": [
+              "QNT-5"
+            ],
+            "source_refs": [
+              "E:universe:rule"
+            ],
+            "statement": "The screen carries look-ahead and survivorship risk: the frames universe reflects the latest filed values and current filers only, and fiscal years are not aligned across companies, so it must not be used to backtest anything.",
+            "value_refs": []
+          },
+          {
+            "claim_id": "RKO-5",
+            "claim_type": "model_derived_estimate",
+            "confidence": "high",
+            "derived_from": [
+              "QNT-6"
+            ],
+            "source_refs": [],
+            "statement": "Coverage of the ranking is incomplete: part of the universe is excluded, so statements about the largest US companies as a group are not supported.",
+            "value_refs": [
+              "T:dq:universe:size",
+              "T:dq:rank:ranked",
+              "T:dq:rank:excluded"
+            ]
+          },
+          {
+            "claim_id": "RKO-6",
+            "claim_type": "interpretation",
+            "confidence": "high",
+            "derived_from": [
+              "MAC-8"
+            ],
+            "source_refs": [
+              "E:source_status:ecb_eurofxref"
+            ],
+            "statement": "Euro reference rates enter only the deterministic report section, not agent reasoning, because the ECB terms do not address AI use; any currency commentary from agents would therefore be unsupported.",
+            "value_refs": []
+          },
+          {
+            "claim_id": "RKO-7",
+            "claim_type": "interpretation",
+            "confidence": "medium",
+            "derived_from": [
+              "QNT-2"
+            ],
+            "source_refs": [
+              "E:ranking:rule"
+            ],
+            "statement": "Invalidation conditions: a new annual filing or a restatement by any ranked company, or a change to the metric set or weights, can change the rank order; conclusions about the leaders should be re-checked against the component metrics each run.",
+            "value_refs": []
+          }
+        ],
+        "conflicts_surfaced": null,
+        "forecast_decision": null,
+        "produced_for_cutoff": "2026-10-20T15:46:21+01:00",
+        "role": "risk_officer",
+        "status": "ok"
+      }
+    ],
+    "question": "Daily intelligence: describe today's official macro data and the SEC-based fundamental screen; state explicitly what cannot be concluded without validated prices, news and holdings.",
+    "role": "forecast_auditor",
+    "schema": "evidence_packet/1",
+    "ticker": "DAILY",
+    "tool_outputs": [
+      {
+        "available_at": null,
+        "inputs": [],
+        "label": "Companies in the screening universe",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:dq:universe:size",
+        "sources": [
+          "internal"
+        ],
+        "tool": "data_quality",
+        "unit": "count",
+        "value": 25
+      },
+      {
+        "available_at": null,
+        "inputs": [],
+        "label": "Companies ranked (enough screen metrics)",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:dq:rank:ranked",
+        "sources": [
+          "internal"
+        ],
+        "tool": "data_quality",
+        "unit": "count",
+        "value": 17
+      },
+      {
+        "available_at": null,
+        "inputs": [],
+        "label": "Companies excluded from the ranking",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:dq:rank:excluded",
+        "sources": [
+          "internal"
+        ],
+        "tool": "data_quality",
+        "unit": "count",
+        "value": 8
+      },
+      {
+        "available_at": null,
+        "inputs": [],
+        "label": "Input fetch failures in this run",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:dq:fetch:failures",
+        "sources": [
+          "internal"
+        ],
+        "tool": "data_quality",
+        "unit": "count",
+        "value": 0
+      }
+    ]
+  },
+  "previous_errors": [],
+  "prompt": "You are the forecast auditor in a research team. Scope: Decide whether a forecast can be registered: is the outcome measurable from a validated source, are horizon, baseline, benchmark and evaluation method fully defined before the outcome is known. Never weaken the deterministic gate. Use ONLY the evidence packet. Output ONE JSON object matching the output schema. Claim ids start with 'AUD-'. Every quantity must be a value_ref to a tool output id in the packet; statements contain no digits. Label each claim with its claim_type and confidence. Return forecast_decision {decision: register|abstain, reasons: [...]} consistent with the gate result in packet.forecast_gate; you may only be stricter than the gate. If you cannot comply, return status 'abstain' with an abstention_reason. The deterministic forecast gate is citable as E:gate:forecast (an observed_fact about the system's own decision). Items E:memory:* are PAST records (earlier evaluations, diagnoses, abstentions) available before the cutoff; cite them only as history, never as facts about the present.",
+  "prompt_version": "p2",
+  "request_id": "e535021f0f7d954e4e437ad9",
+  "role": "forecast_auditor",
+  "spec_version": "1.1.0",
+  "written_at_lisbon": "2026-10-20T15:48:29+01:00",
+  "written_at_utc": "2026-10-20T14:48:29Z"
+}

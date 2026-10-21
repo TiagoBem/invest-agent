@@ -8,7 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DAY = ROOT / "daily" / "2026-10-20"
 
 
-@unittest.skipUnless((DAY / "bundle.json").exists() and (DAY / "inputs.json").exists(), "no committed daily run")
+@unittest.skipUnless((DAY / "bundle.json").exists() and (DAY / "inputs.json").exists()
+                     and any((ROOT / "data" / "snapshots").rglob("*.gz")),
+                     "no committed daily run or raw snapshot cache (e.g. publication export, D-085)")
 class DailyBundleUnchanged(unittest.TestCase):
     def test_bundle_identical(self):
         from agent.daily import bundle as B

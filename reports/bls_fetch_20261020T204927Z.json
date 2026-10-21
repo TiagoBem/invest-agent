@@ -1,0 +1,38 @@
+[
+ {
+  "window": "1987-1996",
+  "status": "ok",
+  "http": 200,
+  "ms": 410,
+  "sha256": "459a6f849e0fb04383180703bce4a34a599c459e0d24cc077a841954a9472e2a",
+  "bytes": 51977,
+  "obs": 600
+ },
+ {
+  "window": "1997-2006",
+  "status": "ok",
+  "http": 200,
+  "ms": 507,
+  "sha256": "4f21806dab8373b9e2fb820e338c2de56c96bab986a2bf8b21e8ba22a492c587",
+  "bytes": 51917,
+  "obs": 600
+ },
+ {
+  "window": "2007-2016",
+  "status": "ok",
+  "http": 200,
+  "ms": 453,
+  "sha256": "529ab18430f1675497788facc0d63e68319c4559d7a1cf29163e25b9df5354e5",
+  "bytes": 52578,
+  "obs": 600
+ },
+ {
+  "window": "2017-2026",
+  "status": "ok",
+  "http": 200,
+  "ms": 394,
+  "sha256": "c4a1e331866ff4eb5e2f1444ac8b9534e91b884aa608501c773aae02e066ce4b",
+  "bytes": 51843,
+  "obs": 585
+ }
+]

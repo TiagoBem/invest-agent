@@ -1,0 +1,12 @@
+{
+ "source": "sec_edgar",
+ "file": "companyfacts_2026-10-21.zip",
+ "url": "https://www.sec.gov/Archives/edgar/daily-index/xbrl/companyfacts.zip",
+ "retrieved_at_utc": "2026-10-21T09:55:05Z",
+ "bytes": 1410863195,
+ "sha256": "a2eb78eb212a91423e873a0ab76530c3bd75c2e404d9c8ab272a0218e7a5ab82",
+ "server_last_modified": "Wed, 21 Oct 2026 04:43:54 GMT",
+ "requests": 2,
+ "derived": {"quarterly_rev_2026-10-21.jsonl.gz": "d788855b31587f9f366d3e46e363d9aa276be6014cda10d6951b272c366f46e7", "companies": 11569, "latest_filed": "2026-10-20"},
+ "note": "one HEAD + one GET with the declared SEC User-Agent; stored outside the repo; the 2026-10-20 bulk (frozen for the F2 holdout) is kept unchanged"
+}

@@ -1,0 +1,110 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "RKO-1",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:missing:prices",
+          "E:source_status:yahoo_chart",
+          "E:source_status:stooq"
+        ],
+        "statement": "Valuation, expected returns, technical signals and any entry or exit timing are ruled out for this run.",
+        "unknown_reason": "no validated, licence-cleared price source is configured",
+        "value_refs": []
+      },
+      {
+        "claim_id": "RKO-2",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [
+          "MAC-7"
+        ],
+        "source_refs": [
+          "E:missing:news"
+        ],
+        "statement": "Event, geopolitical and news-driven risks, and the causes of the observed rate moves, are not assessed.",
+        "unknown_reason": "no licence-cleared news source is integrated",
+        "value_refs": []
+      },
+      {
+        "claim_id": "RKO-3",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:missing:portfolio"
+        ],
+        "statement": "Exposure, concentration and suitability relative to the owner's holdings are not assessed.",
+        "unknown_reason": "holdings have not been supplied",
+        "value_refs": []
+      },
+      {
+        "claim_id": "RKO-4",
+        "claim_type": "interpretation",
+        "confidence": "high",
+        "derived_from": [
+          "QNT-5"
+        ],
+        "source_refs": [
+          "E:universe:rule"
+        ],
+        "statement": "The screen carries look-ahead and survivorship risk: the frames universe reflects the latest filed values and current filers only, and fiscal years are not aligned across companies, so it must not be used to backtest anything.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "RKO-5",
+        "claim_type": "model_derived_estimate",
+        "confidence": "high",
+        "derived_from": [
+          "QNT-6"
+        ],
+        "source_refs": [],
+        "statement": "Coverage of the ranking is incomplete: part of the universe is excluded, so statements about the largest US companies as a group are not supported.",
+        "value_refs": [
+          "T:dq:universe:size",
+          "T:dq:rank:ranked",
+          "T:dq:rank:excluded"
+        ]
+      },
+      {
+        "claim_id": "RKO-6",
+        "claim_type": "interpretation",
+        "confidence": "high",
+        "derived_from": [
+          "MAC-8"
+        ],
+        "source_refs": [
+          "E:source_status:ecb_eurofxref"
+        ],
+        "statement": "Euro reference rates enter only the deterministic report section, not agent reasoning, because the ECB terms do not address AI use; any currency commentary from agents would therefore be unsupported.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "RKO-7",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "QNT-2"
+        ],
+        "source_refs": [
+          "E:ranking:rule"
+        ],
+        "statement": "Invalidation conditions: a new annual filing or a restatement by any ranked company, or a change to the metric set or weights, can change the rank order; conclusions about the leaders should be re-checked against the component metrics each run.",
+        "value_refs": []
+      }
+    ],
+    "role": "risk_officer",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "model": "unreported",
+    "produced_at_lisbon": "2026-10-20T15:48:28+01:00",
+    "produced_by": "Grok Bot executor subagent session (answered strictly from the queued packet)",
+    "provider": "grok-bot-host-session",
+    "request_id": "299deaeac54572666a08e8d6"
+  }
+}

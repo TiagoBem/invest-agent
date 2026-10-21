@@ -1,0 +1,1178 @@
+{
+  "answer_to": "/workspace/invest-agent/research/queue/responses/f72348b5eb992228068c3721.json",
+  "attempt": 0,
+  "output_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "abstention_detail": {
+        "type": "string"
+      },
+      "abstention_reason": {
+        "enum": [
+          "provider_unavailable",
+          "provider_timeout",
+          "insufficient_evidence",
+          "required_evidence_missing",
+          "licence_excluded_evidence",
+          "out_of_scope",
+          "invalid_output_after_retry"
+        ]
+      },
+      "claims": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "claim_id": {
+              "minLength": 3,
+              "type": "string"
+            },
+            "claim_type": {
+              "enum": [
+                "observed_fact",
+                "source_reported_estimate",
+                "model_derived_estimate",
+                "assumption",
+                "interpretation",
+                "recommendation",
+                "unknown"
+              ]
+            },
+            "confidence": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "contradicts": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "derived_from": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "source_refs": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "statement": {
+              "minLength": 10,
+              "type": "string"
+            },
+            "unknown_reason": {
+              "type": "string"
+            },
+            "value_refs": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "claim_id",
+            "claim_type",
+            "statement",
+            "value_refs",
+            "source_refs",
+            "derived_from",
+            "confidence"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "conflicts_surfaced": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "claim_a": {
+              "type": "string"
+            },
+            "claim_b": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "resolution": {
+              "enum": [
+                "unresolved",
+                "a_supported",
+                "b_supported",
+                "both_partially"
+              ]
+            }
+          },
+          "required": [
+            "claim_a",
+            "claim_b",
+            "resolution"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "forecast_decision": {
+        "type": "object"
+      },
+      "role": {
+        "type": "string"
+      },
+      "spec_version": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "ok",
+          "abstain"
+        ]
+      }
+    },
+    "required": [
+      "role",
+      "spec_version",
+      "status",
+      "claims"
+    ],
+    "type": "object"
+  },
+  "packet": {
+    "as_of": "2026-10-19",
+    "evidence": [
+      {
+        "available_at": "2025-11-01T00:00:00-04:00",
+        "content": {
+          "accession": "0000320193-25-000079",
+          "fact_id": "F:AAPL:revenue:2025-09-27",
+          "filed": "2025-10-31",
+          "label": "Revenue",
+          "original_value": 416161000000,
+          "period_end": "2025-09-27",
+          "revised": false,
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD",
+          "value": 416161000000
+        },
+        "evidence_id": "E:fact:F:AAPL:revenue:2025-09-27",
+        "kind": "sec_fact",
+        "sources": [
+          "sec_edgar"
+        ]
+      },
+      {
+        "available_at": "2025-11-01T00:00:00-04:00",
+        "content": {
+          "accession": "0000320193-25-000079",
+          "fact_id": "F:AAPL:net_income:2025-09-27",
+          "filed": "2025-10-31",
+          "label": "Net income",
+          "original_value": 112010000000,
+          "period_end": "2025-09-27",
+          "revised": false,
+          "tag": "NetIncomeLoss",
+          "unit": "USD",
+          "value": 112010000000
+        },
+        "evidence_id": "E:fact:F:AAPL:net_income:2025-09-27",
+        "kind": "sec_fact",
+        "sources": [
+          "sec_edgar"
+        ]
+      },
+      {
+        "available_at": "2025-11-01T00:00:00-04:00",
+        "content": {
+          "accession": "0000320193-25-000079",
+          "fact_id": "F:AAPL:operating_cash_flow:2025-09-27",
+          "filed": "2025-10-31",
+          "label": "Operating cash flow",
+          "original_value": 111482000000,
+          "period_end": "2025-09-27",
+          "revised": false,
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "unit": "USD",
+          "value": 111482000000
+        },
+        "evidence_id": "E:fact:F:AAPL:operating_cash_flow:2025-09-27",
+        "kind": "sec_fact",
+        "sources": [
+          "sec_edgar"
+        ]
+      },
+      {
+        "available_at": "2025-11-01T00:00:00-04:00",
+        "content": {
+          "accession": "0000320193-25-000079",
+          "fact_id": "F:AAPL:capex:2025-09-27",
+          "filed": "2025-10-31",
+          "label": "Capital expenditure (payments for PP&E)",
+          "original_value": 12715000000,
+          "period_end": "2025-09-27",
+          "revised": false,
+          "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+          "unit": "USD",
+          "value": 12715000000
+        },
+        "evidence_id": "E:fact:F:AAPL:capex:2025-09-27",
+        "kind": "sec_fact",
+        "sources": [
+          "sec_edgar"
+        ]
+      },
+      {
+        "available_at": "2025-11-01T00:00:00-04:00",
+        "content": {
+          "accession": "0000320193-25-000079",
+          "fact_id": "F:AAPL:sbc:2025-09-27",
+          "filed": "2025-10-31",
+          "label": "Share-based compensation",
+          "original_value": 12863000000,
+          "period_end": "2025-09-27",
+          "revised": false,
+          "tag": "ShareBasedCompensation",
+          "unit": "USD",
+          "value": 12863000000
+        },
+        "evidence_id": "E:fact:F:AAPL:sbc:2025-09-27",
+        "kind": "sec_fact",
+        "sources": [
+          "sec_edgar"
+        ]
+      },
+      {
+        "available_at": null,
+        "content": {
+          "assumption_set_id": "A:AAPL:v2",
+          "note": "scenario growth/ERP inputs are attached as meta on T:dcf outputs",
+          "scenarios": {
+            "base": {
+              "rationale": "Assumption: growth between the three-year and five-year historical revenue/FCF CAGRs; the equity risk premium is a conventional round figure, not an estimate."
+            },
+            "bear": {
+              "rationale": "Assumption: free cash flow roughly flat, consistent with the weak three-year FCF and revenue history; higher required return."
+            },
+            "bull": {
+              "rationale": "Assumption: growth returns towards the five-year historical revenue CAGR; lower required return."
+            }
+          },
+          "status": "DRAFT analyst assumptions (Grok Bot), not derived automatically from data; require Tiago's review before any use",
+          "years_fade": 5,
+          "years_stage1": 5
+        },
+        "evidence_id": "E:assumption:A:AAPL:v2",
+        "kind": "assumption_set",
+        "sources": [
+          "internal"
+        ]
+      },
+      {
+        "available_at": null,
+        "content": {
+          "check_id": "tags.alternative_tag_disagreement",
+          "detail": [
+            "operating_cash_flow@2016-09-24",
+            "d_and_a@2015-09-26",
+            "dividends_paid@2016-09-24",
+            "dividends_paid@2017-09-30"
+          ],
+          "status": "warn"
+        },
+        "evidence_id": "E:quality:tags.alternative_tag_disagreement",
+        "kind": "quality_finding",
+        "sources": [
+          "internal",
+          "sec_edgar"
+        ]
+      },
+      {
+        "available_at": null,
+        "content": {
+          "check_id": "pit.revisions_present",
+          "detail": [
+            "F:AAPL:operating_cash_flow:2016-09-24: 65824000000 -> 66231000000",
+            "F:AAPL:operating_cash_flow:2017-09-30: 63598000000 -> 64225000000",
+            "F:AAPL:d_and_a:2016-09-24: 8300000000 -> 10505000000",
+            "F:AAPL:d_and_a:2017-09-30: 8200000000 -> 10157000000",
+            "F:AAPL:dividends_paid:2015-09-26: 11431000000 -> 11561000000",
+            "F:AAPL:dividends_paid:2016-09-24: 11965000000 -> 12150000000",
+            "F:AAPL:eps_diluted:2018-09-29: 11.91 -> 2.98",
+            "F:AAPL:eps_diluted:2019-09-28: 11.89 -> 2.97",
+            "F:AAPL:diluted_shares_weighted:2018-09-29: 5000109000 -> 20000435000",
+            "F:AAPL:diluted_shares_weighted:2019-09-28: 4648913000 -> 18595651000",
+            "F:AAPL:lt_debt_noncurrent:2015-09-26: 53463000000 -> 53329000000",
+            "F:AAPL:total_assets:2015-09-26: 290479000000 -> 290345000000",
+            "F:AAPL:total_liabilities:2015-09-26: 171124000000 -> 170990000000",
+            "F:AAPL:liabilities_and_equity:2015-09-26: 290479000000 -> 290345000000",
+            "F:AAPL:shares_outstanding:2019-09-28: 4443236000 -> 17772945000"
+          ],
+          "status": "warn"
+        },
+        "evidence_id": "E:quality:pit.revisions_present",
+        "kind": "quality_finding",
+        "sources": [
+          "internal",
+          "sec_edgar"
+        ]
+      },
+      {
+        "available_at": null,
+        "content": {
+          "count": 25,
+          "examples": [
+            {
+              "concept": "securities_current",
+              "period_end": "2015-09-26",
+              "reason": "no 10-K value for tags ['MarketableSecuritiesCurrent', 'AvailableForSaleSecuritiesDebtSecuritiesCurrent'] filed on/before 2026-10-19"
+            },
+            {
+              "concept": "securities_current",
+              "period_end": "2016-09-24",
+              "reason": "no 10-K value for tags ['MarketableSecuritiesCurrent', 'AvailableForSaleSecuritiesDebtSecuritiesCurrent'] filed on/before 2026-10-19"
+            },
+            {
+              "concept": "securities_current",
+              "period_end": "2017-09-30",
+              "reason": "no 10-K value for tags ['MarketableSecuritiesCurrent', 'AvailableForSaleSecuritiesDebtSecuritiesCurrent'] filed on/before 2026-10-19"
+            },
+            {
+              "concept": "securities_noncurrent",
+              "period_end": "2015-09-26",
+              "reason": "no 10-K value for tags ['MarketableSecuritiesNoncurrent', 'AvailableForSaleSecuritiesDebtSecuritiesNoncurrent'] filed on/before 2026-10-19"
+            },
+            {
+              "concept": "securities_noncurrent",
+              "period_end": "2016-09-24",
+              "reason": "no 10-K value for tags ['MarketableSecuritiesNoncurrent', 'AvailableForSaleSecuritiesDebtSecuritiesNoncurrent'] filed on/before 2026-10-19"
+            },
+            {
+              "concept": "securities_noncurrent",
+              "period_end": "2017-09-30",
+              "reason": "no 10-K value for tags ['MarketableSecuritiesNoncurrent', 'AvailableForSaleSecuritiesDebtSecuritiesNoncurrent'] filed on/before 2026-10-19"
+            },
+            {
+              "concept": "lt_debt_total",
+              "period_end": "2015-09-26",
+              "reason": "no 10-K value for tags ['LongTermDebt'] filed on/before 2026-10-19"
+            },
+            {
+              "concept": "lt_debt_total",
+              "period_end": "2016-09-24",
+              "reason": "no 10-K value for tags ['LongTermDebt'] filed on/before 2026-10-19"
+            }
+          ]
+        },
+        "evidence_id": "E:missing:facts",
+        "kind": "missing_data",
+        "sources": [
+          "internal"
+        ]
+      }
+    ],
+    "excluded": [
+      {
+        "id": "T:market_price:last:2026-10-16",
+        "reason": "licence_ai_use",
+        "source_id": "yahoo_chart"
+      },
+      {
+        "id": "T:market_price:reverse_dcf_g1",
+        "reason": "licence_ai_use",
+        "source_id": "yahoo_chart"
+      },
+      {
+        "id": "T:market_price:pe",
+        "reason": "licence_ai_use",
+        "source_id": "yahoo_chart"
+      },
+      {
+        "id": "T:market_price:pe_hist_median",
+        "reason": "licence_ai_use",
+        "source_id": "yahoo_chart"
+      },
+      {
+        "id": "T:market_price:p_fcf",
+        "reason": "licence_ai_use",
+        "source_id": "yahoo_chart"
+      },
+      {
+        "id": "T:market_price:p_fcf_hist_median",
+        "reason": "licence_ai_use",
+        "source_id": "yahoo_chart"
+      },
+      {
+        "id": "T:market_price:pe_percentile_vs_history",
+        "reason": "licence_ai_use",
+        "source_id": "yahoo_chart"
+      }
+    ],
+    "information_cutoff": "2026-10-19T23:59:59+01:00",
+    "licence_decisions": [
+      {
+        "basis": "read",
+        "decision": "allowed",
+        "permission": "ai_use",
+        "source_id": "sec_edgar"
+      },
+      {
+        "basis": "read",
+        "decision": "allowed",
+        "permission": "ai_use",
+        "source_id": "us_treasury"
+      },
+      {
+        "decision": "refused",
+        "reason": "yahoo_chart: ai_use not verified (terms not_read); refused without explicit override",
+        "source_id": "yahoo_chart"
+      },
+      {
+        "basis": "read",
+        "decision": "allowed",
+        "permission": "ai_use",
+        "source_id": "internal"
+      }
+    ],
+    "missing_required_evidence": [],
+    "packet_sha256": "78943228218746e5830aab06e6c7b241ae52f0874dec80237f5d14248a99d0ee",
+    "prior_outputs": [
+      {
+        "abstention_detail": null,
+        "abstention_reason": null,
+        "claims": [
+          {
+            "claim_id": "FAN-1",
+            "claim_type": "observed_fact",
+            "confidence": "high",
+            "derived_from": [],
+            "source_refs": [
+              "E:filing:latest_10k",
+              "E:fact:F:AAPL:revenue:2025-09-27"
+            ],
+            "statement": "Apple Inc. (SIC description: Electronic Computers) reported this revenue for the fiscal year ended 2025-09-27 in its 10-K filed 2025-10-31.",
+            "value_refs": [
+              "T:fundamentals:revenue:2025-09-27"
+            ]
+          },
+          {
+            "claim_id": "FAN-2",
+            "claim_type": "observed_fact",
+            "confidence": "high",
+            "derived_from": [],
+            "source_refs": [
+              "E:fact:F:AAPL:net_income:2025-09-27",
+              "E:fact:F:AAPL:operating_cash_flow:2025-09-27"
+            ],
+            "statement": "Net income and operating cash flow for the same fiscal year, as reported in the 10-K.",
+            "value_refs": [
+              "T:fundamentals:net_income:2025-09-27",
+              "T:fundamentals:operating_cash_flow:2025-09-27"
+            ]
+          },
+          {
+            "claim_id": "FAN-3",
+            "claim_type": "model_derived_estimate",
+            "confidence": "high",
+            "derived_from": [
+              "FAN-2"
+            ],
+            "source_refs": [
+              "E:fact:F:AAPL:capex:2025-09-27"
+            ],
+            "statement": "Free cash flow, computed as operating cash flow minus payments for property, plant and equipment, and the resulting free-cash-flow margin.",
+            "value_refs": [
+              "T:fundamentals:capex:2025-09-27",
+              "T:fundamentals:fcf:2025-09-27",
+              "T:fundamentals:fcf_margin:2025-09-27"
+            ]
+          },
+          {
+            "claim_id": "FAN-4",
+            "claim_type": "model_derived_estimate",
+            "confidence": "high",
+            "derived_from": [
+              "FAN-1"
+            ],
+            "source_refs": [],
+            "statement": "Profitability ratios for the fiscal year: gross, operating and net margin.",
+            "value_refs": [
+              "T:fundamentals:gross_margin:2025-09-27",
+              "T:fundamentals:operating_margin:2025-09-27",
+              "T:fundamentals:net_margin:2025-09-27"
+            ]
+          },
+          {
+            "claim_id": "FAN-5",
+            "claim_type": "model_derived_estimate",
+            "confidence": "high",
+            "derived_from": [
+              "FAN-1",
+              "FAN-3"
+            ],
+            "source_refs": [],
+            "statement": "Revenue growth over three years was much slower than over five years, and free cash flow declined over three years.",
+            "value_refs": [
+              "T:fundamentals:revenue_cagr_3y:2025-09-27",
+              "T:fundamentals:revenue_cagr_5y:2025-09-27",
+              "T:fundamentals:fcf_cagr_3y:2025-09-27"
+            ]
+          },
+          {
+            "claim_id": "FAN-6",
+            "claim_type": "interpretation",
+            "confidence": "medium",
+            "derived_from": [
+              "FAN-4",
+              "FAN-5"
+            ],
+            "source_refs": [],
+            "statement": "The filings show a highly profitable, cash-generative business whose growth has slowed recently; the data alone do not explain why (product mix, pricing or cycle are not in the evidence).",
+            "value_refs": []
+          },
+          {
+            "claim_id": "FAN-7",
+            "claim_type": "model_derived_estimate",
+            "confidence": "high",
+            "derived_from": [],
+            "source_refs": [
+              "E:fact:F:AAPL:sbc:2025-09-27"
+            ],
+            "statement": "The diluted share count fell year on year and share-based compensation is a material cost relative to revenue.",
+            "value_refs": [
+              "T:fundamentals:share_change_yoy:2025-09-27",
+              "T:fundamentals:sbc_to_revenue:2025-09-27"
+            ]
+          },
+          {
+            "claim_id": "FAN-8",
+            "claim_type": "model_derived_estimate",
+            "confidence": "high",
+            "derived_from": [],
+            "source_refs": [
+              "E:quality:tags.alternative_tag_disagreement",
+              "E:quality:pit.revisions_present"
+            ],
+            "statement": "Data-quality checks passed with warnings only, about alternative-tag disagreements and restated historical values; no check failed.",
+            "value_refs": [
+              "T:data_quality:pass",
+              "T:data_quality:warn",
+              "T:data_quality:fail"
+            ]
+          }
+        ],
+        "conflicts_surfaced": null,
+        "forecast_decision": null,
+        "produced_for_cutoff": "2026-10-19T23:59:59+01:00",
+        "role": "fundamental_analyst",
+        "status": "ok"
+      }
+    ],
+    "question": "What do AAPL's SEC filings and our deterministic valuation tools support, what is contested, and is any forecast registrable?",
+    "role": "red_team",
+    "schema": "evidence_packet/1",
+    "ticker": "AAPL",
+    "tool_outputs": [
+      {
+        "available_at": "2025-11-01T00:00:00-04:00",
+        "inputs": [
+          "F:AAPL:revenue:2025-09-27"
+        ],
+        "label": "revenue FY ending 2025-09-27",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:fundamentals:revenue:2025-09-27",
+        "sources": [
+          "sec_edgar"
+        ],
+        "tool": "fundamentals",
+        "unit": "USD",
+        "value": 416161000000
+      },
+      {
+        "available_at": "2025-11-01T00:00:00-04:00",
+        "inputs": [
+          "F:AAPL:net_income:2025-09-27"
+        ],
+        "label": "net_income FY ending 2025-09-27",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:fundamentals:net_income:2025-09-27",
+        "sources": [
+          "sec_edgar"
+        ],
+        "tool": "fundamentals",
+        "unit": "USD",
+        "value": 112010000000
+      },
+      {
+        "available_at": "2025-11-01T00:00:00-04:00",
+        "inputs": [
+          "F:AAPL:operating_cash_flow:2025-09-27"
+        ],
+        "label": "operating_cash_flow FY ending 2025-09-27",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:fundamentals:operating_cash_flow:2025-09-27",
+        "sources": [
+          "sec_edgar"
+        ],
+        "tool": "fundamentals",
+        "unit": "USD",
+        "value": 111482000000
+      },
+      {
+        "available_at": "2025-11-01T00:00:00-04:00",
+        "inputs": [
+          "F:AAPL:capex:2025-09-27"
+        ],
+        "label": "capex FY ending 2025-09-27",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:fundamentals:capex:2025-09-27",
+        "sources": [
+          "sec_edgar"
+        ],
+        "tool": "fundamentals",
+        "unit": "USD",
+        "value": 12715000000
+      },
+      {
+        "available_at": "2025-11-01T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:fcf:2025-09-27",
+          "F:AAPL:operating_cash_flow:2025-09-27",
+          "F:AAPL:capex:2025-09-27"
+        ],
+        "label": "Free cash flow FY ending 2025-09-27",
+        "meta": {
+          "formula": "operating_cash_flow - capex"
+        },
+        "null_reason": null,
+        "output_id": "T:fundamentals:fcf:2025-09-27",
+        "sources": [
+          "sec_edgar"
+        ],
+        "tool": "fundamentals",
+        "unit": "USD",
+        "value": 98767000000
+      },
+      {
+        "available_at": "2025-11-01T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:gross_margin:2025-09-27",
+          "F:AAPL:gross_profit:2025-09-27",
+          "F:AAPL:revenue:2025-09-27"
+        ],
+        "label": "Gross margin FY ending 2025-09-27",
+        "meta": {
+          "formula": "gross_profit / revenue"
+        },
+        "null_reason": null,
+        "output_id": "T:fundamentals:gross_margin:2025-09-27",
+        "sources": [
+          "sec_edgar"
+        ],
+        "tool": "fundamentals",
+        "unit": "ratio",
+        "value": 0.4690516410716045
+      },
+      {
+        "available_at": "2025-11-01T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:operating_margin:2025-09-27",
+          "F:AAPL:operating_income:2025-09-27",
+          "F:AAPL:revenue:2025-09-27"
+        ],
+        "label": "Operating margin FY ending 2025-09-27",
+        "meta": {
+          "formula": "operating_income / revenue"
+        },
+        "null_reason": null,
+        "output_id": "T:fundamentals:operating_margin:2025-09-27",
+        "sources": [
+          "sec_edgar"
+        ],
+        "tool": "fundamentals",
+        "unit": "ratio",
+        "value": 0.31970799762591884
+      },
+      {
+        "available_at": "2025-11-01T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:net_margin:2025-09-27",
+          "F:AAPL:net_income:2025-09-27",
+          "F:AAPL:revenue:2025-09-27"
+        ],
+        "label": "Net margin FY ending 2025-09-27",
+        "meta": {
+          "formula": "net_income / revenue"
+        },
+        "null_reason": null,
+        "output_id": "T:fundamentals:net_margin:2025-09-27",
+        "sources": [
+          "sec_edgar"
+        ],
+        "tool": "fundamentals",
+        "unit": "ratio",
+        "value": 0.2691506412181824
+      },
+      {
+        "available_at": "2025-11-01T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:fcf_margin:2025-09-27",
+          "F:AAPL:operating_cash_flow:2025-09-27",
+          "F:AAPL:capex:2025-09-27",
+          "F:AAPL:revenue:2025-09-27"
+        ],
+        "label": "FCF margin FY ending 2025-09-27",
+        "meta": {
+          "formula": "fcf / revenue"
+        },
+        "null_reason": null,
+        "output_id": "T:fundamentals:fcf_margin:2025-09-27",
+        "sources": [
+          "sec_edgar"
+        ],
+        "tool": "fundamentals",
+        "unit": "ratio",
+        "value": 0.23732882225869315
+      },
+      {
+        "available_at": "2025-11-01T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:sbc_to_revenue:2025-09-27",
+          "F:AAPL:sbc:2025-09-27",
+          "F:AAPL:revenue:2025-09-27"
+        ],
+        "label": "SBC / revenue FY ending 2025-09-27",
+        "meta": {
+          "formula": "sbc / revenue"
+        },
+        "null_reason": null,
+        "output_id": "T:fundamentals:sbc_to_revenue:2025-09-27",
+        "sources": [
+          "sec_edgar"
+        ],
+        "tool": "fundamentals",
+        "unit": "ratio",
+        "value": 0.030908710811440764
+      },
+      {
+        "available_at": "2025-11-01T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:revenue_cagr_3y:2025-09-27",
+          "F:AAPL:revenue:2022-09-24",
+          "F:AAPL:revenue:2025-09-27"
+        ],
+        "label": "Revenue CAGR 3y FY ending 2025-09-27",
+        "meta": {
+          "formula": "(revenue_end/revenue_start)^(1/3)-1"
+        },
+        "null_reason": null,
+        "output_id": "T:fundamentals:revenue_cagr_3y:2025-09-27",
+        "sources": [
+          "sec_edgar"
+        ],
+        "tool": "fundamentals",
+        "unit": "ratio",
+        "value": 0.01812535743479393
+      },
+      {
+        "available_at": "2025-11-01T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:revenue_cagr_5y:2025-09-27",
+          "F:AAPL:revenue:2020-09-26",
+          "F:AAPL:revenue:2025-09-27"
+        ],
+        "label": "Revenue CAGR 5y FY ending 2025-09-27",
+        "meta": {
+          "formula": "(revenue_end/revenue_start)^(1/5)-1"
+        },
+        "null_reason": null,
+        "output_id": "T:fundamentals:revenue_cagr_5y:2025-09-27",
+        "sources": [
+          "sec_edgar"
+        ],
+        "tool": "fundamentals",
+        "unit": "ratio",
+        "value": 0.08677354924090741
+      },
+      {
+        "available_at": "2025-11-01T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:fcf_cagr_3y:2025-09-27",
+          "F:AAPL:operating_cash_flow:2022-09-24",
+          "F:AAPL:capex:2022-09-24",
+          "F:AAPL:operating_cash_flow:2025-09-27",
+          "F:AAPL:capex:2025-09-27"
+        ],
+        "label": "Free cash flow CAGR 3y FY ending 2025-09-27",
+        "meta": {
+          "formula": "(fcf_end/fcf_start)^(1/3)-1"
+        },
+        "null_reason": null,
+        "output_id": "T:fundamentals:fcf_cagr_3y:2025-09-27",
+        "sources": [
+          "sec_edgar"
+        ],
+        "tool": "fundamentals",
+        "unit": "ratio",
+        "value": -0.039450634871626145
+      },
+      {
+        "available_at": "2025-11-01T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:share_change_yoy:2025-09-27",
+          "F:AAPL:shares_outstanding:2024-09-28",
+          "F:AAPL:shares_outstanding:2025-09-27"
+        ],
+        "label": "Share count change YoY FY ending 2025-09-27",
+        "meta": {
+          "formula": "shares_t / shares_{t-1} - 1"
+        },
+        "null_reason": null,
+        "output_id": "T:fundamentals:share_change_yoy:2025-09-27",
+        "sources": [
+          "sec_edgar"
+        ],
+        "tool": "fundamentals",
+        "unit": "ratio",
+        "value": -0.022724804068801396
+      },
+      {
+        "available_at": "2026-10-17T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:fcf:2025-09-27",
+          "A:AAPL:v2",
+          "T:risk_free:UST:PAR:10Yr:2026-10-16"
+        ],
+        "label": "DCF bear value per share",
+        "meta": {
+          "equity_risk_premium": 0.06,
+          "growth_stage1": 0.01,
+          "terminal_growth": 0.02
+        },
+        "null_reason": null,
+        "output_id": "T:dcf:bear:per_share",
+        "sources": [
+          "sec_edgar",
+          "us_treasury"
+        ],
+        "tool": "dcf",
+        "unit": "USD/share",
+        "value": 76.25102600449314
+      },
+      {
+        "available_at": "2026-10-17T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:fcf:2025-09-27",
+          "A:AAPL:v2",
+          "T:risk_free:UST:PAR:10Yr:2026-10-16"
+        ],
+        "label": "DCF bear value per share, SBC deducted",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:dcf:bear:per_share_sbc",
+        "sources": [
+          "sec_edgar",
+          "us_treasury"
+        ],
+        "tool": "dcf",
+        "unit": "USD/share",
+        "value": 66.87565202121338
+      },
+      {
+        "available_at": "2026-10-17T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:fcf:2025-09-27",
+          "A:AAPL:v2",
+          "T:risk_free:UST:PAR:10Yr:2026-10-16"
+        ],
+        "label": "DCF bear discount rate (risk-free + ERP)",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:dcf:bear:discount_rate",
+        "sources": [
+          "sec_edgar",
+          "us_treasury"
+        ],
+        "tool": "dcf",
+        "unit": "decimal_pa",
+        "value": 0.1109
+      },
+      {
+        "available_at": "2026-10-17T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:fcf:2025-09-27",
+          "A:AAPL:v2",
+          "T:risk_free:UST:PAR:10Yr:2026-10-16"
+        ],
+        "label": "DCF bear terminal value share of EV",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:dcf:bear:terminal_share",
+        "sources": [
+          "sec_edgar",
+          "us_treasury"
+        ],
+        "tool": "dcf",
+        "unit": "ratio",
+        "value": 0.41930262906475074
+      },
+      {
+        "available_at": "2026-10-17T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:fcf:2025-09-27",
+          "A:AAPL:v2",
+          "T:risk_free:UST:PAR:10Yr:2026-10-16"
+        ],
+        "label": "DCF base value per share",
+        "meta": {
+          "equity_risk_premium": 0.05,
+          "growth_stage1": 0.05,
+          "terminal_growth": 0.025
+        },
+        "null_reason": null,
+        "output_id": "T:dcf:base:per_share",
+        "sources": [
+          "sec_edgar",
+          "us_treasury"
+        ],
+        "tool": "dcf",
+        "unit": "USD/share",
+        "value": 109.15514741919161
+      },
+      {
+        "available_at": "2026-10-17T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:fcf:2025-09-27",
+          "A:AAPL:v2",
+          "T:risk_free:UST:PAR:10Yr:2026-10-16"
+        ],
+        "label": "DCF base value per share, SBC deducted",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:dcf:base:per_share_sbc",
+        "sources": [
+          "sec_edgar",
+          "us_treasury"
+        ],
+        "tool": "dcf",
+        "unit": "USD/share",
+        "value": 95.49447861317486
+      },
+      {
+        "available_at": "2026-10-17T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:fcf:2025-09-27",
+          "A:AAPL:v2",
+          "T:risk_free:UST:PAR:10Yr:2026-10-16"
+        ],
+        "label": "DCF base discount rate (risk-free + ERP)",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:dcf:base:discount_rate",
+        "sources": [
+          "sec_edgar",
+          "us_treasury"
+        ],
+        "tool": "dcf",
+        "unit": "decimal_pa",
+        "value": 0.1009
+      },
+      {
+        "available_at": "2026-10-17T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:fcf:2025-09-27",
+          "A:AAPL:v2",
+          "T:risk_free:UST:PAR:10Yr:2026-10-16"
+        ],
+        "label": "DCF base terminal value share of EV",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:dcf:base:terminal_share",
+        "sources": [
+          "sec_edgar",
+          "us_treasury"
+        ],
+        "tool": "dcf",
+        "unit": "ratio",
+        "value": 0.5050001954563815
+      },
+      {
+        "available_at": "2026-10-17T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:fcf:2025-09-27",
+          "A:AAPL:v2",
+          "T:risk_free:UST:PAR:10Yr:2026-10-16"
+        ],
+        "label": "DCF bull value per share",
+        "meta": {
+          "equity_risk_premium": 0.04,
+          "growth_stage1": 0.09,
+          "terminal_growth": 0.03
+        },
+        "null_reason": null,
+        "output_id": "T:dcf:bull:per_share",
+        "sources": [
+          "sec_edgar",
+          "us_treasury"
+        ],
+        "tool": "dcf",
+        "unit": "USD/share",
+        "value": 165.05840187656662
+      },
+      {
+        "available_at": "2026-10-17T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:fcf:2025-09-27",
+          "A:AAPL:v2",
+          "T:risk_free:UST:PAR:10Yr:2026-10-16"
+        ],
+        "label": "DCF bull value per share, SBC deducted",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:dcf:bull:per_share_sbc",
+        "sources": [
+          "sec_edgar",
+          "us_treasury"
+        ],
+        "tool": "dcf",
+        "unit": "USD/share",
+        "value": 144.11712758404917
+      },
+      {
+        "available_at": "2026-10-17T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:fcf:2025-09-27",
+          "A:AAPL:v2",
+          "T:risk_free:UST:PAR:10Yr:2026-10-16"
+        ],
+        "label": "DCF bull discount rate (risk-free + ERP)",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:dcf:bull:discount_rate",
+        "sources": [
+          "sec_edgar",
+          "us_treasury"
+        ],
+        "tool": "dcf",
+        "unit": "decimal_pa",
+        "value": 0.09090000000000001
+      },
+      {
+        "available_at": "2026-10-17T00:00:00-04:00",
+        "inputs": [
+          "M:AAPL:fcf:2025-09-27",
+          "A:AAPL:v2",
+          "T:risk_free:UST:PAR:10Yr:2026-10-16"
+        ],
+        "label": "DCF bull terminal value share of EV",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:dcf:bull:terminal_share",
+        "sources": [
+          "sec_edgar",
+          "us_treasury"
+        ],
+        "tool": "dcf",
+        "unit": "ratio",
+        "value": 0.5964636616113687
+      },
+      {
+        "available_at": "2026-10-17T00:00:00-04:00",
+        "inputs": [
+          "T:dcf:base:per_share"
+        ],
+        "label": "DCF base per share with discount rate minus one percentage point",
+        "meta": {
+          "discount_rate": 0.09090000000000001
+        },
+        "null_reason": null,
+        "output_id": "T:dcf_sensitivity:base:minus1pp",
+        "sources": [
+          "sec_edgar",
+          "us_treasury"
+        ],
+        "tool": "dcf_sensitivity",
+        "unit": "USD/share",
+        "value": 125.49264189049367
+      },
+      {
+        "available_at": "2026-10-17T00:00:00-04:00",
+        "inputs": [
+          "T:dcf:base:per_share"
+        ],
+        "label": "DCF base per share with discount rate plus one percentage point",
+        "meta": {
+          "discount_rate": 0.1109
+        },
+        "null_reason": null,
+        "output_id": "T:dcf_sensitivity:base:plus1pp",
+        "sources": [
+          "sec_edgar",
+          "us_treasury"
+        ],
+        "tool": "dcf_sensitivity",
+        "unit": "USD/share",
+        "value": 96.63735814756845
+      },
+      {
+        "available_at": "2026-10-17T00:00:00-04:00",
+        "inputs": [],
+        "label": "Data-quality checks with status pass",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:data_quality:pass",
+        "sources": [
+          "sec_edgar"
+        ],
+        "tool": "data_quality",
+        "unit": "count",
+        "value": 15
+      },
+      {
+        "available_at": "2026-10-17T00:00:00-04:00",
+        "inputs": [],
+        "label": "Data-quality checks with status warn",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:data_quality:warn",
+        "sources": [
+          "sec_edgar"
+        ],
+        "tool": "data_quality",
+        "unit": "count",
+        "value": 2
+      },
+      {
+        "available_at": "2026-10-17T00:00:00-04:00",
+        "inputs": [],
+        "label": "Data-quality checks with status fail",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:data_quality:fail",
+        "sources": [
+          "sec_edgar"
+        ],
+        "tool": "data_quality",
+        "unit": "count",
+        "value": 0
+      }
+    ]
+  },
+  "previous_errors": [],
+  "prompt": "You are the red team in a research team. Scope: Challenge the fundamental view and the valuation: weakest assumptions, sensitivity, data gaps, alternative readings. Must disagree explicitly where evidence allows. Use ONLY the evidence packet. Output ONE JSON object matching the output schema. Claim ids start with 'RED-'. Every quantity must be a value_ref to a tool output id in the packet; statements contain no digits. Label each claim with its claim_type and confidence. Make between two and six claims; at least one should contest an earlier claim via contradicts if any earlier claim overstates certainty. If you cannot comply, return status 'abstain' with an abstention_reason.",
+  "prompt_version": "p1",
+  "request_id": "f72348b5eb992228068c3721",
+  "role": "red_team",
+  "spec_version": "1.0.0",
+  "written_at_lisbon": "2026-10-19T23:25:57+01:00",
+  "written_at_utc": "2026-10-19T22:25:57Z"
+}

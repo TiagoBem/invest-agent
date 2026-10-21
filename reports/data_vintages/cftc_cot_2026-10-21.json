@@ -1,0 +1,24 @@
+{
+ "source": "CFTC historical compressed COT files (public domain, cftc.gov Web Policy)",
+ "files": 66,
+ "bytes": 166258485,
+ "retrieved_at_utc": [
+  "2026-10-21T00:03:14+00:00",
+  "2026-10-21T00:05:01+00:00"
+ ],
+ "manifest_sha256": "0edb5d028a74c915ab79d1d2fc7ecee83b0698d97757904f7916d59862ef54eb",
+ "parsed_vintage": "2026-10-21_r2 (2026-10-21 v1 parse kept: TFF/disagg 2006-2016 history dates mis-parsed)",
+ "eia": {
+  "files": [
+   "RWTCD.htm",
+   "rngwhhdD.htm"
+  ],
+  "sha256": [
+   "49c2a4d582a2029287d8dec1a6b633f99a4a2319dd194663a2383a6feccffd96",
+   "RWTCD.htm",
+   "d071e2d6386c7213c39957e93a9cf2e28a6539eff14eee8bdd2bf8db00cd24fa",
+   "rngwhhdD.htm"
+  ]
+ },
+ "evidence": "/workspace/data-cache/cftc/evidence (release schedule, special announcements, PR 7864-19, web policy, EIA copyright)"
+}

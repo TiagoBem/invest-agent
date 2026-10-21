@@ -1,0 +1,156 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "CHL-1",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "contradicts": [
+          "MAC-5"
+        ],
+        "derived_from": [
+          "MAC-4",
+          "MAC-5"
+        ],
+        "source_refs": [],
+        "statement": "The monthly reading that every tenor rose depends on a single start date: over the most recent week the long end fell, so a slightly later start date could show a much smaller or mixed monthly change. Neither the weekly nor the monthly change should be read as a trend.",
+        "value_refs": [
+          "T:rates:chg:10Yr:1m",
+          "T:rates:chg:10Yr:1w",
+          "T:rates:chg:30Yr:1m",
+          "T:rates:chg:30Yr:1w"
+        ]
+      },
+      {
+        "claim_id": "CHL-2",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "contradicts": [
+          "MAC-7"
+        ],
+        "derived_from": [
+          "MAC-7"
+        ],
+        "source_refs": [
+          "E:source_status:ecb_eurofxref"
+        ],
+        "statement": "The weekly euro moves are small and point in different directions across currencies; describing a direction for each pair over a single week adds little, while the monthly decline against all four is the only consistent pattern in the packet.",
+        "value_refs": [
+          "T:fx:chg:USD:1w",
+          "T:fx:chg:GBP:1w",
+          "T:fx:chg:JPY:1w",
+          "T:fx:chg:CHF:1w"
+        ]
+      },
+      {
+        "claim_id": "CHL-3",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "contradicts": [
+          "QNT-3"
+        ],
+        "derived_from": [
+          "QNT-3"
+        ],
+        "source_refs": [
+          "E:ranking:rule"
+        ],
+        "statement": "The claim that the ranks of Meta Platforms and Alphabet would fall if share-based compensation were treated as a cost is untested: the packet contains no alternative ranking, the composite already includes share-based compensation relative to revenue as one of its metrics, and Microsoft and Apple also carry material share-based compensation.",
+        "value_refs": [
+          "T:screen:1326801:sbc_to_revenue",
+          "T:screen:1652044:sbc_to_revenue",
+          "T:screen:789019:sbc_to_revenue",
+          "T:screen:320193:sbc_to_revenue"
+        ]
+      },
+      {
+        "claim_id": "CHL-4",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "QNT-2"
+        ],
+        "source_refs": [
+          "E:ranking:rule"
+        ],
+        "statement": "Extreme ratios of free cash flow to net income are not unique to General Motors: CVS Health, Cardinal Health and Cencora also have very high values, and Centene has a negative value because net income is negative while free cash flow is positive, so this metric mixes cash-generation quality with low or negative earnings and distorts ranks beyond the leader.",
+        "value_refs": [
+          "T:screen:1467858:fcf_conversion",
+          "T:screen:64803:fcf_conversion",
+          "T:screen:721371:fcf_conversion",
+          "T:screen:1140859:fcf_conversion",
+          "T:screen:1071739:fcf_conversion",
+          "T:screen:1071739:fcf_margin",
+          "T:screen:1071739:operating_margin"
+        ]
+      },
+      {
+        "claim_id": "CHL-5",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "QNT-1"
+        ],
+        "source_refs": [
+          "E:company:789019",
+          "E:company:1467858",
+          "E:company:1326801",
+          "E:ranking:rule"
+        ],
+        "statement": "Composite scores are computed over different subsets of metrics: Microsoft has the highest operating margin in the screen but no return-on-capital approximation, and several leaders lack one or more metrics, so composites are not strictly comparable and small gaps between neighbouring ranks are not meaningful.",
+        "value_refs": [
+          "T:screen:789019:operating_margin",
+          "T:rank:789019:position",
+          "T:rank:320193:composite",
+          "T:rank:927653:composite"
+        ]
+      },
+      {
+        "claim_id": "CHL-6",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "contradicts": [
+          "QNT-6"
+        ],
+        "derived_from": [
+          "QNT-6"
+        ],
+        "source_refs": [
+          "E:ranking:rule",
+          "E:company:1549802"
+        ],
+        "statement": "Describing the excluded companies as mostly financial, energy and retail overstates the pattern: the exclusions also include an automaker, a health insurer and a foreign filer without usable annual facts. The non-representativeness conclusion stands, but its stated cause is loose.",
+        "value_refs": [
+          "T:dq:rank:excluded"
+        ]
+      },
+      {
+        "claim_id": "CHL-7",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [
+          "QNT-5"
+        ],
+        "source_refs": [
+          "E:company:1618921"
+        ],
+        "statement": "Why Walgreens Boots Alliance has no usable fiscal year after 2024-08-31 cannot be determined; including a stale year in a cross-sectional ranking may itself be a data error rather than a weak result.",
+        "unknown_reason": "no licence-cleared news or filing-status evidence explains the gap",
+        "value_refs": [
+          "T:rank:1618921:position"
+        ]
+      }
+    ],
+    "role": "challenger",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-10-21T08:35:18+01:00",
+    "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+    "provider": "grok-bot-host-session",
+    "request_id": "46810a7f557a5974e6c36744"
+  }
+}

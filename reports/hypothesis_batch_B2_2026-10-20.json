@@ -1,0 +1,247 @@
+{
+ "plan": {
+  "plan_id": "B2-2026-10-20",
+  "references": "BATCH1R-2026-10-20 H-F2R (n=2, rate_lag=1)",
+  "benchmark": "unfiltered carry n=2 (same costs)",
+  "trials": 3,
+  "mt": "MT v2 Romano-Wolf, SPA, White RC; gate RW p<0.05",
+  "gates": "RW p<0.05, DSR>=0.95 (n_trials=3), WF CI90 lower>0, stress>0",
+  "development_window": "fx 2004-03..2024-09 (sealed at 2024-10)",
+  "holdout": "never touched",
+  "pit": "AuditedView: BLS month k used only when first day of k+2 <= decision time"
+ },
+ "family": {
+  "n_trials": 3,
+  "white_rc": {
+   "stat": 0.009455211304610142,
+   "p_value": 0.303848075962019,
+   "n_strategies": 3,
+   "T": 247,
+   "n_boot": 2000,
+   "version": 2
+  },
+  "hansen_spa": {
+   "stat": 0.8797013397468805,
+   "p_value": 0.2753623188405797,
+   "p_c": 0.2753623188405797,
+   "p_l": 0.2753623188405797,
+   "p_u": 0.2753623188405797,
+   "n_strategies": 3,
+   "T": 247,
+   "n_boot": 2000,
+   "version": 2
+  },
+  "T_common": 247,
+  "window": [
+   "2004-03",
+   "2024-09"
+  ],
+  "sealed_at": "2024-09",
+  "trials": [
+   {
+    "hid": "H-B2-unemp_not_rising",
+    "params": {
+     "filter": "unemp_not_rising"
+    },
+    "metrics": {
+     "n": 247,
+     "ann_return": 0.01672810636547606,
+     "ann_vol": 0.03974069866456191,
+     "sharpe": 0.4376555536263557,
+     "sortino": 0.6537619830698379,
+     "max_drawdown": -0.06856111024685396,
+     "es_5pct": -0.02814938242690848,
+     "hit_rate_excess": 0.5532994923857868,
+     "mean_excess_ann_ci90": [
+      0.007294891992799797,
+      0.03122418031309463
+     ],
+     "turnover_ann": 1.7975708502024292,
+     "active_ann": 0.0002286211137476731,
+     "info_ratio": 0.0055568590996623885,
+     "active_ann_ci90": [
+      -0.018148079398928648,
+      0.01963284044051111
+     ],
+     "stress_active_ann": -0.0008134841494102229
+    },
+    "rw": {
+     "t": 0.022680879273986404,
+     "p_adj": 0.5177411294352824
+    }
+   },
+   {
+    "hid": "H-B2-sahm_ok",
+    "params": {
+     "filter": "sahm_ok"
+    },
+    "metrics": {
+     "n": 247,
+     "ann_return": 0.016917080185342215,
+     "ann_vol": 0.0426574821234684,
+     "sharpe": 0.4149218850932237,
+     "sortino": 0.6073063572258638,
+     "max_drawdown": -0.05970392469197705,
+     "es_5pct": -0.03041405312331268,
+     "hit_rate_excess": 0.5980861244019139,
+     "mean_excess_ann_ci90": [
+      0.007055909117063282,
+      0.03286587508347559
+     ],
+     "turnover_ann": 0.7044534412955465,
+     "active_ann": 0.0005354065342106547,
+     "info_ratio": 0.014052604165687578,
+     "active_ann_ci90": [
+      -0.016042076246556007,
+      0.020325822484079117
+     ],
+     "stress_active_ann": 0.0006228559269232043
+    },
+    "rw": {
+     "t": 0.05563086482073112,
+     "p_adj": 0.5177411294352824
+    }
+   },
+   {
+    "hid": "H-B2-cpi_yoy_below_4",
+    "params": {
+     "filter": "cpi_yoy_below_4"
+    },
+    "metrics": {
+     "n": 247,
+     "ann_return": 0.023509768306664514,
+     "ann_vol": 0.04734781942448676,
+     "sharpe": 0.5149881223418427,
+     "sortino": 0.7696743191366964,
+     "max_drawdown": -0.09541634758254347,
+     "es_5pct": -0.034286455156644566,
+     "hit_rate_excess": 0.6037735849056604,
+     "mean_excess_ann_ci90": [
+      0.012279960334727592,
+      0.041565244130332774
+     ],
+     "turnover_ann": 0.7773279352226721,
+     "active_ann": 0.007219448260607711,
+     "info_ratio": 0.2280057455616953,
+     "active_ann_ci90": [
+      -0.004124330706259069,
+      0.023336629597344137
+     ],
+     "stress_active_ann": 0.007219448260607711
+    },
+    "rw": {
+     "t": 0.8818614314204598,
+     "p_adj": 0.280359820089955
+    }
+   }
+  ],
+  "units": [
+   {
+    "hid": "H-B2-unemp_not_rising",
+    "params": {
+     "filter": "unemp_not_rising"
+    },
+    "wf_window": [
+     "2014-03",
+     "2024-09"
+    ],
+    "wf_active_ann": -0.002152739078818522,
+    "wf_active_ci90": [
+     -0.009340648618059232,
+     0.0015836595455557922
+    ],
+    "wf_stress_active_ann": -0.003314943803227971,
+    "wf_ir": -0.15758359750012876,
+    "wf_mdd": -0.05090284089023578,
+    "dsr": 0.22571232880176567,
+    "rw_p": 0.5177411294352824,
+    "pre2005_ann": null,
+    "post2005_ann": -0.002152739078818522,
+    "hit_1m_3m_12m": [
+     0.2857142857142857,
+     0.35714285714285715,
+     0.4
+    ],
+    "gates": {
+     "rw_p_lt_0.05": false,
+     "dsr_ge_0.95": false,
+     "wf_ci90_lower_gt_0": false,
+     "wf_stress_gt_0": false
+    },
+    "eligible": false
+   },
+   {
+    "hid": "H-B2-sahm_ok",
+    "params": {
+     "filter": "sahm_ok"
+    },
+    "wf_window": [
+     "2014-03",
+     "2024-09"
+    ],
+    "wf_active_ann": -0.004699472248614856,
+    "wf_active_ci90": [
+     -0.012409702718368727,
+     0.0001100921993989656
+    ],
+    "wf_stress_active_ann": -0.004982936815543989,
+    "wf_ir": -0.5185699439202043,
+    "wf_mdd": -0.05758695287653426,
+    "dsr": 0.0042452648422258155,
+    "rw_p": 0.5177411294352824,
+    "pre2005_ann": null,
+    "post2005_ann": -0.004699472248614856,
+    "hit_1m_3m_12m": [
+     0.1875,
+     0.125,
+     0.0
+    ],
+    "gates": {
+     "rw_p_lt_0.05": false,
+     "dsr_ge_0.95": false,
+     "wf_ci90_lower_gt_0": false,
+     "wf_stress_gt_0": false
+    },
+    "eligible": false
+   },
+   {
+    "hid": "H-B2-cpi_yoy_below_4",
+    "params": {
+     "filter": "cpi_yoy_below_4"
+    },
+    "wf_window": [
+     "2014-03",
+     "2024-09"
+    ],
+    "wf_active_ann": 0.0009104653421788475,
+    "wf_active_ci90": [
+     -0.004839972189796761,
+     0.007577455609901227
+    ],
+    "wf_stress_active_ann": 0.0013923551059583737,
+    "wf_ir": 0.048746546598925994,
+    "wf_mdd": -0.03291278370281758,
+    "dsr": 0.44933938395148154,
+    "rw_p": 0.280359820089955,
+    "pre2005_ann": null,
+    "post2005_ann": 0.0009104653421788475,
+    "hit_1m_3m_12m": [
+     0.41379310344827586,
+     0.4166666666666667,
+     0.6
+    ],
+    "gates": {
+     "rw_p_lt_0.05": false,
+     "dsr_ge_0.95": false,
+     "wf_ci90_lower_gt_0": false,
+     "wf_stress_gt_0": true
+    },
+    "eligible": false
+   }
+  ]
+ },
+ "pit": {
+  "checks": 111328,
+  "violations": 0
+ }
+}

@@ -1,0 +1,159 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "QNT-1",
+        "claim_type": "model_derived_estimate",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:ranking:rule"
+        ],
+        "statement": "Under rule `R/1` the three highest composite scores belong to General Motors, Meta Platforms and Alphabet, followed closely by Apple and McKesson.",
+        "value_refs": [
+          "T:rank:1467858:composite",
+          "T:rank:1326801:composite",
+          "T:rank:1652044:composite",
+          "T:rank:320193:composite",
+          "T:rank:927653:composite"
+        ]
+      },
+      {
+        "claim_id": "QNT-2",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "QNT-1"
+        ],
+        "source_refs": [
+          "E:company:1467858"
+        ],
+        "statement": "The first place for General Motors is fragile: it rests on an extreme ratio of free cash flow to net income, the highest three-year free-cash-flow growth in the screen and a large share-count reduction, while its operating margin is the weakest among the top five, its return-on-capital approximation could not be computed and its record shows failed quality checks.",
+        "value_refs": [
+          "T:screen:1467858:fcf_conversion",
+          "T:screen:1467858:fcf_cagr_3y",
+          "T:screen:1467858:share_change_yoy",
+          "T:screen:1467858:operating_margin"
+        ]
+      },
+      {
+        "claim_id": "QNT-3",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "QNT-1"
+        ],
+        "source_refs": [
+          "E:ranking:rule",
+          "E:company:1326801",
+          "E:company:1652044"
+        ],
+        "statement": "Meta Platforms and Alphabet rank high on margins, return-on-capital approximation and growth, but they also carry the highest share-based compensation relative to revenue in the screen; free cash flow and the return-on-capital approximation do not treat that compensation as a cost, so their ranks would likely fall under a metric choice that did.",
+        "value_refs": [
+          "T:screen:1326801:operating_margin",
+          "T:screen:1326801:sbc_to_revenue",
+          "T:screen:1652044:operating_margin",
+          "T:screen:1652044:sbc_to_revenue"
+        ]
+      },
+      {
+        "claim_id": "QNT-4",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "QNT-2",
+          "QNT-3"
+        ],
+        "source_refs": [
+          "E:ranking:rule",
+          "E:universe:rule"
+        ],
+        "statement": "A mean-of-percentiles composite gives an outlier ratio the same weight as any other metric and ignores business-model differences such as captive finance arms, distribution businesses and insurers, so rank order near the top should not be read as a quality ordering without checking the components.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "QNT-5",
+        "claim_type": "model_derived_estimate",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:company:1618921"
+        ],
+        "statement": "Walgreens Boots Alliance ranks last with negative operating margin, free-cash-flow margin and return-on-capital approximation; its latest usable fiscal year ends 2024-08-31, older than every other ranked company, so its position compares a stale year with current ones.",
+        "value_refs": [
+          "T:rank:1618921:composite",
+          "T:rank:1618921:position",
+          "T:screen:1618921:operating_margin",
+          "T:screen:1618921:fcf_margin",
+          "T:screen:1618921:roic_approx"
+        ]
+      },
+      {
+        "claim_id": "QNT-6",
+        "claim_type": "model_derived_estimate",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:ranking:rule",
+          "E:company:1549802"
+        ],
+        "statement": "Of the companies in the universe, a subset was ranked and the rest excluded: Berkshire Hathaway, Cigna, Chevron, Ford, JPMorgan Chase, Home Depot and Kroger had too few screen metrics, and JD.com had no usable annual filing facts. The exclusions fall mostly on financial, energy and retail business models, so the ranked set is not representative of the universe.",
+        "value_refs": [
+          "T:dq:universe:size",
+          "T:dq:rank:ranked",
+          "T:dq:rank:excluded"
+        ]
+      },
+      {
+        "claim_id": "QNT-7",
+        "claim_type": "interpretation",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:universe:rule"
+        ],
+        "statement": "The screen carries size, survivorship and look-ahead bias: the universe is the largest current US-GAAP filers, the frames reflect the latest filed values rather than point-in-time data, and fiscal years are not aligned across companies, so it must not be used to backtest anything.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "QNT-8",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [
+          "QNT-1"
+        ],
+        "source_refs": [
+          "E:missing:prices",
+          "E:ranking:rule"
+        ],
+        "statement": "Whether any ranked company is cheap or expensive, and any expected return, cannot be assessed.",
+        "unknown_reason": "no validated, licence-cleared price source is configured",
+        "value_refs": []
+      },
+      {
+        "claim_id": "QNT-9",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:missing:news",
+          "E:missing:portfolio"
+        ],
+        "statement": "Whether recent events have changed any company's fundamentals since its last annual filing, and how the ranking relates to the owner's holdings, cannot be assessed.",
+        "unknown_reason": "no licence-cleared news source is integrated and holdings have not been supplied",
+        "value_refs": []
+      }
+    ],
+    "role": "quant_analyst",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-10-21T08:34:13+01:00",
+    "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+    "provider": "grok-bot-host-session",
+    "request_id": "402f214738ee47fd52408913"
+  }
+}

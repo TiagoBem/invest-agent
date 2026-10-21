@@ -1,0 +1,1252 @@
+{
+ "plan": {
+  "plan_id": "COTEQ-2026-10-21",
+  "doc": "agent/cot/equity.py docstring (PIT, markets, returns)",
+  "trials": "every grid point counted: 60 timing + 3 vol = 63",
+  "baselines": "buy-and-hold (w=1), zero (w=0), 12m price-momentum timing",
+  "active": "s_m * r_{m+1} - cost x |s_m - s_{m-1}| (active vs buy-and-hold); stress cost 6 bp",
+  "walk_forward": "expanding train >= 60 months, test blocks 12 months, 1-month purge/embargo, grid point chosen by train Sharpe of net active",
+  "mt": "Romano-Wolf over the 60 timing trials (full dev net active series, s=0 when no data; block 12); DSR n_trials 63",
+  "gates": [
+   "walk-forward OOS mean net active <= 0 or CI90 lower <= 0",
+   "Romano-Wolf adjusted p >= 0.05 (60 timing trials)",
+   "deflated Sharpe < 0.95 (n_trials 63)",
+   "alpha vs 12m price-momentum timing NW t <= 1.65",
+   "an OOS half negative"
+  ],
+  "stability": "OOS halves; 2001-2011 / 2012-2023 full-sample; yearly rank IC of s vs r",
+  "red_team": "scripts/cot_eq_redteam.py applies to every eligible hypothesis, else to the single best by WF OOS NW t: extra 1-month lag, costs x3, block-shuffle placebo (12m blocks, 500 draws), per-category breakdown, subperiods",
+  "holdout": "JKP months >= 2024-01 and COT 2024-10..2026-09 never built"
+ },
+ "pit": {
+  "checks": 1011,
+  "violations": 0
+ },
+ "n_trials": 63,
+ "baselines": {
+  "usa": {
+   "bh_ann": 0.08150808787174432,
+   "bh_sharpe": 0.45000806143923455,
+   "pmom_active_ann": 0.04409071310548754,
+   "zero_active_ann": -0.08150808787174432,
+   "months": [
+    "2001-01",
+    "2023-11"
+   ]
+  },
+  "jpn": {
+   "bh_ann": 0.04705411053753156,
+   "bh_sharpe": 0.3070477817463512,
+   "pmom_active_ann": 0.045617340033820716,
+   "zero_active_ann": -0.04705411053753156,
+   "months": [
+    "2001-01",
+    "2023-11"
+   ]
+  },
+  "emerging": {
+   "bh_ann": 0.08272920279777082,
+   "bh_sharpe": 0.43675337905123335,
+   "pmom_active_ann": 0.03798611453748392,
+   "zero_active_ann": -0.08272920279777082,
+   "months": [
+    "2001-01",
+    "2023-11"
+   ]
+  }
+ },
+ "hypotheses": {
+  "H-COTEQ1-usa": {
+   "wf_ann": 0.00016422946551187056,
+   "wf_ci90": [
+    -0.0438473746762386,
+    0.04262378519687891
+   ],
+   "wf_nw_t": 0.006499208339251224,
+   "wf_stress_ann": -0.0010413519298369677,
+   "wf_months": 215,
+   "oos_first": "2006-01",
+   "dsr": 0.00940215190630389,
+   "alpha_vs_pmom_t": 0.12912327178489594,
+   "alpha_vs_pmom_ann": 0.003114168439773208,
+   "half1_ann": -0.05562513539000932,
+   "half2_ann": 0.05543702612792638,
+   "min_rw": 0.29485257371314344,
+   "choices": [
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.8}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}",
+    "{\"cat\": \"lev_money\", \"hi\": 0.9}",
+    "{\"cat\": \"lev_money\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}"
+   ],
+   "rank_ic_yearly": {
+    "mean": 0.0,
+    "years": 2,
+    "pos_share": 0.0
+   },
+   "trials": {
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}": {
+     "ann": 0.021839692780493577,
+     "rw": 0.9090454772613693,
+     "pre2012": 0.01731186113922486,
+     "post2012": 0.02601922968012624,
+     "active_months": 78
+    },
+    "{\"cat\": \"noncomm\", \"hi\": 0.8}": {
+     "ann": 0.01875896701047087,
+     "rw": 0.993503248375812,
+     "pre2012": 0.03245714491555412,
+     "post2012": 0.00611449509808633,
+     "active_months": 145
+    },
+    "{\"cat\": \"lev_money\", \"hi\": 0.9}": {
+     "ann": -0.007349701806493691,
+     "rw": 1.0,
+     "pre2012": 0.014752405885434045,
+     "post2012": -0.027751647368273142,
+     "active_months": 53
+    },
+    "{\"cat\": \"lev_money\", \"hi\": 0.8}": {
+     "ann": -0.00578207880874855,
+     "rw": 1.0,
+     "pre2012": 0.010814272343923726,
+     "post2012": -0.021101787565061425,
+     "active_months": 81
+    },
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}": {
+     "ann": 0.026795947351035312,
+     "rw": 0.29485257371314344,
+     "pre2012": 0.011372943885999126,
+     "post2012": 0.04103256593414564,
+     "active_months": 37
+    },
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}": {
+     "ann": 0.031062753340149435,
+     "rw": 0.6606696651674163,
+     "pre2012": 0.015859384693610368,
+     "post2012": 0.04509663209080088,
+     "active_months": 76
+    }
+   },
+   "gates": {
+    "wf_ci90_lower_gt_0": false,
+    "rw_lt_0.05": false,
+    "dsr_ge_0.95": false,
+    "alpha_pmom_t_gt_1.65": false,
+    "both_halves_pos": false,
+    "stress_pos": false
+   },
+   "eligible": false
+  },
+  "H-COTEQ1-jpn": {
+   "wf_ann": -0.029601287120590063,
+   "wf_ci90": [
+    -0.05110341337222973,
+    -0.003706268584346562
+   ],
+   "wf_nw_t": -1.9573573261463058,
+   "wf_stress_ann": -0.031052449911287743,
+   "wf_months": 215,
+   "oos_first": "2006-01",
+   "dsr": 1.229787153028683e-05,
+   "alpha_vs_pmom_t": -1.9269167546358186,
+   "alpha_vs_pmom_ann": -0.02930587776510989,
+   "half1_ann": -0.06541827247004622,
+   "half2_ann": 0.0058840594756303915,
+   "min_rw": 1.0,
+   "choices": [
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}"
+   ],
+   "rank_ic_yearly": {
+    "mean": 0.24815101816306973,
+    "years": 2,
+    "pos_share": 1.0
+   },
+   "trials": {
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}": {
+     "ann": 0.0006789477199578352,
+     "rw": 1.0,
+     "pre2012": 0.007832798830824064,
+     "post2012": -0.005924607151610991,
+     "active_months": 76
+    },
+    "{\"cat\": \"noncomm\", \"hi\": 0.8}": {
+     "ann": -0.01776214071817731,
+     "rw": 1.0,
+     "pre2012": -0.006953647840029341,
+     "post2012": -0.027739211067236973,
+     "active_months": 128
+    }
+   },
+   "gates": {
+    "wf_ci90_lower_gt_0": false,
+    "rw_lt_0.05": false,
+    "dsr_ge_0.95": false,
+    "alpha_pmom_t_gt_1.65": false,
+    "both_halves_pos": false,
+    "stress_pos": false
+   },
+   "eligible": false
+  },
+  "H-COTEQ1-emerging": {
+   "wf_ann": 0.011409342644322609,
+   "wf_ci90": [
+    -0.014073417343629123,
+    0.03142878963302368
+   ],
+   "wf_nw_t": 0.8201696470804528,
+   "wf_stress_ann": 0.01076190078385749,
+   "wf_months": 215,
+   "oos_first": "2006-01",
+   "dsr": 0.05772706291237678,
+   "alpha_vs_pmom_t": 0.8741734714750281,
+   "alpha_vs_pmom_ann": 0.011678414528180026,
+   "half1_ann": -0.015350457737284374,
+   "half2_ann": 0.03792136709647027,
+   "min_rw": 0.6131934032983508,
+   "choices": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}"
+   ],
+   "rank_ic_yearly": {
+    "mean": null,
+    "years": 0,
+    "pos_share": null
+   },
+   "trials": {
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}": {
+     "ann": 0.008331422356431842,
+     "rw": 0.9985007496251874,
+     "pre2012": 0.0,
+     "post2012": 0.016021966070061237,
+     "active_months": 30
+    },
+    "{\"cat\": \"noncomm\", \"hi\": 0.8}": {
+     "ann": -0.0024102475445909053,
+     "rw": 1.0,
+     "pre2012": 0.0,
+     "post2012": -0.004635091431905587,
+     "active_months": 52
+    },
+    "{\"cat\": \"lev_money\", \"hi\": 0.9}": {
+     "ann": -0.00904077277243386,
+     "rw": 1.0,
+     "pre2012": 0.0,
+     "post2012": -0.017386101485449734,
+     "active_months": 34
+    },
+    "{\"cat\": \"lev_money\", \"hi\": 0.8}": {
+     "ann": -0.012348184852759465,
+     "rw": 1.0,
+     "pre2012": 0.0,
+     "post2012": -0.023746509332229746,
+     "active_months": 57
+    },
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}": {
+     "ann": 0.016122886482690963,
+     "rw": 0.6131934032983508,
+     "pre2012": 0.0,
+     "post2012": 0.031005550928251854,
+     "active_months": 37
+    },
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}": {
+     "ann": 0.01515491007419523,
+     "rw": 0.9910044977511244,
+     "pre2012": 0.0,
+     "post2012": 0.029144057834990827,
+     "active_months": 60
+    }
+   },
+   "gates": {
+    "wf_ci90_lower_gt_0": false,
+    "rw_lt_0.05": false,
+    "dsr_ge_0.95": false,
+    "alpha_pmom_t_gt_1.65": false,
+    "both_halves_pos": false,
+    "stress_pos": true
+   },
+   "eligible": false
+  },
+  "H-COTEQ2-usa": {
+   "wf_ann": 0.0035563341327080377,
+   "wf_ci90": [
+    -0.05648640996947499,
+    0.05754478064249207
+   ],
+   "wf_nw_t": 0.10482532553027878,
+   "wf_stress_ann": -0.0005069216812454579,
+   "wf_months": 215,
+   "oos_first": "2006-01",
+   "dsr": 0.011526024226804321,
+   "alpha_vs_pmom_t": 0.24205389760061696,
+   "alpha_vs_pmom_ann": 0.007747991712589837,
+   "half1_ann": -0.032395366278472684,
+   "half2_ann": 0.03917514842897042,
+   "min_rw": 0.9025487256371814,
+   "choices": [
+    "{\"cat\": \"noncomm\", \"n\": 4}",
+    "{\"cat\": \"noncomm\", \"n\": 4}",
+    "{\"cat\": \"noncomm\", \"n\": 4}",
+    "{\"cat\": \"noncomm\", \"n\": 4}",
+    "{\"cat\": \"noncomm\", \"n\": 4}",
+    "{\"cat\": \"asset_mgr\", \"n\": 13}",
+    "{\"cat\": \"asset_mgr\", \"n\": 13}",
+    "{\"cat\": \"asset_mgr\", \"n\": 4}",
+    "{\"cat\": \"asset_mgr\", \"n\": 13}",
+    "{\"cat\": \"asset_mgr\", \"n\": 13}",
+    "{\"cat\": \"asset_mgr\", \"n\": 13}",
+    "{\"cat\": \"lev_money\", \"n\": 13}",
+    "{\"cat\": \"lev_money\", \"n\": 13}",
+    "{\"cat\": \"lev_money\", \"n\": 13}",
+    "{\"cat\": \"lev_money\", \"n\": 13}",
+    "{\"cat\": \"lev_money\", \"n\": 13}",
+    "{\"cat\": \"lev_money\", \"n\": 13}",
+    "{\"cat\": \"lev_money\", \"n\": 13}"
+   ],
+   "rank_ic_yearly": {
+    "mean": -0.011325438521712533,
+    "years": 23,
+    "pos_share": 0.5217391304347826
+   },
+   "trials": {
+    "{\"cat\": \"noncomm\", \"n\": 4}": {
+     "ann": -0.02419600222638584,
+     "rw": 1.0,
+     "pre2012": 0.0019033141349974064,
+     "post2012": -0.04828767886766267,
+     "active_months": 275
+    },
+    "{\"cat\": \"noncomm\", \"n\": 13}": {
+     "ann": -0.0843265224666866,
+     "rw": 1.0,
+     "pre2012": -0.1482383833024827,
+     "post2012": -0.025330958618259417,
+     "active_months": 275
+    },
+    "{\"cat\": \"lev_money\", \"n\": 4}": {
+     "ann": 0.0017883161488308407,
+     "rw": 1.0,
+     "pre2012": -0.0181978008433614,
+     "post2012": 0.02023703952623906,
+     "active_months": 161
+    },
+    "{\"cat\": \"lev_money\", \"n\": 13}": {
+     "ann": 0.024982082391370453,
+     "rw": 0.9025487256371814,
+     "pre2012": -0.01593948487157099,
+     "post2012": 0.06275583678793178,
+     "active_months": 161
+    },
+    "{\"cat\": \"asset_mgr\", \"n\": 4}": {
+     "ann": -0.0008517199039266479,
+     "rw": 1.0,
+     "pre2012": 0.018066451646615946,
+     "post2012": -0.018314647489042886,
+     "active_months": 161
+    },
+    "{\"cat\": \"asset_mgr\", \"n\": 13}": {
+     "ann": -0.004076913783130135,
+     "rw": 1.0,
+     "pre2012": 0.02740242391996355,
+     "post2012": -0.03313476397060123,
+     "active_months": 161
+    }
+   },
+   "gates": {
+    "wf_ci90_lower_gt_0": false,
+    "rw_lt_0.05": false,
+    "dsr_ge_0.95": false,
+    "alpha_pmom_t_gt_1.65": false,
+    "both_halves_pos": false,
+    "stress_pos": false
+   },
+   "eligible": false
+  },
+  "H-COTEQ2-jpn": {
+   "wf_ann": 0.009383636003714349,
+   "wf_ci90": [
+    -0.03516202532512203,
+    0.054617442873051925
+   ],
+   "wf_nw_t": 0.3410367567195595,
+   "wf_stress_ann": 0.006258054608365507,
+   "wf_months": 215,
+   "oos_first": "2006-01",
+   "dsr": 0.018795907623188335,
+   "alpha_vs_pmom_t": 0.3237464970385911,
+   "alpha_vs_pmom_ann": 0.00893446198615204,
+   "half1_ann": 0.02251840827319708,
+   "half2_ann": -0.0036295180040139094,
+   "min_rw": 0.9985007496251874,
+   "choices": [
+    "{\"cat\": \"noncomm\", \"n\": 13}",
+    "{\"cat\": \"noncomm\", \"n\": 13}",
+    "{\"cat\": \"noncomm\", \"n\": 13}",
+    "{\"cat\": \"noncomm\", \"n\": 13}",
+    "{\"cat\": \"noncomm\", \"n\": 13}",
+    "{\"cat\": \"noncomm\", \"n\": 13}",
+    "{\"cat\": \"noncomm\", \"n\": 13}",
+    "{\"cat\": \"noncomm\", \"n\": 13}",
+    "{\"cat\": \"noncomm\", \"n\": 13}",
+    "{\"cat\": \"noncomm\", \"n\": 13}",
+    "{\"cat\": \"noncomm\", \"n\": 13}",
+    "{\"cat\": \"noncomm\", \"n\": 13}",
+    "{\"cat\": \"noncomm\", \"n\": 13}",
+    "{\"cat\": \"noncomm\", \"n\": 13}",
+    "{\"cat\": \"noncomm\", \"n\": 13}",
+    "{\"cat\": \"noncomm\", \"n\": 13}",
+    "{\"cat\": \"noncomm\", \"n\": 13}",
+    "{\"cat\": \"noncomm\", \"n\": 13}"
+   ],
+   "rank_ic_yearly": {
+    "mean": -0.008832005085495066,
+    "years": 23,
+    "pos_share": 0.4782608695652174
+   },
+   "trials": {
+    "{\"cat\": \"noncomm\", \"n\": 4}": {
+     "ann": -0.021185640094818575,
+     "rw": 1.0,
+     "pre2012": -0.04475752152083901,
+     "post2012": 0.0005730196830464452,
+     "active_months": 275
+    },
+    "{\"cat\": \"noncomm\", \"n\": 13}": {
+     "ann": 0.014749834797911587,
+     "rw": 0.9985007496251874,
+     "pre2012": 0.02065002075987678,
+     "post2012": 0.0093035092945591,
+     "active_months": 275
+    }
+   },
+   "gates": {
+    "wf_ci90_lower_gt_0": false,
+    "rw_lt_0.05": false,
+    "dsr_ge_0.95": false,
+    "alpha_pmom_t_gt_1.65": false,
+    "both_halves_pos": false,
+    "stress_pos": true
+   },
+   "eligible": false
+  },
+  "H-COTEQ2-emerging": {
+   "wf_ann": 0.015717158135291526,
+   "wf_ci90": [
+    -0.03268977953143008,
+    0.06988883854974962
+   ],
+   "wf_nw_t": 0.5141647948393875,
+   "wf_stress_ann": 0.012502274414361293,
+   "wf_months": 215,
+   "oos_first": "2006-01",
+   "dsr": 0.030586979145204862,
+   "alpha_vs_pmom_t": 0.5049563732967277,
+   "alpha_vs_pmom_ann": 0.015542488257973504,
+   "half1_ann": -0.0267699797618063,
+   "half2_ann": 0.05781089660741623,
+   "min_rw": 0.9020489755122438,
+   "choices": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "{\"cat\": \"asset_mgr\", \"n\": 13}",
+    "{\"cat\": \"asset_mgr\", \"n\": 4}",
+    "{\"cat\": \"asset_mgr\", \"n\": 4}",
+    "{\"cat\": \"asset_mgr\", \"n\": 4}",
+    "{\"cat\": \"asset_mgr\", \"n\": 4}",
+    "{\"cat\": \"asset_mgr\", \"n\": 4}",
+    "{\"cat\": \"asset_mgr\", \"n\": 4}",
+    "{\"cat\": \"asset_mgr\", \"n\": 4}",
+    "{\"cat\": \"asset_mgr\", \"n\": 4}",
+    "{\"cat\": \"asset_mgr\", \"n\": 4}",
+    "{\"cat\": \"asset_mgr\", \"n\": 4}",
+    "{\"cat\": \"asset_mgr\", \"n\": 4}"
+   ],
+   "rank_ic_yearly": {
+    "mean": -0.03262247820172675,
+    "years": 13,
+    "pos_share": 0.5384615384615384
+   },
+   "trials": {
+    "{\"cat\": \"noncomm\", \"n\": 4}": {
+     "ann": -0.0073565288434668825,
+     "rw": 1.0,
+     "pre2012": -0.012585956757081396,
+     "post2012": -0.0025293646155150236,
+     "active_months": 149
+    },
+    "{\"cat\": \"noncomm\", \"n\": 13}": {
+     "ann": -0.04376328436276326,
+     "rw": 1.0,
+     "pre2012": -0.004597031358550024,
+     "post2012": -0.07991674867434473,
+     "active_months": 147
+    },
+    "{\"cat\": \"lev_money\", \"n\": 4}": {
+     "ann": -0.02330212461447738,
+     "rw": 1.0,
+     "pre2012": -0.015105070908725347,
+     "post2012": -0.030868635727479256,
+     "active_months": 149
+    },
+    "{\"cat\": \"lev_money\", \"n\": 13}": {
+     "ann": 0.013120885204999367,
+     "rw": 0.9985007496251874,
+     "pre2012": 0.004560667722186386,
+     "post2012": 0.021022624419903657,
+     "active_months": 147
+    },
+    "{\"cat\": \"asset_mgr\", \"n\": 4}": {
+     "ann": 0.03330407574779857,
+     "rw": 0.9020489755122438,
+     "pre2012": 0.028045135425106463,
+     "post2012": 0.038158482199514364,
+     "active_months": 149
+    },
+    "{\"cat\": \"asset_mgr\", \"n\": 13}": {
+     "ann": -0.01410149965405287,
+     "rw": 1.0,
+     "pre2012": 0.00856121497601291,
+     "post2012": -0.035020928543344355,
+     "active_months": 147
+    }
+   },
+   "gates": {
+    "wf_ci90_lower_gt_0": false,
+    "rw_lt_0.05": false,
+    "dsr_ge_0.95": false,
+    "alpha_pmom_t_gt_1.65": false,
+    "both_halves_pos": false,
+    "stress_pos": true
+   },
+   "eligible": false
+  },
+  "H-COTEQ3-usa": {
+   "wf_ann": 0.01947284396536915,
+   "wf_ci90": [
+    -0.01854536333229931,
+    0.0646249160891122
+   ],
+   "wf_nw_t": 0.8227446520524235,
+   "wf_stress_ann": 0.01832422896522347,
+   "wf_months": 215,
+   "oos_first": "2006-01",
+   "dsr": 0.05127792202837822,
+   "alpha_vs_pmom_t": 0.8468990286821418,
+   "alpha_vs_pmom_ann": 0.01999715081256668,
+   "half1_ann": -0.006457084271615662,
+   "half2_ann": 0.04516268027423374,
+   "min_rw": 0.4222888555722139,
+   "choices": [
+    "{\"cat\": \"noncomm\", \"w\": 5}",
+    "{\"cat\": \"noncomm\", \"w\": 5}",
+    "{\"cat\": \"noncomm\", \"w\": 5}",
+    "{\"cat\": \"noncomm\", \"w\": 5}",
+    "{\"cat\": \"noncomm\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}",
+    "{\"cat\": \"noncomm\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}"
+   ],
+   "rank_ic_yearly": {
+    "mean": 0.038735042924125274,
+    "years": 23,
+    "pos_share": 0.5652173913043478
+   },
+   "trials": {
+    "{\"cat\": \"noncomm\", \"w\": 3}": {
+     "ann": 0.011127818093500764,
+     "rw": 0.9985007496251874,
+     "pre2012": 0.022605010180729128,
+     "post2012": 0.0005334869360592001,
+     "active_months": 275
+    },
+    "{\"cat\": \"noncomm\", \"w\": 5}": {
+     "ann": 0.011225299854670173,
+     "rw": 0.9955022488755623,
+     "pre2012": 0.02049043558390523,
+     "post2012": 0.0026728668738378145,
+     "active_months": 275
+    },
+    "{\"cat\": \"lev_money\", \"w\": 3}": {
+     "ann": -0.01118898759305091,
+     "rw": 1.0,
+     "pre2012": 0.0022607300672857645,
+     "post2012": -0.02360411158720784,
+     "active_months": 161
+    },
+    "{\"cat\": \"lev_money\", \"w\": 5}": {
+     "ann": -0.009081115347855372,
+     "rw": 1.0,
+     "pre2012": 0.002713429780058269,
+     "post2012": -0.01996838777362181,
+     "active_months": 161
+    },
+    "{\"cat\": \"asset_mgr\", \"w\": 3}": {
+     "ann": 0.027035988539939236,
+     "rw": 0.6846576711644178,
+     "pre2012": 0.012092307619082393,
+     "post2012": 0.04083015554380709,
+     "active_months": 161
+    },
+    "{\"cat\": \"asset_mgr\", \"w\": 5}": {
+     "ann": 0.032581545471256246,
+     "rw": 0.4222888555722139,
+     "pre2012": 0.015271127676289027,
+     "post2012": 0.048560392666610594,
+     "active_months": 161
+    }
+   },
+   "gates": {
+    "wf_ci90_lower_gt_0": false,
+    "rw_lt_0.05": false,
+    "dsr_ge_0.95": false,
+    "alpha_pmom_t_gt_1.65": false,
+    "both_halves_pos": false,
+    "stress_pos": true
+   },
+   "eligible": false
+  },
+  "H-COTEQ3-jpn": {
+   "wf_ann": -0.050741342464664,
+   "wf_ci90": [
+    -0.07810147120293373,
+    -0.02563625782128766
+   ],
+   "wf_nw_t": -3.1562500219665717,
+   "wf_stress_ann": -0.051996792862534585,
+   "wf_months": 215,
+   "oos_first": "2006-01",
+   "dsr": 6.223017212647619e-09,
+   "alpha_vs_pmom_t": -3.220614123782744,
+   "alpha_vs_pmom_ann": -0.05005160163622256,
+   "half1_ann": -0.07998405856002867,
+   "half2_ann": -0.021769392259071197,
+   "min_rw": 1.0,
+   "choices": [
+    "{\"cat\": \"noncomm\", \"w\": 5}",
+    "{\"cat\": \"noncomm\", \"w\": 5}",
+    "{\"cat\": \"noncomm\", \"w\": 5}",
+    "{\"cat\": \"noncomm\", \"w\": 3}",
+    "{\"cat\": \"noncomm\", \"w\": 5}",
+    "{\"cat\": \"noncomm\", \"w\": 5}",
+    "{\"cat\": \"noncomm\", \"w\": 5}",
+    "{\"cat\": \"noncomm\", \"w\": 5}",
+    "{\"cat\": \"noncomm\", \"w\": 5}",
+    "{\"cat\": \"noncomm\", \"w\": 5}",
+    "{\"cat\": \"noncomm\", \"w\": 3}",
+    "{\"cat\": \"noncomm\", \"w\": 3}",
+    "{\"cat\": \"noncomm\", \"w\": 3}",
+    "{\"cat\": \"noncomm\", \"w\": 3}",
+    "{\"cat\": \"noncomm\", \"w\": 3}",
+    "{\"cat\": \"noncomm\", \"w\": 3}",
+    "{\"cat\": \"noncomm\", \"w\": 3}",
+    "{\"cat\": \"noncomm\", \"w\": 3}"
+   ],
+   "rank_ic_yearly": {
+    "mean": 0.0028675848753614984,
+    "years": 23,
+    "pos_share": 0.5217391304347826
+   },
+   "trials": {
+    "{\"cat\": \"noncomm\", \"w\": 3}": {
+     "ann": -0.015299741541006273,
+     "rw": 1.0,
+     "pre2012": -0.006543510129546942,
+     "post2012": -0.02338241669004566,
+     "active_months": 275
+    },
+    "{\"cat\": \"noncomm\", \"w\": 5}": {
+     "ann": -0.0180853932342047,
+     "rw": 1.0,
+     "pre2012": -0.0033868074138426888,
+     "post2012": -0.03165331860684655,
+     "active_months": 275
+    }
+   },
+   "gates": {
+    "wf_ci90_lower_gt_0": false,
+    "rw_lt_0.05": false,
+    "dsr_ge_0.95": false,
+    "alpha_pmom_t_gt_1.65": false,
+    "both_halves_pos": false,
+    "stress_pos": false
+   },
+   "eligible": false
+  },
+  "H-COTEQ3-emerging": {
+   "wf_ann": 0.01502878801425243,
+   "wf_ci90": [
+    -0.010670791252148978,
+    0.0395495484398751
+   ],
+   "wf_nw_t": 0.9813889939504049,
+   "wf_stress_ann": 0.014441851530042913,
+   "wf_months": 215,
+   "oos_first": "2006-01",
+   "dsr": 0.1063569626217431,
+   "alpha_vs_pmom_t": 0.9929205571400243,
+   "alpha_vs_pmom_ann": 0.015141008757281409,
+   "half1_ann": -0.014781816038037455,
+   "half2_ann": 0.04456336795494704,
+   "min_rw": 0.784607696151924,
+   "choices": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "{\"cat\": \"lev_money\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"noncomm\", \"w\": 5}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}"
+   ],
+   "rank_ic_yearly": {
+    "mean": -0.019353124344648216,
+    "years": 10,
+    "pos_share": 0.5
+   },
+   "trials": {
+    "{\"cat\": \"noncomm\", \"w\": 3}": {
+     "ann": 0.0020357720144508736,
+     "rw": 0.9995002498750625,
+     "pre2012": 0.0,
+     "post2012": 0.003914946181636295,
+     "active_months": 121
+    },
+    "{\"cat\": \"noncomm\", \"w\": 5}": {
+     "ann": 0.006619666716002609,
+     "rw": 0.9985007496251874,
+     "pre2012": 0.0,
+     "post2012": 0.012730128300005018,
+     "active_months": 102
+    },
+    "{\"cat\": \"lev_money\", \"w\": 3}": {
+     "ann": -0.009385657428033552,
+     "rw": 1.0,
+     "pre2012": 0.0,
+     "post2012": -0.01804934120775683,
+     "active_months": 121
+    },
+    "{\"cat\": \"lev_money\", \"w\": 5}": {
+     "ann": 0.004842617657877223,
+     "rw": 0.9985007496251874,
+     "pre2012": 0.0,
+     "post2012": 0.009312726265148504,
+     "active_months": 102
+    },
+    "{\"cat\": \"asset_mgr\", \"w\": 3}": {
+     "ann": 0.01831508638252239,
+     "rw": 0.784607696151924,
+     "pre2012": 0.0,
+     "post2012": 0.035221319966389206,
+     "active_months": 121
+    },
+    "{\"cat\": \"asset_mgr\", \"w\": 5}": {
+     "ann": 0.008417863137507208,
+     "rw": 0.9750124937531235,
+     "pre2012": 0.0,
+     "post2012": 0.016188198341360014,
+     "active_months": 102
+    }
+   },
+   "gates": {
+    "wf_ci90_lower_gt_0": false,
+    "rw_lt_0.05": false,
+    "dsr_ge_0.95": false,
+    "alpha_pmom_t_gt_1.65": false,
+    "both_halves_pos": false,
+    "stress_pos": true
+   },
+   "eligible": false
+  },
+  "H-COTEQ4-usa": {
+   "wf_ann": -0.03615271429866014,
+   "wf_ci90": [
+    -0.07268248844360659,
+    -0.0027218880207181637
+   ],
+   "wf_nw_t": -1.7518245834940671,
+   "wf_stress_ann": -0.037640849373206574,
+   "wf_months": 215,
+   "oos_first": "2006-01",
+   "dsr": 5.091439915566598e-05,
+   "alpha_vs_pmom_t": -1.9852149879810723,
+   "alpha_vs_pmom_ann": -0.03926171469058283,
+   "half1_ann": -0.014312787483546155,
+   "half2_ann": -0.05779041956918973,
+   "min_rw": 1.0,
+   "choices": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}"
+   ],
+   "rank_ic_yearly": {
+    "mean": -0.21436295814703873,
+    "years": 14,
+    "pos_share": 0.2857142857142857
+   },
+   "trials": {
+    "{\"cat\": \"asset_mgr\", \"w\": 3}": {
+     "ann": -0.03144116316316682,
+     "rw": 1.0,
+     "pre2012": -0.005411207859656506,
+     "post2012": -0.05546881421256097,
+     "active_months": 161
+    },
+    "{\"cat\": \"asset_mgr\", \"w\": 5}": {
+     "ann": -0.03805436034511399,
+     "rw": 1.0,
+     "pre2012": -0.008676479333260264,
+     "post2012": -0.0651724043560559,
+     "active_months": 161
+    }
+   },
+   "gates": {
+    "wf_ci90_lower_gt_0": false,
+    "rw_lt_0.05": false,
+    "dsr_ge_0.95": false,
+    "alpha_pmom_t_gt_1.65": false,
+    "both_halves_pos": false,
+    "stress_pos": false
+   },
+   "eligible": false
+  },
+  "H-COTEQ4-emerging": {
+   "wf_ann": -0.019181732486723304,
+   "wf_ci90": [
+    -0.05011663684079298,
+    0.009751226631018427
+   ],
+   "wf_nw_t": -1.0903611429994462,
+   "wf_stress_ann": -0.019835271844713342,
+   "wf_months": 215,
+   "oos_first": "2006-01",
+   "dsr": 0.0002863696122496484,
+   "alpha_vs_pmom_t": -1.0467019411918992,
+   "alpha_vs_pmom_ann": -0.018738164934420324,
+   "half1_ann": -0.019994987511178647,
+   "half2_ann": -0.01837600760138329,
+   "min_rw": 1.0,
+   "choices": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 3}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}",
+    "{\"cat\": \"asset_mgr\", \"w\": 5}"
+   ],
+   "rank_ic_yearly": {
+    "mean": -0.10683650652882182,
+    "years": 10,
+    "pos_share": 0.2
+   },
+   "trials": {
+    "{\"cat\": \"asset_mgr\", \"w\": 3}": {
+     "ann": -0.026348566988388045,
+     "rw": 1.0,
+     "pre2012": 0.0,
+     "post2012": -0.05067032113151547,
+     "active_months": 121
+    },
+    "{\"cat\": \"asset_mgr\", \"w\": 5}": {
+     "ann": -0.0016729769499965338,
+     "rw": 1.0,
+     "pre2012": 0.0,
+     "post2012": -0.0032172633653779494,
+     "active_months": 102
+    }
+   },
+   "gates": {
+    "wf_ci90_lower_gt_0": false,
+    "rw_lt_0.05": false,
+    "dsr_ge_0.95": false,
+    "alpha_pmom_t_gt_1.65": false,
+    "both_halves_pos": false,
+    "stress_pos": false
+   },
+   "eligible": false
+  },
+  "H-COTEQ5-usa": {
+   "wf_ann": 0.034029288816776665,
+   "wf_ci90": [
+    -0.03126702573760817,
+    0.11749712300585467
+   ],
+   "wf_nw_t": 0.7990680956865955,
+   "wf_stress_ann": 0.03257812602607898,
+   "wf_months": 215,
+   "oos_first": "2006-01",
+   "dsr": 0.07263165008882011,
+   "alpha_vs_pmom_t": 0.8585509371806765,
+   "alpha_vs_pmom_ann": 0.01743566032264146,
+   "half1_ann": 0.04564055085517186,
+   "half2_ann": 0.022525538463922162,
+   "min_rw": 0.18040979510244878,
+   "choices": [
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"lev_money\", \"hi\": 0.9}",
+    "{\"cat\": \"lev_money\", \"hi\": 0.9}",
+    "{\"cat\": \"lev_money\", \"hi\": 0.9}",
+    "{\"cat\": \"lev_money\", \"hi\": 0.9}",
+    "{\"cat\": \"lev_money\", \"hi\": 0.9}",
+    "{\"cat\": \"lev_money\", \"hi\": 0.9}",
+    "{\"cat\": \"lev_money\", \"hi\": 0.8}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}"
+   ],
+   "rank_ic_yearly": {
+    "mean": -0.08008474055057811,
+    "years": 10,
+    "pos_share": 0.5
+   },
+   "trials": {
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}": {
+     "ann": 0.06137652204861896,
+     "rw": 0.44227886056971516,
+     "pre2012": 0.06158203790912443,
+     "post2012": 0.06118681510046007,
+     "active_months": 227
+    },
+    "{\"cat\": \"noncomm\", \"hi\": 0.8}": {
+     "ann": 0.055573111568994284,
+     "rw": 0.544727636181909,
+     "pre2012": 0.054614157869317906,
+     "post2012": 0.05645829959946478,
+     "active_months": 187
+    },
+    "{\"cat\": \"lev_money\", \"hi\": 0.9}": {
+     "ann": 0.04441696797850829,
+     "rw": 0.8640679660169915,
+     "pre2012": 0.07157525795079205,
+     "post2012": 0.019347777234861734,
+     "active_months": 241
+    },
+    "{\"cat\": \"lev_money\", \"hi\": 0.8}": {
+     "ann": 0.04582362125153096,
+     "rw": 0.8390804597701149,
+     "pre2012": 0.07157525795079205,
+     "post2012": 0.022052879682982262,
+     "active_months": 225
+    },
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}": {
+     "ann": 0.0731701585381793,
+     "rw": 0.2898550724637681,
+     "pre2012": 0.07157525795079205,
+     "post2012": 0.07464237446499832,
+     "active_months": 245
+    },
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}": {
+     "ann": 0.0730120727577285,
+     "rw": 0.18040979510244878,
+     "pre2012": 0.0760616987584033,
+     "post2012": 0.07019703337249025,
+     "active_months": 215
+    }
+   },
+   "gates": {
+    "wf_ci90_lower_gt_0": false,
+    "rw_lt_0.05": false,
+    "dsr_ge_0.95": false,
+    "alpha_pmom_t_gt_1.65": false,
+    "both_halves_pos": true,
+    "stress_pos": true
+   },
+   "eligible": false
+  },
+  "H-COTEQ5-jpn": {
+   "wf_ann": -0.0005794859328487119,
+   "wf_ci90": [
+    -0.05505489566664326,
+    0.05849448432371911
+   ],
+   "wf_nw_t": -0.01779093010679654,
+   "wf_stress_ann": -0.002276230118895225,
+   "wf_months": 215,
+   "oos_first": "2006-01",
+   "dsr": 0.008812633410405224,
+   "alpha_vs_pmom_t": -0.6508529685486361,
+   "alpha_vs_pmom_ann": -0.006397717953969295,
+   "half1_ann": -0.0283661705043945,
+   "half2_ann": 0.026949914522293877,
+   "min_rw": 0.8645677161419291,
+   "choices": [
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}"
+   ],
+   "rank_ic_yearly": {
+    "mean": -0.10106443437224151,
+    "years": 14,
+    "pos_share": 0.35714285714285715
+   },
+   "trials": {
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}": {
+     "ann": 0.044538362004421156,
+     "rw": 0.8645677161419291,
+     "pre2012": 0.07813949547030657,
+     "post2012": 0.013521931112834614,
+     "active_months": 228
+    },
+    "{\"cat\": \"noncomm\", \"hi\": 0.8}": {
+     "ann": 0.03371604557445841,
+     "rw": 0.9420289855072463,
+     "pre2012": 0.0612436460922625,
+     "post2012": 0.008305952788793102,
+     "active_months": 193
+    }
+   },
+   "gates": {
+    "wf_ci90_lower_gt_0": false,
+    "rw_lt_0.05": false,
+    "dsr_ge_0.95": false,
+    "alpha_pmom_t_gt_1.65": false,
+    "both_halves_pos": false,
+    "stress_pos": false
+   },
+   "eligible": false
+  },
+  "H-COTEQ5-emerging": {
+   "wf_ann": 0.018854512518152778,
+   "wf_ci90": [
+    -0.05876108034449179,
+    0.10126571994670994
+   ],
+   "wf_nw_t": 0.4015197063358238,
+   "wf_stress_ann": 0.017849861355362078,
+   "wf_months": 215,
+   "oos_first": "2006-01",
+   "dsr": 0.02619178936116362,
+   "alpha_vs_pmom_t": 0.8723745243487205,
+   "alpha_vs_pmom_ann": 0.011672732459230709,
+   "half1_ann": 0.04023747278440156,
+   "half2_ann": -0.002330457375260375,
+   "min_rw": 0.8915542228885557,
+   "choices": [
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.8}",
+    "{\"cat\": \"noncomm\", \"hi\": 0.8}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}",
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}"
+   ],
+   "rank_ic_yearly": {
+    "mean": -0.04034287680394662,
+    "years": 11,
+    "pos_share": 0.45454545454545453
+   },
+   "trials": {
+    "{\"cat\": \"noncomm\", \"hi\": 0.9}": {
+     "ann": 0.051173816435074126,
+     "rw": 0.9255372313843079,
+     "pre2012": 0.09629125885137141,
+     "post2012": 0.00952694651233818,
+     "active_months": 250
+    },
+    "{\"cat\": \"noncomm\", \"hi\": 0.8}": {
+     "ann": 0.04432508412990918,
+     "rw": 0.9555222388805598,
+     "pre2012": 0.09629125885137141,
+     "post2012": -0.003643692536055937,
+     "active_months": 236
+    },
+    "{\"cat\": \"lev_money\", \"hi\": 0.9}": {
+     "ann": 0.03244797519230512,
+     "rw": 0.992503748125937,
+     "pre2012": 0.09629125885137141,
+     "post2012": -0.026484286646832986,
+     "active_months": 244
+    },
+    "{\"cat\": \"lev_money\", \"hi\": 0.8}": {
+     "ann": 0.030611175061875086,
+     "rw": 0.9945027486256871,
+     "pre2012": 0.09629125885137141,
+     "post2012": -0.030016594589967666,
+     "active_months": 228
+    },
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.9}": {
+     "ann": 0.04590654827953947,
+     "rw": 0.9555222388805598,
+     "pre2012": 0.09629125885137141,
+     "post2012": -0.0006024153252284616,
+     "active_months": 256
+    },
+    "{\"cat\": \"asset_mgr\", \"hi\": 0.8}": {
+     "ann": 0.05606916117347474,
+     "rw": 0.8915542228885557,
+     "pre2012": 0.09629125885137141,
+     "post2012": 0.018941071009262463,
+     "active_months": 245
+    }
+   },
+   "gates": {
+    "wf_ci90_lower_gt_0": false,
+    "rw_lt_0.05": false,
+    "dsr_ge_0.95": false,
+    "alpha_pmom_t_gt_1.65": false,
+    "both_halves_pos": false,
+    "stress_pos": true
+   },
+   "eligible": false
+  },
+  "H-COTEQ6-usa": {
+   "years": 18,
+   "rel_mae": 1.0089314923585109,
+   "t_year": 1.2855699033086039,
+   "p_one_sided": 0.8920847666276746,
+   "years_better": 9,
+   "first_year": "2006",
+   "p_holm": 1,
+   "eligible": false
+  },
+  "H-COTEQ6-jpn": {
+   "years": 18,
+   "rel_mae": 1.0335050324840034,
+   "t_year": 1.789820104688507,
+   "p_one_sided": 0.9543445508581894,
+   "years_better": 9,
+   "first_year": "2006",
+   "p_holm": 1,
+   "eligible": false
+  },
+  "H-COTEQ6-emerging": {
+   "years": 5,
+   "rel_mae": 1.0466577116618756,
+   "t_year": 0.8536686879724079,
+   "p_one_sided": 0.7793020999745341,
+   "years_better": 2,
+   "first_year": "2019",
+   "p_holm": 1,
+   "eligible": false
+  }
+ }
+}

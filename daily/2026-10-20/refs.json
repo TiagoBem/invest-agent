@@ -1,0 +1,562 @@
+{
+  "[E10]": {
+    "description": "E:source_status:stooq",
+    "id": "E:source_status:stooq"
+  },
+  "[E11]": {
+    "description": "E:missing:portfolio",
+    "id": "E:missing:portfolio"
+  },
+  "[E12]": {
+    "description": "E:gate:forecast",
+    "id": "E:gate:forecast"
+  },
+  "[E1]": {
+    "description": "E:source_status:us_treasury",
+    "id": "E:source_status:us_treasury"
+  },
+  "[E2]": {
+    "description": "E:missing:news",
+    "id": "E:missing:news"
+  },
+  "[E3]": {
+    "description": "E:source_status:ecb_eurofxref",
+    "id": "E:source_status:ecb_eurofxref"
+  },
+  "[E4]": {
+    "description": "E:ranking:rule",
+    "id": "E:ranking:rule"
+  },
+  "[E5]": {
+    "description": "E:company:1467858",
+    "id": "E:company:1467858"
+  },
+  "[E6]": {
+    "description": "E:universe:rule",
+    "id": "E:universe:rule"
+  },
+  "[E7]": {
+    "description": "E:company:1618921",
+    "id": "E:company:1618921"
+  },
+  "[E8]": {
+    "description": "E:missing:prices",
+    "id": "E:missing:prices"
+  },
+  "[E9]": {
+    "description": "E:source_status:yahoo_chart",
+    "id": "E:source_status:yahoo_chart"
+  },
+  "[T100]": {
+    "description": "CVS HEALTH CORPORATION: three-year revenue growth rate, fiscal year ending 2025-12-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK64803:revenue:2022-12-31, F:CIK64803:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:64803:revenue_cagr_3y"
+  },
+  "[T101]": {
+    "description": "Exxon Mobil Corporation: position in the fundamental ranking | inputs: T:rank:34088:composite | sources: sec_edgar",
+    "id": "T:rank:34088:position"
+  },
+  "[T102]": {
+    "description": "Exxon Mobil Corporation: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:34088:fcf_margin, T:screen:34088:revenue_cagr_3y, T:screen:34088:fcf_cagr_3y, T:screen:34088:fcf_conversion, T:screen:34088:share_change_yoy | sources: sec_edgar",
+    "id": "T:rank:34088:composite"
+  },
+  "[T103]": {
+    "description": "Exxon Mobil Corporation: free-cash-flow margin, fiscal year ending 2025-12-31 | formula: fcf / revenue | inputs: F:CIK34088:operating_cash_flow:2025-12-31, F:CIK34088:capex:2025-12-31, F:CIK34088:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:34088:fcf_margin"
+  },
+  "[T104]": {
+    "description": "Exxon Mobil Corporation: three-year revenue growth rate, fiscal year ending 2025-12-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK34088:revenue:2022-12-31, F:CIK34088:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:34088:revenue_cagr_3y"
+  },
+  "[T105]": {
+    "description": "ELEVANCE HEALTH, INC.: position in the fundamental ranking | inputs: T:rank:1156039:composite | sources: sec_edgar",
+    "id": "T:rank:1156039:position"
+  },
+  "[T106]": {
+    "description": "ELEVANCE HEALTH, INC.: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:1156039:fcf_margin, T:screen:1156039:operating_margin, T:screen:1156039:roic_approx, T:screen:1156039:revenue_cagr_3y, T:screen:1156039:fcf_cagr_3y, T:screen:1156039:fcf_conversion, T:screen:1156039:share_change_yoy, T:screen:1156039:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:1156039:composite"
+  },
+  "[T107]": {
+    "description": "ELEVANCE HEALTH, INC.: free-cash-flow margin, fiscal year ending 2025-12-31 | formula: fcf / revenue | inputs: F:CIK1156039:operating_cash_flow:2025-12-31, F:CIK1156039:capex:2025-12-31, F:CIK1156039:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1156039:fcf_margin"
+  },
+  "[T108]": {
+    "description": "ELEVANCE HEALTH, INC.: operating margin, fiscal year ending 2025-12-31 | formula: operating_income / revenue | inputs: F:CIK1156039:operating_income:2025-12-31, F:CIK1156039:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1156039:operating_margin"
+  },
+  "[T109]": {
+    "description": "ELEVANCE HEALTH, INC.: return on invested capital (approximation), fiscal year ending 2025-12-31 | formula: operating_income*(1-effective_tax_rate) / avg(invested_capital); IC = equity + total_debt - cash - securities_current | inputs: F:CIK1156039:operating_income:2025-12-31, F:CIK1156039:income_tax:2025-12-31, F:CIK1156039:pretax_income:2025-12-31, F:CIK1156039:lt_debt_total:2024-12-31, F:CIK1156039:short_term_borrowings:2024-12-31, F:CIK1156039:equity:2024-12-31, F:CIK1156039:cash:2024-12-31, F:CIK1156039:securities_current:2024-12-31, F:CIK1156039:lt_debt_total:2025-12-31, F:CIK1156039:short_term_borrowings:2025-12-31, F:CIK1156039:equity:2025-12-31, F:CIK1156039:cash:2025-12-31, F:CIK1156039:securities_current:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1156039:roic_approx"
+  },
+  "[T10]": {
+    "description": "Change in three-month par yield over one month (to 2026-10-19, from 2026-09-18) | formula: yield_end - yield_start | inputs: UST:PAR:3Mo@2026-10-19, UST:PAR:3Mo@2026-09-18 | sources: us_treasury",
+    "id": "T:rates:chg:3Mo:1m"
+  },
+  "[T110]": {
+    "description": "ELEVANCE HEALTH, INC.: three-year revenue growth rate, fiscal year ending 2025-12-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK1156039:revenue:2022-12-31, F:CIK1156039:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1156039:revenue_cagr_3y"
+  },
+  "[T111]": {
+    "description": "Centene Corporation: position in the fundamental ranking | inputs: T:rank:1071739:composite | sources: sec_edgar",
+    "id": "T:rank:1071739:position"
+  },
+  "[T112]": {
+    "description": "Centene Corporation: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:1071739:fcf_margin, T:screen:1071739:operating_margin, T:screen:1071739:revenue_cagr_3y, T:screen:1071739:fcf_cagr_3y, T:screen:1071739:fcf_conversion, T:screen:1071739:share_change_yoy, T:screen:1071739:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:1071739:composite"
+  },
+  "[T113]": {
+    "description": "Centene Corporation: free-cash-flow margin, fiscal year ending 2025-12-31 | formula: fcf / revenue | inputs: F:CIK1071739:operating_cash_flow:2025-12-31, F:CIK1071739:capex:2025-12-31, F:CIK1071739:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1071739:fcf_margin"
+  },
+  "[T114]": {
+    "description": "Centene Corporation: operating margin, fiscal year ending 2025-12-31 | formula: operating_income / revenue | inputs: F:CIK1071739:operating_income:2025-12-31, F:CIK1071739:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1071739:operating_margin"
+  },
+  "[T115]": {
+    "description": "Centene Corporation: three-year revenue growth rate, fiscal year ending 2025-12-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK1071739:revenue:2022-12-31, F:CIK1071739:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1071739:revenue_cagr_3y"
+  },
+  "[T116]": {
+    "description": "WALGREENS BOOTS ALLIANCE, INC.: position in the fundamental ranking | inputs: T:rank:1618921:composite | sources: sec_edgar",
+    "id": "T:rank:1618921:position"
+  },
+  "[T117]": {
+    "description": "WALGREENS BOOTS ALLIANCE, INC.: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:1618921:fcf_margin, T:screen:1618921:operating_margin, T:screen:1618921:roic_approx, T:screen:1618921:revenue_cagr_3y, T:screen:1618921:fcf_conversion, T:screen:1618921:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:1618921:composite"
+  },
+  "[T118]": {
+    "description": "WALGREENS BOOTS ALLIANCE, INC.: free-cash-flow margin, fiscal year ending 2024-08-31 | formula: fcf / revenue | inputs: F:CIK1618921:operating_cash_flow:2024-08-31, F:CIK1618921:capex:2024-08-31, F:CIK1618921:revenue:2024-08-31 | sources: sec_edgar",
+    "id": "T:screen:1618921:fcf_margin"
+  },
+  "[T119]": {
+    "description": "WALGREENS BOOTS ALLIANCE, INC.: operating margin, fiscal year ending 2024-08-31 | formula: operating_income / revenue | inputs: F:CIK1618921:operating_income:2024-08-31, F:CIK1618921:revenue:2024-08-31 | sources: sec_edgar",
+    "id": "T:screen:1618921:operating_margin"
+  },
+  "[T11]": {
+    "description": "US Treasury par yield, six-month tenor (2026-10-19) | inputs: UST:PAR:6Mo@2026-10-19 | sources: us_treasury",
+    "id": "T:rates:obs:6Mo:2026-10-19"
+  },
+  "[T120]": {
+    "description": "WALGREENS BOOTS ALLIANCE, INC.: return on invested capital (approximation), fiscal year ending 2024-08-31 | formula: operating_income*(1-effective_tax_rate) / avg(invested_capital); IC = equity + total_debt - cash - securities_current | inputs: F:CIK1618921:operating_income:2024-08-31, F:CIK1618921:income_tax:2024-08-31, F:CIK1618921:pretax_income:2024-08-31, F:CIK1618921:lt_debt_total:2023-08-31, F:CIK1618921:short_term_borrowings:2023-08-31, F:CIK1618921:equity:2023-08-31, F:CIK1618921:cash:2023-08-31, F:CIK1618921:securities_current:2023-08-31, F:CIK1618921:lt_debt_total:2024-08-31, F:CIK1618921:short_term_borrowings:2024-08-31, F:CIK1618921:equity:2024-08-31, F:CIK1618921:cash:2024-08-31, F:CIK1618921:securities_current:2024-08-31 | sources: sec_edgar",
+    "id": "T:screen:1618921:roic_approx"
+  },
+  "[T121]": {
+    "description": "WALGREENS BOOTS ALLIANCE, INC.: three-year revenue growth rate, fiscal year ending 2024-08-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK1618921:revenue:2021-08-31, F:CIK1618921:revenue:2024-08-31 | sources: sec_edgar",
+    "id": "T:screen:1618921:revenue_cagr_3y"
+  },
+  "[T122]": {
+    "description": "GENERAL MOTORS COMPANY: free cash flow relative to net income, fiscal year ending 2025-12-31 | formula: fcf / net_income | inputs: F:CIK1467858:operating_cash_flow:2025-12-31, F:CIK1467858:capex:2025-12-31, F:CIK1467858:net_income:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1467858:fcf_conversion"
+  },
+  "[T123]": {
+    "description": "GENERAL MOTORS COMPANY: year-on-year change in share count (lower = less dilution), fiscal year ending 2025-12-31 | formula: shares_t / shares_{t-1} - 1 | inputs: F:CIK1467858:shares_outstanding:2024-12-31, F:CIK1467858:shares_outstanding:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1467858:share_change_yoy"
+  },
+  "[T124]": {
+    "description": "Meta Platforms, Inc.: share-based compensation relative to revenue, fiscal year ending 2025-12-31 | formula: sbc / revenue | inputs: F:CIK1326801:sbc:2025-12-31, F:CIK1326801:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1326801:sbc_to_revenue"
+  },
+  "[T125]": {
+    "description": "Alphabet Inc.: share-based compensation relative to revenue, fiscal year ending 2025-12-31 | formula: sbc / revenue | inputs: F:CIK1652044:sbc:2025-12-31, F:CIK1652044:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1652044:sbc_to_revenue"
+  },
+  "[T126]": {
+    "description": "GENERAL MOTORS COMPANY: three-year free-cash-flow growth rate, fiscal year ending 2025-12-31 | formula: (fcf_end/fcf_start)^(1/3)-1 | inputs: F:CIK1467858:operating_cash_flow:2022-12-31, F:CIK1467858:capex:2022-12-31, F:CIK1467858:operating_cash_flow:2025-12-31, F:CIK1467858:capex:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1467858:fcf_cagr_3y"
+  },
+  "[T127]": {
+    "description": "DF-RATES/1 forecast; registry record FC:UST10Y:above_latest:2026-10-20:v1; baseline random walk: p = 0.5; method {'positive_changes': 136, 'windows': 179, 'horizon_rows': 21, 'smoothing': 'Laplace (k+1)/(n+2)', 'caveat': 'overlapping windows; heuristic with no evidence of skill; exercises the learning loop'}",
+    "id": "forecast:rates_10y_above"
+  },
+  "[T128]": {
+    "description": "DF-FX/1 forecast; registry record FC:EURUSD:interval80:2026-10-20:v1; baseline min-max range of the pinned 90-day ECB window; method {'daily_log_change_stdev': 0.0030115456663226204, 'observations': 64, 'horizon_rows': 21, 'z': 1.2815515655446004, 'caveat': 'zero-drift lognormal from short realised volatility; no evidence of skill'}",
+    "id": "forecast:fx_eurusd_interval80"
+  },
+  "[T12]": {
+    "description": "Change in six-month par yield over one week (to 2026-10-19, from 2026-10-09) | formula: yield_end - yield_start | inputs: UST:PAR:6Mo@2026-10-19, UST:PAR:6Mo@2026-10-09 | sources: us_treasury",
+    "id": "T:rates:chg:6Mo:1w"
+  },
+  "[T13]": {
+    "description": "Change in six-month par yield over one month (to 2026-10-19, from 2026-09-18) | formula: yield_end - yield_start | inputs: UST:PAR:6Mo@2026-10-19, UST:PAR:6Mo@2026-09-18 | sources: us_treasury",
+    "id": "T:rates:chg:6Mo:1m"
+  },
+  "[T14]": {
+    "description": "US Treasury par yield, one-year tenor (2026-10-19) | inputs: UST:PAR:1Yr@2026-10-19 | sources: us_treasury",
+    "id": "T:rates:obs:1Yr:2026-10-19"
+  },
+  "[T15]": {
+    "description": "Change in one-year par yield over one week (to 2026-10-19, from 2026-10-09) | formula: yield_end - yield_start | inputs: UST:PAR:1Yr@2026-10-19, UST:PAR:1Yr@2026-10-09 | sources: us_treasury",
+    "id": "T:rates:chg:1Yr:1w"
+  },
+  "[T16]": {
+    "description": "Change in one-year par yield over one month (to 2026-10-19, from 2026-09-18) | formula: yield_end - yield_start | inputs: UST:PAR:1Yr@2026-10-19, UST:PAR:1Yr@2026-09-18 | sources: us_treasury",
+    "id": "T:rates:chg:1Yr:1m"
+  },
+  "[T17]": {
+    "description": "US Treasury par yield, two-year tenor (2026-10-19) | inputs: UST:PAR:2Yr@2026-10-19 | sources: us_treasury",
+    "id": "T:rates:obs:2Yr:2026-10-19"
+  },
+  "[T18]": {
+    "description": "Change in two-year par yield over one week (to 2026-10-19, from 2026-10-09) | formula: yield_end - yield_start | inputs: UST:PAR:2Yr@2026-10-19, UST:PAR:2Yr@2026-10-09 | sources: us_treasury",
+    "id": "T:rates:chg:2Yr:1w"
+  },
+  "[T19]": {
+    "description": "Change in two-year par yield over one month (to 2026-10-19, from 2026-09-18) | formula: yield_end - yield_start | inputs: UST:PAR:2Yr@2026-10-19, UST:PAR:2Yr@2026-09-18 | sources: us_treasury",
+    "id": "T:rates:chg:2Yr:1m"
+  },
+  "[T1]": {
+    "description": "Companies in the screening universe | inputs:  | sources: internal",
+    "id": "T:dq:universe:size"
+  },
+  "[T20]": {
+    "description": "US Treasury par yield, five-year tenor (2026-10-19) | inputs: UST:PAR:5Yr@2026-10-19 | sources: us_treasury",
+    "id": "T:rates:obs:5Yr:2026-10-19"
+  },
+  "[T21]": {
+    "description": "Change in five-year par yield over one week (to 2026-10-19, from 2026-10-09) | formula: yield_end - yield_start | inputs: UST:PAR:5Yr@2026-10-19, UST:PAR:5Yr@2026-10-09 | sources: us_treasury",
+    "id": "T:rates:chg:5Yr:1w"
+  },
+  "[T22]": {
+    "description": "Change in five-year par yield over one month (to 2026-10-19, from 2026-09-18) | formula: yield_end - yield_start | inputs: UST:PAR:5Yr@2026-10-19, UST:PAR:5Yr@2026-09-18 | sources: us_treasury",
+    "id": "T:rates:chg:5Yr:1m"
+  },
+  "[T23]": {
+    "description": "US Treasury par yield, ten-year tenor (2026-10-19) | inputs: UST:PAR:10Yr@2026-10-19 | sources: us_treasury",
+    "id": "T:rates:obs:10Yr:2026-10-19"
+  },
+  "[T24]": {
+    "description": "Change in ten-year par yield over one week (to 2026-10-19, from 2026-10-09) | formula: yield_end - yield_start | inputs: UST:PAR:10Yr@2026-10-19, UST:PAR:10Yr@2026-10-09 | sources: us_treasury",
+    "id": "T:rates:chg:10Yr:1w"
+  },
+  "[T25]": {
+    "description": "Change in ten-year par yield over one month (to 2026-10-19, from 2026-09-18) | formula: yield_end - yield_start | inputs: UST:PAR:10Yr@2026-10-19, UST:PAR:10Yr@2026-09-18 | sources: us_treasury",
+    "id": "T:rates:chg:10Yr:1m"
+  },
+  "[T26]": {
+    "description": "US Treasury par yield, thirty-year tenor (2026-10-19) | inputs: UST:PAR:30Yr@2026-10-19 | sources: us_treasury",
+    "id": "T:rates:obs:30Yr:2026-10-19"
+  },
+  "[T27]": {
+    "description": "Change in thirty-year par yield over one week (to 2026-10-19, from 2026-10-09) | formula: yield_end - yield_start | inputs: UST:PAR:30Yr@2026-10-19, UST:PAR:30Yr@2026-10-09 | sources: us_treasury",
+    "id": "T:rates:chg:30Yr:1w"
+  },
+  "[T28]": {
+    "description": "Change in thirty-year par yield over one month (to 2026-10-19, from 2026-09-18) | formula: yield_end - yield_start | inputs: UST:PAR:30Yr@2026-10-19, UST:PAR:30Yr@2026-09-18 | sources: us_treasury",
+    "id": "T:rates:chg:30Yr:1m"
+  },
+  "[T29]": {
+    "description": "Curve spread, ten-year minus two-year (2026-10-19) | formula: 10 Yr - 2 Yr | inputs: UST:PAR:10Yr@2026-10-19, UST:PAR:2Yr@2026-10-19 | sources: us_treasury",
+    "id": "T:rates:spread:10y2y:2026-10-19"
+  },
+  "[T2]": {
+    "description": "Companies ranked (enough screen metrics) | inputs:  | sources: internal",
+    "id": "T:dq:rank:ranked"
+  },
+  "[T30]": {
+    "description": "Curve spread, ten-year minus three-month (2026-10-19) | formula: 10 Yr - 3 Mo | inputs: UST:PAR:10Yr@2026-10-19, UST:PAR:3Mo@2026-10-19 | sources: us_treasury",
+    "id": "T:rates:spread:10y3m:2026-10-19"
+  },
+  "[T31]": {
+    "description": "ECB euro reference rate, USD per EUR (2026-10-20) | inputs: FX:EURUSD@2026-10-20 | sources: ecb_eurofxref",
+    "id": "T:fx:obs:USD:2026-10-20"
+  },
+  "[T32]": {
+    "description": "Relative change of USD per EUR over one week (to 2026-10-20) | formula: rate_end / rate_start - 1 | inputs: FX:EURUSD@2026-10-20, FX:EURUSD@2026-10-13 | sources: ecb_eurofxref",
+    "id": "T:fx:chg:USD:1w"
+  },
+  "[T33]": {
+    "description": "Relative change of USD per EUR over one month (to 2026-10-20) | formula: rate_end / rate_start - 1 | inputs: FX:EURUSD@2026-10-20, FX:EURUSD@2026-09-18 | sources: ecb_eurofxref",
+    "id": "T:fx:chg:USD:1m"
+  },
+  "[T34]": {
+    "description": "ECB euro reference rate, GBP per EUR (2026-10-20) | inputs: FX:EURGBP@2026-10-20 | sources: ecb_eurofxref",
+    "id": "T:fx:obs:GBP:2026-10-20"
+  },
+  "[T35]": {
+    "description": "Relative change of GBP per EUR over one week (to 2026-10-20) | formula: rate_end / rate_start - 1 | inputs: FX:EURGBP@2026-10-20, FX:EURGBP@2026-10-13 | sources: ecb_eurofxref",
+    "id": "T:fx:chg:GBP:1w"
+  },
+  "[T36]": {
+    "description": "Relative change of GBP per EUR over one month (to 2026-10-20) | formula: rate_end / rate_start - 1 | inputs: FX:EURGBP@2026-10-20, FX:EURGBP@2026-09-18 | sources: ecb_eurofxref",
+    "id": "T:fx:chg:GBP:1m"
+  },
+  "[T37]": {
+    "description": "ECB euro reference rate, JPY per EUR (2026-10-20) | inputs: FX:EURJPY@2026-10-20 | sources: ecb_eurofxref",
+    "id": "T:fx:obs:JPY:2026-10-20"
+  },
+  "[T38]": {
+    "description": "Relative change of JPY per EUR over one week (to 2026-10-20) | formula: rate_end / rate_start - 1 | inputs: FX:EURJPY@2026-10-20, FX:EURJPY@2026-10-13 | sources: ecb_eurofxref",
+    "id": "T:fx:chg:JPY:1w"
+  },
+  "[T39]": {
+    "description": "Relative change of JPY per EUR over one month (to 2026-10-20) | formula: rate_end / rate_start - 1 | inputs: FX:EURJPY@2026-10-20, FX:EURJPY@2026-09-18 | sources: ecb_eurofxref",
+    "id": "T:fx:chg:JPY:1m"
+  },
+  "[T3]": {
+    "description": "Companies excluded from the ranking | inputs:  | sources: internal",
+    "id": "T:dq:rank:excluded"
+  },
+  "[T40]": {
+    "description": "ECB euro reference rate, CHF per EUR (2026-10-20) | inputs: FX:EURCHF@2026-10-20 | sources: ecb_eurofxref",
+    "id": "T:fx:obs:CHF:2026-10-20"
+  },
+  "[T41]": {
+    "description": "Relative change of CHF per EUR over one week (to 2026-10-20) | formula: rate_end / rate_start - 1 | inputs: FX:EURCHF@2026-10-20, FX:EURCHF@2026-10-13 | sources: ecb_eurofxref",
+    "id": "T:fx:chg:CHF:1w"
+  },
+  "[T42]": {
+    "description": "Relative change of CHF per EUR over one month (to 2026-10-20) | formula: rate_end / rate_start - 1 | inputs: FX:EURCHF@2026-10-20, FX:EURCHF@2026-09-18 | sources: ecb_eurofxref",
+    "id": "T:fx:chg:CHF:1m"
+  },
+  "[T43]": {
+    "description": "GENERAL MOTORS COMPANY: position in the fundamental ranking | inputs: T:rank:1467858:composite | sources: sec_edgar",
+    "id": "T:rank:1467858:position"
+  },
+  "[T44]": {
+    "description": "GENERAL MOTORS COMPANY: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:1467858:fcf_margin, T:screen:1467858:operating_margin, T:screen:1467858:revenue_cagr_3y, T:screen:1467858:fcf_cagr_3y, T:screen:1467858:fcf_conversion, T:screen:1467858:share_change_yoy, T:screen:1467858:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:1467858:composite"
+  },
+  "[T45]": {
+    "description": "GENERAL MOTORS COMPANY: free-cash-flow margin, fiscal year ending 2025-12-31 | formula: fcf / revenue | inputs: F:CIK1467858:operating_cash_flow:2025-12-31, F:CIK1467858:capex:2025-12-31, F:CIK1467858:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1467858:fcf_margin"
+  },
+  "[T46]": {
+    "description": "GENERAL MOTORS COMPANY: operating margin, fiscal year ending 2025-12-31 | formula: operating_income / revenue | inputs: F:CIK1467858:operating_income:2025-12-31, F:CIK1467858:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1467858:operating_margin"
+  },
+  "[T47]": {
+    "description": "GENERAL MOTORS COMPANY: three-year revenue growth rate, fiscal year ending 2025-12-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK1467858:revenue:2022-12-31, F:CIK1467858:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1467858:revenue_cagr_3y"
+  },
+  "[T48]": {
+    "description": "Meta Platforms, Inc.: position in the fundamental ranking | inputs: T:rank:1326801:composite | sources: sec_edgar",
+    "id": "T:rank:1326801:position"
+  },
+  "[T49]": {
+    "description": "Meta Platforms, Inc.: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:1326801:fcf_margin, T:screen:1326801:operating_margin, T:screen:1326801:roic_approx, T:screen:1326801:revenue_cagr_3y, T:screen:1326801:fcf_cagr_3y, T:screen:1326801:fcf_conversion, T:screen:1326801:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:1326801:composite"
+  },
+  "[T4]": {
+    "description": "Input fetch failures in this run | inputs:  | sources: internal",
+    "id": "T:dq:fetch:failures"
+  },
+  "[T50]": {
+    "description": "Meta Platforms, Inc.: free-cash-flow margin, fiscal year ending 2025-12-31 | formula: fcf / revenue | inputs: F:CIK1326801:operating_cash_flow:2025-12-31, F:CIK1326801:capex:2025-12-31, F:CIK1326801:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1326801:fcf_margin"
+  },
+  "[T51]": {
+    "description": "Meta Platforms, Inc.: operating margin, fiscal year ending 2025-12-31 | formula: operating_income / revenue | inputs: F:CIK1326801:operating_income:2025-12-31, F:CIK1326801:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1326801:operating_margin"
+  },
+  "[T52]": {
+    "description": "Meta Platforms, Inc.: return on invested capital (approximation), fiscal year ending 2025-12-31 | formula: operating_income*(1-effective_tax_rate) / avg(invested_capital); IC = equity + total_debt - cash - securities_current | inputs: F:CIK1326801:operating_income:2025-12-31, F:CIK1326801:income_tax:2025-12-31, F:CIK1326801:pretax_income:2025-12-31, F:CIK1326801:lt_debt_total:2024-12-31, F:CIK1326801:equity:2024-12-31, F:CIK1326801:cash:2024-12-31, F:CIK1326801:securities_current:2024-12-31, F:CIK1326801:lt_debt_total:2025-12-31, F:CIK1326801:equity:2025-12-31, F:CIK1326801:cash:2025-12-31, F:CIK1326801:securities_current:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1326801:roic_approx"
+  },
+  "[T53]": {
+    "description": "Meta Platforms, Inc.: three-year revenue growth rate, fiscal year ending 2025-12-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK1326801:revenue:2022-12-31, F:CIK1326801:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1326801:revenue_cagr_3y"
+  },
+  "[T54]": {
+    "description": "Alphabet Inc.: position in the fundamental ranking | inputs: T:rank:1652044:composite | sources: sec_edgar",
+    "id": "T:rank:1652044:position"
+  },
+  "[T55]": {
+    "description": "Alphabet Inc.: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:1652044:fcf_margin, T:screen:1652044:operating_margin, T:screen:1652044:roic_approx, T:screen:1652044:revenue_cagr_3y, T:screen:1652044:fcf_cagr_3y, T:screen:1652044:fcf_conversion, T:screen:1652044:share_change_yoy, T:screen:1652044:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:1652044:composite"
+  },
+  "[T56]": {
+    "description": "Alphabet Inc.: free-cash-flow margin, fiscal year ending 2025-12-31 | formula: fcf / revenue | inputs: F:CIK1652044:operating_cash_flow:2025-12-31, F:CIK1652044:capex:2025-12-31, F:CIK1652044:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1652044:fcf_margin"
+  },
+  "[T57]": {
+    "description": "Alphabet Inc.: operating margin, fiscal year ending 2025-12-31 | formula: operating_income / revenue | inputs: F:CIK1652044:operating_income:2025-12-31, F:CIK1652044:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1652044:operating_margin"
+  },
+  "[T58]": {
+    "description": "Alphabet Inc.: return on invested capital (approximation), fiscal year ending 2025-12-31 | formula: operating_income*(1-effective_tax_rate) / avg(invested_capital); IC = equity + total_debt - cash - securities_current | inputs: F:CIK1652044:operating_income:2025-12-31, F:CIK1652044:income_tax:2025-12-31, F:CIK1652044:pretax_income:2025-12-31, F:CIK1652044:lt_debt_total:2024-12-31, F:CIK1652044:commercial_paper:2024-12-31, F:CIK1652044:equity:2024-12-31, F:CIK1652044:cash:2024-12-31, F:CIK1652044:securities_current:2024-12-31, F:CIK1652044:lt_debt_total:2025-12-31, F:CIK1652044:commercial_paper:2025-12-31, F:CIK1652044:equity:2025-12-31, F:CIK1652044:cash:2025-12-31, F:CIK1652044:securities_current:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1652044:roic_approx"
+  },
+  "[T59]": {
+    "description": "Alphabet Inc.: three-year revenue growth rate, fiscal year ending 2025-12-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK1652044:revenue:2022-12-31, F:CIK1652044:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1652044:revenue_cagr_3y"
+  },
+  "[T5]": {
+    "description": "US Treasury par yield, one-month tenor (2026-10-19) | inputs: UST:PAR:1Mo@2026-10-19 | sources: us_treasury",
+    "id": "T:rates:obs:1Mo:2026-10-19"
+  },
+  "[T60]": {
+    "description": "Apple Inc.: position in the fundamental ranking | inputs: T:rank:320193:composite | sources: sec_edgar",
+    "id": "T:rank:320193:position"
+  },
+  "[T61]": {
+    "description": "Apple Inc.: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:320193:fcf_margin, T:screen:320193:operating_margin, T:screen:320193:roic_approx, T:screen:320193:revenue_cagr_3y, T:screen:320193:fcf_cagr_3y, T:screen:320193:fcf_conversion, T:screen:320193:share_change_yoy, T:screen:320193:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:320193:composite"
+  },
+  "[T62]": {
+    "description": "Apple Inc.: free-cash-flow margin, fiscal year ending 2025-09-27 | formula: fcf / revenue | inputs: F:CIK320193:operating_cash_flow:2025-09-27, F:CIK320193:capex:2025-09-27, F:CIK320193:revenue:2025-09-27 | sources: sec_edgar",
+    "id": "T:screen:320193:fcf_margin"
+  },
+  "[T63]": {
+    "description": "Apple Inc.: operating margin, fiscal year ending 2025-09-27 | formula: operating_income / revenue | inputs: F:CIK320193:operating_income:2025-09-27, F:CIK320193:revenue:2025-09-27 | sources: sec_edgar",
+    "id": "T:screen:320193:operating_margin"
+  },
+  "[T64]": {
+    "description": "Apple Inc.: return on invested capital (approximation), fiscal year ending 2025-09-27 | formula: operating_income*(1-effective_tax_rate) / avg(invested_capital); IC = equity + total_debt - cash - securities_current | inputs: F:CIK320193:operating_income:2025-09-27, F:CIK320193:income_tax:2025-09-27, F:CIK320193:pretax_income:2025-09-27, F:CIK320193:lt_debt_total:2024-09-28, F:CIK320193:commercial_paper:2024-09-28, F:CIK320193:equity:2024-09-28, F:CIK320193:cash:2024-09-28, F:CIK320193:securities_current:2024-09-28, F:CIK320193:lt_debt_total:2025-09-27, F:CIK320193:commercial_paper:2025-09-27, F:CIK320193:equity:2025-09-27, F:CIK320193:cash:2025-09-27, F:CIK320193:securities_current:2025-09-27 | sources: sec_edgar",
+    "id": "T:screen:320193:roic_approx"
+  },
+  "[T65]": {
+    "description": "Apple Inc.: three-year revenue growth rate, fiscal year ending 2025-09-27 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK320193:revenue:2022-09-24, F:CIK320193:revenue:2025-09-27 | sources: sec_edgar",
+    "id": "T:screen:320193:revenue_cagr_3y"
+  },
+  "[T66]": {
+    "description": "McKESSON CORPORATION: position in the fundamental ranking | inputs: T:rank:927653:composite | sources: sec_edgar",
+    "id": "T:rank:927653:position"
+  },
+  "[T67]": {
+    "description": "McKESSON CORPORATION: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:927653:fcf_margin, T:screen:927653:operating_margin, T:screen:927653:revenue_cagr_3y, T:screen:927653:fcf_cagr_3y, T:screen:927653:fcf_conversion, T:screen:927653:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:927653:composite"
+  },
+  "[T68]": {
+    "description": "McKESSON CORPORATION: free-cash-flow margin, fiscal year ending 2026-03-31 | formula: fcf / revenue | inputs: F:CIK927653:operating_cash_flow:2026-03-31, F:CIK927653:capex:2026-03-31, F:CIK927653:revenue:2026-03-31 | sources: sec_edgar",
+    "id": "T:screen:927653:fcf_margin"
+  },
+  "[T69]": {
+    "description": "McKESSON CORPORATION: operating margin, fiscal year ending 2026-03-31 | formula: operating_income / revenue | inputs: F:CIK927653:operating_income:2026-03-31, F:CIK927653:revenue:2026-03-31 | sources: sec_edgar",
+    "id": "T:screen:927653:operating_margin"
+  },
+  "[T6]": {
+    "description": "Change in one-month par yield over one week (to 2026-10-19, from 2026-10-09) | formula: yield_end - yield_start | inputs: UST:PAR:1Mo@2026-10-19, UST:PAR:1Mo@2026-10-09 | sources: us_treasury",
+    "id": "T:rates:chg:1Mo:1w"
+  },
+  "[T70]": {
+    "description": "McKESSON CORPORATION: three-year revenue growth rate, fiscal year ending 2026-03-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK927653:revenue:2023-03-31, F:CIK927653:revenue:2026-03-31 | sources: sec_edgar",
+    "id": "T:screen:927653:revenue_cagr_3y"
+  },
+  "[T71]": {
+    "description": "UnitedHealth Group Incorporated: position in the fundamental ranking | inputs: T:rank:731766:composite | sources: sec_edgar",
+    "id": "T:rank:731766:position"
+  },
+  "[T72]": {
+    "description": "UnitedHealth Group Incorporated: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:731766:fcf_margin, T:screen:731766:operating_margin, T:screen:731766:revenue_cagr_3y, T:screen:731766:fcf_cagr_3y, T:screen:731766:fcf_conversion, T:screen:731766:share_change_yoy, T:screen:731766:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:731766:composite"
+  },
+  "[T73]": {
+    "description": "UnitedHealth Group Incorporated: free-cash-flow margin, fiscal year ending 2025-12-31 | formula: fcf / revenue | inputs: F:CIK731766:operating_cash_flow:2025-12-31, F:CIK731766:capex:2025-12-31, F:CIK731766:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:731766:fcf_margin"
+  },
+  "[T74]": {
+    "description": "UnitedHealth Group Incorporated: operating margin, fiscal year ending 2025-12-31 | formula: operating_income / revenue | inputs: F:CIK731766:operating_income:2025-12-31, F:CIK731766:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:731766:operating_margin"
+  },
+  "[T75]": {
+    "description": "UnitedHealth Group Incorporated: three-year revenue growth rate, fiscal year ending 2025-12-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK731766:revenue:2022-12-31, F:CIK731766:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:731766:revenue_cagr_3y"
+  },
+  "[T76]": {
+    "description": "Cencora, Inc.: position in the fundamental ranking | inputs: T:rank:1140859:composite | sources: sec_edgar",
+    "id": "T:rank:1140859:position"
+  },
+  "[T77]": {
+    "description": "Cencora, Inc.: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:1140859:fcf_margin, T:screen:1140859:operating_margin, T:screen:1140859:revenue_cagr_3y, T:screen:1140859:fcf_cagr_3y, T:screen:1140859:fcf_conversion, T:screen:1140859:share_change_yoy, T:screen:1140859:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:1140859:composite"
+  },
+  "[T78]": {
+    "description": "Cencora, Inc.: free-cash-flow margin, fiscal year ending 2025-09-30 | formula: fcf / revenue | inputs: F:CIK1140859:operating_cash_flow:2025-09-30, F:CIK1140859:capex:2025-09-30, F:CIK1140859:revenue:2025-09-30 | sources: sec_edgar",
+    "id": "T:screen:1140859:fcf_margin"
+  },
+  "[T79]": {
+    "description": "Cencora, Inc.: operating margin, fiscal year ending 2025-09-30 | formula: operating_income / revenue | inputs: F:CIK1140859:operating_income:2025-09-30, F:CIK1140859:revenue:2025-09-30 | sources: sec_edgar",
+    "id": "T:screen:1140859:operating_margin"
+  },
+  "[T7]": {
+    "description": "Change in one-month par yield over one month (to 2026-10-19, from 2026-09-18) | formula: yield_end - yield_start | inputs: UST:PAR:1Mo@2026-10-19, UST:PAR:1Mo@2026-09-18 | sources: us_treasury",
+    "id": "T:rates:chg:1Mo:1m"
+  },
+  "[T80]": {
+    "description": "Cencora, Inc.: three-year revenue growth rate, fiscal year ending 2025-09-30 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK1140859:revenue:2022-09-30, F:CIK1140859:revenue:2025-09-30 | sources: sec_edgar",
+    "id": "T:screen:1140859:revenue_cagr_3y"
+  },
+  "[T81]": {
+    "description": "MICROSOFT CORPORATION: position in the fundamental ranking | inputs: T:rank:789019:composite | sources: sec_edgar",
+    "id": "T:rank:789019:position"
+  },
+  "[T82]": {
+    "description": "MICROSOFT CORPORATION: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:789019:fcf_margin, T:screen:789019:operating_margin, T:screen:789019:revenue_cagr_3y, T:screen:789019:fcf_cagr_3y, T:screen:789019:fcf_conversion, T:screen:789019:share_change_yoy, T:screen:789019:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:789019:composite"
+  },
+  "[T83]": {
+    "description": "MICROSOFT CORPORATION: free-cash-flow margin, fiscal year ending 2026-06-30 | formula: fcf / revenue | inputs: F:CIK789019:operating_cash_flow:2026-06-30, F:CIK789019:capex:2026-06-30, F:CIK789019:revenue:2026-06-30 | sources: sec_edgar",
+    "id": "T:screen:789019:fcf_margin"
+  },
+  "[T84]": {
+    "description": "MICROSOFT CORPORATION: operating margin, fiscal year ending 2026-06-30 | formula: operating_income / revenue | inputs: F:CIK789019:operating_income:2026-06-30, F:CIK789019:revenue:2026-06-30 | sources: sec_edgar",
+    "id": "T:screen:789019:operating_margin"
+  },
+  "[T85]": {
+    "description": "MICROSOFT CORPORATION: three-year revenue growth rate, fiscal year ending 2026-06-30 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK789019:revenue:2023-06-30, F:CIK789019:revenue:2026-06-30 | sources: sec_edgar",
+    "id": "T:screen:789019:revenue_cagr_3y"
+  },
+  "[T86]": {
+    "description": "Cardinal Health, Inc.: position in the fundamental ranking | inputs: T:rank:721371:composite | sources: sec_edgar",
+    "id": "T:rank:721371:position"
+  },
+  "[T87]": {
+    "description": "Cardinal Health, Inc.: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:721371:fcf_margin, T:screen:721371:operating_margin, T:screen:721371:revenue_cagr_3y, T:screen:721371:fcf_cagr_3y, T:screen:721371:fcf_conversion, T:screen:721371:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:721371:composite"
+  },
+  "[T88]": {
+    "description": "Cardinal Health, Inc.: free-cash-flow margin, fiscal year ending 2026-06-30 | formula: fcf / revenue | inputs: F:CIK721371:operating_cash_flow:2026-06-30, F:CIK721371:capex:2026-06-30, F:CIK721371:revenue:2026-06-30 | sources: sec_edgar",
+    "id": "T:screen:721371:fcf_margin"
+  },
+  "[T89]": {
+    "description": "Cardinal Health, Inc.: operating margin, fiscal year ending 2026-06-30 | formula: operating_income / revenue | inputs: F:CIK721371:operating_income:2026-06-30, F:CIK721371:revenue:2026-06-30 | sources: sec_edgar",
+    "id": "T:screen:721371:operating_margin"
+  },
+  "[T8]": {
+    "description": "US Treasury par yield, three-month tenor (2026-10-19) | inputs: UST:PAR:3Mo@2026-10-19 | sources: us_treasury",
+    "id": "T:rates:obs:3Mo:2026-10-19"
+  },
+  "[T90]": {
+    "description": "Cardinal Health, Inc.: three-year revenue growth rate, fiscal year ending 2026-06-30 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK721371:revenue:2023-06-30, F:CIK721371:revenue:2026-06-30 | sources: sec_edgar",
+    "id": "T:screen:721371:revenue_cagr_3y"
+  },
+  "[T91]": {
+    "description": "COSTCO WHOLESALE CORP /NEW: position in the fundamental ranking | inputs: T:rank:909832:composite | sources: sec_edgar",
+    "id": "T:rank:909832:position"
+  },
+  "[T92]": {
+    "description": "COSTCO WHOLESALE CORP /NEW: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:909832:fcf_margin, T:screen:909832:operating_margin, T:screen:909832:revenue_cagr_3y, T:screen:909832:fcf_cagr_3y, T:screen:909832:fcf_conversion, T:screen:909832:share_change_yoy, T:screen:909832:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:909832:composite"
+  },
+  "[T93]": {
+    "description": "COSTCO WHOLESALE CORP /NEW: free-cash-flow margin, fiscal year ending 2026-08-30 | formula: fcf / revenue | inputs: F:CIK909832:operating_cash_flow:2026-08-30, F:CIK909832:capex:2026-08-30, F:CIK909832:revenue:2026-08-30 | sources: sec_edgar",
+    "id": "T:screen:909832:fcf_margin"
+  },
+  "[T94]": {
+    "description": "COSTCO WHOLESALE CORP /NEW: operating margin, fiscal year ending 2026-08-30 | formula: operating_income / revenue | inputs: F:CIK909832:operating_income:2026-08-30, F:CIK909832:revenue:2026-08-30 | sources: sec_edgar",
+    "id": "T:screen:909832:operating_margin"
+  },
+  "[T95]": {
+    "description": "COSTCO WHOLESALE CORP /NEW: three-year revenue growth rate, fiscal year ending 2026-08-30 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK909832:revenue:2023-09-03, F:CIK909832:revenue:2026-08-30 | sources: sec_edgar",
+    "id": "T:screen:909832:revenue_cagr_3y"
+  },
+  "[T96]": {
+    "description": "CVS HEALTH CORPORATION: position in the fundamental ranking | inputs: T:rank:64803:composite | sources: sec_edgar",
+    "id": "T:rank:64803:position"
+  },
+  "[T97]": {
+    "description": "CVS HEALTH CORPORATION: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:64803:fcf_margin, T:screen:64803:operating_margin, T:screen:64803:revenue_cagr_3y, T:screen:64803:fcf_cagr_3y, T:screen:64803:fcf_conversion, T:screen:64803:share_change_yoy, T:screen:64803:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:64803:composite"
+  },
+  "[T98]": {
+    "description": "CVS HEALTH CORPORATION: free-cash-flow margin, fiscal year ending 2025-12-31 | formula: fcf / revenue | inputs: F:CIK64803:operating_cash_flow:2025-12-31, F:CIK64803:capex:2025-12-31, F:CIK64803:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:64803:fcf_margin"
+  },
+  "[T99]": {
+    "description": "CVS HEALTH CORPORATION: operating margin, fiscal year ending 2025-12-31 | formula: operating_income / revenue | inputs: F:CIK64803:operating_income:2025-12-31, F:CIK64803:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:64803:operating_margin"
+  },
+  "[T9]": {
+    "description": "Change in three-month par yield over one week (to 2026-10-19, from 2026-10-09) | formula: yield_end - yield_start | inputs: UST:PAR:3Mo@2026-10-19, UST:PAR:3Mo@2026-10-09 | sources: us_treasury",
+    "id": "T:rates:chg:3Mo:1w"
+  }
+}

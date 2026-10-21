@@ -1,0 +1,56 @@
+{
+ "pit_row_violations": 0,
+ "recomputed": {
+  "OLS/SRW": 0.6568232790182889,
+  "SRWD/SRW": 0.7202981874062554,
+  "RW/SRW": 0.757969745868551,
+  "OLS/SRWD": 0.9118769011254417,
+  "OLS/RW": 0.866556063218118
+ },
+ "matches_report": true,
+ "cik_types": [
+  "NoneType",
+  "int",
+  "str"
+ ],
+ "cik_type_collisions": 0,
+ "lookahead_test": {
+  "rows_checked": 20520,
+  "feature_mismatch": 6,
+  "row_not_constructible_with_past_data": 0,
+  "mechanism": "tag/derived-Q4 choice in rows_for depends on whether a later filing reports a direct Q4 fact (values used are as filed <= origin; same code as development)"
+ },
+ "sensitivity_excluding_affected": {
+  "n": 20514,
+  "OLS/SRW": 0.6567117821402683,
+  "OLS/SRWD": 0.9118171383717714
+ },
+ "cik_none_rows": 4,
+ "excluded_share_unresolved": 0.002531282835036775,
+ "registry_sequence": {
+  "H-SF2-RW": [
+   "hypothesis",
+   "trial",
+   "verdict",
+   "holdout_touch",
+   "holdout_result"
+  ],
+  "H-SF2-SRWD": [
+   "hypothesis",
+   "trial",
+   "verdict",
+   "holdout_touch",
+   "holdout_result"
+  ],
+  "H-SF2-OLS": [
+   "hypothesis",
+   "trial",
+   "verdict",
+   "holdout_touch",
+   "holdout_result"
+  ]
+ },
+ "registry_ok": true,
+ "verdict": "no leak found",
+ "verdict_note": "minor selection lookahead disclosed; does not affect the pre-stated verdict"
+}

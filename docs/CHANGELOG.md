@@ -3,6 +3,8 @@
 Curated by day; the authoritative list is `git log`. Times are Europe/Lisbon. Decisions are in `DECISION_LOG.md`, experiment records in `EXPERIMENT_LEDGER.md`. [repo]
 
 ## 2026-10-21
+- **Standing sync** (t16u, D-085): publication rules widened so daily reports, reports/, registries, learning and hypothesis/experiment records are published (restricted-source values redacted). New `scripts/sync_github.sh`. Daily run outputs 21 Oct committed as `353554f`.
+- **10:40 Published** sanitised export `b773087` (from `fbc1000`) to private `TiagoBem/invest-agent` `main`, fast-forward from `05ebb65` (D-084). This changelog entry itself is local until the next export.
 - KNOWN_FAILURES K8 filled (20 Oct accidental glob `rm`: 5 committed test logs restored via `git checkout`, 1 uncommitted failed-run log lost; source: parent-session record).
 - **F2 one-shot holdout** (2024-10..2026-09) opened under a frozen protocol (`f9706a0`, `1bc33b0`) and recorded (`a3670fc`): OLS/SRWD/RW pass. This is the first holdout touch in the registry.
 - **Documentation consolidation** (this change): `docs/README.md` index, `PROJECT_MASTER_PLAN.md`, `CURRENT_STATE.md`, `KNOWN_FAILURES_AND_LESSONS.md`, `NEXT_AGENT_HANDOFF.md`, the generated `EXPERIMENT_LEDGER.md` (`scripts/docs_ledger.py`), `DATA_SOURCES_AND_LICENSES.md` and `ROADMAP.md` entry points, the docs consistency test, and D-080..D-083 (D-072..D-079 left to the parallel worker, whose `patches/D-072_…` already exists). Chat history was recovered from three shared ChatGPT links (raw copies kept outside the repo).

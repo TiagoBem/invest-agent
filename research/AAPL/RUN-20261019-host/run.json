@@ -1,0 +1,1078 @@
+{
+  "abstentions": [],
+  "as_of": "2026-10-19",
+  "conflicts": [
+    {
+      "claim": "RED-3",
+      "contradicts": "FAN-6",
+      "role": "red_team"
+    }
+  ],
+  "dependencies": {
+    "distinct_data_sources": [
+      "source:sec_edgar",
+      "source:us_treasury"
+    ],
+    "edges": [
+      {
+        "from": "FAN-2",
+        "to": "FAN-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "FAN-1",
+        "to": "FAN-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "FAN-1",
+        "to": "FAN-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "FAN-3",
+        "to": "FAN-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "FAN-4",
+        "to": "FAN-6",
+        "type": "derived_from"
+      },
+      {
+        "from": "FAN-5",
+        "to": "FAN-6",
+        "type": "derived_from"
+      },
+      {
+        "from": "FAN-5",
+        "to": "RED-1",
+        "type": "derived_from"
+      },
+      {
+        "from": "FAN-5",
+        "to": "RED-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "RED-3",
+        "to": "FAN-6",
+        "type": "contradicts"
+      },
+      {
+        "from": "FAN-7",
+        "to": "RED-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "RED-2",
+        "to": "RSK-1",
+        "type": "derived_from"
+      },
+      {
+        "from": "RED-1",
+        "to": "RSK-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "FAN-3",
+        "to": "RSK-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "RED-5",
+        "to": "RSK-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "RSK-1",
+        "to": "RSK-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "RSK-2",
+        "to": "RSK-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "RSK-4",
+        "to": "AUD-1",
+        "type": "derived_from"
+      },
+      {
+        "from": "AUD-1",
+        "to": "AUD-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "RSK-4",
+        "to": "AUD-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "FAN-1",
+        "to": "COO-1",
+        "type": "derived_from"
+      },
+      {
+        "from": "FAN-3",
+        "to": "COO-1",
+        "type": "derived_from"
+      },
+      {
+        "from": "FAN-4",
+        "to": "COO-1",
+        "type": "derived_from"
+      },
+      {
+        "from": "FAN-7",
+        "to": "COO-1",
+        "type": "derived_from"
+      },
+      {
+        "from": "FAN-6",
+        "to": "COO-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "RED-3",
+        "to": "COO-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "RED-1",
+        "to": "COO-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "RED-2",
+        "to": "COO-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "RED-4",
+        "to": "COO-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "RSK-1",
+        "to": "COO-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "RSK-2",
+        "to": "COO-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "RED-5",
+        "to": "COO-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "RSK-4",
+        "to": "COO-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "RSK-2",
+        "to": "COO-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "AUD-2",
+        "to": "COO-5",
+        "type": "derived_from"
+      }
+    ],
+    "evidence_base": {
+      "coordinator": [],
+      "forecast_auditor": [],
+      "fundamental_analyst": [
+        "E:fact:F:AAPL:capex:2025-09-27",
+        "E:fact:F:AAPL:net_income:2025-09-27",
+        "E:fact:F:AAPL:operating_cash_flow:2025-09-27",
+        "E:fact:F:AAPL:revenue:2025-09-27",
+        "E:fact:F:AAPL:sbc:2025-09-27",
+        "E:filing:latest_10k",
+        "E:quality:pit.revisions_present",
+        "E:quality:tags.alternative_tag_disagreement",
+        "F:AAPL:capex:2022-09-24",
+        "F:AAPL:capex:2025-09-27",
+        "F:AAPL:gross_profit:2025-09-27",
+        "F:AAPL:net_income:2025-09-27",
+        "F:AAPL:operating_cash_flow:2022-09-24",
+        "F:AAPL:operating_cash_flow:2025-09-27",
+        "F:AAPL:operating_income:2025-09-27",
+        "F:AAPL:revenue:2020-09-26",
+        "F:AAPL:revenue:2022-09-24",
+        "F:AAPL:revenue:2025-09-27",
+        "F:AAPL:sbc:2025-09-27",
+        "F:AAPL:shares_outstanding:2024-09-28",
+        "F:AAPL:shares_outstanding:2025-09-27",
+        "M:AAPL:fcf:2025-09-27",
+        "M:AAPL:fcf_cagr_3y:2025-09-27",
+        "M:AAPL:fcf_margin:2025-09-27",
+        "M:AAPL:gross_margin:2025-09-27",
+        "M:AAPL:net_margin:2025-09-27",
+        "M:AAPL:operating_margin:2025-09-27",
+        "M:AAPL:revenue_cagr_3y:2025-09-27",
+        "M:AAPL:revenue_cagr_5y:2025-09-27",
+        "M:AAPL:sbc_to_revenue:2025-09-27",
+        "M:AAPL:share_change_yoy:2025-09-27",
+        "T:data_quality:fail",
+        "T:data_quality:pass",
+        "T:data_quality:warn",
+        "T:fundamentals:capex:2025-09-27",
+        "T:fundamentals:fcf:2025-09-27",
+        "T:fundamentals:fcf_cagr_3y:2025-09-27",
+        "T:fundamentals:fcf_margin:2025-09-27",
+        "T:fundamentals:gross_margin:2025-09-27",
+        "T:fundamentals:net_income:2025-09-27",
+        "T:fundamentals:net_margin:2025-09-27",
+        "T:fundamentals:operating_cash_flow:2025-09-27",
+        "T:fundamentals:operating_margin:2025-09-27",
+        "T:fundamentals:revenue:2025-09-27",
+        "T:fundamentals:revenue_cagr_3y:2025-09-27",
+        "T:fundamentals:revenue_cagr_5y:2025-09-27",
+        "T:fundamentals:sbc_to_revenue:2025-09-27",
+        "T:fundamentals:share_change_yoy:2025-09-27",
+        "source:sec_edgar"
+      ],
+      "red_team": [
+        "A:AAPL:v2",
+        "E:assumption:A:AAPL:v2",
+        "E:fact:F:AAPL:sbc:2025-09-27",
+        "F:AAPL:capex:2022-09-24",
+        "F:AAPL:capex:2025-09-27",
+        "F:AAPL:operating_cash_flow:2022-09-24",
+        "F:AAPL:operating_cash_flow:2025-09-27",
+        "F:AAPL:revenue:2020-09-26",
+        "F:AAPL:revenue:2022-09-24",
+        "F:AAPL:revenue:2025-09-27",
+        "M:AAPL:fcf:2025-09-27",
+        "M:AAPL:fcf_cagr_3y:2025-09-27",
+        "M:AAPL:revenue_cagr_3y:2025-09-27",
+        "M:AAPL:revenue_cagr_5y:2025-09-27",
+        "T:dcf:base:per_share",
+        "T:dcf:base:per_share_sbc",
+        "T:dcf:base:terminal_share",
+        "T:dcf:bear:per_share",
+        "T:dcf:bear:per_share_sbc",
+        "T:dcf:bull:per_share",
+        "T:dcf:bull:per_share_sbc",
+        "T:dcf_sensitivity:base:minus1pp",
+        "T:dcf_sensitivity:base:plus1pp",
+        "T:fundamentals:fcf_cagr_3y:2025-09-27",
+        "T:fundamentals:revenue_cagr_3y:2025-09-27",
+        "T:fundamentals:revenue_cagr_5y:2025-09-27",
+        "T:risk_free:UST:PAR:10Yr:2026-10-16",
+        "source:sec_edgar",
+        "source:us_treasury"
+      ],
+      "risk_manager": [
+        "A:AAPL:v2",
+        "E:assumption:A:AAPL:v2",
+        "E:quality:pit.revisions_present",
+        "F:AAPL:cash:2026-06-27:latest",
+        "F:AAPL:commercial_paper:2026-06-27:latest",
+        "F:AAPL:lt_debt_total:2026-06-27:latest",
+        "F:AAPL:securities_current:2026-06-27:latest",
+        "F:AAPL:securities_noncurrent:2026-06-27:latest",
+        "F:AAPL:shares_outstanding_cover:2026-07-17",
+        "M:AAPL:fcf:2025-09-27",
+        "S:us_treasury_par_yield_2026:b06702248327bb7a",
+        "T:balance_sheet:net_cash:2026-06-27",
+        "T:balance_sheet:shares:F:AAPL:shares_outstanding_cover:2026-07-17",
+        "T:data_quality:warn",
+        "T:dcf:base:discount_rate",
+        "T:risk_free:UST:PAR:10Yr:2026-10-16",
+        "source:sec_edgar",
+        "source:us_treasury"
+      ]
+    },
+    "independence_note": "All agents draw on the same packet sources; agreement between agents is NOT independent confirmation. Only differing evidence bases add information.",
+    "pairwise_overlap": [
+      {
+        "a": "fundamental_analyst",
+        "b": "red_team",
+        "jaccard": 0.258,
+        "shared": 16
+      },
+      {
+        "a": "fundamental_analyst",
+        "b": "risk_manager",
+        "jaccard": 0.063,
+        "shared": 4
+      },
+      {
+        "a": "red_team",
+        "b": "risk_manager",
+        "jaccard": 0.146,
+        "shared": 6
+      }
+    ]
+  },
+  "finished_at_lisbon": "2026-10-19T23:28:12+01:00",
+  "finished_at_utc": "2026-10-19T22:28:12Z",
+  "forecast_gate": {
+    "checks": {
+      "baseline_defined": true,
+      "benchmark_defined": true,
+      "evaluation_date_defined": true,
+      "horizon_defined": true,
+      "outcome_definition_defined": true,
+      "outcome_source_id_defined": true,
+      "outcome_source_validated": false,
+      "question_defined": true,
+      "scoring_method_defined": true
+    },
+    "decision": "abstain",
+    "reasons": [
+      "outcome source yahoo_chart is not validated / not licence-cleared for storage: the outcome could not be measured reliably on the evaluation date"
+    ]
+  },
+  "information_cutoff": "2026-10-19T23:59:59+01:00",
+  "outputs": [
+    {
+      "claims": [
+        {
+          "claim_id": "FAN-1",
+          "claim_type": "observed_fact",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:filing:latest_10k",
+            "E:fact:F:AAPL:revenue:2025-09-27"
+          ],
+          "statement": "Apple Inc. (SIC description: Electronic Computers) reported this revenue for the fiscal year ended 2025-09-27 in its 10-K filed 2025-10-31.",
+          "value_refs": [
+            "T:fundamentals:revenue:2025-09-27"
+          ]
+        },
+        {
+          "claim_id": "FAN-2",
+          "claim_type": "observed_fact",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:fact:F:AAPL:net_income:2025-09-27",
+            "E:fact:F:AAPL:operating_cash_flow:2025-09-27"
+          ],
+          "statement": "Net income and operating cash flow for the same fiscal year, as reported in the 10-K.",
+          "value_refs": [
+            "T:fundamentals:net_income:2025-09-27",
+            "T:fundamentals:operating_cash_flow:2025-09-27"
+          ]
+        },
+        {
+          "claim_id": "FAN-3",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [
+            "FAN-2"
+          ],
+          "source_refs": [
+            "E:fact:F:AAPL:capex:2025-09-27"
+          ],
+          "statement": "Free cash flow, computed as operating cash flow minus payments for property, plant and equipment, and the resulting free-cash-flow margin.",
+          "value_refs": [
+            "T:fundamentals:capex:2025-09-27",
+            "T:fundamentals:fcf:2025-09-27",
+            "T:fundamentals:fcf_margin:2025-09-27"
+          ]
+        },
+        {
+          "claim_id": "FAN-4",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [
+            "FAN-1"
+          ],
+          "source_refs": [],
+          "statement": "Profitability ratios for the fiscal year: gross, operating and net margin.",
+          "value_refs": [
+            "T:fundamentals:gross_margin:2025-09-27",
+            "T:fundamentals:operating_margin:2025-09-27",
+            "T:fundamentals:net_margin:2025-09-27"
+          ]
+        },
+        {
+          "claim_id": "FAN-5",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [
+            "FAN-1",
+            "FAN-3"
+          ],
+          "source_refs": [],
+          "statement": "Revenue growth over three years was much slower than over five years, and free cash flow declined over three years.",
+          "value_refs": [
+            "T:fundamentals:revenue_cagr_3y:2025-09-27",
+            "T:fundamentals:revenue_cagr_5y:2025-09-27",
+            "T:fundamentals:fcf_cagr_3y:2025-09-27"
+          ]
+        },
+        {
+          "claim_id": "FAN-6",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "FAN-4",
+            "FAN-5"
+          ],
+          "source_refs": [],
+          "statement": "The filings show a highly profitable, cash-generative business whose growth has slowed recently; the data alone do not explain why (product mix, pricing or cycle are not in the evidence).",
+          "value_refs": []
+        },
+        {
+          "claim_id": "FAN-7",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:fact:F:AAPL:sbc:2025-09-27"
+          ],
+          "statement": "The diluted share count fell year on year and share-based compensation is a material cost relative to revenue.",
+          "value_refs": [
+            "T:fundamentals:share_change_yoy:2025-09-27",
+            "T:fundamentals:sbc_to_revenue:2025-09-27"
+          ]
+        },
+        {
+          "claim_id": "FAN-8",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:quality:tags.alternative_tag_disagreement",
+            "E:quality:pit.revisions_present"
+          ],
+          "statement": "Data-quality checks passed with warnings only, about alternative-tag disagreements and restated historical values; no check failed.",
+          "value_refs": [
+            "T:data_quality:pass",
+            "T:data_quality:warn",
+            "T:data_quality:fail"
+          ]
+        }
+      ],
+      "packet_sha256": "3fc01b1558c7e418a43ff7f7fb975455edcad3a4d8303b12a192d72706d87cfb",
+      "produced_for_cutoff": "2026-10-19T23:59:59+01:00",
+      "provenance": {
+        "model": "unreported",
+        "produced_at_lisbon": "2026-10-19T23:25:57+01:00",
+        "produced_at_utc": "2026-10-19T22:25:57+00:00",
+        "produced_by": "Grok Bot executor subagent session (answered the queued request manually, from the evidence packet only)",
+        "provider": "grok-bot-host-session"
+      },
+      "role": "fundamental_analyst",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "RED-1",
+          "claim_type": "assumption",
+          "confidence": "medium",
+          "derived_from": [
+            "FAN-5"
+          ],
+          "source_refs": [
+            "E:assumption:A:AAPL:v2"
+          ],
+          "statement": "The base scenario's stage-one growth input is a chosen assumption that sits well above the recent three-year revenue growth and contrasts with shrinking free cash flow over the same window; the base value per share depends on that choice.",
+          "value_refs": [
+            "T:fundamentals:revenue_cagr_3y:2025-09-27",
+            "T:fundamentals:fcf_cagr_3y:2025-09-27",
+            "T:dcf:base:per_share"
+          ]
+        },
+        {
+          "claim_id": "RED-2",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [],
+          "statement": "About half of the base-case enterprise value comes from the terminal value, and moving the discount rate by one percentage point either way shifts the base value per share substantially.",
+          "value_refs": [
+            "T:dcf:base:terminal_share",
+            "T:dcf_sensitivity:base:minus1pp",
+            "T:dcf:base:per_share",
+            "T:dcf_sensitivity:base:plus1pp"
+          ]
+        },
+        {
+          "claim_id": "RED-3",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "contradicts": [
+            "FAN-6"
+          ],
+          "derived_from": [
+            "FAN-5"
+          ],
+          "source_refs": [],
+          "statement": "Calling growth merely slowed understates the evidence: free cash flow fell over three years, and the stronger five-year revenue figure is carried by earlier years, so the recent trend is flat-to-declining rather than slowing.",
+          "value_refs": [
+            "T:fundamentals:fcf_cagr_3y:2025-09-27",
+            "T:fundamentals:revenue_cagr_3y:2025-09-27",
+            "T:fundamentals:revenue_cagr_5y:2025-09-27"
+          ]
+        },
+        {
+          "claim_id": "RED-4",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [
+            "FAN-7"
+          ],
+          "source_refs": [
+            "E:fact:F:AAPL:sbc:2025-09-27"
+          ],
+          "statement": "Deducting share-based compensation as a cash-like cost lowers every scenario value; the base case falls accordingly.",
+          "value_refs": [
+            "T:dcf:base:per_share",
+            "T:dcf:base:per_share_sbc",
+            "T:dcf:bear:per_share_sbc",
+            "T:dcf:bull:per_share_sbc"
+          ]
+        },
+        {
+          "claim_id": "RED-5",
+          "claim_type": "unknown",
+          "confidence": "low",
+          "derived_from": [],
+          "source_refs": [],
+          "statement": "Whether the market price lies inside, above or below the bear-to-bull DCF range cannot be determined from this packet.",
+          "unknown_reason": "all price-based tool outputs were excluded from the packet: Yahoo AI-use terms are unverified (licence gate), and the price source is unvalidated",
+          "value_refs": [
+            "T:dcf:bear:per_share",
+            "T:dcf:bull:per_share"
+          ]
+        }
+      ],
+      "packet_sha256": "78943228218746e5830aab06e6c7b241ae52f0874dec80237f5d14248a99d0ee",
+      "produced_for_cutoff": "2026-10-19T23:59:59+01:00",
+      "provenance": {
+        "model": "unreported",
+        "produced_at_lisbon": "2026-10-19T23:26:20+01:00",
+        "produced_at_utc": "2026-10-19T22:26:20+00:00",
+        "produced_by": "Grok Bot executor subagent session (answered the queued request manually, from the evidence packet only)",
+        "provider": "grok-bot-host-session"
+      },
+      "role": "red_team",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "RSK-1",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [
+            "RED-2"
+          ],
+          "source_refs": [
+            "E:assumption:A:AAPL:v2"
+          ],
+          "statement": "Discount rates are the ten-year US Treasury par yield plus an assumed equity risk premium with no company-specific beta, so the valuation inherits rate risk directly; the base-case rate is shown.",
+          "value_refs": [
+            "T:risk_free:UST:PAR:10Yr:2026-10-16",
+            "T:dcf:base:discount_rate"
+          ]
+        },
+        {
+          "claim_id": "RSK-2",
+          "claim_type": "assumption",
+          "confidence": "high",
+          "derived_from": [
+            "RED-1"
+          ],
+          "source_refs": [
+            "E:assumption:A:AAPL:v2"
+          ],
+          "statement": "All scenario growth and risk-premium inputs belong to a draft assumption set that the owner has not reviewed; every DCF output should be read as conditional on those drafts.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "RSK-3",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [
+            "FAN-3"
+          ],
+          "source_refs": [],
+          "statement": "Inputs come from different dates: free cash flow from the last fiscal year, net cash from a later quarterly balance sheet and the share count from a still later cover page; this timing mismatch is a modelling simplification, not an error, but it adds uncertainty.",
+          "value_refs": [
+            "T:balance_sheet:net_cash:2026-06-27",
+            "T:balance_sheet:shares:F:AAPL:shares_outstanding_cover:2026-07-17"
+          ]
+        },
+        {
+          "claim_id": "RSK-4",
+          "claim_type": "interpretation",
+          "confidence": "high",
+          "derived_from": [
+            "RED-5"
+          ],
+          "source_refs": [],
+          "statement": "Provenance risk: no price evidence reached the agents (licence gate) and the only price source is unvalidated, so neither a valuation-versus-price judgement nor any price forecast can be made or later scored reliably.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "RSK-5",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "RSK-1",
+            "RSK-2"
+          ],
+          "source_refs": [
+            "E:quality:pit.revisions_present"
+          ],
+          "statement": "Invalidation conditions: a newer annual filing replacing the fiscal-year base, a material move in the ten-year Treasury yield, revisions to the reported cash-flow facts, or the owner changing the draft assumptions would each require re-running the analysis.",
+          "value_refs": [
+            "T:data_quality:warn"
+          ]
+        }
+      ],
+      "packet_sha256": "3ffb9776a8b3bcce4d3a6099cd508c8e5246138c92ead5796c4a02aab0829325",
+      "produced_for_cutoff": "2026-10-19T23:59:59+01:00",
+      "provenance": {
+        "model": "unreported",
+        "produced_at_lisbon": "2026-10-19T23:28:12+01:00",
+        "produced_at_utc": "2026-10-19T22:28:12+00:00",
+        "produced_by": "Grok Bot executor subagent session (answered the queued request manually, from the evidence packet only)",
+        "provider": "grok-bot-host-session"
+      },
+      "role": "risk_manager",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "AUD-1",
+          "claim_type": "interpretation",
+          "confidence": "high",
+          "derived_from": [
+            "RSK-4"
+          ],
+          "source_refs": [],
+          "statement": "Reading the deterministic gate result in the packet: the proposal defines question, outcome, horizon, evaluation date, baseline, benchmark and scoring method, but its outcome source is not validated, so the gate decided to abstain.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "AUD-2",
+          "claim_type": "interpretation",
+          "confidence": "high",
+          "derived_from": [
+            "AUD-1",
+            "RSK-4"
+          ],
+          "source_refs": [],
+          "statement": "Registering this forecast would create a record whose outcome cannot be measured reliably on the evaluation date; it should be recorded as unscorable until a validated, storable price and benchmark source exists.",
+          "value_refs": []
+        }
+      ],
+      "forecast_decision": {
+        "decision": "abstain",
+        "reasons": [
+          "outcome source yahoo_chart is not validated or licence-cleared, so the outcome cannot be measured reliably",
+          "benchmark instrument not chosen: no licence-cleared index data",
+          "no probability was proposed, so a calibrated score would be impossible even with a valid source"
+        ]
+      },
+      "packet_sha256": "5c22f2648d924b7bdc920034fbe90cc41b14d98d877d01bc796f31ebc407ad44",
+      "produced_for_cutoff": "2026-10-19T23:59:59+01:00",
+      "provenance": {
+        "model": "unreported",
+        "produced_at_lisbon": "2026-10-19T23:27:02+01:00",
+        "produced_at_utc": "2026-10-19T22:27:02+00:00",
+        "produced_by": "Grok Bot executor subagent session (answered the queued request manually, from the evidence packet only)",
+        "provider": "grok-bot-host-session"
+      },
+      "role": "forecast_auditor",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "COO-1",
+          "claim_type": "interpretation",
+          "confidence": "high",
+          "derived_from": [
+            "FAN-1",
+            "FAN-3",
+            "FAN-4",
+            "FAN-7"
+          ],
+          "source_refs": [],
+          "statement": "Supported by the filings: large scale, high margins and strong cash generation in the last fiscal year, with a falling share count and material share-based compensation.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "COO-2",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "FAN-6",
+            "RED-3"
+          ],
+          "source_refs": [],
+          "statement": "Contested: how to characterise the growth trend. The analyst calls it a slowdown; the red team argues the recent trend is flat-to-declining. Both read the same growth figures, so the disagreement is about emphasis, not data.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "COO-3",
+          "claim_type": "interpretation",
+          "confidence": "high",
+          "derived_from": [
+            "RED-1",
+            "RED-2",
+            "RED-4",
+            "RSK-1",
+            "RSK-2"
+          ],
+          "source_refs": [],
+          "statement": "The DCF range rests on unreviewed draft assumptions, is dominated by terminal value and is sensitive to the discount rate and to treating share-based compensation as a cost; it is a conditional model output, not a fair-value finding.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "COO-4",
+          "claim_type": "unknown",
+          "confidence": "low",
+          "derived_from": [
+            "RED-5",
+            "RSK-4"
+          ],
+          "source_refs": [],
+          "statement": "Whether the shares look cheap or expensive relative to these models is unknown in this run.",
+          "unknown_reason": "price evidence was excluded by the licence gate and the only price source is unvalidated",
+          "value_refs": []
+        },
+        {
+          "claim_id": "COO-5",
+          "claim_type": "recommendation",
+          "confidence": "high",
+          "derived_from": [
+            "RSK-2",
+            "AUD-2"
+          ],
+          "source_refs": [],
+          "statement": "Research-only next steps, no position action: have the owner review the draft assumption set, and obtain a validated, licence-cleared price and benchmark source before any valuation-versus-price judgement or forecast registration.",
+          "value_refs": []
+        }
+      ],
+      "conflicts_surfaced": [
+        {
+          "claim_a": "FAN-6",
+          "claim_b": "RED-3",
+          "note": "Both cite the same growth outputs; the analyst emphasises profitability with slowing growth, the red team emphasises the flat-to-declining recent trend. Unresolved by additional evidence.",
+          "resolution": "both_partially"
+        }
+      ],
+      "packet_sha256": "78340a05be10d622fd77f82e069e364921a9e2c1a31413743ebca1394e504333",
+      "produced_for_cutoff": "2026-10-19T23:59:59+01:00",
+      "provenance": {
+        "model": "unreported",
+        "produced_at_lisbon": "2026-10-19T23:28:12+01:00",
+        "produced_at_utc": "2026-10-19T22:28:12+00:00",
+        "produced_by": "Grok Bot executor subagent session (answered the queued request manually, from the evidence packet only)",
+        "provider": "grok-bot-host-session"
+      },
+      "role": "coordinator",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    }
+  ],
+  "pending_request_id": null,
+  "provider": "grok-bot-host-session",
+  "question": "What do AAPL's SEC filings and our deterministic valuation tools support, what is contested, and is any forecast registrable?",
+  "schema": "research_run/1",
+  "status": "complete",
+  "steps": [
+    {
+      "attempts": [
+        {
+          "errors": [
+            "FAN-8: observed_fact must cite a filing fact"
+          ],
+          "provenance": {
+            "model": "unreported",
+            "produced_at_lisbon": "2026-10-19T23:25:45+01:00",
+            "produced_at_utc": "2026-10-19T22:25:45+00:00",
+            "produced_by": "Grok Bot executor subagent session (answered the queued request manually, from the evidence packet only)",
+            "provider": "grok-bot-host-session"
+          },
+          "request_id": "10f1a2ff8efdfa82ac8b4efc",
+          "result": "rejected"
+        },
+        {
+          "errors": [],
+          "provenance": {
+            "model": "unreported",
+            "produced_at_lisbon": "2026-10-19T23:25:57+01:00",
+            "produced_at_utc": "2026-10-19T22:25:57+00:00",
+            "produced_by": "Grok Bot executor subagent session (answered the queued request manually, from the evidence packet only)",
+            "provider": "grok-bot-host-session"
+          },
+          "request_id": "3c3d6287cf3206679401c3a9",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "3fc01b1558c7e418a43ff7f7fb975455edcad3a4d8303b12a192d72706d87cfb",
+      "prompt_version": "p1",
+      "role": "fundamental_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "model": "unreported",
+            "produced_at_lisbon": "2026-10-19T23:26:20+01:00",
+            "produced_at_utc": "2026-10-19T22:26:20+00:00",
+            "produced_by": "Grok Bot executor subagent session (answered the queued request manually, from the evidence packet only)",
+            "provider": "grok-bot-host-session"
+          },
+          "request_id": "f72348b5eb992228068c3721",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [
+        {
+          "id": "T:market_price:last:2026-10-16",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:reverse_dcf_g1",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:pe",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:pe_hist_median",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:p_fcf",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:p_fcf_hist_median",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:pe_percentile_vs_history",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        }
+      ],
+      "packet_sha256": "78943228218746e5830aab06e6c7b241ae52f0874dec80237f5d14248a99d0ee",
+      "prompt_version": "p1",
+      "role": "red_team",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "model": "unreported",
+            "produced_at_lisbon": "2026-10-19T23:28:12+01:00",
+            "produced_at_utc": "2026-10-19T22:28:12+00:00",
+            "produced_by": "Grok Bot executor subagent session (answered the queued request manually, from the evidence packet only)",
+            "provider": "grok-bot-host-session"
+          },
+          "request_id": "403472103d2e2f458541927a",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [
+        {
+          "id": "T:market_price:last:2026-10-16",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:reverse_dcf_g1",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:pe",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:pe_hist_median",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:p_fcf",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:p_fcf_hist_median",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:pe_percentile_vs_history",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        }
+      ],
+      "packet_sha256": "3ffb9776a8b3bcce4d3a6099cd508c8e5246138c92ead5796c4a02aab0829325",
+      "prompt_version": "p1",
+      "role": "risk_manager",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [
+            "AUD-1: no citation (value_refs, source_refs or derived_from required)",
+            "AUD-1: observed_fact must cite a filing fact"
+          ],
+          "provenance": {
+            "model": "unreported",
+            "produced_at_lisbon": "2026-10-19T23:26:53+01:00",
+            "produced_at_utc": "2026-10-19T22:26:53+00:00",
+            "produced_by": "Grok Bot executor subagent session (answered the queued request manually, from the evidence packet only)",
+            "provider": "grok-bot-host-session"
+          },
+          "request_id": "0453a483630424ef5575e058",
+          "result": "rejected"
+        },
+        {
+          "errors": [],
+          "provenance": {
+            "model": "unreported",
+            "produced_at_lisbon": "2026-10-19T23:27:02+01:00",
+            "produced_at_utc": "2026-10-19T22:27:02+00:00",
+            "produced_by": "Grok Bot executor subagent session (answered the queued request manually, from the evidence packet only)",
+            "provider": "grok-bot-host-session"
+          },
+          "request_id": "075c303605ed8cf973160573",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [
+        {
+          "id": "T:market_price:last:2026-10-16",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:reverse_dcf_g1",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:pe",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:pe_hist_median",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:p_fcf",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:p_fcf_hist_median",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:pe_percentile_vs_history",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        }
+      ],
+      "packet_sha256": "5c22f2648d924b7bdc920034fbe90cc41b14d98d877d01bc796f31ebc407ad44",
+      "prompt_version": "p1",
+      "role": "forecast_auditor",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "model": "unreported",
+            "produced_at_lisbon": "2026-10-19T23:28:12+01:00",
+            "produced_at_utc": "2026-10-19T22:28:12+00:00",
+            "produced_by": "Grok Bot executor subagent session (answered the queued request manually, from the evidence packet only)",
+            "provider": "grok-bot-host-session"
+          },
+          "request_id": "cd919075d6932735003491c4",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [
+        {
+          "id": "T:market_price:last:2026-10-16",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:reverse_dcf_g1",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:pe",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:pe_hist_median",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:p_fcf",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:p_fcf_hist_median",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        },
+        {
+          "id": "T:market_price:pe_percentile_vs_history",
+          "reason": "licence_ai_use",
+          "source_id": "yahoo_chart"
+        }
+      ],
+      "packet_sha256": "78340a05be10d622fd77f82e069e364921a9e2c1a31413743ebca1394e504333",
+      "prompt_version": "p1",
+      "role": "coordinator",
+      "spec_version": "1.0.0"
+    }
+  ],
+  "ticker": "AAPL"
+}

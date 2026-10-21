@@ -1,0 +1,99 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "AUD-1",
+        "claim_type": "observed_fact",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:gate:forecast"
+        ],
+        "statement": "The deterministic gate accepts both proposals: question, outcome definition, horizon, evaluation date, baseline, benchmark, scoring rule and a validated official outcome source are all defined before the outcome is known.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "AUD-2",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [],
+        "source_refs": [
+          "E:gate:forecast"
+        ],
+        "statement": "The ten-year proposal's probability is a smoothed frequency of rises over overlapping windows in a single recent period; it extrapolates that period's trend, its effective sample is much smaller than the window count suggests, and it should be expected to be poorly calibrated. It is acceptable only as a learning-loop exercise scored against the random-walk baseline, which is how it is labelled.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "AUD-3",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [],
+        "source_refs": [
+          "E:gate:forecast"
+        ],
+        "statement": "The euro interval rests on a zero-drift lognormal model with volatility estimated from a short window; if volatility rises during the horizon its coverage will fall below nominal. The naive historical-range benchmark is a fair comparison, and interval coverage is a proper evaluation for a single interval only when accumulated across many forecasts.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "AUD-4",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "AUD-2",
+          "AUD-3"
+        ],
+        "source_refs": [
+          "E:gate:forecast"
+        ],
+        "statement": "Forecasts of the same type registered on consecutive days have overlapping horizons and will be highly correlated, so their scores should not be counted as independent evidence of skill when evaluated.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "AUD-5",
+        "claim_type": "interpretation",
+        "confidence": "high",
+        "derived_from": [
+          "AUD-1"
+        ],
+        "source_refs": [
+          "E:missing:prices"
+        ],
+        "statement": "Neither proposal is a market view or a basis for any position; both concern official rate and reference-rate levels and say nothing about asset prices, which remain unavailable.",
+        "value_refs": []
+      }
+    ],
+    "forecast_decision": {
+      "decision": "register",
+      "items": [
+        {
+          "decision": "register",
+          "key": "rates_10y_above",
+          "reasons": [
+            "measurable from the official Treasury CSV; heuristic likely poorly calibrated, scored against the random-walk baseline; no skill claim"
+          ]
+        },
+        {
+          "decision": "register",
+          "key": "fx_eurusd_interval80",
+          "reasons": [
+            "measurable from ECB reference rates; short-window volatility may understate the interval; scored against the naive range benchmark; no skill claim"
+          ]
+        }
+      ],
+      "reasons": [
+        "both designs are fully specified and measurable from validated official outcome sources; registered as learning-loop exercises with correlated daily repeats noted"
+      ]
+    },
+    "role": "forecast_auditor",
+    "spec_version": "1.1.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-10-21T08:35:52+01:00",
+    "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+    "provider": "grok-bot-host-session",
+    "request_id": "222d6a5d1d223afcc6b3d284"
+  }
+}

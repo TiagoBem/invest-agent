@@ -1,0 +1,135 @@
+{
+  "output": {
+    "role": "fundamental_analyst",
+    "spec_version": "1.0.0",
+    "status": "ok",
+    "claims": [
+      {
+        "claim_id": "FAN-1",
+        "claim_type": "observed_fact",
+        "statement": "Apple Inc. (SIC description: Electronic Computers) reported this revenue for the fiscal year ended 2025-09-27 in its 10-K filed 2025-10-31.",
+        "value_refs": [
+          "T:fundamentals:revenue:2025-09-27"
+        ],
+        "source_refs": [
+          "E:filing:latest_10k",
+          "E:fact:F:AAPL:revenue:2025-09-27"
+        ],
+        "derived_from": [],
+        "confidence": "high"
+      },
+      {
+        "claim_id": "FAN-2",
+        "claim_type": "observed_fact",
+        "statement": "Net income and operating cash flow for the same fiscal year, as reported in the 10-K.",
+        "value_refs": [
+          "T:fundamentals:net_income:2025-09-27",
+          "T:fundamentals:operating_cash_flow:2025-09-27"
+        ],
+        "source_refs": [
+          "E:fact:F:AAPL:net_income:2025-09-27",
+          "E:fact:F:AAPL:operating_cash_flow:2025-09-27"
+        ],
+        "derived_from": [],
+        "confidence": "high"
+      },
+      {
+        "claim_id": "FAN-3",
+        "claim_type": "model_derived_estimate",
+        "statement": "Free cash flow, computed as operating cash flow minus payments for property, plant and equipment, and the resulting free-cash-flow margin.",
+        "value_refs": [
+          "T:fundamentals:capex:2025-09-27",
+          "T:fundamentals:fcf:2025-09-27",
+          "T:fundamentals:fcf_margin:2025-09-27"
+        ],
+        "source_refs": [
+          "E:fact:F:AAPL:capex:2025-09-27"
+        ],
+        "derived_from": [
+          "FAN-2"
+        ],
+        "confidence": "high"
+      },
+      {
+        "claim_id": "FAN-4",
+        "claim_type": "model_derived_estimate",
+        "statement": "Profitability ratios for the fiscal year: gross, operating and net margin.",
+        "value_refs": [
+          "T:fundamentals:gross_margin:2025-09-27",
+          "T:fundamentals:operating_margin:2025-09-27",
+          "T:fundamentals:net_margin:2025-09-27"
+        ],
+        "source_refs": [],
+        "derived_from": [
+          "FAN-1"
+        ],
+        "confidence": "high"
+      },
+      {
+        "claim_id": "FAN-5",
+        "claim_type": "model_derived_estimate",
+        "statement": "Revenue growth over three years was much slower than over five years, and free cash flow declined over three years.",
+        "value_refs": [
+          "T:fundamentals:revenue_cagr_3y:2025-09-27",
+          "T:fundamentals:revenue_cagr_5y:2025-09-27",
+          "T:fundamentals:fcf_cagr_3y:2025-09-27"
+        ],
+        "source_refs": [],
+        "derived_from": [
+          "FAN-1",
+          "FAN-3"
+        ],
+        "confidence": "high"
+      },
+      {
+        "claim_id": "FAN-6",
+        "claim_type": "interpretation",
+        "statement": "The filings show a highly profitable, cash-generative business whose growth has slowed recently; the data alone do not explain why (product mix, pricing or cycle are not in the evidence).",
+        "value_refs": [],
+        "source_refs": [],
+        "derived_from": [
+          "FAN-4",
+          "FAN-5"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "claim_id": "FAN-7",
+        "claim_type": "model_derived_estimate",
+        "statement": "The diluted share count fell year on year and share-based compensation is a material cost relative to revenue.",
+        "value_refs": [
+          "T:fundamentals:share_change_yoy:2025-09-27",
+          "T:fundamentals:sbc_to_revenue:2025-09-27"
+        ],
+        "source_refs": [
+          "E:fact:F:AAPL:sbc:2025-09-27"
+        ],
+        "derived_from": [],
+        "confidence": "high"
+      },
+      {
+        "claim_id": "FAN-8",
+        "claim_type": "model_derived_estimate",
+        "statement": "Data-quality checks passed with warnings only, about alternative-tag disagreements and restated historical values; no check failed.",
+        "value_refs": [
+          "T:data_quality:pass",
+          "T:data_quality:warn",
+          "T:data_quality:fail"
+        ],
+        "source_refs": [
+          "E:quality:tags.alternative_tag_disagreement",
+          "E:quality:pit.revisions_present"
+        ],
+        "derived_from": [],
+        "confidence": "high"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "grok-bot-host-session",
+    "model": "unreported",
+    "produced_by": "Grok Bot executor subagent session (answered the queued request manually, from the evidence packet only)",
+    "produced_at_utc": "2026-10-19T22:25:57+00:00",
+    "produced_at_lisbon": "2026-10-19T23:25:57+01:00"
+  }
+}

@@ -1,0 +1,10 @@
+{
+ "source": "US Treasury FiscalData auctions_query (public domain; contract fiscaldata)",
+ "retrieved_lisbon": "2026-10-21 ~01:50",
+ "filter": "auction_date 2008-01-01..2023-12-31, security_type Note/Bond",
+ "store": "/workspace/data-cache/fiscaldata/auctions/2026-10-21",
+ "files": [
+  "51dd09e8d3d1a530fdde3e31be8e3392b483d4b402cd6053aee39e228f815935  page_001.json",
+  "8cb65b0d2b7e42b5da30f30b66c89c8a146b049f58c7a3bf70c3c6262f30b6b9  page_002.json"
+ ]
+}

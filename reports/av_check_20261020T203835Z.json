@@ -1,0 +1,40 @@
+{
+ "run_utc": "2026-10-20T20:38:35+00:00",
+ "symbol": "IBM",
+ "key_origin": "process_env",
+ "key_length": 16,
+ "persisted_body": false,
+ "network": 1,
+ "latency_ms": 212,
+ "quota": {
+  "date": "2026-10-20",
+  "requests": 1,
+  "last_request_epoch": 1792528715.677116
+ },
+ "http_status": 200,
+ "url": "https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=IBM&outputsize=compact&apikey=REDACTED",
+ "status": "ok",
+ "top_level_fields": [
+  "Meta Data",
+  "Time Series (Daily)"
+ ],
+ "message": null,
+ "rows": 100,
+ "first_date": "2026-05-29",
+ "last_date": "2026-10-20",
+ "meta_symbol": "IBM",
+ "row_fields": [
+  "open",
+  "high",
+  "low",
+  "close",
+  "volume"
+ ],
+ "staleness": {
+  "stale": false,
+  "last_date": "2026-10-20",
+  "expected": "2026-10-19",
+  "business_days_lag": 0
+ },
+ "schema": "TIME_SERIES_DAILY/compact"
+}

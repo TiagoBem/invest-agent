@@ -1,0 +1,23 @@
+................................F........F...........................................................................................................................................................................................
+======================================================================
+FAIL: test_fails_closed_without_key (tests.test_alpha_vantage.AlphaVantage.test_fails_closed_without_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/invest-agent/tests/test_alpha_vantage.py", line 50, in test_fails_closed_without_key
+    self.assertTrue(AV.key_status().startswith("blocked_config"))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_paths_only (tests.test_av_check.LeakCheck.test_paths_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/invest-agent/tests/test_av_check.py", line 94, in test_paths_only
+    self.assertEqual(LEAK.git_history_count(FAKE, ROOT), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0
+
+----------------------------------------------------------------------
+Ran 229 tests in 20.497s
+
+FAILED (failures=2)

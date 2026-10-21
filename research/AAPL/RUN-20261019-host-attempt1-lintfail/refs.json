@@ -1,0 +1,158 @@
+{
+  "[E1]": {
+    "description": "E:filing:latest_10k",
+    "id": "E:filing:latest_10k"
+  },
+  "[E2]": {
+    "description": "E:fact:F:AAPL:revenue:2025-09-27",
+    "id": "E:fact:F:AAPL:revenue:2025-09-27"
+  },
+  "[E3]": {
+    "description": "E:fact:F:AAPL:net_income:2025-09-27",
+    "id": "E:fact:F:AAPL:net_income:2025-09-27"
+  },
+  "[E4]": {
+    "description": "E:fact:F:AAPL:operating_cash_flow:2025-09-27",
+    "id": "E:fact:F:AAPL:operating_cash_flow:2025-09-27"
+  },
+  "[E5]": {
+    "description": "E:fact:F:AAPL:capex:2025-09-27",
+    "id": "E:fact:F:AAPL:capex:2025-09-27"
+  },
+  "[E6]": {
+    "description": "E:fact:F:AAPL:sbc:2025-09-27",
+    "id": "E:fact:F:AAPL:sbc:2025-09-27"
+  },
+  "[E7]": {
+    "description": "E:quality:tags.alternative_tag_disagreement",
+    "id": "E:quality:tags.alternative_tag_disagreement"
+  },
+  "[E8]": {
+    "description": "E:quality:pit.revisions_present",
+    "id": "E:quality:pit.revisions_present"
+  },
+  "[E9]": {
+    "description": "E:assumption:A:AAPL:v2",
+    "id": "E:assumption:A:AAPL:v2"
+  },
+  "[T10]": {
+    "description": "Revenue CAGR 3y FY ending 2025-09-27 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: M:AAPL:revenue_cagr_3y:2025-09-27, F:AAPL:revenue:2022-09-24, F:AAPL:revenue:2025-09-27 | sources: sec_edgar",
+    "id": "T:fundamentals:revenue_cagr_3y:2025-09-27"
+  },
+  "[T11]": {
+    "description": "Revenue CAGR 5y FY ending 2025-09-27 | formula: (revenue_end/revenue_start)^(1/5)-1 | inputs: M:AAPL:revenue_cagr_5y:2025-09-27, F:AAPL:revenue:2020-09-26, F:AAPL:revenue:2025-09-27 | sources: sec_edgar",
+    "id": "T:fundamentals:revenue_cagr_5y:2025-09-27"
+  },
+  "[T12]": {
+    "description": "Free cash flow CAGR 3y FY ending 2025-09-27 | formula: (fcf_end/fcf_start)^(1/3)-1 | inputs: M:AAPL:fcf_cagr_3y:2025-09-27, F:AAPL:operating_cash_flow:2022-09-24, F:AAPL:capex:2022-09-24, F:AAPL:operating_cash_flow:2025-09-27, F:AAPL:capex:2025-09-27 | sources: sec_edgar",
+    "id": "T:fundamentals:fcf_cagr_3y:2025-09-27"
+  },
+  "[T13]": {
+    "description": "Share count change YoY FY ending 2025-09-27 | formula: shares_t / shares_{t-1} - 1 | inputs: M:AAPL:share_change_yoy:2025-09-27, F:AAPL:shares_outstanding:2024-09-28, F:AAPL:shares_outstanding:2025-09-27 | sources: sec_edgar",
+    "id": "T:fundamentals:share_change_yoy:2025-09-27"
+  },
+  "[T14]": {
+    "description": "SBC / revenue FY ending 2025-09-27 | formula: sbc / revenue | inputs: M:AAPL:sbc_to_revenue:2025-09-27, F:AAPL:sbc:2025-09-27, F:AAPL:revenue:2025-09-27 | sources: sec_edgar",
+    "id": "T:fundamentals:sbc_to_revenue:2025-09-27"
+  },
+  "[T15]": {
+    "description": "Data-quality checks with status pass | inputs:  | sources: sec_edgar",
+    "id": "T:data_quality:pass"
+  },
+  "[T16]": {
+    "description": "Data-quality checks with status warn | inputs:  | sources: sec_edgar",
+    "id": "T:data_quality:warn"
+  },
+  "[T17]": {
+    "description": "Data-quality checks with status fail | inputs:  | sources: sec_edgar",
+    "id": "T:data_quality:fail"
+  },
+  "[T18]": {
+    "description": "DCF base value per share | inputs: M:AAPL:fcf:2025-09-27, A:AAPL:v2, T:risk_free:UST:PAR:10Yr:2026-10-16 | sources: sec_edgar, us_treasury",
+    "id": "T:dcf:base:per_share"
+  },
+  "[T19]": {
+    "description": "DCF base terminal value share of EV | inputs: M:AAPL:fcf:2025-09-27, A:AAPL:v2, T:risk_free:UST:PAR:10Yr:2026-10-16 | sources: sec_edgar, us_treasury",
+    "id": "T:dcf:base:terminal_share"
+  },
+  "[T1]": {
+    "description": "revenue FY ending 2025-09-27 | inputs: F:AAPL:revenue:2025-09-27 | sources: sec_edgar",
+    "id": "T:fundamentals:revenue:2025-09-27"
+  },
+  "[T20]": {
+    "description": "DCF base per share with discount rate minus one percentage point | inputs: T:dcf:base:per_share | sources: sec_edgar, us_treasury",
+    "id": "T:dcf_sensitivity:base:minus1pp"
+  },
+  "[T21]": {
+    "description": "DCF base per share with discount rate plus one percentage point | inputs: T:dcf:base:per_share | sources: sec_edgar, us_treasury",
+    "id": "T:dcf_sensitivity:base:plus1pp"
+  },
+  "[T22]": {
+    "description": "DCF base value per share, SBC deducted | inputs: M:AAPL:fcf:2025-09-27, A:AAPL:v2, T:risk_free:UST:PAR:10Yr:2026-10-16 | sources: sec_edgar, us_treasury",
+    "id": "T:dcf:base:per_share_sbc"
+  },
+  "[T23]": {
+    "description": "DCF bear value per share, SBC deducted | inputs: M:AAPL:fcf:2025-09-27, A:AAPL:v2, T:risk_free:UST:PAR:10Yr:2026-10-16 | sources: sec_edgar, us_treasury",
+    "id": "T:dcf:bear:per_share_sbc"
+  },
+  "[T24]": {
+    "description": "DCF bull value per share, SBC deducted | inputs: M:AAPL:fcf:2025-09-27, A:AAPL:v2, T:risk_free:UST:PAR:10Yr:2026-10-16 | sources: sec_edgar, us_treasury",
+    "id": "T:dcf:bull:per_share_sbc"
+  },
+  "[T25]": {
+    "description": "DCF bear value per share | inputs: M:AAPL:fcf:2025-09-27, A:AAPL:v2, T:risk_free:UST:PAR:10Yr:2026-10-16 | sources: sec_edgar, us_treasury",
+    "id": "T:dcf:bear:per_share"
+  },
+  "[T26]": {
+    "description": "DCF bull value per share | inputs: M:AAPL:fcf:2025-09-27, A:AAPL:v2, T:risk_free:UST:PAR:10Yr:2026-10-16 | sources: sec_edgar, us_treasury",
+    "id": "T:dcf:bull:per_share"
+  },
+  "[T27]": {
+    "description": "US Treasury 10-year par yield (daily par yield curve) | inputs: S:us_treasury_par_yield_2026:b06702248327bb7a | sources: us_treasury",
+    "id": "T:risk_free:UST:PAR:10Yr:2026-10-16"
+  },
+  "[T28]": {
+    "description": "DCF base discount rate (risk-free + ERP) | inputs: M:AAPL:fcf:2025-09-27, A:AAPL:v2, T:risk_free:UST:PAR:10Yr:2026-10-16 | sources: sec_edgar, us_treasury",
+    "id": "T:dcf:base:discount_rate"
+  },
+  "[T29]": {
+    "description": "Net cash (latest balance sheet) | formula: cash + securities_current + securities_noncurrent - (term debt + commercial paper + short-term borrowings) | inputs: F:AAPL:cash:2026-06-27:latest, F:AAPL:securities_current:2026-06-27:latest, F:AAPL:securities_noncurrent:2026-06-27:latest, F:AAPL:lt_debt_total:2026-06-27:latest, F:AAPL:commercial_paper:2026-06-27:latest | sources: sec_edgar",
+    "id": "T:balance_sheet:net_cash:2026-06-27"
+  },
+  "[T2]": {
+    "description": "net_income FY ending 2025-09-27 | inputs: F:AAPL:net_income:2025-09-27 | sources: sec_edgar",
+    "id": "T:fundamentals:net_income:2025-09-27"
+  },
+  "[T30]": {
+    "description": "Cover-page shares outstanding | inputs: F:AAPL:shares_outstanding_cover:2026-07-17 | sources: sec_edgar",
+    "id": "T:balance_sheet:shares:F:AAPL:shares_outstanding_cover:2026-07-17"
+  },
+  "[T3]": {
+    "description": "operating_cash_flow FY ending 2025-09-27 | inputs: F:AAPL:operating_cash_flow:2025-09-27 | sources: sec_edgar",
+    "id": "T:fundamentals:operating_cash_flow:2025-09-27"
+  },
+  "[T4]": {
+    "description": "capex FY ending 2025-09-27 | inputs: F:AAPL:capex:2025-09-27 | sources: sec_edgar",
+    "id": "T:fundamentals:capex:2025-09-27"
+  },
+  "[T5]": {
+    "description": "Free cash flow FY ending 2025-09-27 | formula: operating_cash_flow - capex | inputs: M:AAPL:fcf:2025-09-27, F:AAPL:operating_cash_flow:2025-09-27, F:AAPL:capex:2025-09-27 | sources: sec_edgar",
+    "id": "T:fundamentals:fcf:2025-09-27"
+  },
+  "[T6]": {
+    "description": "FCF margin FY ending 2025-09-27 | formula: fcf / revenue | inputs: M:AAPL:fcf_margin:2025-09-27, F:AAPL:operating_cash_flow:2025-09-27, F:AAPL:capex:2025-09-27, F:AAPL:revenue:2025-09-27 | sources: sec_edgar",
+    "id": "T:fundamentals:fcf_margin:2025-09-27"
+  },
+  "[T7]": {
+    "description": "Gross margin FY ending 2025-09-27 | formula: gross_profit / revenue | inputs: M:AAPL:gross_margin:2025-09-27, F:AAPL:gross_profit:2025-09-27, F:AAPL:revenue:2025-09-27 | sources: sec_edgar",
+    "id": "T:fundamentals:gross_margin:2025-09-27"
+  },
+  "[T8]": {
+    "description": "Operating margin FY ending 2025-09-27 | formula: operating_income / revenue | inputs: M:AAPL:operating_margin:2025-09-27, F:AAPL:operating_income:2025-09-27, F:AAPL:revenue:2025-09-27 | sources: sec_edgar",
+    "id": "T:fundamentals:operating_margin:2025-09-27"
+  },
+  "[T9]": {
+    "description": "Net margin FY ending 2025-09-27 | formula: net_income / revenue | inputs: M:AAPL:net_margin:2025-09-27, F:AAPL:net_income:2025-09-27, F:AAPL:revenue:2025-09-27 | sources: sec_edgar",
+    "id": "T:fundamentals:net_margin:2025-09-27"
+  }
+}

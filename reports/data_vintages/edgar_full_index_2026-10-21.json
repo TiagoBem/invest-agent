@@ -1,0 +1,373 @@
+{
+ "source": "SEC EDGAR full-index master.gz (public SEC data; fair-access: declared UA from env, 1 request / 2 s)",
+ "quarters": "2009Q1..2023Q4",
+ "files": 60,
+ "bytes": 198913404,
+ "retrieved_utc": [
+  "2026-10-21T00:53:31Z",
+  "2026-10-21T00:55:59Z"
+ ],
+ "store": "/workspace/data-cache/sec/full-index",
+ "manifest": [
+  {
+   "file": "2009Q1_master.gz",
+   "sha256": "5577aeef138f17479de583b7aa79d9aedcc6e3d75c73743fc4ede6429231f2a4",
+   "bytes": 3902323,
+   "last_modified": "Sat, 17 Oct 2026 05:53:06 GMT"
+  },
+  {
+   "file": "2009Q2_master.gz",
+   "sha256": "6f2572293176bc03d7a81d806c7aee339d21299ec350414cfa1aec4273f090cc",
+   "bytes": 3069139,
+   "last_modified": "Sat, 17 Oct 2026 05:54:25 GMT"
+  },
+  {
+   "file": "2009Q3_master.gz",
+   "sha256": "627e2b1849808d9ac8a0d1ae3bd4f7d9990c174bf3019abc188e82a23f5474b6",
+   "bytes": 2750371,
+   "last_modified": "Sat, 17 Oct 2026 05:55:31 GMT"
+  },
+  {
+   "file": "2009Q4_master.gz",
+   "sha256": "14db0017385a69a568157be8962023dc32b237b0d73dd63c5cd5707085734ff4",
+   "bytes": 2823205,
+   "last_modified": "Sat, 17 Oct 2026 05:56:41 GMT"
+  },
+  {
+   "file": "2010Q1_master.gz",
+   "sha256": "d321b1746aee3e9b1af627c2eb09a1fd17c12588fec340ae8dabaf96585de269",
+   "bytes": 3886380,
+   "last_modified": "Sat, 17 Oct 2026 05:58:40 GMT"
+  },
+  {
+   "file": "2010Q2_master.gz",
+   "sha256": "2c0853c3c2f62db5821ae7b2c0709be9fdee964b711dc3999b5d7508e6bbd0c5",
+   "bytes": 3312513,
+   "last_modified": "Sat, 17 Oct 2026 06:00:13 GMT"
+  },
+  {
+   "file": "2010Q3_master.gz",
+   "sha256": "00241e075d8260f7747698b30d39ff216a3fe248274a6d027cb610999213d806",
+   "bytes": 2772573,
+   "last_modified": "Sat, 17 Oct 2026 06:01:21 GMT"
+  },
+  {
+   "file": "2010Q4_master.gz",
+   "sha256": "094494d1d292965adbcfeb3380021ade18b7529b399183df2e31d6a8f06a34e2",
+   "bytes": 2932564,
+   "last_modified": "Sat, 17 Oct 2026 06:02:39 GMT"
+  },
+  {
+   "file": "2011Q1_master.gz",
+   "sha256": "e7874399d6f65354e06262ba53901609b023e1b6deefc1785a9c871d8c743028",
+   "bytes": 3938911,
+   "last_modified": "Sat, 17 Oct 2026 06:04:44 GMT"
+  },
+  {
+   "file": "2011Q2_master.gz",
+   "sha256": "2f53a9f92d3673261142cd4a8276dad1676581ed741645f484803b4376b89b01",
+   "bytes": 3386880,
+   "last_modified": "Sat, 17 Oct 2026 06:06:21 GMT"
+  },
+  {
+   "file": "2011Q3_master.gz",
+   "sha256": "dbbcca20ee373e19d451c4e429eee25acaaf31b7377ae9d00547598133fa3a42",
+   "bytes": 2806277,
+   "last_modified": "Sat, 17 Oct 2026 06:07:31 GMT"
+  },
+  {
+   "file": "2011Q4_master.gz",
+   "sha256": "967073976f18d3d33faea2c2bd92253010294025fe52a4aedaf895c5b83a6657",
+   "bytes": 2744136,
+   "last_modified": "Sat, 17 Oct 2026 06:08:38 GMT"
+  },
+  {
+   "file": "2012Q1_master.gz",
+   "sha256": "6f1b75f828fad3c2a8c68063e00f62a46fd51875e86eb32df542c1a97becb55c",
+   "bytes": 3964856,
+   "last_modified": "Sat, 17 Oct 2026 06:10:45 GMT"
+  },
+  {
+   "file": "2012Q2_master.gz",
+   "sha256": "4fc66aae8cec854dcc27076063cf9953d06aa24a0708be9fbb6a20723ab5995a",
+   "bytes": 3236938,
+   "last_modified": "Sat, 17 Oct 2026 06:12:15 GMT"
+  },
+  {
+   "file": "2012Q3_master.gz",
+   "sha256": "f018d137a9977ca56525b1e0ab880cfc3dbfaac618e79d4390240aeafe5c22c0",
+   "bytes": 2769865,
+   "last_modified": "Sat, 17 Oct 2026 06:13:24 GMT"
+  },
+  {
+   "file": "2012Q4_master.gz",
+   "sha256": "d946c1d1dcee5c3e3ac22fdaf1cf4b71e7e35303966246a3f486e7f8ae53730e",
+   "bytes": 2869604,
+   "last_modified": "Sat, 17 Oct 2026 06:14:38 GMT"
+  },
+  {
+   "file": "2013Q1_master.gz",
+   "sha256": "8dbd6276c907345e708ff5822c7a58739dfdcfbe238b1a39afa7412f3aa66325",
+   "bytes": 3887505,
+   "last_modified": "Sat, 17 Oct 2026 06:16:41 GMT"
+  },
+  {
+   "file": "2013Q2_master.gz",
+   "sha256": "7cac833697a1da7883c3e726df621d9094517db3645acdae8e76d9f8262feae7",
+   "bytes": 3374836,
+   "last_modified": "Sat, 17 Oct 2026 06:18:14 GMT"
+  },
+  {
+   "file": "2013Q3_master.gz",
+   "sha256": "1341b51d9a5f72d35b1790450d2960dc07136ced9cacbf148046d25e30e83f43",
+   "bytes": 2877501,
+   "last_modified": "Sat, 17 Oct 2026 06:19:26 GMT"
+  },
+  {
+   "file": "2013Q4_master.gz",
+   "sha256": "feef221a848c3af1944b894abb75437b236479ed2327c1de784cadcab7f8b4b3",
+   "bytes": 2912980,
+   "last_modified": "Sat, 17 Oct 2026 06:20:41 GMT"
+  },
+  {
+   "file": "2014Q1_master.gz",
+   "sha256": "86f9d8b99e1b64cd84224afff1a8f9dfd0eb19075b627adbfd13ac5c2c503f9b",
+   "bytes": 3982218,
+   "last_modified": "Sat, 17 Oct 2026 06:22:48 GMT"
+  },
+  {
+   "file": "2014Q2_master.gz",
+   "sha256": "619a1e8dd66d2f10246bfb5b940daa8d854ac385c8744e7107bba5d42db6b157",
+   "bytes": 3325862,
+   "last_modified": "Sat, 17 Oct 2026 06:24:20 GMT"
+  },
+  {
+   "file": "2014Q3_master.gz",
+   "sha256": "e73e088990aaef0d00ae0ed90f6fea4ff03804c7eec488bae57b20389dcf7e0d",
+   "bytes": 2887509,
+   "last_modified": "Sat, 17 Oct 2026 06:25:33 GMT"
+  },
+  {
+   "file": "2014Q4_master.gz",
+   "sha256": "364e6d56eaac0e2fb3dc1b73020b45f6fcabd6c870495f885c1226914e6d6222",
+   "bytes": 2986782,
+   "last_modified": "Sat, 17 Oct 2026 06:26:48 GMT"
+  },
+  {
+   "file": "2015Q1_master.gz",
+   "sha256": "6d876904b00dbe3d79d0581c0273462fd17b58b5755623bf28454972229bd4e6",
+   "bytes": 4076206,
+   "last_modified": "Sat, 17 Oct 2026 06:29:02 GMT"
+  },
+  {
+   "file": "2015Q2_master.gz",
+   "sha256": "1dbd548f7bfb83b3305061841c5c88526a418983defd2a88f812d26b0b4d02ec",
+   "bytes": 3443429,
+   "last_modified": "Sat, 17 Oct 2026 06:30:39 GMT"
+  },
+  {
+   "file": "2015Q3_master.gz",
+   "sha256": "d003ca6184b3d0a28e96ea5d6df429529a3d4b892246c5d0320a54c5c5af3151",
+   "bytes": 2835918,
+   "last_modified": "Sat, 17 Oct 2026 06:31:49 GMT"
+  },
+  {
+   "file": "2015Q4_master.gz",
+   "sha256": "2796d4b855abb69ce9f77e3726c007e0a6631533b1241346648a32aafdfd24b0",
+   "bytes": 2862387,
+   "last_modified": "Sat, 17 Oct 2026 06:33:00 GMT"
+  },
+  {
+   "file": "2016Q1_master.gz",
+   "sha256": "baf992520c494cf5da35ce27a9ceda344ede64e541f001fa7324362eb450520e",
+   "bytes": 4030283,
+   "last_modified": "Sat, 17 Oct 2026 06:35:06 GMT"
+  },
+  {
+   "file": "2016Q2_master.gz",
+   "sha256": "dcccc986cfe9701a30481518972f6250ad2ff08befa3a0086255e64ce9e1d435",
+   "bytes": 3271206,
+   "last_modified": "Sat, 17 Oct 2026 06:36:34 GMT"
+  },
+  {
+   "file": "2016Q3_master.gz",
+   "sha256": "1874ed33c9f455541acc647f9708604cf09ef03e2b7737ff540acaad1a300dda",
+   "bytes": 2785100,
+   "last_modified": "Sat, 17 Oct 2026 06:37:41 GMT"
+  },
+  {
+   "file": "2016Q4_master.gz",
+   "sha256": "4b06cc6808a97856b4a95ba051e5ca135d5f444825db0adb4f9825035d1f4ff9",
+   "bytes": 2723699,
+   "last_modified": "Sat, 17 Oct 2026 06:38:46 GMT"
+  },
+  {
+   "file": "2017Q1_master.gz",
+   "sha256": "9c712c3f3a2ba7bc824d9f5e939b391214eace34be2eb805838962a08a413e32",
+   "bytes": 3992439,
+   "last_modified": "Sat, 17 Oct 2026 06:40:53 GMT"
+  },
+  {
+   "file": "2017Q2_master.gz",
+   "sha256": "169a073b5b0c10f8d24b109eaeece2699acf41ec674040b1db4b4eca6fb1b083",
+   "bytes": 3366093,
+   "last_modified": "Sat, 17 Oct 2026 06:42:29 GMT"
+  },
+  {
+   "file": "2017Q3_master.gz",
+   "sha256": "620fe64c037b7420886ee8b9d829bb2210a07a9cdc5716085330335863877c16",
+   "bytes": 2747680,
+   "last_modified": "Sat, 17 Oct 2026 06:43:35 GMT"
+  },
+  {
+   "file": "2017Q4_master.gz",
+   "sha256": "d83515e0a8c9d04668a97ee073356acb0916d7a4c7a925d5702dcf62b5bb2040",
+   "bytes": 2779472,
+   "last_modified": "Sat, 17 Oct 2026 06:44:43 GMT"
+  },
+  {
+   "file": "2018Q1_master.gz",
+   "sha256": "e0c08134d790f349a3732c31488c053174d63057a3c42919413334d19ba55579",
+   "bytes": 3891114,
+   "last_modified": "Sat, 17 Oct 2026 06:46:47 GMT"
+  },
+  {
+   "file": "2018Q2_master.gz",
+   "sha256": "915ee6fb6ac1cda7b6088fd97b9bd99ce0490184444895da114000bdd7fa1dae",
+   "bytes": 3287471,
+   "last_modified": "Sat, 17 Oct 2026 06:48:17 GMT"
+  },
+  {
+   "file": "2018Q3_master.gz",
+   "sha256": "c664900401e271aebdc8d83be8a1136b4b2209f391fa856d35f4101d06e7985d",
+   "bytes": 2700781,
+   "last_modified": "Sat, 17 Oct 2026 06:49:24 GMT"
+  },
+  {
+   "file": "2018Q4_master.gz",
+   "sha256": "e94f0edb27267832fc7baad6f625ecd5635075a70f9e0d15f4aa5c55874947b8",
+   "bytes": 2706251,
+   "last_modified": "Sat, 17 Oct 2026 06:50:29 GMT"
+  },
+  {
+   "file": "2019Q1_master.gz",
+   "sha256": "967b995dba30341c426d3a37d43e6da3fbfbbabe2e1e49c8c3544dd147035f0f",
+   "bytes": 3801198,
+   "last_modified": "Sat, 17 Oct 2026 06:52:26 GMT"
+  },
+  {
+   "file": "2019Q2_master.gz",
+   "sha256": "b012b47fc925ece2cc65da7118d229114473da9c50808434164c57b4a526d05d",
+   "bytes": 3285007,
+   "last_modified": "Sat, 17 Oct 2026 06:53:56 GMT"
+  },
+  {
+   "file": "2019Q3_master.gz",
+   "sha256": "dce1756ea53e458e5317530439af8a1d7e29512f7fa26adfc6b8b0b62d0d7e12",
+   "bytes": 2712100,
+   "last_modified": "Sat, 17 Oct 2026 06:55:02 GMT"
+  },
+  {
+   "file": "2019Q4_master.gz",
+   "sha256": "8e1d2408a2228f1a016de14f7c65b357f489a2ce497af19e64c6db1341cb8128",
+   "bytes": 2751834,
+   "last_modified": "Sat, 17 Oct 2026 06:56:10 GMT"
+  },
+  {
+   "file": "2020Q1_master.gz",
+   "sha256": "0a29e067a65776223fef0cfed1e2132ca33ca78a3e270c02396185e65ff9a89b",
+   "bytes": 4000734,
+   "last_modified": "Sat, 17 Oct 2026 06:58:25 GMT"
+  },
+  {
+   "file": "2020Q2_master.gz",
+   "sha256": "94e18709ed2c8717470b960593abe0adad9b5627eb7e39e89473d8914edab1be",
+   "bytes": 3358436,
+   "last_modified": "Sat, 17 Oct 2026 07:00:04 GMT"
+  },
+  {
+   "file": "2020Q3_master.gz",
+   "sha256": "e2e95a86febe79af25aea22279071bb595ccf68f6fac873aed75bf35e3a3d01e",
+   "bytes": 2917217,
+   "last_modified": "Sat, 17 Oct 2026 07:01:21 GMT"
+  },
+  {
+   "file": "2020Q4_master.gz",
+   "sha256": "341b5520f80ff69574d10b24b1ee9f3964e236d71f80d68a8f8d0c9454110887",
+   "bytes": 3051753,
+   "last_modified": "Sat, 17 Oct 2026 07:02:43 GMT"
+  },
+  {
+   "file": "2021Q1_master.gz",
+   "sha256": "a675c89529ee0dbd66c0d28259249268bb8ac00b3cc4129dc9d40ec87247ebb1",
+   "bytes": 4473075,
+   "last_modified": "Sat, 17 Oct 2026 07:05:25 GMT"
+  },
+  {
+   "file": "2021Q2_master.gz",
+   "sha256": "877e9548c103351da8a690e052ce8f3597e386001dafab4f67e0f6c1b336b51c",
+   "bytes": 3840735,
+   "last_modified": "Sat, 17 Oct 2026 07:07:27 GMT"
+  },
+  {
+   "file": "2021Q3_master.gz",
+   "sha256": "848abb0f6780eaca0678c74076d7157af03a559f43782f1eabf25d4f827f10a9",
+   "bytes": 3328125,
+   "last_modified": "Sat, 17 Oct 2026 07:09:01 GMT"
+  },
+  {
+   "file": "2021Q4_master.gz",
+   "sha256": "3623b5731183a5a4f07428bb9bac5b6ed636e78ce43b72be49b385704ebe75d8",
+   "bytes": 3388535,
+   "last_modified": "Sat, 17 Oct 2026 07:10:39 GMT"
+  },
+  {
+   "file": "2022Q1_master.gz",
+   "sha256": "db2f856245e82a49bbc899a2b80788be2a949f2d80fbb9af4326bc8ac16f84d6",
+   "bytes": 4463968,
+   "last_modified": "Sat, 17 Oct 2026 07:13:21 GMT"
+  },
+  {
+   "file": "2022Q2_master.gz",
+   "sha256": "466819cc9224b112fb6d6e58472d9c1e1f39b1b10de7c9153bcd142a52d4cc4b",
+   "bytes": 3764141,
+   "last_modified": "Sat, 17 Oct 2026 07:15:20 GMT"
+  },
+  {
+   "file": "2022Q3_master.gz",
+   "sha256": "1643a542b3bdcc3216fa6eb6a7c8a5fd6903de2ec6eb227c7c627b3ff966a89e",
+   "bytes": 3140701,
+   "last_modified": "Sat, 17 Oct 2026 07:16:45 GMT"
+  },
+  {
+   "file": "2022Q4_master.gz",
+   "sha256": "59d56da4f35b1c9a84c80df265cc31ba0046d2e936aa8eaa3ecfa15a426ad137",
+   "bytes": 3037037,
+   "last_modified": "Sat, 17 Oct 2026 07:18:07 GMT"
+  },
+  {
+   "file": "2023Q1_master.gz",
+   "sha256": "f582832efac6feca3ca76c53f0ded976a7e06cea5347b5933fb9a5103d9bbe10",
+   "bytes": 4310505,
+   "last_modified": "Sat, 17 Oct 2026 07:20:41 GMT"
+  },
+  {
+   "file": "2023Q2_master.gz",
+   "sha256": "f9170223acde3055bc8521ecb81290165a51b6bf968f2de24f7005a67d2dce62",
+   "bytes": 3905089,
+   "last_modified": "Sat, 17 Oct 2026 07:22:47 GMT"
+  },
+  {
+   "file": "2023Q3_master.gz",
+   "sha256": "4384238de73d95e8c6efe6473e23d81d25002dbbf14fd90d37977a37623082ff",
+   "bytes": 3252668,
+   "last_modified": "Sat, 17 Oct 2026 07:24:21 GMT"
+  },
+  {
+   "file": "2023Q4_master.gz",
+   "sha256": "4e544ac787044060cce55d59f2d9825533f052789a70273227b2cc41cb1a4b88",
+   "bytes": 3229289,
+   "last_modified": "Sat, 17 Oct 2026 07:25:54 GMT"
+  }
+ ]
+}

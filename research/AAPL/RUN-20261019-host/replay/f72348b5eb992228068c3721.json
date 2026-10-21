@@ -1,0 +1,96 @@
+{
+  "output": {
+    "role": "red_team",
+    "spec_version": "1.0.0",
+    "status": "ok",
+    "claims": [
+      {
+        "claim_id": "RED-1",
+        "claim_type": "assumption",
+        "statement": "The base scenario's stage-one growth input is a chosen assumption that sits well above the recent three-year revenue growth and contrasts with shrinking free cash flow over the same window; the base value per share depends on that choice.",
+        "value_refs": [
+          "T:fundamentals:revenue_cagr_3y:2025-09-27",
+          "T:fundamentals:fcf_cagr_3y:2025-09-27",
+          "T:dcf:base:per_share"
+        ],
+        "source_refs": [
+          "E:assumption:A:AAPL:v2"
+        ],
+        "derived_from": [
+          "FAN-5"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "claim_id": "RED-2",
+        "claim_type": "model_derived_estimate",
+        "statement": "About half of the base-case enterprise value comes from the terminal value, and moving the discount rate by one percentage point either way shifts the base value per share substantially.",
+        "value_refs": [
+          "T:dcf:base:terminal_share",
+          "T:dcf_sensitivity:base:minus1pp",
+          "T:dcf:base:per_share",
+          "T:dcf_sensitivity:base:plus1pp"
+        ],
+        "source_refs": [],
+        "derived_from": [],
+        "confidence": "high"
+      },
+      {
+        "claim_id": "RED-3",
+        "claim_type": "interpretation",
+        "statement": "Calling growth merely slowed understates the evidence: free cash flow fell over three years, and the stronger five-year revenue figure is carried by earlier years, so the recent trend is flat-to-declining rather than slowing.",
+        "value_refs": [
+          "T:fundamentals:fcf_cagr_3y:2025-09-27",
+          "T:fundamentals:revenue_cagr_3y:2025-09-27",
+          "T:fundamentals:revenue_cagr_5y:2025-09-27"
+        ],
+        "source_refs": [],
+        "derived_from": [
+          "FAN-5"
+        ],
+        "contradicts": [
+          "FAN-6"
+        ],
+        "confidence": "medium"
+      },
+      {
+        "claim_id": "RED-4",
+        "claim_type": "model_derived_estimate",
+        "statement": "Deducting share-based compensation as a cash-like cost lowers every scenario value; the base case falls accordingly.",
+        "value_refs": [
+          "T:dcf:base:per_share",
+          "T:dcf:base:per_share_sbc",
+          "T:dcf:bear:per_share_sbc",
+          "T:dcf:bull:per_share_sbc"
+        ],
+        "source_refs": [
+          "E:fact:F:AAPL:sbc:2025-09-27"
+        ],
+        "derived_from": [
+          "FAN-7"
+        ],
+        "confidence": "high"
+      },
+      {
+        "claim_id": "RED-5",
+        "claim_type": "unknown",
+        "statement": "Whether the market price lies inside, above or below the bear-to-bull DCF range cannot be determined from this packet.",
+        "value_refs": [
+          "T:dcf:bear:per_share",
+          "T:dcf:bull:per_share"
+        ],
+        "source_refs": [],
+        "derived_from": [],
+        "confidence": "low",
+        "unknown_reason": "all price-based tool outputs were excluded from the packet: Yahoo AI-use terms are unverified (licence gate), and the price source is unvalidated"
+      }
+    ]
+  },
+  "provenance": {
+    "provider": "grok-bot-host-session",
+    "model": "unreported",
+    "produced_by": "Grok Bot executor subagent session (answered the queued request manually, from the evidence packet only)",
+    "produced_at_utc": "2026-10-19T22:26:20+00:00",
+    "produced_at_lisbon": "2026-10-19T23:26:20+01:00"
+  }
+}

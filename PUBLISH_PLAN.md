@@ -1,6 +1,6 @@
 # Publication plan (GitHub, personal account `TiagoBem`)
 
-**Status: EXECUTED 2026-10-19 (approved by Tiago).** The sanitised branch `publish/main` was pushed to `https://github.com/TiagoBem/invest-agent` (private, no licence) as remote branch `main`. Push used a one-shot credential helper reading a repo-scoped token from the environment; no credential is stored in git config, the remote URL or any file. The sections below are kept as the record of the plan.
+**Status: STANDING sync from 21 Oct 2026 (D-085, Tiago t16u).** First push 19 Oct; continuous updates via `scripts/sync_github.sh`. Historical note: first executed 2026-10-19 (approved by Tiago). The sanitised branch `publish/main` was pushed to `https://github.com/TiagoBem/invest-agent` (private, no licence) as remote branch `main`. Push used a one-shot credential helper reading a repo-scoped token from the environment; no credential is stored in git config, the remote URL or any file. The sections below are kept as the record of the plan.
 
 ## Box state (checked read-only 2026-10-19 ~16:40 Lisbon)
 - `gh` is installed (`/usr/local/bin/gh`). `gh auth status` reports "not logged into any GitHub hosts".

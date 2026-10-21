@@ -1,0 +1,77 @@
+"""Publication rules (D-085): classification, JSON redaction of restricted-source values, secret-value loading."""
+import importlib.util
+import json
+import os
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("build_publication", ROOT / "scripts/build_publication.py")
+bp = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(bp)
+
+
+class Classify(unittest.TestCase):
+    def test_rules(self):
+        cases = {
+            "data/snapshots/fred_DGS10/x.csv.gz": "EXCLUDE",
+            "data/snapshots/manifest.jsonl": "PUBLISH",
+            "studies/data/snapshots/manifest.jsonl": "PUBLISH",
+            "studies/data/snapshots/gdelt_x/y.json.gz": "EXCLUDE",
+            "studies/news/2026-10-20/bundle.json": "EXCLUDE",
+            "reports/news_metadata_note_2026-10-20.md": "EXCLUDE",
+            "analyses/AAPL/x.json": "EXCLUDE",
+            "scratch/a.txt": "EXCLUDE",
+            "daily/2026-10-21/report.md": "REDACT",
+            "registry/registry.jsonl": "REDACT",
+            "reports/study_F2.md": "REDACT",
+            "studies/hypotheses/registry.jsonl": "REDACT",
+            "learning/learning.jsonl": "PUBLISH",
+            "agent/core/pit.py": "PUBLISH",
+        }
+        for path, want in cases.items():
+            self.assertEqual(bp.classify(path)[0], want, path)
+
+
+class Redact(unittest.TestCase):
+    def test_restricted_source_values_redacted_json(self):
+        doc = {"reference_price": {"price": 343.46, "snapshot_id": "S:yahoo_chart_AAPL:90d3", "unvalidated_source": True},
+               "rates": {"value": 4.1, "snapshot_id": "S:us_treasury_par_yield_2026:ab"}}
+        out, n = bp.redact_bytes("x.json", json.dumps(doc).encode())
+        o = json.loads(out)
+        self.assertEqual(n, 1)
+        self.assertEqual(o["reference_price"]["price"], bp.REDACTED)
+        self.assertIs(o["reference_price"]["unvalidated_source"], True)
+        self.assertEqual(o["rates"]["value"], 4.1)
+
+    def test_jsonl_unchanged_lines_byte_identical(self):
+        lines = [json.dumps({"a": 1, "source": "sec_edgar"}), json.dumps({"price": 2.0, "source": "Yahoo Finance chart"})]
+        data = ("\n".join(lines) + "\n").encode()
+        out, n = bp.redact_bytes("r.jsonl", data)
+        self.assertEqual(n, 1)
+        self.assertEqual(out.decode().splitlines()[0], lines[0])
+        self.assertIn("REDACTED", out.decode().splitlines()[1])
+
+    def test_metadata_numbers_kept(self):
+        doc = {"url": "https://www.alphavantage.co/query?apikey=REDACTED", "http_status": 200, "rows": 100, "close": 1.5}
+        o = json.loads(bp.redact_bytes("a.json", json.dumps(doc).encode())[0])
+        self.assertEqual(o["http_status"], 200)
+        self.assertEqual(o["rows"], 100)
+        self.assertEqual(o["close"], bp.REDACTED)
+
+    def test_non_json_untouched(self):
+        self.assertEqual(bp.redact_bytes("a.md", b"yahoo 1.0"), (b"yahoo 1.0", 0))
+
+
+class SecretValues(unittest.TestCase):
+    def test_env_values_loaded_not_short(self):
+        with mock.patch.dict(os.environ, {"SEC_CONTACT_EMAIL": "someone@example.invalid", "ALPHAVANTAGE_API_KEY": "abc"}, clear=False):
+            with mock.patch.object(bp.Path, "home", return_value=Path("/nonexistent-home")):
+                vals = bp.secret_values()
+        self.assertEqual(vals.get("SEC_CONTACT_EMAIL"), "someone@example.invalid")
+        self.assertNotIn("ALPHAVANTAGE_API_KEY", vals)  # too short to scan meaningfully
+
+
+if __name__ == "__main__":
+    unittest.main()

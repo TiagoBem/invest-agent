@@ -26,3 +26,5 @@ portfolio_private/
 exports/
 # runtime counters (quota state; no secrets)
 state/
+# daily run lock files (runtime only)
+daily/*/.lock

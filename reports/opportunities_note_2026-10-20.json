@@ -1,0 +1,549 @@
+{
+ "cutoff_lisbon": "2026-10-20T21:13:01+01:00",
+ "derived": {
+  "ea_expost_real_policy_rate": {
+   "caveat": "ex-post (backward-looking inflation); different dates: policy rate daily, HICP monthly",
+   "formula": "BIS euro-area policy rate (deposit facility) \u2212 Eurostat HICP annual rate (latest month)",
+   "unit": "pp",
+   "value": -1.2999999999999998
+  },
+  "us_10Yr_minus_policy": {
+   "formula": "Treasury 10Yr par yield \u2212 BIS US policy rate (mid-point of target range)",
+   "unit": "pp",
+   "value": 1.2750000000000004
+  },
+  "us_2Yr_minus_policy": {
+   "formula": "Treasury 2Yr par yield \u2212 BIS US policy rate (mid-point of target range)",
+   "unit": "pp",
+   "value": 0.8949999999999996
+  },
+  "us_3Mo_minus_policy": {
+   "formula": "Treasury 3Mo par yield \u2212 BIS US policy rate (mid-point of target range)",
+   "unit": "pp",
+   "value": 0.3949999999999996
+  }
+ },
+ "fx": {
+  "change_window": {
+   "FX:EURCHF": -0.0062399139322216746,
+   "FX:EURGBP": -0.015119904357814296,
+   "FX:EURJPY": -0.04773666970949897,
+   "FX:EURUSD": -0.0155372191011236
+  },
+  "date": "2026-10-20",
+  "first": "2026-07-23",
+  "levels": {
+   "FX:EURCHF": 0.9237,
+   "FX:EURGBP": 0.84028,
+   "FX:EURJPY": 177.34,
+   "FX:EURUSD": 1.1215
+  },
+  "usd_bill_for_eur_investor": {
+   "base_return": 0.024186629625361444,
+   "eurusd_end": 1.1225,
+   "eurusd_start": 1.1389,
+   "fx_return": 0.014610244988864096,
+   "label": "realised, backward-looking, point in time (Treasury + ECB vintages); model accrual index, not a tradable price; no costs, no hedging",
+   "local_return": 0.009438486043083838,
+   "n_days": 58,
+   "status": "ok",
+   "window": [
+    "2026-07-27",
+    "2026-10-19"
+   ]
+  }
+ },
+ "inputs": {
+  "ecb_fx": "S:ecb_eurofxref_hist90d:357924d11b1adc81",
+  "macro": {
+   "BIS:CBPOL:D:CH": "S:bis_cbpol_d:6f6a9e445814ec17",
+   "BIS:CBPOL:D:GB": "S:bis_cbpol_d:6f6a9e445814ec17",
+   "BIS:CBPOL:D:JP": "S:bis_cbpol_d:6f6a9e445814ec17",
+   "BIS:CBPOL:D:US": "S:bis_cbpol_d:6f6a9e445814ec17",
+   "BIS:CBPOL:D:XM": "S:bis_cbpol_d:6f6a9e445814ec17",
+   "EUROSTAT:HICP:EA:TOTAL:RCH_A": "S:eurostat_hicp_ea_total_rch_a:5ccce9a562fd2e62",
+   "EUROSTAT:UNE:EA21:SA:PC_ACT": "S:eurostat_une_ea21_sa_pc_act:469d8fae5a881ca1",
+   "EUROSTAT:UNE:EU27_2020:SA:PC_ACT": "S:eurostat_une_eu27_2020_sa_pc_act:4d98c4af7802761f"
+  },
+  "treasury": "S:us_treasury_par_yield_2026:0c314f652a544690"
+ },
+ "macro": {
+  "BIS:CBPOL:D:CH": {
+   "flags": [],
+   "period": "2026-10-13",
+   "published_bound": "2026-10-20T19:59:27+00:00",
+   "snapshot_id": "S:bis_cbpol_d:6f6a9e445814ec17",
+   "unit": "percent_pa",
+   "value": 0.0
+  },
+  "BIS:CBPOL:D:GB": {
+   "flags": [],
+   "period": "2026-10-12",
+   "published_bound": "2026-10-20T19:59:27+00:00",
+   "snapshot_id": "S:bis_cbpol_d:6f6a9e445814ec17",
+   "unit": "percent_pa",
+   "value": 3.75
+  },
+  "BIS:CBPOL:D:JP": {
+   "flags": [],
+   "period": "2026-10-13",
+   "published_bound": "2026-10-20T19:59:27+00:00",
+   "snapshot_id": "S:bis_cbpol_d:6f6a9e445814ec17",
+   "unit": "percent_pa",
+   "value": 1.25
+  },
+  "BIS:CBPOL:D:US": {
+   "flags": [],
+   "period": "2026-10-13",
+   "published_bound": "2026-10-20T19:59:27+00:00",
+   "snapshot_id": "S:bis_cbpol_d:6f6a9e445814ec17",
+   "unit": "percent_pa",
+   "value": 3.875
+  },
+  "BIS:CBPOL:D:XM": {
+   "flags": [],
+   "period": "2026-10-13",
+   "published_bound": "2026-10-20T19:59:27+00:00",
+   "snapshot_id": "S:bis_cbpol_d:6f6a9e445814ec17",
+   "unit": "percent_pa",
+   "value": 2.5
+  },
+  "EUROSTAT:HICP:EA:TOTAL:RCH_A": {
+   "flags": [],
+   "period": "2026-09-01",
+   "published_bound": "2026-10-16T23:00:00+02:00",
+   "snapshot_id": "S:eurostat_hicp_ea_total_rch_a:5ccce9a562fd2e62",
+   "unit": "percent_yoy",
+   "value": 3.8
+  },
+  "EUROSTAT:UNE:EA21:SA:PC_ACT": {
+   "flags": [],
+   "period": "2026-08-01",
+   "published_bound": "2026-10-16T23:00:00+02:00",
+   "snapshot_id": "S:eurostat_une_ea21_sa_pc_act:469d8fae5a881ca1",
+   "unit": "percent",
+   "value": 6.4
+  },
+  "EUROSTAT:UNE:EU27_2020:SA:PC_ACT": {
+   "flags": [],
+   "period": "2026-08-01",
+   "published_bound": "2026-10-16T23:00:00+02:00",
+   "snapshot_id": "S:eurostat_une_eu27_2020_sa_pc_act:4d98c4af7802761f",
+   "unit": "percent",
+   "value": 6.1
+  }
+ },
+ "macro_errors": [],
+ "rates": {
+  "curve": {
+   "1.5Month": 0.0414,
+   "10Yr": 0.051500000000000004,
+   "1Mo": 0.041100000000000005,
+   "1Yr": 0.045,
+   "20Yr": 0.0553,
+   "2Mo": 0.0417,
+   "2Yr": 0.04769999999999999,
+   "30Yr": 0.0548,
+   "3Mo": 0.042699999999999995,
+   "3Yr": 0.048499999999999995,
+   "4Mo": 0.0434,
+   "5Yr": 0.049400000000000006,
+   "6Mo": 0.0437,
+   "7Yr": 0.0504
+  },
+  "date": "2026-10-19",
+  "mandates": {
+   "MODEL-BARBELL-2-30": {
+    "caveat": "model portfolio on a generic mandate; not personalised; ignores reinvestment, roll-down, taxes and costs; instantaneous shocks",
+    "label": "Model: 2y/30y barbell",
+    "mod_duration": 8.264939348150389,
+    "scenario_price_change": {
+     "bear_steepener_10y_plus_50bp": -0.035610665348820514,
+     "bull_flattener_long_minus_50bp": 0.039038490950965454,
+     "parallel_down_100bp": 0.09161097803113771,
+     "parallel_up_100bp": -0.0750890741574543,
+     "parallel_up_50bp": -0.03935591241713948
+    },
+    "status": "ok",
+    "weights": {
+     "2Yr": 0.5,
+     "30Yr": 0.5
+    },
+    "yield": 0.05125
+   },
+   "MODEL-BULLET-10": {
+    "caveat": "model portfolio on a generic mandate; not personalised; ignores reinvestment, roll-down, taxes and costs; instantaneous shocks",
+    "label": "Model: 10y bullet",
+    "mod_duration": 7.739642784861866,
+    "scenario_price_change": {
+     "bear_steepener_10y_plus_50bp": -0.03780266866396487,
+     "bull_flattener_long_minus_50bp": 0.0130012006376381,
+     "parallel_down_100bp": 0.08116850760235539,
+     "parallel_up_100bp": -0.0738741730436504,
+     "parallel_up_50bp": -0.03780266866396487
+    },
+    "status": "ok",
+    "weights": {
+     "10Yr": 1.0
+    },
+    "yield": 0.051500000000000004
+   },
+   "MODEL-CASH-LIKE": {
+    "caveat": "model portfolio on a generic mandate; not personalised; ignores reinvestment, roll-down, taxes and costs; instantaneous shocks",
+    "label": "Model: cash-like (bills)",
+    "mod_duration": 0.3683340224688765,
+    "scenario_price_change": {
+     "bear_steepener_10y_plus_50bp": -7.66155816852021e-05,
+     "bull_flattener_long_minus_50bp": 2.5542064724715097e-05,
+     "parallel_down_100bp": 0.003698437155098433,
+     "parallel_up_100bp": -0.0036683755839741483,
+     "parallel_up_50bp": -0.0018379207411761134
+    },
+    "status": "ok",
+    "weights": {
+     "3Mo": 0.5,
+     "6Mo": 0.5
+    },
+    "yield": 0.0432
+   },
+   "MODEL-LADDER-1-10": {
+    "caveat": "model portfolio on a generic mandate; not personalised; ignores reinvestment, roll-down, taxes and costs; instantaneous shocks",
+    "label": "Model: 1\u201310y Treasury ladder",
+    "mod_duration": 3.5453195310926935,
+    "scenario_price_change": {
+     "bear_steepener_10y_plus_50bp": -0.011036501848263902,
+     "bull_flattener_long_minus_50bp": 0.003766317751786108,
+     "parallel_down_100bp": 0.03659678437274488,
+     "parallel_up_100bp": -0.03437187339018351,
+     "parallel_up_50bp": -0.017452518101953363
+    },
+    "status": "ok",
+    "weights": {
+     "10Yr": 0.2,
+     "1Yr": 0.2,
+     "2Yr": 0.2,
+     "3Yr": 0.2,
+     "5Yr": 0.2
+    },
+    "yield": 0.048420000000000005
+   }
+  },
+  "tenors": {
+   "10Yr": {
+    "dv01_per_100": 0.07739642784861867,
+    "mod_duration": 7.739642784861866,
+    "one_year_carry_breakeven_bp": 66.54053866766301,
+    "scenario_price_change": {
+     "bear_steepener_10y_plus_50bp": -0.03780266866396487,
+     "bull_flattener_long_minus_50bp": 0.0130012006376381,
+     "parallel_down_100bp": 0.08116850760235539,
+     "parallel_up_100bp": -0.0738741730436504,
+     "parallel_up_50bp": -0.03780266866396487
+    },
+    "years": 10.0,
+    "yield": 0.051500000000000004
+   },
+   "1Mo": {
+    "dv01_per_100": 0.0008304889088206228,
+    "mod_duration": 0.08304889088206227,
+    "one_year_carry_breakeven_bp": null,
+    "scenario_price_change": {
+     "bear_steepener_10y_plus_50bp": -3.4603584793124753e-06,
+     "bull_flattener_long_minus_50bp": 1.1534581483285677e-06,
+     "parallel_down_100bp": 0.0008311791939223934,
+     "parallel_up_100bp": -0.0008297997693155201,
+     "parallel_up_50bp": -0.00041507209802349454
+    },
+    "years": 0.08333333333333333,
+    "yield": 0.041100000000000005
+   },
+   "1Yr": {
+    "dv01_per_100": 0.009569377990430623,
+    "mod_duration": 0.9569377990430623,
+    "one_year_carry_breakeven_bp": null,
+    "scenario_price_change": {
+     "bear_steepener_10y_plus_50bp": -0.0004782400765185324,
+     "bull_flattener_long_minus_50bp": 0.00015951507417444333,
+     "parallel_down_100bp": 0.009661835748792313,
+     "parallel_up_100bp": -0.009478672985781866,
+     "parallel_up_50bp": -0.004761904761904856
+    },
+    "years": 1.0,
+    "yield": 0.045
+   },
+   "20Yr": {
+    "dv01_per_100": 0.12009308258671084,
+    "mod_duration": 12.009308258671084,
+    "one_year_carry_breakeven_bp": 46.04761474090045,
+    "scenario_price_change": {
+     "bear_steepener_10y_plus_50bp": -0.05764706523927343,
+     "bull_flattener_long_minus_50bp": 0.04115354011236949,
+     "parallel_down_100bp": 0.13063061259546394,
+     "parallel_up_100bp": -0.11077887963086241,
+     "parallel_up_50bp": -0.05764706523927343
+    },
+    "years": 20.0,
+    "yield": 0.0553
+   },
+   "2Mo": {
+    "dv01_per_100": 0.0016551632818577553,
+    "mod_duration": 0.16551632818577552,
+    "one_year_carry_breakeven_bp": null,
+    "scenario_price_change": {
+     "bear_steepener_10y_plus_50bp": -1.379283710389867e-05,
+     "bull_flattener_long_minus_50bp": 4.597696921626593e-06,
+     "parallel_down_100bp": 0.0016579073892932783,
+     "parallel_up_100bp": -0.001652428243303472,
+     "parallel_up_50bp": -0.0008268973158911397
+    },
+    "years": 0.16666666666666666,
+    "yield": 0.0417
+   },
+   "2Yr": {
+    "dv01_per_100": 0.01886209558944884,
+    "mod_duration": 1.886209558944884,
+    "one_year_carry_breakeven_bp": 252.888125679326,
+    "scenario_price_change": {
+     "bear_steepener_10y_plus_50bp": -0.0018839360620624968,
+     "bull_flattener_long_minus_50bp": 0.0006289894575615129,
+     "parallel_down_100bp": 0.019091894507727414,
+     "parallel_up_100bp": -0.018636715973349816,
+     "parallel_up_50bp": -0.009374430198700434
+    },
+    "years": 2.0,
+    "yield": 0.04769999999999999
+   },
+   "30Yr": {
+    "dv01_per_100": 0.14643669137355894,
+    "mod_duration": 14.643669137355893,
+    "one_year_carry_breakeven_bp": 37.42231505368118,
+    "scenario_price_change": {
+     "bear_steepener_10y_plus_50bp": -0.06933739463557853,
+     "bull_flattener_long_minus_50bp": 0.0774479924443694,
+     "parallel_down_100bp": 0.164130061554548,
+     "parallel_up_100bp": -0.1315414323415588,
+     "parallel_up_50bp": -0.06933739463557853
+    },
+    "years": 30.0,
+    "yield": 0.0548
+   },
+   "3Mo": {
+    "dv01_per_100": 0.0024735943799935687,
+    "mod_duration": 0.24735943799935686,
+    "one_year_carry_breakeven_bp": null,
+    "scenario_price_change": {
+     "bear_steepener_10y_plus_50bp": -3.09189737373039e-05,
+     "bull_flattener_long_minus_50bp": 1.0306749477884125e-05,
+     "parallel_down_100bp": 0.00247972822178677,
+     "parallel_up_100bp": -0.0024674908085967617,
+     "parallel_up_50bp": -0.0012352694122587105
+    },
+    "years": 0.25,
+    "yield": 0.042699999999999995
+   },
+   "3Yr": {
+    "dv01_per_100": 0.0276098405081146,
+    "mod_duration": 2.7609840508114596,
+    "one_year_carry_breakeven_bp": 175.66200712295216,
+    "scenario_price_change": {
+     "bear_steepener_10y_plus_50bp": -0.004131094021184389,
+     "bull_flattener_long_minus_50bp": 0.0013816485626207964,
+     "parallel_down_100bp": 0.028078180611413206,
+     "parallel_up_100bp": -0.027153416834601152,
+     "parallel_up_50bp": -0.013690081695570955
+    },
+    "years": 3.0,
+    "yield": 0.048499999999999995
+   },
+   "4Mo": {
+    "dv01_per_100": 0.0032857987776828547,
+    "mod_duration": 0.32857987776828546,
+    "one_year_carry_breakeven_bp": null,
+    "scenario_price_change": {
+     "bear_steepener_10y_plus_50bp": -5.476031410533988e-05,
+     "bull_flattener_long_minus_50bp": 1.8254770884240656e-05,
+     "parallel_down_100bp": 0.0032966308432780256,
+     "parallel_up_100bp": -0.0032750376629331335,
+     "parallel_up_50bp": -0.0016402046975463325
+    },
+    "years": 0.3333333333333333,
+    "yield": 0.0434
+   },
+   "5Yr": {
+    "dv01_per_100": 0.04382823461802195,
+    "mod_duration": 4.382823461802195,
+    "one_year_carry_breakeven_bp": 112.71273057319762,
+    "scenario_price_change": {
+     "bear_steepener_10y_plus_50bp": -0.010886570417589225,
+     "bull_flattener_long_minus_50bp": 0.0036602350269356876,
+     "parallel_down_100bp": 0.04498350339343604,
+     "parallel_up_100bp": -0.04271638811353429,
+     "parallel_up_50bp": -0.0216335051896257
+    },
+    "years": 5.0,
+    "yield": 0.049400000000000006
+   },
+   "6Mo": {
+    "dv01_per_100": 0.004893086069383961,
+    "mod_duration": 0.48930860693839606,
+    "one_year_carry_breakeven_bp": null,
+    "scenario_price_change": {
+     "bear_steepener_10y_plus_50bp": -0.0001223121896331003,
+     "bull_flattener_long_minus_50bp": 4.077737997154607e-05,
+     "parallel_down_100bp": 0.004917146088410096,
+     "parallel_up_100bp": -0.004869260359351535,
+     "parallel_up_50bp": -0.0024405720700935163
+    },
+    "years": 0.5,
+    "yield": 0.0437
+   },
+   "7Yr": {
+    "dv01_per_100": 0.05837366696751219,
+    "mod_duration": 5.837366696751219,
+    "one_year_carry_breakeven_bp": 86.34030140345659,
+    "scenario_price_change": {
+     "bear_steepener_10y_plus_50bp": -0.020185471931404075,
+     "bull_flattener_long_minus_50bp": 0.00683784103120022,
+     "parallel_down_100bp": 0.06044612880694156,
+     "parallel_up_100bp": -0.056403442556487104,
+     "parallel_up_50bp": -0.02868808119753552
+    },
+    "years": 7.0,
+    "yield": 0.0504
+   }
+  }
+ },
+ "screen": {
+  "as_of": "2026-10-20",
+  "bundle": "daily/2026-10-20/bundle.json",
+  "excluded": [
+   {
+    "cik": 1067983,
+    "name": "BERKSHIRE HATHAWAY INC",
+    "reason": "only 4 of 8 screen metrics available (< 5)"
+   },
+   {
+    "cik": 1739940,
+    "name": "The Cigna Group",
+    "reason": "only 4 of 8 screen metrics available (< 5)"
+   },
+   {
+    "cik": 93410,
+    "name": "Chevron Corp",
+    "reason": "only 1 of 8 screen metrics available (< 5)"
+   },
+   {
+    "cik": 37996,
+    "name": "Ford Motor Co",
+    "reason": "only 3 of 8 screen metrics available (< 5)"
+   },
+   {
+    "cik": 19617,
+    "name": "JPMorgan Chase & Co",
+    "reason": "only 3 of 8 screen metrics available (< 5)"
+   },
+   {
+    "cik": 354950,
+    "name": "HOME DEPOT, INC.",
+    "reason": "only 4 of 8 screen metrics available (< 5)"
+   },
+   {
+    "cik": 1549802,
+    "name": "JD.com, Inc.",
+    "reason": "no annual 10-K facts usable: no annual revenue facts found; cannot determine fiscal years"
+   },
+   {
+    "cik": 56873,
+    "name": "KROGER CO",
+    "reason": "only 3 of 8 screen metrics available (< 5)"
+   }
+  ],
+  "ranked": [
+   {
+    "composite": 0.7023809523809524,
+    "name": "GENERAL MOTORS COMPANY",
+    "position": 1
+   },
+   {
+    "composite": 0.6850340136054421,
+    "name": "Meta Platforms, Inc.",
+    "position": 2
+   },
+   {
+    "composite": 0.5942031926406927,
+    "name": "Alphabet Inc.",
+    "position": 3
+   },
+   {
+    "composite": 0.5850311147186147,
+    "name": "Apple Inc.",
+    "position": 4
+   },
+   {
+    "composite": 0.5736111111111111,
+    "name": "McKESSON CORPORATION",
+    "position": 5
+   },
+   {
+    "composite": 0.5591295609152752,
+    "name": "UnitedHealth Group Incorporated",
+    "position": 6
+   },
+   {
+    "composite": 0.5391929499072357,
+    "name": "Cencora, Inc.",
+    "position": 7
+   },
+   {
+    "composite": 0.5388760049474335,
+    "name": "MICROSOFT CORPORATION",
+    "position": 8
+   },
+   {
+    "composite": 0.5171626984126984,
+    "name": "Cardinal Health, Inc.",
+    "position": 9
+   },
+   {
+    "composite": 0.4857529375386518,
+    "name": "COSTCO WHOLESALE CORP /NEW",
+    "position": 10
+   },
+   {
+    "composite": 0.43,
+    "name": "AMAZON.COM, INC.",
+    "position": 11
+   },
+   {
+    "composite": 0.41617063492063494,
+    "name": "Walmart Inc.",
+    "position": 12
+   },
+   {
+    "composite": 0.4107761286332715,
+    "name": "CVS HEALTH CORPORATION",
+    "position": 13
+   },
+   {
+    "composite": 0.4084848484848485,
+    "name": "Exxon Mobil Corporation",
+    "position": 14
+   },
+   {
+    "composite": 0.3987012987012987,
+    "name": "ELEVANCE HEALTH, INC.",
+    "position": 15
+   },
+   {
+    "composite": 0.38610853432282005,
+    "name": "Centene Corporation",
+    "position": 16
+   },
+   {
+    "composite": 0.16527777777777777,
+    "name": "WALGREENS BOOTS ALLIANCE, INC.",
+    "position": 17
+   }
+  ]
+ }
+}

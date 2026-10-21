@@ -1,0 +1,180 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "EXS-1",
+        "claim_type": "interpretation",
+        "confidence": "high",
+        "derived_from": [
+          "RKO-1",
+          "RKO-2",
+          "RKO-3"
+        ],
+        "source_refs": [
+          "E:missing:prices",
+          "E:missing:news",
+          "E:missing:portfolio"
+        ],
+        "statement": "Nothing in today's run is actionable: without validated prices, news or holdings, no valuation, return, timing or position statement is supported, and none is made.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "EXS-2",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [
+          "MAC-3",
+          "MAC-4",
+          "MAC-5",
+          "CHL-1"
+        ],
+        "source_refs": [
+          "E:source_status:us_treasury"
+        ],
+        "statement": "Rates: on 2026-10-20 the Treasury par curve slopes upward across all tenors; over the week the front end was unchanged and the long end fell, over the month every tenor rose. The monthly reading depends on its start date and neither change is established as a trend.",
+        "value_refs": [
+          "T:rates:spread:10y2y:2026-10-20",
+          "T:rates:spread:10y3m:2026-10-20",
+          "T:rates:chg:10Yr:1w",
+          "T:rates:chg:10Yr:1m"
+        ]
+      },
+      {
+        "claim_id": "EXS-3",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [
+          "MAC-6",
+          "MAC-7",
+          "CHL-2"
+        ],
+        "source_refs": [
+          "E:source_status:ecb_eurofxref"
+        ],
+        "statement": "Exchange rates: over the month to 2026-10-20 the euro's reference rate fell against the dollar, sterling, yen and franc; weekly moves were small and mixed.",
+        "value_refs": [
+          "T:fx:obs:USD:2026-10-20",
+          "T:fx:chg:USD:1m",
+          "T:fx:chg:USD:1w"
+        ]
+      },
+      {
+        "claim_id": "EXS-4",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "QNT-1",
+          "QNT-2",
+          "QNT-3",
+          "QNT-4",
+          "CHL-3",
+          "CHL-4",
+          "CHL-5"
+        ],
+        "source_refs": [
+          "E:ranking:rule"
+        ],
+        "statement": "Fundamentals: General Motors, Meta Platforms and Alphabet lead the reported-fundamentals ranking under `R/1`, but the leader's position rests on outlier cash-flow ratios, the effect of share-based compensation on the next two is contested and untested, composites rest on different metric subsets, and the ranking is not a quality ordering or a valuation.",
+        "value_refs": [
+          "T:rank:1467858:composite",
+          "T:rank:1326801:composite",
+          "T:rank:1652044:composite"
+        ]
+      },
+      {
+        "claim_id": "EXS-5",
+        "claim_type": "interpretation",
+        "confidence": "high",
+        "derived_from": [
+          "RKO-5",
+          "RKO-6",
+          "RKO-8",
+          "QNT-5",
+          "QNT-7",
+          "CHL-7"
+        ],
+        "source_refs": [
+          "E:universe:rule",
+          "E:missing:nulls"
+        ],
+        "statement": "Data quality: rates and exchange-rate inputs are complete with no fetch failures; part of the screening universe was excluded for missing metrics, one ranked company uses a stale fiscal year, and the screen has size, survivorship and look-ahead bias, so it must not be backtested.",
+        "value_refs": [
+          "T:dq:fetch:failures",
+          "T:dq:universe:size",
+          "T:dq:rank:excluded"
+        ]
+      },
+      {
+        "claim_id": "EXS-6",
+        "claim_type": "interpretation",
+        "confidence": "high",
+        "derived_from": [
+          "AUD-1",
+          "AUD-2",
+          "AUD-3",
+          "AUD-4",
+          "AUD-5"
+        ],
+        "source_refs": [
+          "E:gate:forecast"
+        ],
+        "statement": "Forecasts: the gate accepted a ten-year Treasury direction forecast and a euro-dollar interval forecast; both are learning-loop exercises with no skill claim, expected to be poorly calibrated, and correlated with similar forecasts on adjacent days.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "EXS-7",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "CHL-3",
+          "CHL-4",
+          "CHL-7",
+          "RKO-1"
+        ],
+        "source_refs": [
+          "E:missing:prices",
+          "E:ranking:rule"
+        ],
+        "statement": "Research next steps: compute a ranking variant that treats share-based compensation as a cost and one that caps outlier cash-flow ratios, to settle the contested leader claims; check why Walgreens Boots Alliance has no recent usable fiscal year; and continue the search for a validated, licence-cleared price source, without which nothing here becomes actionable.",
+        "value_refs": []
+      }
+    ],
+    "conflicts_surfaced": [
+      {
+        "claim_a": "CHL-1",
+        "claim_b": "MAC-5",
+        "note": "The monthly rise across tenors is arithmetically correct; whether it reflects a trend depends on the start date and is not established.",
+        "resolution": "both_partially"
+      },
+      {
+        "claim_a": "CHL-2",
+        "claim_b": "MAC-7",
+        "note": "Weekly euro directions are correct but small and mixed; only the monthly decline is consistent.",
+        "resolution": "both_partially"
+      },
+      {
+        "claim_a": "CHL-3",
+        "claim_b": "QNT-3",
+        "note": "Needs a ranking variant with share-based compensation treated as a cost to settle.",
+        "resolution": "unresolved"
+      },
+      {
+        "claim_a": "CHL-6",
+        "claim_b": "QNT-6",
+        "note": "Non-representativeness of the ranked set stands; the stated sector pattern of exclusions is loose.",
+        "resolution": "both_partially"
+      }
+    ],
+    "role": "executive_synthesis",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-10-21T08:36:22+01:00",
+    "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+    "provider": "grok-bot-host-session",
+    "request_id": "a30ec54bb193f5a40cad5864"
+  }
+}

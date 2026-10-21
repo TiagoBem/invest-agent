@@ -1,0 +1,96 @@
+{
+ "plan": {
+  "plan_id": "N1-2026-10-20",
+  "trials": 5,
+  "baseline": "random walk (last change)",
+  "gates": "rel MAE<1 AND Holm DM p<0.05",
+  "window": "targets 2000-01..2023-12",
+  "vault": "2024+ not evaluated",
+  "use": "descriptive; regime filters in B2 are fixed independently"
+ },
+ "results": {
+  "cpi": {
+   "RW": {
+    "n": 288,
+    "mae": 0.2915049275844425,
+    "rel_mae_vs_rw": 1.0,
+    "rmse": 0.3815887397976821,
+    "direction_acc_vs_last": null
+   },
+   "SN": {
+    "n": 288,
+    "mae": 0.32698877926073017,
+    "rel_mae_vs_rw": 1.1217264214719278,
+    "rmse": 0.45208906574165886,
+    "direction_acc_vs_last": null,
+    "dm_t": 1.5337721575088654,
+    "p_one_sided": 0.937457142560295,
+    "years_better": 9,
+    "years": 24,
+    "p_holm": 1,
+    "passes": false
+   },
+   "MEAN12": {
+    "n": 288,
+    "mae": 0.29486721335290195,
+    "rel_mae_vs_rw": 1.0115342330447756,
+    "rmse": 0.3884065362718117,
+    "direction_acc_vs_last": null,
+    "dm_t": 0.22944155425786225,
+    "p_one_sided": 0.5907371290842955,
+    "years_better": 13,
+    "years": 24,
+    "p_holm": 1,
+    "passes": false
+   },
+   "ARS": {
+    "n": 288,
+    "mae": 0.21731934123243968,
+    "rel_mae_vs_rw": 0.7455082939189324,
+    "rmse": 0.29287162450581794,
+    "direction_acc_vs_last": null,
+    "dm_t": -6.71006072804447,
+    "p_one_sided": 9.727171667416282e-12,
+    "years_better": 23,
+    "years": 24,
+    "p_holm": 4.863585833708141e-11,
+    "passes": true
+   }
+  },
+  "nfp": {
+   "RW": {
+    "n": 288,
+    "mae": 290.96180555555554,
+    "rel_mae_vs_rw": 1.0,
+    "rmse": 1787.5455792557198,
+    "direction_acc_vs_last": null
+   },
+   "MEAN12": {
+    "n": 288,
+    "mae": 278.8310185185185,
+    "rel_mae_vs_rw": 0.9583079744302698,
+    "rmse": 1335.3792030481986,
+    "direction_acc_vs_last": null,
+    "dm_t": -0.218871138651799,
+    "p_one_sided": 0.4133752147002066,
+    "years_better": 16,
+    "years": 24,
+    "p_holm": 1,
+    "passes": false
+   },
+   "AR1": {
+    "n": 288,
+    "mae": 454.56690592838163,
+    "rel_mae_vs_rw": 1.562290641757747,
+    "rmse": 3935.348169396127,
+    "direction_acc_vs_last": null,
+    "dm_t": 1.1175838751112874,
+    "p_one_sided": 0.8681276206198281,
+    "years_better": 15,
+    "years": 24,
+    "p_holm": 1,
+    "passes": false
+   }
+  }
+ }
+}
