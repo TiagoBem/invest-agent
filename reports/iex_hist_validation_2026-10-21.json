@@ -1,0 +1,339 @@
+{
+ "generated": "2026-10-21",
+ "days": 34,
+ "matched_total": 78777,
+ "median_abs_err": 0.000849617672047609,
+ "p90_abs_err": 0.007462686567164201,
+ "p99_abs_err": 0.05320813771517996,
+ "share_within_0p5pct": 0.8555415920890616,
+ "share_within_2pct": 0.9641519732916968,
+ "by_liquidity": {
+  "trades<20": {
+   "n": 28896,
+   "median": 0.0020146060204808136,
+   "p90": 0.013513513513513375,
+   "within_0p5pct": 0.72906284606866
+  },
+  "20-199": {
+   "n": 30920,
+   "median": 0.0007302125445050045,
+   "p90": 0.004499250124979204,
+   "within_0p5pct": 0.9117723156532989
+  },
+  ">=200": {
+   "n": 18961,
+   "median": 0.000401929260450129,
+   "p90": 0.002136752136752351,
+   "within_0p5pct": 0.9565951162913349
+  }
+ },
+ "per_day": [
+  {
+   "iex_day": "2016-12-30",
+   "ftd_settle": "2017-01-03",
+   "matched": 2409,
+   "iex_symbols": 5586,
+   "median_abs_err": 0.001032702237521388,
+   "p90_abs_err": 0.006711409395973034,
+   "share_within_0p5pct": 0.8642590286425903
+  },
+  {
+   "iex_day": "2017-01-31",
+   "ftd_settle": "2017-02-01",
+   "matched": 2519,
+   "iex_symbols": 5587,
+   "median_abs_err": 0.0007215007215006786,
+   "p90_abs_err": 0.005608974358974339,
+   "share_within_0p5pct": 0.888050813815006
+  },
+  {
+   "iex_day": "2017-02-28",
+   "ftd_settle": "2017-03-01",
+   "matched": 2340,
+   "iex_symbols": 5529,
+   "median_abs_err": 0.0006433837443420298,
+   "p90_abs_err": 0.006451612903225823,
+   "share_within_0p5pct": 0.8773504273504273
+  },
+  {
+   "iex_day": "2017-03-31",
+   "ftd_settle": "2017-04-03",
+   "matched": 2227,
+   "iex_symbols": 5458,
+   "median_abs_err": 0.0007757951900697613,
+   "p90_abs_err": 0.005370694687682476,
+   "share_within_0p5pct": 0.8868432869330939
+  },
+  {
+   "iex_day": "2017-04-28",
+   "ftd_settle": "2017-05-01",
+   "matched": 2281,
+   "iex_symbols": 5372,
+   "median_abs_err": 0.00060240963855418,
+   "p90_abs_err": 0.005589714924538747,
+   "share_within_0p5pct": 0.886891714160456
+  },
+  {
+   "iex_day": "2017-05-31",
+   "ftd_settle": "2017-06-01",
+   "matched": 2376,
+   "iex_symbols": 5384,
+   "median_abs_err": 0.0006267628318445961,
+   "p90_abs_err": 0.005813953488372103,
+   "share_within_0p5pct": 0.8884680134680135
+  },
+  {
+   "iex_day": "2017-06-30",
+   "ftd_settle": "2017-07-03",
+   "matched": 2625,
+   "iex_symbols": 5508,
+   "median_abs_err": 0.0008849557522124796,
+   "p90_abs_err": 0.005958829902491858,
+   "share_within_0p5pct": 0.88
+  },
+  {
+   "iex_day": "2017-07-31",
+   "ftd_settle": "2017-08-01",
+   "matched": 2356,
+   "iex_symbols": 5388,
+   "median_abs_err": 0.0006460643985750636,
+   "p90_abs_err": 0.004638218923933124,
+   "share_within_0p5pct": 0.9091680814940577
+  },
+  {
+   "iex_day": "2017-08-31",
+   "ftd_settle": "2017-09-01",
+   "matched": 2199,
+   "iex_symbols": 5500,
+   "median_abs_err": 0.000684462696783017,
+   "p90_abs_err": 0.00571521881123449,
+   "share_within_0p5pct": 0.8858572078217372
+  },
+  {
+   "iex_day": "2017-09-29",
+   "ftd_settle": "2017-10-02",
+   "matched": 2204,
+   "iex_symbols": 5504,
+   "median_abs_err": 0.0005543244063750397,
+   "p90_abs_err": 0.004587155963302614,
+   "share_within_0p5pct": 0.9088021778584392
+  },
+  {
+   "iex_day": "2017-10-31",
+   "ftd_settle": "2017-11-01",
+   "matched": 2496,
+   "iex_symbols": 5510,
+   "median_abs_err": 0.0007264825997785329,
+   "p90_abs_err": 0.005940594059405946,
+   "share_within_0p5pct": 0.8842147435897436
+  },
+  {
+   "iex_day": "2017-12-29",
+   "ftd_settle": "2018-01-02",
+   "matched": 2239,
+   "iex_symbols": 5793,
+   "median_abs_err": 0.0008877840909089496,
+   "p90_abs_err": 0.006276150627614996,
+   "share_within_0p5pct": 0.8682447521214828
+  },
+  {
+   "iex_day": "2018-01-31",
+   "ftd_settle": "2018-02-01",
+   "matched": 2809,
+   "iex_symbols": 5802,
+   "median_abs_err": 0.0008156606851550396,
+   "p90_abs_err": 0.006849315068493178,
+   "share_within_0p5pct": 0.8593805624777501
+  },
+  {
+   "iex_day": "2018-02-28",
+   "ftd_settle": "2018-03-01",
+   "matched": 2715,
+   "iex_symbols": 5538,
+   "median_abs_err": 0.0010618932038836126,
+   "p90_abs_err": 0.009418509418509302,
+   "share_within_0p5pct": 0.8099447513812155
+  },
+  {
+   "iex_day": "2018-03-29",
+   "ftd_settle": "2018-04-02",
+   "matched": 2899,
+   "iex_symbols": 5581,
+   "median_abs_err": 0.0009187423438137277,
+   "p90_abs_err": 0.006645478185495435,
+   "share_within_0p5pct": 0.8675405312176613
+  },
+  {
+   "iex_day": "2018-04-30",
+   "ftd_settle": "2018-05-01",
+   "matched": 2584,
+   "iex_symbols": 5344,
+   "median_abs_err": 0.0008593526386538874,
+   "p90_abs_err": 0.006446414182111226,
+   "share_within_0p5pct": 0.8703560371517027
+  },
+  {
+   "iex_day": "2018-05-31",
+   "ftd_settle": "2018-06-01",
+   "matched": 2705,
+   "iex_symbols": 5599,
+   "median_abs_err": 0.0007336757153337814,
+   "p90_abs_err": 0.005633802816901401,
+   "share_within_0p5pct": 0.8868761552680222
+  },
+  {
+   "iex_day": "2018-06-29",
+   "ftd_settle": "2018-07-02",
+   "matched": 2780,
+   "iex_symbols": 5567,
+   "median_abs_err": 0.0008552522582718769,
+   "p90_abs_err": 0.006214946187661052,
+   "share_within_0p5pct": 0.875179856115108
+  },
+  {
+   "iex_day": "2018-07-31",
+   "ftd_settle": "2018-08-01",
+   "matched": 2520,
+   "iex_symbols": 5388,
+   "median_abs_err": 0.0007276386057399331,
+   "p90_abs_err": 0.005847953216374213,
+   "share_within_0p5pct": 0.8829365079365079
+  },
+  {
+   "iex_day": "2018-08-31",
+   "ftd_settle": "2018-09-04",
+   "matched": 2235,
+   "iex_symbols": 5295,
+   "median_abs_err": 0.0007092198581559739,
+   "p90_abs_err": 0.005681818181818121,
+   "share_within_0p5pct": 0.8850111856823266
+  },
+  {
+   "iex_day": "2018-10-31",
+   "ftd_settle": "2018-11-01",
+   "matched": 2469,
+   "iex_symbols": 5685,
+   "median_abs_err": 0.0008116883116884299,
+   "p90_abs_err": 0.006433432581880005,
+   "share_within_0p5pct": 0.8707978938841636
+  },
+  {
+   "iex_day": "2018-11-30",
+   "ftd_settle": "2018-12-03",
+   "matched": 2267,
+   "iex_symbols": 5764,
+   "median_abs_err": 0.0007762331522123134,
+   "p90_abs_err": 0.006340579710145011,
+   "share_within_0p5pct": 0.8676665196294663
+  },
+  {
+   "iex_day": "2018-12-31",
+   "ftd_settle": "2019-01-02",
+   "matched": 2331,
+   "iex_symbols": 6032,
+   "median_abs_err": 0.0017535469472341747,
+   "p90_abs_err": 0.00917431192660545,
+   "share_within_0p5pct": 0.7850707850707851
+  },
+  {
+   "iex_day": "2019-01-31",
+   "ftd_settle": "2019-02-01",
+   "matched": 2189,
+   "iex_symbols": 5773,
+   "median_abs_err": 0.0008467400508044287,
+   "p90_abs_err": 0.007299270072992803,
+   "share_within_0p5pct": 0.8634079488350845
+  },
+  {
+   "iex_day": "2019-02-28",
+   "ftd_settle": "2019-03-01",
+   "matched": 2200,
+   "iex_symbols": 5534,
+   "median_abs_err": 0.0007525826026568705,
+   "p90_abs_err": 0.006381039197812188,
+   "share_within_0p5pct": 0.8768181818181818
+  },
+  {
+   "iex_day": "2019-04-30",
+   "ftd_settle": "2019-05-01",
+   "matched": 1931,
+   "iex_symbols": 5508,
+   "median_abs_err": 0.0007982969664714901,
+   "p90_abs_err": 0.005431456548347646,
+   "share_within_0p5pct": 0.889694458829622
+  },
+  {
+   "iex_day": "2019-05-31",
+   "ftd_settle": "2019-06-03",
+   "matched": 2603,
+   "iex_symbols": 5701,
+   "median_abs_err": 0.0006687472135533667,
+   "p90_abs_err": 0.005514705882353033,
+   "share_within_0p5pct": 0.8912792931233192
+  },
+  {
+   "iex_day": "2019-06-28",
+   "ftd_settle": "2019-07-01",
+   "matched": 2384,
+   "iex_symbols": 5908,
+   "median_abs_err": 0.0010303525138822822,
+   "p90_abs_err": 0.007503410641200414,
+   "share_within_0p5pct": 0.8515100671140939
+  },
+  {
+   "iex_day": "2019-07-31",
+   "ftd_settle": "2019-08-01",
+   "matched": 1997,
+   "iex_symbols": 5889,
+   "median_abs_err": 0.001136363636363824,
+   "p90_abs_err": 0.0092592592592593,
+   "share_within_0p5pct": 0.829243865798698
+  },
+  {
+   "iex_day": "2019-08-30",
+   "ftd_settle": "2019-09-03",
+   "matched": 1979,
+   "iex_symbols": 5449,
+   "median_abs_err": 0.0008115001159286761,
+   "p90_abs_err": 0.005660377358490676,
+   "share_within_0p5pct": 0.8837796867104598
+  },
+  {
+   "iex_day": "2019-09-30",
+   "ftd_settle": "2019-10-15",
+   "matched": 1934,
+   "iex_symbols": 5569,
+   "median_abs_err": 0.0231573579498896,
+   "p90_abs_err": 0.11913696060037515,
+   "share_within_0p5pct": 0.172182006204757
+  },
+  {
+   "iex_day": "2019-10-31",
+   "ftd_settle": "2019-11-01",
+   "matched": 1697,
+   "iex_symbols": 5714,
+   "median_abs_err": 0.0008600917431191846,
+   "p90_abs_err": 0.0059970014992503096,
+   "share_within_0p5pct": 0.8750736593989393
+  },
+  {
+   "iex_day": "2019-11-29",
+   "ftd_settle": "2019-12-02",
+   "matched": 1528,
+   "iex_symbols": 4975,
+   "median_abs_err": 0.001029430813644594,
+   "p90_abs_err": 0.006493506493506551,
+   "share_within_0p5pct": 0.8691099476439791
+  },
+  {
+   "iex_day": "2019-12-31",
+   "ftd_settle": "2020-01-02",
+   "matched": 1750,
+   "iex_symbols": 5746,
+   "median_abs_err": 0.0007824294326750358,
+   "p90_abs_err": 0.005253399258343672,
+   "share_within_0p5pct": 0.8942857142857142
+  }
+ ],
+ "note": "aggregates only; IEX close = last IEX regular-session trade; FTD price = official previous-day close per SEC"
+}

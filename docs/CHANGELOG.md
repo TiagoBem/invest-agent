@@ -3,6 +3,10 @@
 Curated by day; the authoritative list is `git log`. Times are Europe/Lisbon. Decisions are in `DECISION_LOG.md`, experiment records in `EXPERIMENT_LEDGER.md`. [repo]
 
 ## 2026-10-21
+- **16:51–18:xx, t18u (full autonomy: free prices, report v3, more perspectives)**:
+  - Free licensed price path found and built (D-095, `docs/FREE_PRICE_DATA.md`): IEX HIST C parser + validation vs SEC FTD official closes (`1033079`), Binance Vision + Fed DDP adapters, verdict table of 30+ sources (`3efe1bc`).
+  - PX1 (16 trials) and PX2 (9 trials) pre-registered before results (`1033079`, `96bc7a5`); results `07bf516`: only H-EV3M (buybacks) passes; red team found and fixed a survival look-ahead (A1, `ebea492`), H-EV3M still passes; trend timing 0/9 (D-098, D-099).
+  - Paper ledger, sizing tiers (D-096), multi-perspective board and opt-in report v3 (D-097; `3efe1bc`, `193dd9f`); H-EV3M holdout protocol frozen, not opened.
 - **10:52–11:20, t16u ("money machine")**: `MONEY_MACHINE_GAP_ANALYSIS.md` (growth math, gaps, 35 ranked hypotheses); PBO/CSCV (`7899e94`); F2 prospective registry with 2,830 forecasts (`af5d32a`, `e86aeca`, D-090); FT ML factor-timing study 0/9, PBO 0.94 (`2c67e86`), red team (`b2463f4`, D-091); provider-neutral price layer + EODHD adapter (`c46d811`, D-092); D-090..D-094.
 - **11:04 First full sync** `b773087..bb6c422` (export of `7c2b585`, 520 files; daily reports, reports, registries, learning now on GitHub; D-085).
 - **Standing sync** (t16u, D-085): publication rules widened so daily reports, reports/, registries, learning and hypothesis/experiment records are published (restricted-source values redacted). New `scripts/sync_github.sh`. Daily run outputs 21 Oct committed as `353554f`.

@@ -28,3 +28,4 @@ exports/
 state/
 # daily run lock files (runtime only)
 daily/*/.lock
+studies/paper/*.lock

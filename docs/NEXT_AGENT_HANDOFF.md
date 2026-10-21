@@ -58,10 +58,11 @@ The script refuses (and pushes nothing) inside the 07:15–09:30 quiet window, w
 
 ## Priorities (in order)
 1. Keep the test week and pilot clean; read the daily reports for anomalies.
-2. Price data: Tiago decides on EODHD 'EOD Historical All-World' (€19.99/month, 1-month minimum). `agent/prices/` is ready (D-092); with a token in env `EODHD_API_TOKEN` the H-EV1..5 / NT / F2-surprise event studies run through `agent/prices/event_pipeline.py`. A historical CIK→symbol span table must be built first.
-3. Score the F2 prospective batch as filings arrive (D-090).
-4. Run the "runnable now" hypotheses of `MONEY_MACHINE_GAP_ANALYSIS.md` §3: H-IND-LEAD, H-FT-BAND (develop ex-US/EM only), H-F2-CONF, H-F2-CROSS, H-KELLY-SH. Each must be pre-registered and use PBO (`agent/hypotheses/pbo.py`).
-5. Paper portfolio design (after a price source exists), ≤ ½ Kelly with a −20% drawdown brake (D-093).
+2. Prices: a FREE licensed path now exists (D-095, `FREE_PRICE_DATA.md`): IEX HIST daily bars in `/workspace/data-cache/iex/daily` (`agent/prices/iex_hist.py`, `scripts/iex_hist_build.py`), SEC FTD closes, Binance Vision, Fed DDP. Gaps: pre-2016, dividends, non-US single stocks (EODHD/Sharadar/Alpaca = Tiago's decisions).
+3. H-EV3M (buybacks) is the only price-based survivor (D-098). Next: Tiago authorises (or not) the one-shot holdout under `docs/protocols/EV3M_HOLDOUT_PROTOCOL.md`; meanwhile the paper basket in report v3 accumulates prospective months.
+4. After 27 Oct: wire report v3 (`scripts/daily_report_v3.py --apply-ledger`) into the routine only with Tiago's OK on paper limits; add a monthly basket rebalance step.
+5. Score the F2 prospective batch as filings arrive (D-090). Then H-IND-LEAD, H-F2-CONF, H-F2-CROSS (SEC-only), pre-registered with PBO.
+6. Fed DDP builder retires the week of 9 Nov 2026: re-check `agent/adapters/fed_ddp.py` URLs before then.
 
 ## Verification commands
 ```bash
@@ -75,6 +76,9 @@ git status --short   # daily artefacts (daily/, registry/, learning/, data/snaps
 After adding registry records, run `scripts/docs_ledger.py` and commit the ledger together with the registry.
 
 ## Open questions for Tiago
+- Open the H-EV3M holdout once (protocol frozen)? Low power: a fail is likely even if the effect is real but small.
+- Free Alpaca account (his sign-up) for SIP closes + dividends from 2016? Pay EODHD ($19.99/mo) or Sharadar ($39/mo) for pre-2016/dividends/global?
+- Paper limits for report v3 (default €10,000; caps 20/5/3%, 15% exploratory total, −20% brake).
 - Send the EODHD / Sharadar / Ken French emails? (drafts in `research-notes/drafts/`)
 - Risk limits and the amount for any real-money phase.
 - Policy for CC BY / open-licence AI use (D-025).

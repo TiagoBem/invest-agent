@@ -1,4 +1,4 @@
-# Current state (verified 21 Oct 2026 ~09:46–09:50 Lisbon)
+# Current state (verified 21 Oct 2026 ~09:46–09:50 Lisbon; t18u rows added ~18:00 Lisbon)
 
 Reality check against `PROJECT_MASTER_PLAN.md`. Everything here is **[repo]**, measured at the time of writing unless tagged otherwise. The per-capability detail is in `CAPABILITY_MATRIX.md` (generated from `docs/data/capabilities.json`: 94 entries = 19 verified, 56 implemented_unvalidated, 10 partial, 9 blocked).
 
@@ -31,11 +31,15 @@ Reality check against `PROJECT_MASTER_PLAN.md`. Everything here is **[repo]**, m
 | Snapshots + provenance (content hash, hash-chained manifests) | [[level:validated real data]] | D7, O3 |
 | SEC EDGAR ingestion (companyfacts, submissions, full-index, 8-K EX-99.1) | [[level:validated real data]] | D1, WC2; D-044, D-064 |
 | Treasury / ECB / BIS / BLS / Eurostat / CFTC / EIA adapters | [[level:validated real data]] | D2, D15; D-033, D-048, D-050 |
-| Validated equity prices + corporate actions | [[level:blocked]] | D3/B9: no licensed source. Provider-neutral layer `agent/prices/` (interface, EODHD adapter, total returns, survivorship map, event pipeline) is technically tested; demo-token contract check OK (D-092) |
+| Validated equity prices + corporate actions | [[level:validated real data]] | D-095 (21 Oct, t18u): free IEX HIST daily bars 2016-12→T-1 incl. delisted names, validated vs SEC FTD official closes (median abs err 0.085%); splits confirmed with SEC shares; NO dividends, NO pre-2016, NO non-US singles (paid/Tiago). Earlier note: D3/B9: no licensed source. Provider-neutral layer `agent/prices/` (interface, EODHD adapter, total returns, survivorship map, event pipeline) is technically tested; demo-token contract check OK (D-092) |
 | Point-in-time views (`AuditedView`, availability calendars) | [[level:validated real data]] | audit #7; D-049 |
 | LLM role DAG (host-session, replay, null) | [[level:validated real data]] | L1, L2; AAPL replay reproduces the core exactly (D-013, D-018) |
 | Unattended daily routine | [[level:in development]] | O8 verified on rehearsals; real unattended test runs 21–27 Oct |
 | Daily report v1 (in the routine) | [[level:validated real data]] | `daily/2026-10-21/report.md` |
+| Free-data adapters: IEX HIST, SEC FTD, Fed DDP, Binance Vision | [[level:validated real data]] | D-095; real fetches with manifests |
+| Paper ledger + sizing tiers | [[level:technically tested]] | D-096; `tests/test_paper_v3.py` |
+| Multi-perspective board + daily report v3 | [[level:technically tested]] | D-097; opt-in, sample `reports/daily_v3/2026-10-21.md` |
+| H-EV3M buyback signal | [[level:validated real data]] | D-098: SUPPORTED in development + red team; holdout sealed |
 | Daily report v2 (evidence grades) | [[level:technically tested]] | opt-in, not wired until after 27 Oct (D-054) |
 | Backtest simulator, costs, walk-forward / purged CV | [[level:technically tested]] | B1, B12; used on real rates/FX/factor data in the studies |
 | Hypothesis factory (pre-registration, trial counting, locked holdout) | [[level:validated real data]] | B14; 17 plans; 0 holdout touches before F2 |
