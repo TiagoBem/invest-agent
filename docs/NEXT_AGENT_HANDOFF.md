@@ -51,16 +51,17 @@ The script refuses (and pushes nothing) inside the 07:15–09:30 quiet window, w
 ## Experiments and calendar in progress
 - **Pilot**: 20–26 Oct 2026, 07:30 Lisbon (D-001).
 - **Daily routine test week**: 21–27 Oct 2026, 07:30 Lisbon. Unattended; do not change its behaviour.
-- **First prospective forecasts mature**: 19/20 Nov 2026. Score them vs baselines; this is the first prospective evidence.
+- **First prospective forecasts mature**: 19/20 Nov 2026 (DF-RATES/1, DF-FX/1). Score them vs baselines; this is the first prospective evidence.
+- **F2 prospective batch `F2P-2026-10-21`** (D-090): 2,830 frozen-model revenue forecasts in `studies/forecasts/f2_prospective.jsonl`, registered before the filings. Calendar-Q3 10-Qs arrive ~9–16 Nov 2026 (+5 days with an NT filing); fiscal-Q4 10-Ks through late Dec. On each new SEC bulk vintage run `scripts/f2_prospective_score.py --facts <zip>` (outcomes filed on/before 21 Oct are void); the final verdict uses the 2027-01-15 vintage (H-SF2P-OLS).
 - **Locked holdout window**: 2024-10..2026-09. F2 was opened once on 21 Oct (PASS, accuracy only, `a3670fc`). Every other hypothesis remains sealed.
 - **After 27 Oct**: wire daily report v2 (D-054); a rehearsal with `SEC_CONTACT_EMAIL` visible to the routine (K7; prepared patch `patches/D-072_sec_daily_env_after_2026-10-27.patch`, not applied); GDELT stays out of the daily run unless Tiago decides otherwise (D-030).
 
 ## Priorities (in order)
 1. Keep the test week and pilot clean; read the daily reports for anomalies.
-2. Price data: Tiago decides on EODHD (draft email ready, not sent). This unblocks equity/ETF backtests (D3/B9).
-3. Turn the F2 holdout pass into a prospective F2 forecast stream (register before outcomes; score as filings arrive).
-4. Methodology: PBO/CSCV; shift-robust intervals (D-071) as a new pre-registration.
-5. Paper portfolio design (after a price source exists).
+2. Price data: Tiago decides on EODHD 'EOD Historical All-World' (€19.99/month, 1-month minimum). `agent/prices/` is ready (D-092); with a token in env `EODHD_API_TOKEN` the H-EV1..5 / NT / F2-surprise event studies run through `agent/prices/event_pipeline.py`. A historical CIK→symbol span table must be built first.
+3. Score the F2 prospective batch as filings arrive (D-090).
+4. Run the "runnable now" hypotheses of `MONEY_MACHINE_GAP_ANALYSIS.md` §3: H-IND-LEAD, H-FT-BAND (develop ex-US/EM only), H-F2-CONF, H-F2-CROSS, H-KELLY-SH. Each must be pre-registered and use PBO (`agent/hypotheses/pbo.py`).
+5. Paper portfolio design (after a price source exists), ≤ ½ Kelly with a −20% drawdown brake (D-093).
 
 ## Verification commands
 ```bash
@@ -80,7 +81,7 @@ After adding registry records, run `scripts/docs_ledger.py` and commit the ledge
 - Rotate the Alpha Vantage key that was pasted in a chat? (K15)
 
 ## Recommended next step
-Do no work in the daily path until 27 Oct. Next research step: pre-register **F2-prospective**, i.e. live next-quarter revenue forecasts for the U/1 universe registered before each 10-Q. That gives the first "validated prospective" candidate, at zero cost.
+Do no work in the daily path until 27 Oct. F2-prospective is registered (D-090). Next research step: pre-register **H-IND-LEAD**, i.e. whether early filers' revenue surprises within an industry predict late filers' surprises. It uses SEC data only and is independent of the mined factor/macro data. Factor timing is closed (D-091).
 
 ## Carrying context to a new chat or agent
 Give it one line: "Read `/workspace/invest-agent/docs/NEXT_AGENT_HANDOFF.md` first, then `docs/README.md` order." For a chat outside the box, attach `NEXT_AGENT_HANDOFF.md`, `CURRENT_STATE.md` and `PROJECT_MASTER_PLAN.md`. They are self-contained.

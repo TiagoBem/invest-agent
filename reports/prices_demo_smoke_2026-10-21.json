@@ -1,0 +1,42 @@
+{
+ "run": "2026-10-21T11:10:21+01:00",
+ "token": "public demo",
+ "ticker": "AAPL.US",
+ "eod": {
+  "rows": 21,
+  "ascending": true,
+  "dates_in_range": true,
+  "ohlc_consistent": true,
+  "adj_present": true
+ },
+ "splits_rows": 4,
+ "dividends_rows": 3,
+ "non_demo_blocked_locally": true,
+ "fields": {
+  "eod/AAPL.US": [
+   "adjusted_close",
+   "close",
+   "date",
+   "high",
+   "low",
+   "open",
+   "volume"
+  ],
+  "splits/AAPL.US": [
+   "date",
+   "split"
+  ],
+  "div/AAPL.US": [
+   "currency",
+   "date",
+   "declarationDate",
+   "paymentDate",
+   "period",
+   "recordDate",
+   "unadjustedValue",
+   "value"
+  ]
+ },
+ "http_calls": 3,
+ "stored_values": "none (counts, field names and booleans only)"
+}

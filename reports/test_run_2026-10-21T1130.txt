@@ -1,0 +1,11 @@
+......................................................................................................................sssssss............................................/workspace/invest-agent/scripts/daily_report_v2.py:98: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/invest-agent/studies/hypotheses/registry.jsonl' mode='r' encoding='UTF-8'>
+  for line in open(path):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/invest-agent/scripts/daily_report_v2.py:109: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/invest-agent/registry/registry.jsonl' mode='r' encoding='UTF-8'>
+  for line in open(path):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.............................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 342 tests in 49.361s
+
+OK (skipped=7)
