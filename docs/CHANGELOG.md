@@ -3,6 +3,7 @@
 Curated by day; the authoritative list is `git log`. Times are Europe/Lisbon. Decisions are in `DECISION_LOG.md`, experiment records in `EXPERIMENT_LEDGER.md`. [repo]
 
 ## 2026-10-21
+- **11:04 First full sync** `b773087..bb6c422` (export of `7c2b585`, 520 files; daily reports, reports, registries, learning now on GitHub; D-085).
 - **Standing sync** (t16u, D-085): publication rules widened so daily reports, reports/, registries, learning and hypothesis/experiment records are published (restricted-source values redacted). New `scripts/sync_github.sh`. Daily run outputs 21 Oct committed as `353554f`.
 - **10:40 Published** sanitised export `b773087` (from `fbc1000`) to private `TiagoBem/invest-agent` `main`, fast-forward from `05ebb65` (D-084). This changelog entry itself is local until the next export.
 - KNOWN_FAILURES K8 filled (20 Oct accidental glob `rm`: 5 committed test logs restored via `git checkout`, 1 uncommitted failed-run log lost; source: parent-session record).

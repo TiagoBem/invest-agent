@@ -2,7 +2,8 @@
 # Sync the private GitHub repo TiagoBem/invest-agent with the sanitised export of local main (D-085).
 # Usage (after every work session):
 #   scripts/sync_github.sh                    # auto-commit completed daily-run outputs, build export, gates, push
-#   scripts/sync_github.sh -m "detailed msg"  # additionally commit ALL other pending changes first, with that message
+#   scripts/sync_github.sh -m "detailed msg"  # additionally commit ALL other pending changes (git add -A) first;
+#                                             only when no other worker has uncommitted work in this repo
 #   scripts/sync_github.sh --dry-run          # everything except the push
 # Refuses (exit != 0, nothing pushed) inside the 07:15-09:30 Lisbon quiet window, while a daily run holds its lock,
 # if any gate fails (tests, docs consistency, licence/email/secret gates, gitleaks), if the remote is not private /
@@ -60,9 +61,27 @@ elif [ -n "$(git status --porcelain)" ]; then
   echo "sync_github: WARNING uncommitted changes are NOT published (export is built from HEAD):"; git status --short | head -20
 fi
 
-# 5. gates on the private tree
-$PY -m unittest discover -s tests -t . >/tmp/sync_github_tests.log 2>&1 || { tail -20 /tmp/sync_github_tests.log; die "test suite failed"; }
-$PY scripts/docs_ledger.py --check || die "docs consistency (run scripts/docs_ledger.py and commit)"
+# 4b. regenerate the generated experiment ledger if the committed hypothesis registry moved ahead of it
+# (works on the COMMITTED registry: generated from `git show HEAD:...`, so uncommitted parallel records are ignored)
+if [ -z "$(git status --porcelain -- docs/EXPERIMENT_LEDGER.md)" ]; then
+  git show HEAD:studies/hypotheses/registry.jsonl > /tmp/sync_github_registry.jsonl
+  $PY scripts/docs_ledger.py --registry /tmp/sync_github_registry.jsonl >/dev/null
+  if [ -n "$(git status --porcelain -- docs/EXPERIMENT_LEDGER.md)" ]; then
+    git add docs/EXPERIMENT_LEDGER.md
+    git commit -q -m "EXPERIMENT_LEDGER regenerated from the committed hypothesis registry (scripts/sync_github.sh)" \
+      -m "docs/EXPERIMENT_LEDGER.md is a pure function of studies/hypotheses/registry.jsonl (scripts/docs_ledger.py). The registry received new records since the ledger was last generated (registry head $(git log -1 --format=%h -- studies/hypotheses/registry.jsonl)); regenerated so tests/test_docs_consistency.py passes."
+    echo "sync_github: ledger regenerated and committed"
+  fi
+fi
+
+# 5. gates on the committed private tree (clean worktree of HEAD, so parallel uncommitted work cannot interfere)
+WT=$(mktemp -d /tmp/sync-github-wt-XXXXXX)
+cleanup() { git worktree remove --force "$WT" >/dev/null 2>&1 || true; rm -rf "$WT"; }
+trap cleanup EXIT
+git worktree add -q --detach "$WT" HEAD
+ABSPY="$(pwd)/$PY"
+(cd "$WT" && "$ABSPY" -m unittest discover -s tests -t . >/tmp/sync_github_tests.log 2>&1) || { tail -20 /tmp/sync_github_tests.log; die "test suite failed (HEAD $(git rev-parse --short HEAD))"; }
+(cd "$WT" && "$ABSPY" scripts/docs_ledger.py --check) || die "docs consistency at HEAD (run scripts/docs_ledger.py and commit)"
 
 # 6. remote checks (one-shot credential helper; token read from env, never printed)
 [ -n "${GITHUB_INVEST_AGENT_TOKEN:-}" ] || die "GITHUB_INVEST_AGENT_TOKEN not set"

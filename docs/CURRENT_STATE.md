@@ -13,7 +13,7 @@ Reality check against `PROJECT_MASTER_PLAN.md`. Everything here is **[repo]**, m
 ## Snapshot
 | Item | Value |
 |---|---|
-| Remote (private `TiagoBem/invest-agent`, `main`) | Standing sync (D-085). Previous: `b773087` of `fbc1000` (10:40). Next push includes daily/reports/registries (restricted values redacted). |
+| Remote (private `TiagoBem/invest-agent`, `main`) | Standing sync (D-085) via `scripts/sync_github.sh`. `bb6c422` = export of `7c2b585`, pushed 21 Oct 11:04 Lisbon. 520 files, including daily/ (47), reports/ (86), research/ (42), registry, learning and studies registries. 108 excluded (raw caches, GDELT headline lists, AAPL v1 analysis). 2 Yahoo values redacted. API-verified private. |
 | Repo HEAD at the start of this doc change | `a3670fc` (21 Oct 09:39, F2 holdout results); 135 commits; branch history local, never pushed except the sanitised `publish/main` (D-003) |
 | Hypothesis registry `studies/hypotheses/registry.jsonl` | 564 records, chain head index 563 `fb4ddb27c87e…`, file sha256 `48f1688f8ebb…` |
 | Experiments (from `EXPERIMENT_LEDGER.md`) | 17 plans, 124 hypotheses, 303 counted trials. Verdicts: 61 rejected_in_development, 39 not_supported, 14 supported_in_development, 10 without a verdict (blocked). Holdout: 3 touches + 3 results (F2 only) |
