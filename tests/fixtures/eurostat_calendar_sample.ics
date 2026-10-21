@@ -1,0 +1,36 @@
+BEGIN:VCALENDAR
+PRODID:-//Eurostat//Release calendar//EN
+X-WR-CALNAME:Eurostat release calendar
+VERSION:2.0
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+DTSTAMP:20261021T001349Z
+DTSTART;VALUE=DATE:20250107
+SUMMARY:Flash estimate inflation euro area
+CATEGORIES:Purple Category
+TRANSP:TRANSPARENT
+X-THEME:economy
+X-CATEGORY:Data release\,Euro indicators release\,Statistics Explained
+UID:20280226T202400Z-1@example.invalid
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261021T001349Z
+DTSTART;VALUE=DATE:20250107
+SUMMARY:Unemployment
+CATEGORIES:Purple Category
+TRANSP:TRANSPARENT
+X-THEME:population
+X-CATEGORY:Data release\,Euro indicators release\,Statistics Explained
+UID:20280226T202401Z-1@example.invalid
+END:VEVENT
+BEGIN:VEVENT
+DTSTAMP:20261021T001349Z
+DTSTART;VALUE=DATE:20250108
+SUMMARY:Industrial producer prices\, domestic market
+CATEGORIES:Purple Category
+TRANSP:TRANSPARENT
+X-THEME:industry
+X-CATEGORY:Data release\,Euro indicators release
+UID:20280226T202402Z-1@example.invalid
+END:VEVENT
+END:VCALENDAR

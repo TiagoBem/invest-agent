@@ -27,7 +27,7 @@ NULLABLE_WITH_REASON = ["expected_outcome", "probability", "price_interval"]
 FORECAST_V2_EXTRA = ["forecast_schema", "asset_class", "instrument_id", "information_cutoff", "baseline", "benchmark",
                      "outcome_definition", "scoring_method", "model_version", "prompt_version", "strategy_version",
                      "code_version"]
-SCORING_METHODS = ("brier", "log_loss", "interval_coverage", "directional_accuracy", "not_scorable")
+SCORING_METHODS = ("brier", "log_loss", "interval_coverage", "directional_accuracy", "pinball", "crps", "not_scorable")
 NULL_OK_VERSIONS = ("model_version", "prompt_version", "strategy_version")   # null means "not used", needs reason
 
 
@@ -124,6 +124,12 @@ class Registry:
             raise RegistryError(f"{body['scoring_method']} needs a probability")
         if body["scoring_method"] == "interval_coverage" and body["price_interval"] is None:
             raise RegistryError("interval_coverage needs a price_interval")
+        if body["scoring_method"] == "pinball" and not body.get("quantiles"):
+            raise RegistryError("pinball needs quantiles {tau: value}")
+        if body["scoring_method"] == "crps" and not (body.get("ensemble") or body.get("normal")):
+            raise RegistryError("crps needs an ensemble or normal {mu, sigma}")
+        if body["scoring_method"] == "directional_accuracy" and body.get("direction") not in (-1, 1):
+            raise RegistryError("directional_accuracy needs direction +1/-1")
         for k in ("baseline", "benchmark", "outcome_definition"):
             if not body[k]:
                 raise RegistryError(f"{k} must be defined before the outcome is known")
@@ -132,6 +138,16 @@ class Registry:
                 raise RegistryError(f"{k} is null without {k}_null_reason")
         if not body["code_version"]:
             raise RegistryError("code_version required")
+
+    def register_forecast_abstention(self, family_id: str, body: dict) -> dict:
+        """Record that a forecast was considered and NOT registered (unscorable / abstained), with reasons.
+        Keeps the denominator honest: abstentions are counted, not silently dropped."""
+        for k in ("asset", "question", "information_cutoff", "gate", "reasons", "research_run_sha256", "code_git_commit"):
+            if k not in body:
+                raise RegistryError(f"forecast abstention missing {k}")
+        if not body["reasons"]:
+            raise RegistryError("forecast abstention requires reasons")
+        return self._register("forecast_abstention", family_id, dict(body), self.latest(family_id)["record_id"] if self.latest(family_id) else None)
 
     def register_evaluation(self, forecast_record_id: str, body: dict) -> dict:
         """Append an evaluation of a registered forecast. The forecast itself is never edited."""

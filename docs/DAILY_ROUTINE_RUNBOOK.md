@@ -1,0 +1,142 @@
+# Daily routine runbook (unattended test, 21–27 Oct 2026)
+
+Audience: the Grok Bot routine turn "Teste do relatório diário automático (21–27 out 2026)" (≈08:30 Lisbon on
+21, 22, 23, 26, 27 Oct) and anyone reproducing a run by hand.
+
+**Status of this procedure: UNVERIFIED unattended.** It was rehearsed on 20 Oct 2026 by an interactive executor
+session in a scratch base (see "Rehearsal evidence" below). Whether a routine turn can complete it without a human
+is unknown until the first real run; each run's manifest and summary are the evidence. Nothing here is evidence of
+predictive value.
+
+## Limits (the routine's hard limits — this runbook adds nothing beyond them)
+
+- One attempt per day: one initial invocation plus the resumes needed to answer the queue (at most **8**
+  invocations in total). Do not retry after exit 2, 3 or 11.
+- Do not fix, edit or commit code, config, docs or data. Do not `git commit`, `git push`, add remotes or change
+  settings. The only files the routine creates are those written by the three commands below.
+- Answer queued requests **strictly from the queued evidence packet** (`show` prints it). Never use outside
+  knowledge, the web, or memory of earlier days for content. If the packet does not support a statement, leave it
+  out, write an `unknown` claim, or abstain.
+- No paid APIs, no sign-ups, no secrets printed. Environment variables are only tested for presence.
+- On a missing runbook, a missing script, or any failure: record it (the manifest does this automatically; add it
+  to the message) and stop.
+
+## Fixed parameters
+
+| Item | Value |
+|---|---|
+| Working directory | `/workspace/invest-agent` |
+| Python | `/workspace/invest-agent/.venv/bin/python` (stdlib only; the wrapper uses it) |
+| Date | today in Europe/Lisbon (`TZ=Europe/Lisbon date +%F`) — the wrapper's default |
+| Provider | `host_session` (`grok-bot-host-session`, model `unreported`) |
+| Responder label (`--by`) | `unattended routine turn (Teste do relatório diário automático)` |
+| Optional env | `SEC_CONTACT_EMAIL` (unset ⇒ SEC requests fail closed, pinned SEC snapshots used and labelled) |
+
+## Procedure
+
+```bash
+cd /workspace/invest-agent
+D=$(TZ=Europe/Lisbon date +%F)
+BY="unattended routine turn (Teste do relatório diário automático)"
+
+# 1. start (or resume) the run — exit code printed as exit_code=…
+scripts/daily_routine.sh --label "routine start"
+```
+
+Then loop on the exit code (max 8 invocations in total):
+
+| Exit | Meaning | Action |
+|---|---|---|
+| 0 | complete (report written and linted) | go to step 3 |
+| 10 | awaiting host-session answers | step 2, then `scripts/daily_routine.sh --label "routine resume N"` |
+| 2 | failed (exception or report lint); details in manifest `errors` | stop; step 3 |
+| 11 | another run for the same date holds the lock | stop; step 3 (do not wait or retry) |
+| 3 | wrapper precondition failed (venv missing, bad argument) | stop; report the printed line |
+
+### 2. Answer the queue (exit 10)
+
+```bash
+.venv/bin/python scripts/host_answer.py list --as-of "$D"          # pending ids for today, in DAG order
+.venv/bin/python scripts/host_answer.py show <request_id>          # prompt, rules, tool outputs, evidence, prior claims
+.venv/bin/python scripts/host_answer.py template <request_id>      # JSON skeleton
+# write the answer JSON to /tmp/ans_<request_id>.json, then:
+.venv/bin/python scripts/host_answer.py validate <request_id> /tmp/ans_<request_id>.json
+.venv/bin/python scripts/host_answer.py answer   <request_id> /tmp/ans_<request_id>.json --by "$BY"
+# or, if the packet does not support an answer:
+.venv/bin/python scripts/host_answer.py abstain  <request_id> --reason insufficient_evidence --detail "<why>" --by "$BY"
+```
+
+Answer every id that `list` prints, then resume. Typical sequence: layer 1 (macro_analyst, quant_analyst) →
+layer 2 (challenger, risk_officer) → layer 3 (forecast_auditor) → layer 4 (executive_synthesis): four resumes.
+Since 20 Oct 20:45 the macro packet also contains ECB euro reference rates (`T:fx:*`), which may be cited.
+technical_analyst, geopolitical_analyst, news_analyst and portfolio_analyst are abstained by the system (missing
+validated prices / news / holdings) and never reach the queue.
+
+Validation rules enforced by `validate`/`answer` (an invalid answer is refused and nothing is written):
+- every quantity is a `value_refs` entry naming a tool output id from the packet; statements contain no digits
+  except dates and identifiers (put rule names such as `R/1` in backticks);
+- `source_refs` are evidence ids from the packet; `derived_from` are claim ids of this or prior outputs;
+- claim ids use the role prefix shown in the prompt (e.g. `MAC-`, `QNT-`, `CHL-`, `RKO-`, `AUD-`, `EXS-`);
+- `unknown` claims need `unknown_reason`; no trade instructions, price targets or position sizes;
+- forecast_auditor: `forecast_decision` must agree with `FORECAST_GATE` or be stricter (it can veto, not force).
+
+If `validate` fails twice for the same id, abstain with `--reason invalid_output_after_retry`. If a request shows
+`previous_errors`, the pipeline rejected an earlier answer: fix the answer, not the code.
+
+### 3. Summarise and message
+
+```bash
+.venv/bin/python scripts/daily_summary.py --as-of "$D"
+```
+
+The message to Tiago contains: date/time (Lisbon), status, exit code, report path, duration (`duration_span_s`,
+`pipeline_wall_s`, `host_answering_s`), requests answered by the routine vs abstained by the system / replayed
+(`answered_by`, `system_abstentions`), forecasts registered, and up to five error lines (`errors`).
+
+## Where things land
+
+| Artefact | Path |
+|---|---|
+| Wrapper log (one per invocation) | `daily/<D>/logs/run_<YYYYmmddTHHMMSS>.log` |
+| Pinned inputs (cutoff = first pin time) | `daily/<D>/inputs.json` |
+| Evidence bundle | `daily/<D>/bundle.json` |
+| Agent run | `daily/<D>/agents/run.json` |
+| Report / references | `daily/<D>/report.md`, `daily/<D>/refs.json` |
+| Health | `daily/<D>/health.json` |
+| Manifest | `daily/<D>/manifest.json` |
+| Queue | `daily/queue/requests/<id>.json`, `daily/queue/responses/<id>.json` |
+| Registry (forecasts, `DAILY:<D>` analysis record) | `registry/registry.jsonl` (hash-chained) |
+| Learning log / memory | `learning/learning.jsonl` |
+
+## Manifest contents (`daily_manifest/2`)
+
+- `information_cutoff`, `as_of`, `code_git_commit`, `code_dirty`, `provider`;
+- `sources`: per source id — snapshots fetched / pinned fallback / unavailable, `storage`, `ai_use`,
+  `redistribution`, `terms_status`; `sec_status`;
+- `modules`: tool-output counts, ranked/excluded, forecast proposals, per-role status;
+- `stages` (latest invocation): status, `wall_s`, `cpu_s` per step;
+- `invocations[]` (append-only across resumes): label, start/end (Lisbon), exit code, `wall_s`, `cpu_s`
+  (self + children), `peak_rss_mb`, network request counts by host, LLM counts (`requests_written`, `accepted`,
+  `pending`, `rejected`, `system_abstentions`, `answered_by` = provenance `produced_by`), errors;
+- `resource_note`: **token usage is NOT measurable from the box; the Grok Bot Usage % is readable only by Tiago.**
+  Time spent by the routine turn authoring answers appears only as the gap between invocations (`host_answering_s`).
+
+## Safety properties
+
+- Idempotent per date: inputs and cutoff are pinned on the first invocation; request ids are deterministic;
+  forecasts and the analysis record are registered once (a re-run after completion is a no-op unless the report
+  bytes change, which supersedes the analysis record — never the forecasts).
+- A per-date lock (`daily/<D>/.lock`) makes a concurrent second run exit 11 without doing anything.
+- Exceptions are caught, recorded (`errors`, exit 2) and never hidden.
+
+## Rehearsal (for maintainers, not for the routine)
+
+`scripts/daily_routine.sh --rehearsal scratch/rehearsal/<name>` copies `config/ data/ registry/ learning/
+experiments/` into the scratch base once and runs there; the real registry is untouched and the base carries
+`REHEARSAL_NOT_REAL.txt`. Use `--base-dir scratch/rehearsal/<name>` with `host_answer.py` and `daily_summary.py`.
+
+## Rehearsal evidence (20 Oct 2026, scratch base `scratch/rehearsal/r1`, not committed)
+
+See `docs/VALIDATION_STATUS.md` → "Daily routine rehearsal". Responses there were authored by the interactive
+executor session (re-used, validated answers from the 20 Oct real run, labelled `rehearsal: executor simulating
+unattended routine turn`), so the rehearsal verifies the mechanics, not unattended authoring.

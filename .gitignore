@@ -24,3 +24,5 @@ portfolio_private/
 *.log
 # local-only outputs (may contain box paths); kept out of publication by scripts/build_publication.py
 exports/
+# runtime counters (quota state; no secrets)
+state/

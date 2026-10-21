@@ -35,10 +35,17 @@ EXCLUDE = [
     "analyses/*",                     # real AAPL analysis: contains Yahoo-derived prices and a FRED value
     "registry/*",                     # real analysis/forecast records: same derived values
     "config/assumptions_AAPL_v1.json",  # tied to the real analysis (hashed in the registry)
+    "config/assumptions_AAPL_v2.json",  # tied to the real agent research record RES:AAPL:agent_research:v1
     "reports/*",                      # local test-run outputs with box paths
+    "research/*",                     # real agent research runs, host-session queue and replay fixtures (real-data derived)
+    "learning/*",                     # learning log of real forecasts/evaluations/memory (real-data derived)
+    "daily/*",                        # real daily reports, manifests, queues
+    "studies/*",                      # standalone studies: real snapshots (incl. GDELT headlines, G-09), queues, registries
     "scratch/*", "exports/*",
 ]
 ALLOWED_EMAIL = re.compile(r"@(example\.invalid|localhost\.invalid)$")
+# Public organisational contact addresses quoted from providers' own terms pages (not personal data).
+PUBLIC_ORG_EMAILS = {"copyright@imf.org", "support@alphavantage.co", "premium@alphavantage.co"}
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 SECRET_PATTERNS = [re.compile(p) for p in (
     r"AKIA[0-9A-Z]{16}", r"gh[pousr]_[A-Za-z0-9]{36,}", r"github_pat_[A-Za-z0-9_]{50,}", r"xox[baprs]-[A-Za-z0-9-]{10,}",
@@ -83,7 +90,7 @@ def main():
             problems.append(f"forbidden file type: {p}")
         txt = (root / p).read_text("utf-8", errors="replace")
         for e in EMAIL.findall(txt):
-            if not ALLOWED_EMAIL.search(e) and not e.startswith("@") and "unittest" not in e:
+            if not ALLOWED_EMAIL.search(e) and not e.startswith("@") and "unittest" not in e and e not in PUBLIC_ORG_EMAILS:
                 problems.append(f"email {e} in {p}")
         for pat in SECRET_PATTERNS:
             if pat.search(txt):

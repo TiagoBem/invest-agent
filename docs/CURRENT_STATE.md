@@ -1,0 +1,62 @@
+# Current state (verified 21 Oct 2026 ~09:46–09:50 Lisbon)
+
+Reality check against `PROJECT_MASTER_PLAN.md`. Everything here is **[repo]**, measured at the time of writing unless tagged otherwise. The per-capability detail is in `CAPABILITY_MATRIX.md` (generated from `docs/data/capabilities.json`: 94 entries = 19 verified, 56 implemented_unvalidated, 10 partial, 9 blocked).
+
+**Status ladder** (each level includes the previous; machine-checked `level:` tags in the Components table): planned → in development → implemented → technically tested → validated real data → validated OOS → validated prospective → approved for use. Side states: blocked, rejected.
+- *technically tested* = unit and integration tests pass, synthetic or fixture data only.
+- *validated real data* = run end-to-end on real licensed data, with outputs checked.
+- *validated OOS* = passed a pre-registered gate on a locked holdout never used in development.
+- *validated prospective* = passed on forecasts registered before outcomes existed.
+- *approved for use* = Tiago approved it for decisions.
+**Nothing is at "validated prospective" or "approved for use" yet.**
+
+## Snapshot
+| Item | Value |
+|---|---|
+| Repo HEAD at the start of this doc change | `a3670fc` (21 Oct 09:39, F2 holdout results); 135 commits; branch history local, never pushed except the sanitised `publish/main` (D-003) |
+| Hypothesis registry `studies/hypotheses/registry.jsonl` | 564 records, chain head index 563 `fb4ddb27c87e…`, file sha256 `48f1688f8ebb…` |
+| Experiments (from `EXPERIMENT_LEDGER.md`) | 17 plans, 124 hypotheses, 303 counted trials. Verdicts: 61 rejected_in_development, 39 not_supported, 14 supported_in_development, 10 without a verdict (blocked). Holdout: 3 touches + 3 results (F2 only) |
+| Forecast registry `registry/registry.jsonl` | 7 entries committed (the daily run appends; the working tree had 9 at 07:3x, uncommitted daily artefacts) |
+| Learning log `learning/learning.jsonl` | 3 entries committed |
+| Test suite | see § Tests (measured with this change) |
+| Pilot `/workspace/invest-research` | frozen, read-only for this work; last commit `2214fcc` 21 Oct 07:39; runs daily at 07:30, 20–26 Oct (D-001) |
+| Daily test week | 21–27 Oct, 07:30 Lisbon; day 1 (21 Oct) ran, health chains OK; SEC fail-closed with pinned snapshots (by design, K7) |
+| `CAPABILITY_MATRIX.md` | **stale** vs `capabilities.json` at 09:50 (`capability_matrix.py --check`); last edited by another worker; not regenerated here |
+
+## Components
+| Component | Level | Evidence |
+|---|---|---|
+| Licence contracts + gates (storage / AI use / derived values, dated changes) | [[level:validated real data]] | D8, D14; D-023, D-028 |
+| Snapshots + provenance (content hash, hash-chained manifests) | [[level:validated real data]] | D7, O3 |
+| SEC EDGAR ingestion (companyfacts, submissions, full-index, 8-K EX-99.1) | [[level:validated real data]] | D1, WC2; D-044, D-064 |
+| Treasury / ECB / BIS / BLS / Eurostat / CFTC / EIA adapters | [[level:validated real data]] | D2, D15; D-033, D-048, D-050 |
+| Validated equity prices + corporate actions | [[level:blocked]] | D3/B9: no licensed source (EODHD question drafted, not sent) |
+| Point-in-time views (`AuditedView`, availability calendars) | [[level:validated real data]] | audit #7; D-049 |
+| LLM role DAG (host-session, replay, null) | [[level:validated real data]] | L1, L2; AAPL replay reproduces the core exactly (D-013, D-018) |
+| Unattended daily routine | [[level:in development]] | O8 verified on rehearsals; real unattended test runs 21–27 Oct |
+| Daily report v1 (in the routine) | [[level:validated real data]] | `daily/2026-10-21/report.md` |
+| Daily report v2 (evidence grades) | [[level:technically tested]] | opt-in, not wired until after 27 Oct (D-054) |
+| Backtest simulator, costs, walk-forward / purged CV | [[level:technically tested]] | B1, B12; used on real rates/FX/factor data in the studies |
+| Hypothesis factory (pre-registration, trial counting, locked holdout) | [[level:validated real data]] | B14; 17 plans; 0 holdout touches before F2 |
+| Multiple testing (White RC, SPA, Romano-Wolf v2, DSR, Holm) | [[level:technically tested]] | B15; size calibrated by simulation (K3) — still slightly liberal |
+| PBO / CSCV | [[level:planned]] | master plan §7 |
+| **F2 next-quarter revenue forecasts (OLS/SRWD/RW vs seasonal RW)** | [[level:validated OOS]] | dev pass D-053. One-shot holdout 2024-10..2026-09: OLS rel MAE 0.657 (CI95 0.641–0.673), 7/7 quarters (`reports/F2_holdout_2026-10-21.md`, `a3670fc`). **Accuracy only, not returns** |
+| Rates / FX strategies (batch 1, 1-R, B2) | [[level:rejected]] | 0 eligible (D-042) |
+| COT signals (FX, rates, equity indices) | [[level:rejected]] | 0/21, 0/17 (D-051, D-058); descriptive only |
+| JKP factor timing / replication ex-US | [[level:rejected]] | D-052 |
+| H-NT2 (NT filing feature) | [[level:technically tested]] | dev pass + red team (D-066), but F1v2 0/3 (D-069): not wired |
+| H-CAL1 / H-RST (interval flags) | [[level:technically tested]] | D-061, D-065; not wired (D-067) |
+| Prospective forecasts (DF-RATES/1, DF-FX/1) | [[level:in development]] | registered by the gate; first maturities 19/20 Nov 2026 |
+| Continuous learning loop (diagnose → experiment → promote → rollback) | [[level:implemented]] | F6–F10; F11 blocked until outcomes mature |
+| Portfolio construction / risk / paper trading | [[level:implemented]] | P1–P4 code only; no paper portfolio yet |
+| Web collection (policy gate, robots, RSS metadata) | [[level:validated real data]] | WC1–WC4 (opt-in) |
+| Publication (sanitised build + gitleaks) | [[level:validated real data]] | D-003; `5b515fb` |
+| Telegram / ntfy delivery | [[level:planned]] | [chat]; not started |
+
+## Tests
+Full offline suite `.venv/bin/python -m unittest discover -s tests -t .` on 21 Oct 09:46 Lisbon: **315 tests, OK (7 skipped**: live or local-artefact tests). This includes `tests/test_docs_consistency.py` (2). `scripts/docs_ledger.py --check`: OK.
+
+## Gaps that need Tiago
+- Approve or decline sending the EODHD / Sharadar / Ken French drafts.
+- Set numeric risk limits for any future real-money gate.
+- Provide screenshots or exports referenced in the chats, if they matter.

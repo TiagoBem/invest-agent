@@ -1,0 +1,19 @@
+{
+ "protocol": "docs/protocols/F2_HOLDOUT_PROTOCOL.md",
+ "protocol_sha256": "e47e15af255fb5c71c964cfae55c567b3507c55d1f46981cbba7044e44c3f499",
+ "holdout_code_commit": "f01fc74",
+ "dev_code_commit": "8bb157f",
+ "data_sha256": {
+  "/workspace/data-cache/sec/companyfacts.zip": "01e4045aa34d7224d1ba33522c9026401621181309c01bec1789c75526e459d1",
+  "/workspace/data-cache/sec/derived/quarterly_rev_v1.jsonl.gz": "73007b19ecd834af5ced46f9ea8ebeaa6dc5f6fcd8cb707bfd0efd18569ba2cf"
+ },
+ "code_sha256": {
+  "agent/studies/f2_holdout.py": "f140362d155bf641fb93f3e7ee174c3763aefe18e8127061878a596a28f92da3",
+  "agent/studies/fundamental_quarterly.py": "11fb47272e29890f702c6ff36dd5b0a5ba10ba8852f1b4f5e9e273c6bc8e3662",
+  "agent/studies/fundamental_forecast.py": "c720e77e14b27ececd8ca58dcd46cb7da682cae0ff9dc1a23e414042014ad445",
+  "agent/hypotheses/registry.py": "dd230ca75eae9795921345ed55bbff4c97e15e4f37880fd637bf6d24621a5eb1",
+  "scripts/f2_holdout_run.py": "2b696e0908712c0336cedb48b4e857601279635d0159a56b067704bb19fb2267"
+ },
+ "decision_rule": "PASS iff MASE vs SRW < 1 AND firm-cluster bootstrap 95% upper < 1 AND >=4 origin quarters with >=500 rows and >= ceil(75%) of them with ratio < 1",
+ "amended_from_commit": "f9706a0"
+}

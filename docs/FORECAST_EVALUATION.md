@@ -1,4 +1,4 @@
-# Evaluation plan
+# Forecast evaluation (formerly EVALUATION_PLAN.md; renamed 19 Oct, see DECISION_LOG D-008)
 
 ## Principles
 1. **Pre-registration.** Every forecast (`forecast/2`) fixes, before the outcome is known:
@@ -44,3 +44,8 @@
 - Metric and simulator correctness is checked against hand calculations and synthetic known answers (`tests/test_eval_metrics.py`, `tests/test_backtest.py`).
 - EXP-0001 (synthetic) exercised the multiple-testing disclosure.
 - **No real forecast has been scored. No real strategy has been tested.**
+
+## Agent-layer forecasts (M1)
+- The Forecast Auditor reviews proposals, but the decision is the deterministic `forecast_gate`: every field defined (question, outcome definition, horizon, evaluation date, baseline, benchmark, scoring method, outcome source) **and** an outcome source that is validated and storable.
+- Gate abstains → `forecast_abstention` record with reasons, linked to the run's `research_core_sha256`. Real example: `FCA:AAPL:agent_research:v1` (outcome source Yahoo unvalidated; benchmark undefined as an instrument; no probability).
+- Gate passes → forecast/2 registration (not yet exercised on real data, because no validated price source exists).

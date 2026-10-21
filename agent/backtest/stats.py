@@ -117,3 +117,28 @@ def summary(res, ppy=252, rf_per_period=0.0, benchmark_returns=None) -> dict:
                             "tracking_error_ann": te,
                             "information_ratio": (fmean(active) * ppy / te) if te else None}
     return out
+
+
+def block_bootstrap_sharpe_ci(returns, block_len: int | None = None, n_boot=2000, alpha=0.05, seed=12345, ppy=252) -> dict:
+    """Circular moving-block bootstrap: resamples contiguous blocks so serial dependence inside a block survives.
+    Default block length ~ n^(1/3) (a common rule of thumb; not optimised)."""
+    n = len(returns)
+    if n < 10:
+        return {"lo": None, "hi": None, "n_boot": 0, "reason": "insufficient sample"}
+    L = block_len or max(2, round(n ** (1 / 3)))
+    if L > n:
+        raise ValueError("block length exceeds sample")
+    rng = random.Random(seed)
+    vals = []
+    for _ in range(n_boot):
+        s = []
+        while len(s) < n:
+            st = rng.randrange(n)
+            s.extend(returns[(st + j) % n] for j in range(L))
+        sr = sharpe(s[:n], ppy=ppy)
+        if sr is not None:
+            vals.append(sr)
+    vals.sort()
+    lo = vals[int(alpha / 2 * len(vals))]
+    hi = vals[min(int((1 - alpha / 2) * len(vals)), len(vals) - 1)]
+    return {"lo": lo, "hi": hi, "n_boot": len(vals), "block_len": L, "method": "circular moving-block bootstrap", "seed": seed}

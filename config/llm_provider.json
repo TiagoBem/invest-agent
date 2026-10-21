@@ -1,0 +1,12 @@
+{
+  "provider": "host_session",
+  "queue_dir": "research/queue",
+  "wait_seconds": 0,
+  "notes": "host_session = the Grok Bot agent session answers queued requests (interactive or routine-triggered turn). Use provider=replay with fixture_dir to reproduce offline, provider=null for the deterministic-only path.",
+  "openai_compatible": {
+    "enabled": false,
+    "api_key_env": null,
+    "spend_cap_usd": 0,
+    "notes": "Disabled. No provider key exists on the box (checked 2026-10-19 via test -n). Enabling requires Tiago's approval, a key, a model, prices per 1k tokens and a positive spend cap."
+  }
+}

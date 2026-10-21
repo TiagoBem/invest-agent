@@ -1,0 +1,38 @@
+# Changelog
+
+Curated by day; the authoritative list is `git log`. Times are Europe/Lisbon. Decisions are in `DECISION_LOG.md`, experiment records in `EXPERIMENT_LEDGER.md`. [repo]
+
+## 2026-10-21
+- KNOWN_FAILURES K8 filled (20 Oct accidental glob `rm`: 5 committed test logs restored via `git checkout`, 1 uncommitted failed-run log lost; source: parent-session record).
+- **F2 one-shot holdout** (2024-10..2026-09) opened under a frozen protocol (`f9706a0`, `1bc33b0`) and recorded (`a3670fc`): OLS/SRWD/RW pass. This is the first holdout touch in the registry.
+- **Documentation consolidation** (this change): `docs/README.md` index, `PROJECT_MASTER_PLAN.md`, `CURRENT_STATE.md`, `KNOWN_FAILURES_AND_LESSONS.md`, `NEXT_AGENT_HANDOFF.md`, the generated `EXPERIMENT_LEDGER.md` (`scripts/docs_ledger.py`), `DATA_SOURCES_AND_LICENSES.md` and `ROADMAP.md` entry points, the docs consistency test, and D-080..D-083 (D-072..D-079 left to the parallel worker, whose `patches/D-072_…` already exists). Chat history was recovered from three shared ChatGPT links (raw copies kept outside the repo).
+- Daily test week day 1 ran at 07:30 (SEC fail-closed with pinned snapshots, by design).
+- 01:00–02:02, t13u wave:
+  - COT module and batches: COT1 0/21; COT6R after the TFF look-ahead fix; COTEQ 0/17.
+  - Web collection subsystem (SEC 8-K EX-99.1 with exact acceptance time, central-bank RSS metadata, BLS calendar).
+  - S2 JKP red team.
+  - F2 passes in dev; daily report v2 (opt-in).
+  - H-AUC not supported; H-RST is a flag only; H-CAL1 small gain; H-NT2 candidate; F1v2 0/3.
+  - SEC/EDGAR attribution check.
+  - Fixture redaction for publication (`5b515fb`).
+
+## 2026-10-20
+- t9u/t10u:
+  - target architecture and generated capability matrix;
+  - role DAG; rates/FX snapshot; SEC screen;
+  - licence gate on derived values;
+  - daily routine tooling (SEC fail-closed, manifest v2);
+  - dated licence changes (ECB AI use from 20:45).
+- t12u incident: an accidental glob `rm` deleted 5 committed test logs (restored) and 1 uncommitted log (lost); see KNOWN_FAILURES K8.
+- t11u/t12u:
+  - purged-CV studies; BLS adapter; Alpha Vantage technical check plus key-leak check;
+  - hypothesis factory and **batch 1** (0 survivors), then the **critical audit** and batch 1-R;
+  - J1/J2b (factor-momentum benchmark artefact), F1/N1/B2, SEC event datasets.
+
+## 2026-10-19
+- Scaffold separated from the pilot.
+- Deterministic metrics; pipeline with citation lint; evaluation module.
+- Multi-asset core with enforced licence contracts; backtest v0 with a PIT guard.
+- Security files; publication plan (sanitised orphan history to private `TiagoBem/invest-agent`).
+- FRED replaced by US Treasury (ADR-0001).
+- M2 forecast lifecycle; first host-session AAPL research run.

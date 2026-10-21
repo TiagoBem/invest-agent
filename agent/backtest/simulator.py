@@ -22,6 +22,10 @@ class SimResult:
     costs: list
     weights: list
     trades: list = field(default_factory=list)
+    cash: list = field(default_factory=list)          # cash after each day (index aligned with equity)
+    positions: list = field(default_factory=list)     # units per instrument after each day
+    prices: list = field(default_factory=list)        # prices used each day (index 1..)
+    cash_rate_daily: float = 0.0
 
 
 def run(store: PointInTimeStore, calendar: list[str], instruments: list[str], strategy, cost_model,
@@ -40,7 +44,8 @@ def run(store: PointInTimeStore, calendar: list[str], instruments: list[str], st
     pos = {i: 0.0 for i in instruments}       # units held
     weights = {i: 0.0 for i in instruments}
     eq_hist, ret_hist, to_hist, cost_hist, w_hist, trades = [initial_equity], [], [], [], [dict(weights)], []
-    pending = None
+    cash_hist, pos_hist, px_hist = [cash], [dict(pos)], [None]
+    pending, decided_on = None, None
     for k in range(1, len(calendar)):
         t_prev, t = calendar[k - 1], calendar[k]
         # decision at t_prev with information available at t_prev
@@ -50,7 +55,7 @@ def run(store: PointInTimeStore, calendar: list[str], instruments: list[str], st
                 raise ValueError(f"unknown instruments {set(target) - set(instruments)}")
             if sum(abs(w) for w in target.values()) > max_gross + 1e-12:
                 raise ValueError("gross exposure above max_gross")
-            pending = target
+            pending, decided_on = target, t_prev
         # cash accrues over (t_prev, t]
         cash *= (1 + cash_rate_daily)
         prices = {i: px(t, i) for i in instruments}
@@ -67,7 +72,8 @@ def run(store: PointInTimeStore, calendar: list[str], instruments: list[str], st
                     pos[i] = tgt_units
                     traded += abs(notional)
                     cost_t += c
-                    trades.append({"date": t, "instrument": i, "units": d_units, "price": prices[i], "cost": c})
+                    trades.append({"date": t, "decided_on": decided_on, "instrument": i, "units": d_units, "price": prices[i],
+                                   "notional": notional, "cost": c})
             pending = None
         equity = cash + sum(pos[i] * prices[i] for i in instruments)
         weights = {i: (pos[i] * prices[i] / equity if equity else 0.0) for i in instruments}
@@ -76,4 +82,8 @@ def run(store: PointInTimeStore, calendar: list[str], instruments: list[str], st
         to_hist.append(traded / equity_pre if equity_pre else 0.0)
         cost_hist.append(cost_t)
         w_hist.append(dict(weights))
-    return SimResult(list(calendar), eq_hist, ret_hist, to_hist, cost_hist, w_hist, trades)
+        cash_hist.append(cash)
+        pos_hist.append(dict(pos))
+        px_hist.append(prices)
+    return SimResult(list(calendar), eq_hist, ret_hist, to_hist, cost_hist, w_hist, trades, cash_hist, pos_hist, px_hist,
+                     cash_rate_daily)

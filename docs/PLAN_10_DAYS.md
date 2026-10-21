@@ -1,6 +1,6 @@
 # 10-day plan: 19–28 October 2026
 
-> Superseded for the multi-asset phase by `docs/ROADMAP_MULTI_ASSET.md` (19 Oct, afternoon). Kept for traceability.
+> Superseded for the multi-asset phase by `docs/IMPLEMENTATION_ROADMAP.md` (19 Oct, afternoon). Kept for traceability.
 
 Rules for every day: zero cost, public keyless data only, no trading or broker access, nothing in `/workspace/invest-research` changes while the pilot runs (20–26 Oct). Every deliverable is a commit in `/workspace/invest-agent` with passing tests. "Done" means its acceptance criteria are checked, not just written.
 

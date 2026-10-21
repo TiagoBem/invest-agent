@@ -139,3 +139,20 @@ class PointInTime(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SecUserAgent(unittest.TestCase):
+    def test_sec_fails_closed_without_contact(self):
+        import os
+        from unittest import mock
+        from agent.common import config, fetch
+        with mock.patch.dict(os.environ, {"SEC_CONTACT_EMAIL": ""}):
+            r = fetch.fetch("https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json")
+            self.assertEqual(r.status, "blocked_config")
+            self.assertEqual(r.attempts, 0)
+            self.assertIn("SEC_CONTACT_EMAIL", r.error)
+            self.assertNotIn("example", config.user_agent("https://home.treasury.gov/x"))
+        with mock.patch.dict(os.environ, {"SEC_CONTACT_EMAIL": "pilot@example.invalid"}):
+            self.assertIsNone(config.sec_contact_email())       # placeholder never accepted as valid
+        with mock.patch.dict(os.environ, {"SEC_CONTACT_EMAIL": "unittest@mail.org"}):
+            self.assertIn("unittest@mail.org", config.user_agent("https://www.sec.gov/x"))

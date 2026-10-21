@@ -1,0 +1,12 @@
+{
+  "question": "Will AAPL's twelve-month total return from the reference date exceed the total return of a broad US equity index?",
+  "outcome_definition": "AAPL total return (price + dividends) minus benchmark total return over the horizon, measured from a validated price source on the evaluation date",
+  "horizon": "12m",
+  "evaluation_date": "2027-10-19",
+  "baseline": "zero expected excess return (market-efficiency / random-walk baseline)",
+  "benchmark": "broad US equity index total return (instrument not yet chosen: no licence-cleared index data)",
+  "scoring_method": "directional_accuracy",
+  "outcome_source_id": "yahoo_chart",
+  "probability": null,
+  "note": "Yahoo is the only price source available today and is unvalidated; the deterministic gate is expected to abstain."
+}

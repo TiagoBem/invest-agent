@@ -1,0 +1,147 @@
+From 8e3114d3372207c70c977e160e5de81752ba7ad2 Mon Sep 17 00:00:00 2001
+From: invest-agent-dev <dev@localhost.invalid>
+Date: Wed, 21 Oct 2026 09:41:56 +0100
+Subject: [PATCH] D-072 (apply after 27 Oct): opt-in --box-env lets the daily
+ CLI read SEC_CONTACT_EMAIL from the 0600 box env file; default off = current
+ pinned behaviour
+
+---
+ agent/cli.py                | 14 ++++++++++++
+ scripts/daily_routine.sh    |  6 ++++--
+ tests/test_daily_sec_env.py | 43 +++++++++++++++++++++++++++++++++++++
+ tests/test_settings.py      |  9 ++++++--
+ 4 files changed, 68 insertions(+), 4 deletions(-)
+ create mode 100644 tests/test_daily_sec_env.py
+
+diff --git a/agent/cli.py b/agent/cli.py
+index 33743df..08da235 100644
+--- a/agent/cli.py
++++ b/agent/cli.py
+@@ -194,6 +194,19 @@ def cmd_analyze(a) -> int:
+     return 0
+ 
+ 
++def maybe_load_box_env() -> str:
++    """Opt-in (INVEST_AGENT_DAILY_BOX_ENV=1): export SEC_CONTACT_EMAIL from the box env file into this process when the
++    process env lacks it (process env wins; 0600 enforced by settings). Returns the origin label only, never the value."""
++    import os
++    if os.environ.get("INVEST_AGENT_DAILY_BOX_ENV") != "1":
++        return "not_loaded"
++    from .common import settings
++    try:
++        return settings.load(("SEC_CONTACT_EMAIL",))["SEC_CONTACT_EMAIL"]
++    except settings.InsecureSettingsFile:
++        return "refused_insecure_file"
++
++
+ def cmd_daily(a) -> int:
+     from .agents import providers as PR
+     from .daily.pipeline import run_daily
+@@ -201,6 +214,7 @@ def cmd_daily(a) -> int:
+     from datetime import datetime as _dt
+     base = a.base_dir.resolve()
+     config.load_local_env(base)
++    print("SEC_CONTACT_EMAIL origin: " + maybe_load_box_env(), file=sys.stderr)
+     as_of = a.as_of or _dt.now(ZoneInfo("Europe/Lisbon")).date().isoformat()
+     cfg = json.loads((base / a.provider_config).read_text())
+     if a.provider:
+diff --git a/scripts/daily_routine.sh b/scripts/daily_routine.sh
+index f5a46e8..2327d27 100755
+--- a/scripts/daily_routine.sh
++++ b/scripts/daily_routine.sh
+@@ -1,6 +1,7 @@
+ #!/usr/bin/env bash
+ # Daily routine wrapper — see docs/DAILY_ROUTINE_RUNBOOK.md.
+-# Usage: scripts/daily_routine.sh [--as-of YYYY-MM-DD] [--label TEXT] [--rehearsal DIR]
++# Usage: scripts/daily_routine.sh [--as-of YYYY-MM-DD] [--label TEXT] [--rehearsal DIR] [--box-env]
++#   --box-env        let the daily CLI read SEC_CONTACT_EMAIL from ~/.config/invest-agent/env (D-072; off by default)
+ #   --rehearsal DIR  run against a separate base dir (copied from the repo's config/, data/, registry/, learning/,
+ #                    experiments/ on first use) so the real registry is never touched. DIR must be under scratch/.
+ # Exit code = pipeline exit code: 0 complete, 10 awaiting host-session answers, 2 failed, 11 locked (another run active),
+@@ -14,6 +15,7 @@ while [ $# -gt 0 ]; do
+     --as-of) AS_OF="$2"; shift 2;;
+     --label) LABEL="$2"; shift 2;;
+     --rehearsal) REHEARSAL="$2"; shift 2;;
++    --box-env) export INVEST_AGENT_DAILY_BOX_ENV=1; shift;;
+     *) echo "unknown argument: $1" >&2; exit 3;;
+   esac
+ done
+@@ -35,7 +37,7 @@ AV="unset"; test -n "${ALPHAVANTAGE_API_KEY:-}" && AV="set"
+ {
+   echo "start_lisbon=$(TZ=Europe/Lisbon date -Iseconds) as_of=$AS_OF base=$BASE label=$LABEL"
+   echo "git_head=$(git -C "$REPO" rev-parse --short HEAD) dirty=$(git -C "$REPO" status --porcelain | wc -l)"
+-  echo "env: SEC_CONTACT_EMAIL=$SEC ALPHAVANTAGE_API_KEY=$AV (values never printed)"
++  echo "env: SEC_CONTACT_EMAIL=$SEC ALPHAVANTAGE_API_KEY=$AV (values never printed) box_env=${INVEST_AGENT_DAILY_BOX_ENV:-0}"
+ } | tee "$LOG"
+ START=$(date +%s)
+ INVEST_AGENT_INVOCATION_LABEL="$LABEL" "$PY" -m agent --base-dir "$BASE" daily --as-of "$AS_OF" --provider host_session 2>&1 | tee -a "$LOG"
+diff --git a/tests/test_daily_sec_env.py b/tests/test_daily_sec_env.py
+new file mode 100644
+index 0000000..9d2f3b7
+--- /dev/null
++++ b/tests/test_daily_sec_env.py
+@@ -0,0 +1,43 @@
++import os
++import tempfile
++import unittest
++from pathlib import Path
++from unittest import mock
++
++from agent import cli
++from agent.common import config
++
++
++class DailySecEnv(unittest.TestCase):
++    def setUp(self):
++        self.d = tempfile.TemporaryDirectory()
++        self.p = Path(self.d.name) / "env"
++        self.p.write_text("SEC_CONTACT_EMAIL=unittest@mail.org\n")
++        os.chmod(self.p, 0o600)
++
++    def tearDown(self):
++        self.d.cleanup()
++
++    def test_default_off_keeps_pinned_behaviour(self):
++        with mock.patch.dict(os.environ, {"INVEST_AGENT_ENV_FILE": str(self.p)}, clear=True):
++            self.assertEqual(cli.maybe_load_box_env(), "not_loaded")
++            self.assertIsNone(config.sec_contact_email())
++            self.assertTrue(config.sec_status().startswith("blocked_config"))
++
++    def test_opt_in_loads_from_box_file(self):
++        with mock.patch.dict(os.environ, {"INVEST_AGENT_ENV_FILE": str(self.p), "INVEST_AGENT_DAILY_BOX_ENV": "1"}, clear=True):
++            self.assertEqual(cli.maybe_load_box_env(), "box_env_file")
++            self.assertEqual(config.sec_status(), "configured")
++
++    def test_process_env_wins_and_insecure_refused(self):
++        with mock.patch.dict(os.environ, {"INVEST_AGENT_ENV_FILE": str(self.p), "INVEST_AGENT_DAILY_BOX_ENV": "1",
++                                          "SEC_CONTACT_EMAIL": "unittest-other@mail.org"}, clear=True):
++            self.assertEqual(cli.maybe_load_box_env(), "process_env")
++        os.chmod(self.p, 0o644)
++        with mock.patch.dict(os.environ, {"INVEST_AGENT_ENV_FILE": str(self.p), "INVEST_AGENT_DAILY_BOX_ENV": "1"}, clear=True):
++            self.assertEqual(cli.maybe_load_box_env(), "refused_insecure_file")
++            self.assertIsNone(config.sec_contact_email())
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tests/test_settings.py b/tests/test_settings.py
+index 938df90..1475d96 100644
+--- a/tests/test_settings.py
++++ b/tests/test_settings.py
+@@ -42,6 +42,11 @@ class Settings(unittest.TestCase):
+         self.assertEqual(settings.read_file(Path(self.d.name) / "none"), {})
+ 
+     def test_daily_path_does_not_load_box_file(self):
++        # After the 21-27 Oct test week (D-072): only agent/cli.py may reach settings, and only via the opt-in
++        # maybe_load_box_env() gate (INVEST_AGENT_DAILY_BOX_ENV=1); agent/daily/* and the wrapper never import it.
+         root = Path(__file__).resolve().parents[1]
+-        for f in list((root / "agent" / "daily").glob("*.py")) + [root / "agent" / "cli.py", root / "scripts" / "daily_routine.sh"]:
+-            self.assertNotIn("settings", f.read_text().replace("SETTINGS", ""), f"{f} must not load box settings (test week)")
++        for f in list((root / "agent" / "daily").glob("*.py")) + [root / "scripts" / "daily_routine.sh"]:
++            self.assertNotIn("settings", f.read_text().replace("SETTINGS", ""), f"{f} must not load box settings")
++        cli = (root / "agent" / "cli.py").read_text()
++        self.assertEqual(cli.count("from .common import settings"), 1)
++        self.assertIn('INVEST_AGENT_DAILY_BOX_ENV") != "1"', cli)
+-- 
+2.47.3
+

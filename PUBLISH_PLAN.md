@@ -23,7 +23,7 @@ Commit `3b7ef84` (Treasury/ECB snapshots + manifest) and `18743b0` (`config/assu
 ## Recommended method: sanitised single-commit export (no history rewrite)
 `scripts/build_publication.py` does the following:
 1. Takes the **committed** tree at a ref (`git archive`), so uncommitted files can never leak.
-2. Drops `data/*`, `analyses/*`, `registry/*`, `config/assumptions_AAPL_v1.json`, `reports/*`, `scratch/*` and `exports/*`.
+2. Drops `data/*`, `analyses/*`, `registry/*`, `research/*`, `learning/*`, `daily/*`, `studies/*` (standalone studies: real snapshots incl. GDELT headlines, queues, registries), `config/assumptions_AAPL_v1.json`, `config/assumptions_AAPL_v2.json`, `reports/*`, `scratch/*` and `exports/*`.
 3. Refuses the export if any of these checks fail:
    - forbidden file types (`.gz`, `.db`, `.sqlite`, `.log`, `.pem`, `.key`);
    - any email outside `@example.invalid` / `@localhost.invalid`;

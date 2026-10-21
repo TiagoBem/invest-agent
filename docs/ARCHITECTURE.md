@@ -1,5 +1,7 @@
 # Architecture (methodology m0.2.0)
 
+Entry point. Target design and invariants: `TARGET_ARCHITECTURE.md`; agent/role DAG: `AGENT_ARCHITECTURE.md`, `AGENT_ROLES.md`; learning loop: `CONTINUOUS_LEARNING.md`; ideal end state: `PROJECT_MASTER_PLAN.md` §4; status: `CURRENT_STATE.md`. The diagram below is the implemented core.
+
 ```
                        ┌───────────────────────── agent/core ─────────────────────────┐
  contracts.py ──gate──▶│ SnapshotStore.fetch_and_store  (refuses storage per licence)  │
@@ -41,7 +43,7 @@
 | Backtest simulator v0 + stats + experiment registry | Implemented, **synthetic validation only** |
 | Automatic evaluation of due forecasts (`evaluation.evaluate_due_forecasts`) | **Not implemented** (needs validated prices) |
 | Benchmarks with total return | **Not implemented** (needs a price + dividend source) |
-| Controlled version comparison (`evaluation.compare_versions`) | **Not implemented** (design in `docs/EVALUATION_PLAN.md`) |
+| Controlled version comparison (`evaluation.compare_versions`) | **Not implemented** (design in `docs/FORECAST_EVALUATION.md`) |
 | Vintages for macro data, block bootstrap, short-borrow costs, FX conversion of multi-currency portfolios | **Not implemented** |
 | LLM layer (research agents, prompts) | **None.** The `allowed_ai_use` gate exists so no source can enter one silently |
 

@@ -20,3 +20,19 @@ This is a personal research tool. It has **no trading, no broker connection and 
 
 ## Reporting
 This is a private project with no external reporting channel. Raise issues with the owner directly.
+
+## Credentials and settings (20 Oct 2026, t11u)
+
+| Setting | Persistent home | How code reads it | Notes |
+|---|---|---|---|
+| `SEC_CONTACT_EMAIL` | box env file `~/.config/invest-agent/env` (dir 0700, file 0600, outside every repo) | `agent/common/settings.py`: process env first, then the box file | Contact address, not a secret, still kept out of git/publication (tests use `unittest@mail.org`). Only standalone scripts/studies load the file; the daily routine does not until the post-test-week switch (D-037). |
+| `ALPHAVANTAGE_API_KEY` | platform secret store (submitted by Tiago through the secure secret field; exported into box processes) | same loader (process env; the box file is not used for this key and the key is NOT copied there) | Never printed/logged; `scripts/av_check.py` scrubs it from every output; `scripts/key_leak_check.py` reports paths/counts only. |
+
+Incident note: an earlier Alpha Vantage key was pasted in chat (treated as exposed). Tiago was advised to rotate it and
+submitted a new key through the secure secret field. We cannot confirm the old key was revoked — Tiago should revoke it
+on Alpha Vantage's side if possible (support@alphavantage.co). The pasted key was neither used nor searched for.
+
+Leak check 20 Oct 21:40 Lisbon (`reports/key_leak_check_20261020T2140.txt`): new key found only in the platform secret
+store file (expected; not opened); 0 occurrences in invest-agent git history (all refs + reflog + stash); 0 in the
+publication export. Persistence of the key across box restarts and its visibility inside routine-run processes are NOT
+assumed: verify with `test -n "$ALPHAVANTAGE_API_KEY"` at the next routine run (the routine log already records set/unset).

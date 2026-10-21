@@ -67,7 +67,9 @@ class SnapshotStore:
         return hashchain.read_entries(self.manifest)
 
     def get(self, snapshot_id: str) -> dict:
-        for e in reversed(self.entries()):
+        """Identical bytes re-fetched later get the same snapshot_id; return the FIRST entry so that resolving an id is
+        stable over time (reproducibility of pinned analyses)."""
+        for e in self.entries():
             if e.get("snapshot_id") == snapshot_id:
                 return e
         raise SnapshotError(f"unknown snapshot {snapshot_id}")

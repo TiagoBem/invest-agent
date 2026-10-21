@@ -1,0 +1,2297 @@
+[
+ {
+  "id": "D1",
+  "area": "Data",
+  "capability": "SEC EDGAR ingestion (companyfacts, submissions)",
+  "status": "verified",
+  "tests": [
+   "test_sources",
+   "test_facts",
+   "test_real_snapshot"
+  ],
+  "evidence": "Real snapshots: AAPL (19 Oct) + 25-issuer screening universe and CY2024 frames (20 Oct), hashed in manifest; core hash reproducible",
+  "dependencies": [],
+  "limitations": "Placeholder contact User-Agent (owner to set a real one); frames are latest-filed, not point-in-time; some issuers yield few metrics (e.g. Chevron 1 of 8)",
+  "activation": "\u2014",
+  "next": "Investigate low-coverage issuers (tag mapping)",
+  "milestone": "M0",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "D2",
+  "area": "Data",
+  "capability": "US Treasury par curve and ECB reference-rate ingestion",
+  "status": "verified",
+  "tests": [
+   "test_adapters"
+  ],
+  "evidence": "Real snapshots 19\u201320 Oct (Treasury par curve; ECB 90-day history). ECB cleared for AI use from 2026-10-20T20:45 Lisbon (ESCB reuse policy, D-028); rehearsal r3 used ECB values in agent claims",
+  "dependencies": [],
+  "limitations": "Publication-time convention assumed (next day 00:00 NY / CET)",
+  "activation": "\u2014",
+  "next": "Daily refresh inside the daily-report pipeline",
+  "milestone": "M0",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "D3",
+  "area": "Data",
+  "capability": "Validated price ingestion (equities, ETFs, indices, bonds, commodities, crypto)",
+  "status": "blocked",
+  "tests": [],
+  "evidence": "Yahoo is the only source used: unvalidated, AI-use terms unknown",
+  "dependencies": [
+   "owner price-source decision"
+  ],
+  "limitations": "No validated, licence-cleared free source identified",
+  "activation": "Owner approves a source (see DATA_SOURCES.md) or supplies quotes",
+  "next": "Source-terms investigation (this session)",
+  "blocked_by": [
+   "data_source",
+   "owner_decision"
+  ],
+  "milestone": "M3",
+  "levels": {
+   "implemented": "no",
+   "tested_synthetic": "no",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  },
+  "alternative": "Owner-supplied quotes (user_supplied) or Alpha Vantage once the provider confirms storage/AI use (draft query in DATA_SOURCES.md)"
+ },
+ {
+  "id": "D4",
+  "area": "Data",
+  "capability": "News ingestion",
+  "status": "partial",
+  "tests": [
+   "test_gdelt"
+  ],
+  "evidence": "GDELT DOC 2.0 METADATA adapter + news-metadata CLI; real snapshots 20 Oct (ECB query 19 articles/18 domains; Fed query 50/33); one HTTP 429 recorded",
+  "dependencies": [
+   "source terms review"
+  ],
+  "limitations": "Metadata only (titles/links as reported by GDELT); no article text; not wired into the daily run during the test week",
+  "activation": "Licence-cleared source with storage + AI-use permission",
+  "next": "Wire E:news:gdelt evidence into news/geopolitical roles after 27 Oct with a rehearsal",
+  "milestone": "M7",
+  "levels": {
+   "implemented": "partial",
+   "tested_synthetic": "no",
+   "validated_real_data": "partial (fetch/parse on real data; content not verified by design)",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "D5",
+  "area": "Data",
+  "capability": "Macro beyond rates/FX (inflation, growth, labour)",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_macro_adapters"
+  ],
+  "evidence": "Eurostat (HICP prc_hicp_minr EA all-items annual rate; unemployment une_rt_m EA21/EU27_2020 SA) and BIS WS_CBPOL (US, XM, GB, JP, CH daily) adapters; real fetch 20 Oct 20:59 Lisbon pinned in studies/ (4 snapshots ok); parsed into the PIT store with vintage = dataset 'updated' (Eurostat) / retrieval time (BIS)",
+  "dependencies": [
+   "official open-data source"
+  ],
+  "limitations": "Not in the daily run (test week); no second-source cross-check of values; prc_hicp_manr discontinued (ECOICOP ver.2) \u2014 minr used; une_rt_m has no EA (evolving) aggregate; BIS publication time unknown -> conservative retrieval-time vintages; no US inflation/labour (FRED excluded, BLS not cleared); growth/GDP not covered",
+  "activation": "\u2014",
+  "next": "Daily wiring after the test week (owner decision); BLS terms check for US CPI; Eurostat GDP (namq_10_gdp)",
+  "milestone": "M7",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "partial (real fetch + parse + PIT vintages, 20 Oct; values not cross-checked)",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "D6",
+  "area": "Data",
+  "capability": "Normalisation (Instrument + Observation model, units, currencies)",
+  "status": "partial",
+  "tests": [
+   "test_core"
+  ],
+  "evidence": "Treasury/ECB real data flow through Observation",
+  "dependencies": [
+   "D1"
+  ],
+  "limitations": "SEC facts not yet migrated to Observation",
+  "activation": "AAPL core hash identical through PIT path",
+  "next": "M4",
+  "milestone": "M0",
+  "levels": {
+   "implemented": "partial",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "D7",
+  "area": "Data",
+  "capability": "Provenance (content-hashed snapshots, hash-chained manifest)",
+  "status": "verified",
+  "tests": [
+   "test_pipeline_failures",
+   "test_registry"
+  ],
+  "evidence": "Real snapshots verified by `agent verify` (manifest 8 entries)",
+  "dependencies": [],
+  "limitations": "Local only; no off-box backup",
+  "activation": "\u2014",
+  "next": "Backup policy decision (owner)",
+  "milestone": "M0",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "D8",
+  "area": "Data",
+  "capability": "Licence enforcement (storage / redistribution / AI use)",
+  "status": "verified",
+  "tests": [
+   "test_core.Licence",
+   "test_agents"
+  ],
+  "evidence": "Real runs: FRED/Yahoo refused; ECB FX excluded from agent packets (AI use not addressed); a proposal-path leak of ECB values to the auditor packet was found in the real run on 20 Oct and fixed (ai_safe_proposal, tested)",
+  "dependencies": [],
+  "limitations": "Terms readings informal, not legal advice",
+  "activation": "\u2014",
+  "next": "Owner policy for open-licence AI use",
+  "milestone": "M0",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "D9",
+  "area": "Data",
+  "capability": "Data-quality checks",
+  "status": "partial",
+  "tests": [
+   "test_quality",
+   "test_core"
+  ],
+  "evidence": "Real AAPL: 15 pass / 2 warn / 0 fail",
+  "dependencies": [
+   "D1"
+  ],
+  "limitations": "Series checks for Treasury/ECB exist but are not reported in runs",
+  "activation": "Quality summary per source in the daily report",
+  "next": "Daily report health section",
+  "milestone": "M0",
+  "levels": {
+   "implemented": "partial",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "D10",
+  "area": "Data",
+  "capability": "Point-in-time history",
+  "status": "partial",
+  "tests": [
+   "test_core.PointInTime",
+   "test_agents"
+  ],
+  "evidence": "PIT filter applied in the real agent run",
+  "dependencies": [
+   "D6"
+  ],
+  "limitations": "SEC facts use their own filed-date rule; publication times partly assumed",
+  "activation": "SEC facts via PIT store",
+  "next": "M4",
+  "milestone": "M4",
+  "levels": {
+   "implemented": "partial",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "L1",
+  "area": "LLM and orchestration",
+  "capability": "Provider-neutral LLM interface (null / replay / host-session / OpenAI-compatible)",
+  "status": "verified",
+  "tests": [
+   "test_agents",
+   "test_research_replay"
+  ],
+  "evidence": "Real host-session run RUN-20261019-host; replay reproduces core hash",
+  "dependencies": [],
+  "limitations": "OpenAI-compatible provider disabled (no key); model identity unreported",
+  "activation": "\u2014",
+  "next": "\u2014",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "L2",
+  "area": "LLM and orchestration",
+  "capability": "Sequential orchestration with dependencies, retries, abstention",
+  "status": "verified",
+  "tests": [
+   "test_agents"
+  ],
+  "evidence": "Real run: 2 rejected answers retried; 1 conflict surfaced",
+  "dependencies": [
+   "L1"
+  ],
+  "limitations": "One real run only",
+  "activation": "\u2014",
+  "next": "\u2014",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "L3",
+  "area": "LLM and orchestration",
+  "capability": "Parallel execution of independent roles",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_agents_dag",
+   "test_daily"
+  ],
+  "evidence": "DAG layers run in threads; real daily run 20 Oct executed a six-role layer; dependency isolation tested on synthetic packets",
+  "dependencies": [
+   "L2"
+  ],
+  "limitations": "Host session answers queued layers sequentially by hand",
+  "activation": "Independent roles run concurrently with identical results to sequential",
+  "next": "Measure wall-clock with a real provider",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "L4",
+  "area": "LLM and orchestration",
+  "capability": "Unattended host-session operation",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_daily"
+  ],
+  "evidence": "Owner authorised a 5-business-day unattended test (routine created by the parent, 21\u201327 Oct \u224808:30 Lisbon). Rehearsals r1\u2013r3 (20 Oct, scratch bases, real inputs) passed with answers written by an interactive session",
+  "dependencies": [
+   "Grok Bot automation"
+  ],
+  "limitations": "Whether a routine turn can author answers unattended is UNVERIFIED until the first run",
+  "activation": "First scheduled run completes (exit 0) with routine-authored answers",
+  "next": "Read each run manifest/summary; record outcome here",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "no",
+   "tested_synthetic": "no",
+   "validated_real_data": "no",
+   "validated_unattended": "scheduled 21\u201327 Oct (UNVERIFIED)",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "L5",
+  "area": "LLM and orchestration",
+  "capability": "External paid LLM API",
+  "status": "blocked",
+  "tests": [],
+  "evidence": "Refusal path tested",
+  "dependencies": [
+   "key + spend cap"
+  ],
+  "limitations": "No key; paid",
+  "activation": "Owner approves key, flag, spend cap",
+  "next": "\u2014",
+  "blocked_by": [
+   "owner_decision",
+   "resource"
+  ],
+  "milestone": "M7",
+  "levels": {
+   "implemented": "no",
+   "tested_synthetic": "no",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  },
+  "alternative": "Host-session provider (no extra cost)"
+ },
+ {
+  "id": "R1",
+  "area": "Agent roles",
+  "capability": "Fundamental analyst",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_agents"
+  ],
+  "evidence": "One real run",
+  "dependencies": [
+   "L2"
+  ],
+  "limitations": "Reasoning quality not evaluated",
+  "activation": "Scored history (M6)",
+  "next": "Evaluate over runs",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "R2",
+  "area": "Agent roles",
+  "capability": "Independent challenge (red team)",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_agents"
+  ],
+  "evidence": "One real run; raised one contradiction",
+  "dependencies": [
+   "L2"
+  ],
+  "limitations": "Reasoning quality not evaluated",
+  "activation": "Scored history (M6)",
+  "next": "Evaluate over runs",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "R3",
+  "area": "Agent roles",
+  "capability": "Risk manager",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_agents"
+  ],
+  "evidence": "One real run",
+  "dependencies": [
+   "L2"
+  ],
+  "limitations": "Reasoning quality not evaluated",
+  "activation": "Scored history (M6)",
+  "next": "Evaluate over runs",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "R4",
+  "area": "Agent roles",
+  "capability": "Coordinator (conflict surfacing)",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_agents"
+  ],
+  "evidence": "One real run",
+  "dependencies": [
+   "L2"
+  ],
+  "limitations": "Reasoning quality not evaluated",
+  "activation": "Scored history (M6)",
+  "next": "Evaluate over runs",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "R5",
+  "area": "Agent roles",
+  "capability": "Forecast auditor + deterministic gate",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_agents"
+  ],
+  "evidence": "One real abstention record",
+  "dependencies": [
+   "L2"
+  ],
+  "limitations": "Reasoning quality not evaluated",
+  "activation": "Scored history (M6)",
+  "next": "Evaluate over runs",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "R6",
+  "area": "Agent roles",
+  "capability": "Quantitative analyst",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_daily"
+  ],
+  "evidence": "Contract quant_analyst 1.0.0; real daily run produced seven validated claims (host session)",
+  "dependencies": [
+   "L2"
+  ],
+  "limitations": "Output quality not evaluated; one run",
+  "activation": "Contract + tools + tests",
+  "next": "Score claims against later filings",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "R7",
+  "area": "Agent roles",
+  "capability": "Technical analyst",
+  "status": "blocked",
+  "tests": [],
+  "evidence": "Contract technical_analyst 1.0.0 requires T:price:validated:; system abstention in real daily run (no LLM call)",
+  "dependencies": [
+   "D3"
+  ],
+  "limitations": "Needs validated prices",
+  "activation": "Validated price source",
+  "next": "Activate when a validated price source exists",
+  "blocked_by": [
+   "data_source"
+  ],
+  "milestone": "M1",
+  "levels": {
+   "implemented": "no",
+   "tested_synthetic": "no",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  },
+  "alternative": "Abstain (system) until validated prices exist"
+ },
+ {
+  "id": "R8",
+  "area": "Agent roles",
+  "capability": "Macro analyst",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_daily"
+  ],
+  "evidence": "Contract macro_analyst 1.0.0; real daily run produced eight validated claims on Treasury data (ECB excluded by licence)",
+  "dependencies": [
+   "D2"
+  ],
+  "limitations": "Descriptive only; no causal data",
+  "activation": "Contract + tools + tests",
+  "next": "Add Eurostat/BIS after licence policy",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "R9",
+  "area": "Agent roles",
+  "capability": "Geopolitical analyst",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_news_note"
+  ],
+  "evidence": "Standalone (non-daily) run 20 Oct on real GDELT metadata (3 queries, pinned in studies/): geopolitical_analyst answered via host-session queue, validated against the packet; note reports/news_metadata_note_2026-10-20.md labelled 'metadata, not read content'",
+  "dependencies": [
+   "D12"
+  ],
+  "limitations": "Metadata only (titles/domains/countries); no article text, no corroboration beyond title overlap; one run, answered interactively (not unattended); observed_fact is reserved for primary data so claims are source_reported_estimate; daily run still abstains (no E:news: there)",
+  "activation": "\u2014",
+  "next": "Daily wiring after the test week; repeated runs to measure abstention/validity rates",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "partial (one standalone run on real metadata)",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  },
+  "alternative": "GDELT metadata roles after the test week (D-030)"
+ },
+ {
+  "id": "R10",
+  "area": "Agent roles",
+  "capability": "News verification",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_news_note"
+  ],
+  "evidence": "Standalone (non-daily) run 20 Oct on real GDELT metadata (3 queries, pinned in studies/): news_verifier answered via host-session queue, validated against the packet; note reports/news_metadata_note_2026-10-20.md labelled 'metadata, not read content'",
+  "dependencies": [
+   "D12"
+  ],
+  "limitations": "Metadata only (titles/domains/countries); no article text, no corroboration beyond title overlap; one run, answered interactively (not unattended); observed_fact is reserved for primary data so claims are source_reported_estimate; daily run still abstains (no E:news: there)",
+  "activation": "\u2014",
+  "next": "Daily wiring after the test week; repeated runs to measure abstention/validity rates",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "partial (one standalone run on real metadata)",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  },
+  "alternative": "GDELT metadata (titles/links) labelled as unread"
+ },
+ {
+  "id": "R11",
+  "area": "Agent roles",
+  "capability": "Portfolio analyst",
+  "status": "blocked",
+  "tests": [
+   "test_daily"
+  ],
+  "evidence": "Contract portfolio_analyst 1.0.0 requires E:portfolio:holdings; abstains; portfolio tools exist",
+  "dependencies": [
+   "P1"
+  ],
+  "limitations": "No holdings supplied (sensitive data)",
+  "activation": "Owner supplies holdings locally",
+  "next": "Holdings file schema kept out of git",
+  "blocked_by": [
+   "owner_decision"
+  ],
+  "milestone": "M1",
+  "levels": {
+   "implemented": "no",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  },
+  "alternative": "Model portfolios on generic mandates (labelled), no personalisation"
+ },
+ {
+  "id": "R12",
+  "area": "Agent roles",
+  "capability": "Executive synthesis",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_daily",
+   "test_agents_dag"
+  ],
+  "evidence": "Contract executive_synthesis 1.0.0 (may_recommend research actions, must surface conflicts); real run surfaced both recorded conflicts",
+  "dependencies": [
+   "R1-R11"
+  ],
+  "limitations": "One run; host session is the model",
+  "activation": "Contract + tests",
+  "next": "Evaluate over many runs",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "R13",
+  "area": "Agent roles",
+  "capability": "Challenger + Risk officer (daily DAG)",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_daily"
+  ],
+  "evidence": "Real daily run: challenger raised two contradictions (vs MAC-4, QNT-4); risk officer listed exclusions and invalidation conditions",
+  "dependencies": [
+   "R6",
+   "R8"
+  ],
+  "limitations": "Independence limited: same packet sources",
+  "activation": "\u2014",
+  "next": "Track contradiction outcomes",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "A1",
+  "area": "Multi-asset analysis",
+  "capability": "Universe discovery",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_daily"
+  ],
+  "evidence": "Rule U/1 on real SEC frames CY2024 (25 largest filers)",
+  "dependencies": [
+   "D1"
+  ],
+  "limitations": "Size and survivorship bias; frames not point-in-time; includes a 20-F filer that cannot be screened",
+  "activation": "Universe from SEC data",
+  "next": "Point-in-time universe from submissions history",
+  "milestone": "M4",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "A2",
+  "area": "Multi-asset analysis",
+  "capability": "Screening",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_daily"
+  ],
+  "evidence": "Eight SEC-only metrics on 25 real issuers; 17 ranked, 8 excluded with reasons",
+  "dependencies": [
+   "D1",
+   "A1"
+  ],
+  "limitations": "Industrial metrics unsuitable for banks/insurers; fiscal years not aligned",
+  "activation": "Screens on SEC fundamentals",
+  "next": "Sector-relative variant as pre-registered experiment",
+  "milestone": "M4",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "A3",
+  "area": "Multi-asset analysis",
+  "capability": "Valuation (DCF, reverse DCF, sensitivity)",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_valuation"
+  ],
+  "evidence": "Real AAPL run; assumptions draft",
+  "dependencies": [
+   "D1",
+   "D2"
+  ],
+  "limitations": "Assumptions unreviewed; reverse DCF needs price",
+  "activation": "Owner-reviewed assumptions",
+  "next": "\u2014",
+  "milestone": "M4",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "A4",
+  "area": "Multi-asset analysis",
+  "capability": "Scenarios",
+  "status": "partial",
+  "tests": [
+   "test_rates_scenarios",
+   "test_valuation"
+  ],
+  "evidence": "Bear/base/bull DCF; rate scenarios on the real Treasury curve 20 Oct (reports/rates_scenarios_2026-10-20.md: exact repricing, carry breakeven, slope shocks, labelled model mandates)",
+  "dependencies": [
+   "A3"
+  ],
+  "limitations": "Equity DCF only",
+  "activation": "\u2014",
+  "next": "Wire scenario section into the daily report (after the test week); equity scenarios need validated prices",
+  "milestone": "M7",
+  "levels": {
+   "implemented": "partial",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "A5",
+  "area": "Multi-asset analysis",
+  "capability": "Ranking",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_daily"
+  ],
+  "evidence": "Rule R/1 hand-checked on fixtures; real ranking produced",
+  "dependencies": [
+   "A2"
+  ],
+  "limitations": "Equal-weight percentiles; outliers (GM FCF conversion) dominate; no valuation",
+  "activation": "Deterministic ranking with documented weights",
+  "next": "Robustness experiment",
+  "milestone": "M4",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "A6",
+  "area": "Multi-asset analysis",
+  "capability": "Non-equity analysis (rates curve, FX)",
+  "status": "partial",
+  "tests": [
+   "test_daily"
+  ],
+  "evidence": "Real rates/FX levels, spreads and changes in the daily report",
+  "dependencies": [
+   "D2"
+  ],
+  "limitations": "Descriptive only",
+  "activation": "Curve/FX tools",
+  "next": "Curve factor decomposition",
+  "milestone": "M7",
+  "levels": {
+   "implemented": "partial",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "P1",
+  "area": "Portfolio (research only, no orders)",
+  "capability": "Portfolio construction",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_portfolio"
+  ],
+  "evidence": "Synthetic tests only (research tools, no orders)",
+  "dependencies": [
+   "D3"
+  ],
+  "limitations": "No holdings, no validated prices",
+  "activation": "\u2014",
+  "next": "Activate with holdings + prices",
+  "milestone": "M5",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "P2",
+  "area": "Portfolio (research only, no orders)",
+  "capability": "Position-sizing research",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_portfolio"
+  ],
+  "evidence": "Synthetic tests only (research tools, no orders)",
+  "dependencies": [
+   "P1"
+  ],
+  "limitations": "No holdings, no validated prices",
+  "activation": "\u2014",
+  "next": "Activate with holdings + prices",
+  "milestone": "M5",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "P3",
+  "area": "Portfolio (research only, no orders)",
+  "capability": "Exposure analysis",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_portfolio"
+  ],
+  "evidence": "Synthetic tests only (research tools, no orders)",
+  "dependencies": [
+   "P1"
+  ],
+  "limitations": "No holdings, no validated prices",
+  "activation": "\u2014",
+  "next": "Activate with holdings + prices",
+  "milestone": "M5",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "P4",
+  "area": "Portfolio (research only, no orders)",
+  "capability": "Risk constraints",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_portfolio"
+  ],
+  "evidence": "Constraint checks tested on synthetic portfolios",
+  "dependencies": [
+   "P1"
+  ],
+  "limitations": "Only gross limit",
+  "activation": "\u2014",
+  "next": "Implement constraint checker",
+  "milestone": "M5",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "B1",
+  "area": "Backtesting",
+  "capability": "Simulator with costs and next-bar fills",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_backtest"
+  ],
+  "evidence": "Synthetic only",
+  "dependencies": [
+   "D3"
+  ],
+  "limitations": "No real prices",
+  "activation": "Real validated prices",
+  "next": "\u2014",
+  "milestone": "M5",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "B2",
+  "area": "Backtesting",
+  "capability": "Execution-timing tests",
+  "status": "partial",
+  "tests": [
+   "test_backtest"
+  ],
+  "evidence": "Next-bar fill test",
+  "dependencies": [
+   "B1"
+  ],
+  "limitations": "\u2014",
+  "activation": "\u2014",
+  "next": "Add invariants",
+  "milestone": "M5",
+  "levels": {
+   "implemented": "partial",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "B3",
+  "area": "Backtesting",
+  "capability": "Leakage controls",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_backtest",
+   "test_core"
+  ],
+  "evidence": "Synthetic",
+  "dependencies": [
+   "D10"
+  ],
+  "limitations": "\u2014",
+  "activation": "\u2014",
+  "next": "\u2014",
+  "milestone": "M5",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "B4",
+  "area": "Backtesting",
+  "capability": "Benchmarks",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_backtest_v1"
+  ],
+  "evidence": "Static-weights benchmark on synthetic data",
+  "dependencies": [
+   "D3"
+  ],
+  "limitations": "No real benchmark data",
+  "activation": "\u2014",
+  "next": "Benchmark constructor",
+  "milestone": "M5",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "B5",
+  "area": "Backtesting",
+  "capability": "Block bootstrap",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_backtest_v1"
+  ],
+  "evidence": "Block-bootstrap Sharpe CI on synthetic data",
+  "dependencies": [
+   "B1"
+  ],
+  "limitations": "\u2014",
+  "activation": "\u2014",
+  "next": "Implement",
+  "milestone": "M5",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "B6",
+  "area": "Backtesting",
+  "capability": "Accounting invariants",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_backtest_v1"
+  ],
+  "evidence": "Invariants I1-I6 on synthetic runs",
+  "dependencies": [
+   "B1"
+  ],
+  "limitations": "\u2014",
+  "activation": "\u2014",
+  "next": "Implement",
+  "milestone": "M5",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "B7",
+  "area": "Backtesting",
+  "capability": "Multiple testing / deflated Sharpe",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_backtest"
+  ],
+  "evidence": "Known-value tests; EXP-0001 synthetic",
+  "dependencies": [
+   "B1"
+  ],
+  "limitations": "Assumes independent trials",
+  "activation": "\u2014",
+  "next": "\u2014",
+  "milestone": "M5",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "B8",
+  "area": "Backtesting",
+  "capability": "Survivorship and selection-bias controls",
+  "status": "partial",
+  "tests": [
+   "test_backtest_v1"
+  ],
+  "evidence": "Universe membership check (synthetic); daily universe U/1 documents survivorship bias",
+  "dependencies": [
+   "A1"
+  ],
+  "limitations": "No point-in-time universe data",
+  "activation": "\u2014",
+  "next": "Implement",
+  "milestone": "M5",
+  "levels": {
+   "implemented": "partial",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "B9",
+  "area": "Backtesting",
+  "capability": "Real-data backtests",
+  "status": "blocked",
+  "tests": [],
+  "evidence": "\u2014",
+  "dependencies": [
+   "D3"
+  ],
+  "limitations": "No validated prices",
+  "activation": "Price source",
+  "next": "\u2014",
+  "blocked_by": [
+   "data_source",
+   "owner_decision"
+  ],
+  "milestone": "M5",
+  "levels": {
+   "implemented": "no",
+   "tested_synthetic": "no",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  },
+  "alternative": "Fixture backtests (B1\u2013B8, B10\u2013B12)"
+ },
+ {
+  "id": "F1",
+  "area": "Forecasts and learning loop",
+  "capability": "Versioned immutable forecasts",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_registry_v2"
+  ],
+  "evidence": "One real forecast abstention record",
+  "dependencies": [],
+  "limitations": "No real forecast registered",
+  "activation": "Validated outcome source",
+  "next": "\u2014",
+  "milestone": "M2",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "F2",
+  "area": "Forecasts and learning loop",
+  "capability": "Record before outcome with cutoff/model/prompt/sources/assumptions",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_registry_v2",
+   "test_daily"
+  ],
+  "evidence": "Two forecast/2 records registered from the real daily run 20 Oct with cutoff, snapshots, baseline, outcome spec",
+  "dependencies": [
+   "F1"
+  ],
+  "limitations": "No outcome yet",
+  "activation": "\u2014",
+  "next": "Unify",
+  "milestone": "M2",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "F3",
+  "area": "Forecasts and learning loop",
+  "capability": "Maturity by predefined rule",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_learning",
+   "test_daily"
+  ],
+  "evidence": "Implemented in agent/learning; synthetic tests; evaluate_due runs in each real daily run (nothing matured yet)",
+  "dependencies": [
+   "F1"
+  ],
+  "limitations": "Not wired",
+  "activation": "\u2014",
+  "next": "Wire",
+  "milestone": "M2",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "F4",
+  "area": "Forecasts and learning loop",
+  "capability": "Explicit missing / ambiguous outcomes",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_learning",
+   "test_daily"
+  ],
+  "evidence": "Implemented in agent/learning; synthetic tests; evaluate_due runs in each real daily run (nothing matured yet)",
+  "dependencies": [
+   "F3"
+  ],
+  "limitations": "No ambiguity state",
+  "activation": "\u2014",
+  "next": "Implement",
+  "milestone": "M2",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "F5",
+  "area": "Forecasts and learning loop",
+  "capability": "Scoring vs baselines",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_learning",
+   "test_daily"
+  ],
+  "evidence": "Implemented in agent/learning; synthetic tests; evaluate_due runs in each real daily run (nothing matured yet)",
+  "dependencies": [
+   "F4"
+  ],
+  "limitations": "No CRPS/pinball/interval score",
+  "activation": "\u2014",
+  "next": "Implement",
+  "milestone": "M2",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "F6",
+  "area": "Forecasts and learning loop",
+  "capability": "Error diagnosis records",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_learning"
+  ],
+  "evidence": "Implemented in agent/learning; synthetic tests; evaluate_due runs in each real daily run (nothing matured yet)",
+  "dependencies": [
+   "F5"
+  ],
+  "limitations": "Not persisted",
+  "activation": "\u2014",
+  "next": "Implement",
+  "milestone": "M2",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "F7",
+  "area": "Forecasts and learning loop",
+  "capability": "Chronological OOS experiments with pre-registration",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_learning"
+  ],
+  "evidence": "Implemented in agent/learning; synthetic tests; evaluate_due runs in each real daily run (nothing matured yet); retrospective purged-CV study registry studies/experiments.jsonl (4 trials disclosed, none accepted)",
+  "dependencies": [
+   "F5"
+  ],
+  "limitations": "Not for forecast methods",
+  "activation": "\u2014",
+  "next": "Generalise",
+  "milestone": "M6",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "F8",
+  "area": "Forecasts and learning loop",
+  "capability": "Comparison vs incumbent and simple baselines",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_learning"
+  ],
+  "evidence": "Implemented in agent/learning; synthetic tests; evaluate_due runs in each real daily run (nothing matured yet)",
+  "dependencies": [
+   "F7"
+  ],
+  "limitations": "\u2014",
+  "activation": "\u2014",
+  "next": "Implement",
+  "milestone": "M6",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "F9",
+  "area": "Forecasts and learning loop",
+  "capability": "Promotion gate on predefined criteria",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_learning"
+  ],
+  "evidence": "Implemented in agent/learning; synthetic tests; evaluate_due runs in each real daily run (nothing matured yet)",
+  "dependencies": [
+   "F8"
+  ],
+  "limitations": "\u2014",
+  "activation": "\u2014",
+  "next": "Implement",
+  "milestone": "M6",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "F10",
+  "area": "Forecasts and learning loop",
+  "capability": "Degradation monitoring and rollback (append-only)",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_learning"
+  ],
+  "evidence": "Implemented in agent/learning; synthetic tests; evaluate_due runs in each real daily run (nothing matured yet)",
+  "dependencies": [
+   "F9"
+  ],
+  "limitations": "\u2014",
+  "activation": "\u2014",
+  "next": "Implement",
+  "milestone": "M2",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "F11",
+  "area": "Forecasts and learning loop",
+  "capability": "Evidence of learning on real outcomes",
+  "status": "blocked",
+  "tests": [],
+  "evidence": "Two real forecasts registered 20 Oct; first evaluation date 2026-11-19 (+1 day settle)",
+  "dependencies": [
+   "F1-F10",
+   "D3"
+  ],
+  "limitations": "Needs time and outcomes",
+  "activation": "\u226530 scored forecasts per type",
+  "next": "Accumulate daily; no claim of learning before \u226530 scored per type",
+  "blocked_by": [
+   "resource",
+   "data_source"
+  ],
+  "milestone": "M2",
+  "levels": {
+   "implemented": "no",
+   "tested_synthetic": "no",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  },
+  "alternative": "Keep registering daily DF-RATES/DF-FX forecasts; first maturity 2026-11-19"
+ },
+ {
+  "id": "M1",
+  "area": "Metrics",
+  "capability": "Predictive metrics",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_learning",
+   "test_eval_metrics"
+  ],
+  "evidence": "Brier, log loss, interval score, pinball, CRPS on synthetic cases",
+  "dependencies": [],
+  "limitations": "No CRPS/pinball",
+  "activation": "\u2014",
+  "next": "Add",
+  "milestone": "M0",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "M2",
+  "area": "Metrics",
+  "capability": "Investment metrics",
+  "status": "partial",
+  "tests": [
+   "test_backtest"
+  ],
+  "evidence": "Synthetic",
+  "dependencies": [
+   "B1"
+  ],
+  "limitations": "No exposure reporting",
+  "activation": "\u2014",
+  "next": "Add",
+  "milestone": "M0",
+  "levels": {
+   "implemented": "partial",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "O1",
+  "area": "Operations",
+  "capability": "Persistent memory",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_learning"
+  ],
+  "evidence": "PIT memory recall; MEM records written by real runs",
+  "dependencies": [
+   "F6"
+  ],
+  "limitations": "Recall is recency-only",
+  "activation": "\u2014",
+  "next": "Persist",
+  "milestone": "M2",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "O2",
+  "area": "Operations",
+  "capability": "Reproducible reports",
+  "status": "verified",
+  "tests": [
+   "test_research_replay",
+   "test_real_snapshot"
+  ],
+  "evidence": "Real AAPL core hashes reproduce",
+  "dependencies": [],
+  "limitations": "\u2014",
+  "activation": "\u2014",
+  "next": "\u2014",
+  "milestone": "M0",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "O3",
+  "area": "Operations",
+  "capability": "Audit trails (hash chains)",
+  "status": "verified",
+  "tests": [
+   "test_registry"
+  ],
+  "evidence": "Real registry/manifest/experiments chains verify",
+  "dependencies": [],
+  "limitations": "Local only",
+  "activation": "\u2014",
+  "next": "\u2014",
+  "milestone": "M0",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "O4",
+  "area": "Operations",
+  "capability": "Scheduled workflows",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_daily"
+  ],
+  "evidence": "Routine \"Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico (21\u201327 out 2026)\" created by the parent; runbook docs/DAILY_ROUTINE_RUNBOOK.md committed 20 Oct",
+  "dependencies": [
+   "owner approval"
+  ],
+  "limitations": "Five runs only; no retry policy beyond one attempt per day",
+  "activation": "Runs complete unattended",
+  "next": "Evaluate after 27 Oct",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "no",
+   "tested_synthetic": "no",
+   "validated_real_data": "no",
+   "validated_unattended": "scheduled 21\u201327 Oct (UNVERIFIED)",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "O5",
+  "area": "Operations",
+  "capability": "Monitoring / health checks",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_daily"
+  ],
+  "evidence": "health.json per daily run (chains, queue, fetch failures, staleness, lint); real run status ok",
+  "dependencies": [],
+  "limitations": "No alerting; not scheduled",
+  "activation": "\u2014",
+  "next": "Implement",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "O6",
+  "area": "Operations",
+  "capability": "Recovery (resume)",
+  "status": "verified",
+  "tests": [
+   "test_daily",
+   "test_agents"
+  ],
+  "evidence": "Real daily run 20 Oct resumed five times from the host queue with identical request ids; pinned inputs reused without refetch",
+  "dependencies": [],
+  "limitations": "Manual re-invocation",
+  "activation": "\u2014",
+  "next": "Scheduled resume (owner decision)",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "O7",
+  "area": "Operations",
+  "capability": "Observability (run manifests, structured logs)",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_daily"
+  ],
+  "evidence": "daily manifest.json with stages, timings, layers, forecasts, evaluation actions (real run)",
+  "dependencies": [],
+  "limitations": "\u2014",
+  "activation": "\u2014",
+  "next": "Run manifest",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "I1",
+  "area": "Daily intelligence report",
+  "capability": "Daily report generator",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_daily",
+   "test_daily_replay"
+  ],
+  "evidence": "First real daily report 2026-10-20, lint-clean, replayable offline",
+  "dependencies": [
+   "many"
+  ],
+  "limitations": "One run; no prices/news/holdings; not scheduled",
+  "activation": "\u2014",
+  "next": "Run daily; schedule only with owner approval",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "I2",
+  "area": "Daily intelligence report",
+  "capability": "Explicit 'not actionable' handling",
+  "status": "verified",
+  "tests": [
+   "test_daily"
+  ],
+  "evidence": "Real daily report states no actionable price-based conclusion; opportunity fields explicitly unknown/no",
+  "dependencies": [
+   "I1"
+  ],
+  "limitations": "\u2014",
+  "activation": "\u2014",
+  "next": "Implement",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "O8",
+  "area": "Operations",
+  "milestone": "M1",
+  "capability": "Daily routine tooling: wrapper (rehearsal mode, logs), host_answer queue tool, daily_summary, runbook",
+  "status": "verified",
+  "tests": [
+   "test_daily"
+  ],
+  "evidence": "Real-input rehearsals r1\u2013r3 in scratch bases 20 Oct (exit 10\u21920; idempotent re-run; concurrent run exit 11; exception recorded exit 2)",
+  "dependencies": [
+   "L2",
+   "O6"
+  ],
+  "limitations": "Answers in rehearsals were written by an interactive session",
+  "activation": "\u2014",
+  "next": "First unattended run 21 Oct",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "scheduled 21\u201327 Oct (UNVERIFIED)",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "O9",
+  "area": "Operations",
+  "milestone": "M1",
+  "capability": "Run resource accounting (manifest v2: wall/CPU/peak RSS per invocation and step, network and LLM counts, responder provenance)",
+  "status": "verified",
+  "tests": [
+   "test_daily"
+  ],
+  "evidence": "Real rehearsal manifests (e.g. r2: pipeline 6.6 s, CPU 5.3 s, RSS 110 MB, 2 network requests, 6 host requests)",
+  "dependencies": [
+   "O7"
+  ],
+  "limitations": "Token usage not measurable from the box; Usage % only readable by Tiago",
+  "activation": "\u2014",
+  "next": "\u2014",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "D11",
+  "area": "Data",
+  "milestone": "M0",
+  "capability": "SEC User-Agent from SEC_CONTACT_EMAIL; fail closed when unset; labelled pinned-snapshot fallback",
+  "status": "verified",
+  "tests": [
+   "test_core",
+   "test_daily"
+  ],
+  "evidence": "Real rehearsals 20 Oct: 0 SEC requests, 27 pinned fallbacks labelled in inputs/manifest/report",
+  "dependencies": [
+   "D1"
+  ],
+  "limitations": "Universe frozen at the pinned 20 Oct SEC snapshots until the env var is set",
+  "activation": "Tiago sets SEC_CONTACT_EMAIL",
+  "next": "Re-fetch once set",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "D12",
+  "area": "Data",
+  "milestone": "M7",
+  "capability": "GDELT metadata adapter (rate gate, coverage indicators, labelled evidence)",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_gdelt"
+  ],
+  "evidence": "Real fetch 20 Oct (2 snapshots ok, one 429)",
+  "dependencies": [
+   "D8"
+  ],
+  "limitations": "Not in the daily run yet; titles unverified by design",
+  "activation": "\u2014",
+  "next": "Daily wiring after the test week",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "partial (fetch/parse)",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "D13",
+  "area": "Data",
+  "milestone": "M3",
+  "capability": "Alpha Vantage candidate adapter (env key, redaction, rate limit, quota, staleness, cross-validation)",
+  "status": "blocked",
+  "blocked_by": [
+   "licence",
+   "owner_decision"
+  ],
+  "tests": [
+   "test_alpha_vantage"
+  ],
+  "evidence": "Fake-fetcher tests only; no key on the box",
+  "dependencies": [
+   "ALPHAVANTAGE_API_KEY",
+   "provider answer"
+  ],
+  "limitations": "Storage/AI/backtests blocked: terms silent",
+  "activation": "Key set by Tiago AND written provider confirmation",
+  "next": "Tiago sends the drafted query",
+  "alternative": "Owner-supplied quotes",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "D14",
+  "area": "Data",
+  "milestone": "M0",
+  "capability": "Dated licence changes (contract view/require at cutoff) and per-source/per-series terms records",
+  "status": "verified",
+  "tests": [
+   "test_daily"
+  ],
+  "evidence": "Real: 20 Oct daily replay unchanged after ECB change; rehearsal r3 after the change used ECB values",
+  "dependencies": [
+   "D8"
+  ],
+  "limitations": "Terms records are readings on a date, not legal advice",
+  "activation": "\u2014",
+  "next": "\u2014",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "B10",
+  "area": "Backtesting",
+  "milestone": "M5",
+  "capability": "Corporate actions: splits/dividends, total vs price return, back-adjustment, unexplained-jump detector",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_backtest_correctness"
+  ],
+  "evidence": "Fixtures with hand-computed answers",
+  "dependencies": [
+   "D3"
+  ],
+  "limitations": "No corporate-action source integrated",
+  "activation": "Validated prices + actions",
+  "next": "SEC dividends/splits facts as an action source",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "B11",
+  "area": "Backtesting",
+  "milestone": "M5",
+  "capability": "Point-in-time FX conversion with staleness refusal; base-currency returns",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_backtest_correctness",
+   "test_multicurrency"
+  ],
+  "evidence": "Wired into the simulator via agent/backtest/multicurrency.py; real-data check 20 Oct: EUR investor in a USD 3M-bill accrual index (Treasury + ECB vintages, PIT) \u2014 local/FX/base attribution in reports/opportunities_note_2026-10-20.md; the PIT guard caught a construction leak during development",
+  "dependencies": [
+   "D2"
+  ],
+  "limitations": "Model accrual index, not a tradable price; no hedging/forward points; ECB 90-day window only",
+  "activation": "\u2014",
+  "next": "FX-hedged variant once forward/OIS data is cleared",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "partial (one real-data attribution run; no tradable prices)",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "B12",
+  "area": "Backtesting",
+  "milestone": "M5",
+  "capability": "Temporal validation: walk-forward and purged k-fold with embargo; leakage diagnostics",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_backtest_correctness",
+   "test_cv_experiments"
+  ],
+  "evidence": "Used by agent/learning/cv_experiments.py; real study 20 Oct on US Treasury 2016\u20132026 (purged 5-fold, embargo 21 + forward hold-out): no model accepted (reports/study_rates_direction_cv_2026-10-20.md)",
+  "dependencies": [],
+  "limitations": "Retrospective study declared just before the run (not pre-registered weeks ahead); overlapping labels",
+  "activation": "\u2014",
+  "next": "Apply to pre-registered experiments when enough matured cases exist",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "partial (one real-data study)",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "B13",
+  "area": "Backtesting",
+  "milestone": "M5",
+  "capability": "Multi-currency portfolio simulation (base-currency PIT conversion, attribution, currency exposure); single-currency simulator unchanged",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_multicurrency"
+  ],
+  "evidence": "Fixtures (flat USD asset under EUR/USD move, late-published FX not used, stale FX refused, single-currency equivalence); one real-data run (see B11)",
+  "dependencies": [
+   "B1",
+   "B11"
+  ],
+  "limitations": "No validated prices for real instruments; cash only in base currency",
+  "activation": "\u2014",
+  "next": "Hedged/unhedged comparison when prices exist",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "partial (real FX + Treasury model index)",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "F12",
+  "area": "Forecasting",
+  "milestone": "M6",
+  "capability": "Purged-CV experiment harness (purged k-fold + embargo, moving-block bootstrap CI, single forward hold-out, registry-recorded trials)",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_cv_experiments"
+  ],
+  "evidence": "Real study 20 Oct: UST 2Y/10Y 21-business-day direction, base-rate and sign-conditional rules vs coin: no skill accepted (CV CIs straddle or exceed zero)",
+  "dependencies": [
+   "B12",
+   "D2"
+  ],
+  "limitations": "Retrospective; Brier only; one study",
+  "activation": "\u2014",
+  "next": "Use for new candidate rules before pre-registration",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "partial (one real study; result: no skill)",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "A7",
+  "area": "Analytics",
+  "milestone": "M7",
+  "capability": "Standalone opportunities research note (rates scenarios, FX, macro, SEC screen; evaluable / missing / possible conclusions; recommendation-language guard)",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_opportunities"
+  ],
+  "evidence": "Generated 20 Oct from real pinned snapshots: reports/opportunities_note_2026-10-20.md",
+  "dependencies": [
+   "A6",
+   "D5",
+   "A5",
+   "B13"
+  ],
+  "limitations": "Descriptive only; no prices, valuations or expected returns; not in the daily run; not reviewed by Tiago",
+  "activation": "\u2014",
+  "next": "Owner review; optional weekly cadence after the test week",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "partial (one real-data note)",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "O10",
+  "area": "Operations",
+  "milestone": "M1",
+  "capability": "Separate studies/ base (own snapshot manifest + experiment registry, scripts/studies_verify.py) isolating research from the daily routine",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_macro_adapters",
+   "test_news_note"
+  ],
+  "evidence": "Real fetches 20 Oct stored only under studies/; chains verify",
+  "dependencies": [
+   "D7"
+  ],
+  "limitations": "Not covered by `python -m agent verify` (daily CLI left unchanged during the test week)",
+  "activation": "\u2014",
+  "next": "Fold into verify after the test week",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "partial (real fetches stored and verified)",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "D15",
+  "area": "Data",
+  "capability": "BLS Public Data API v1 (CPI, payrolls, unemployment) \u2014 studies only",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_bls"
+  ],
+  "evidence": "Real POST fetch 20 Oct: 4 windows 1987-2026, 5 series x 477 months, HTTP 200; 2025-10 missing (not published)",
+  "dependencies": [],
+  "limitations": "Values not cross-checked vs a second source; payroll/SA CPI latest vintage only; 25 queries/day",
+  "activation": "\u2014",
+  "next": "Use in macro-regime hypotheses (pre-registered)",
+  "milestone": "M2",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "D16",
+  "area": "Data",
+  "capability": "Local settings loader (env first, then ~/.config/invest-agent/env) + SEC live check",
+  "status": "verified",
+  "tests": [
+   "test_settings"
+  ],
+  "evidence": "File 0600/dir 0700; fresh env -i shell persistence check; real SEC requests HTTP 200 (reports/sec_check_*.json)",
+  "dependencies": [
+   "D1"
+  ],
+  "limitations": "Not used by the daily path until after 27 Oct (D-037)",
+  "activation": "standalone scripts",
+  "next": "Post-test-week rehearsal then daily switch",
+  "milestone": "M1",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "D17",
+  "area": "Data",
+  "capability": "Alpha Vantage check + key leak check",
+  "status": "partial",
+  "tests": [
+   "test_av_check"
+  ],
+  "evidence": "One real request 20 Oct: HTTP 200, 100 rows, schema ok, key redacted, body not persisted; leak check 0 unexpected",
+  "dependencies": [],
+  "limitations": "Free tier: compact 100 unadjusted bars; storage/AI/backtest uses blocked pending provider answer",
+  "activation": "\u2014",
+  "next": "Tiago sends the drafted terms query",
+  "milestone": "M2",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "B14",
+  "area": "Backtest",
+  "capability": "Hypothesis factory: specs, trial-counting registry, locked holdout, PIT View, walk-forward purge/embargo",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_hypotheses"
+  ],
+  "evidence": "Batch 1 on real Treasury/ECB/BIS data: 25 trials recorded, 0 survivors, 0 holdout touches",
+  "dependencies": [
+   "D2",
+   "D3"
+  ],
+  "limitations": "Bond returns approximated; FX carry PIT by assumption; no equity prices",
+  "activation": "\u2014",
+  "next": "Batch 2 (new pre-registered specs incl. BLS macro filters)",
+  "milestone": "M2",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "no"
+  }
+ },
+ {
+  "id": "B15",
+  "area": "Backtest",
+  "capability": "Multiple testing: White RC, Hansen SPA, Romano-Wolf, deflated Sharpe",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_hypotheses"
+  ],
+  "evidence": "Synthetic calibration: null family not rejected, planted edge detected; used in batch 1",
+  "dependencies": [
+   "B14"
+  ],
+  "limitations": "Bootstrap size 2000; calibration only spot-checked",
+  "activation": "\u2014",
+  "next": "Size/power simulation study",
+  "milestone": "M2",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "B16",
+  "area": "Backtest",
+  "capability": "Decision engine (ranking, explicit wait output, scenario ranges) + error-learning table",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_hypotheses"
+  ],
+  "evidence": "Batch 1 decision: WAIT (no candidate passed)",
+  "dependencies": [
+   "B14"
+  ],
+  "limitations": "Has never produced a positive candidate; no live tracking",
+  "activation": "\u2014",
+  "next": "Paper tracking only if a candidate appears",
+  "milestone": "M2",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "WC1",
+  "area": "Data",
+  "milestone": "M7",
+  "capability": "Web collection framework (agent/collectors): policy/ToS gate, RFC 9309 robots gate, keep-alive sessions, per-host rate limit, retries with backoff + Retry-After, storage-gated conditional-GET cache, fingerprints, provenance, append-only vintage store",
+  "status": "verified",
+  "tests": [
+   "test_collectors",
+   "test_collectors_live"
+  ],
+  "evidence": "Synthetic: 29 tests. Real: live runs 21 Oct ~01:20 Lisbon through the full pipeline (robots parsed/404 handled, gate refusals, duplicates skipped on 2nd run, ETag cached for BLS); logs in /workspace/research-notes/collector_realrun_2026-10-21/ (local, outside repo)",
+  "dependencies": [],
+  "limitations": "Opt-in only (not in the daily routine); no scheduler; single process (fcntl lock); HTML extraction limited to SEC index pages",
+  "activation": "python -m agent.collectors run <adapter>",
+  "next": "Schedule outside the test week; add alerting on format_change events",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "WC2",
+  "area": "Data",
+  "milestone": "M7",
+  "capability": "SEC 8-K Item 2.02 earnings releases (EX-99.1): exact acceptance timestamps, headline, fiscal period, guidance sentences; realised earnings calendar + labelled next-window estimate",
+  "status": "verified",
+  "tests": [
+   "test_collectors",
+   "test_collectors_live"
+  ],
+  "evidence": "Real: AAPL, MSFT, TSLA 8-K 2.02 (6 filings, 0 rejected); acceptance time from the EDGAR index page (America/New_York) verified against the SGML ACCEPTANCE-DATETIME; submissions-JSON acceptanceDateTime found to be off by the NY UTC offset (+4.0 h in EDT)",
+  "dependencies": [
+   "SEC_CONTACT_EMAIL"
+  ],
+  "limitations": "Guidance extraction is a keyword/number sentence filter, not a parser; 'next window' is a cadence estimate, not an announced date; fiscal-period regex can be partial (e.g. 'Q3' without year)",
+  "activation": "python -m agent.collectors run sec_8k_earnings --cik ...",
+  "next": "Wire into event studies (EV1-EV5) as the timestamp source",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "WC3",
+  "area": "Data",
+  "milestone": "M7",
+  "capability": "Central-bank press RSS metadata (ECB, Fed Board, BoE)",
+  "status": "verified",
+  "tests": [
+   "test_collectors",
+   "test_collectors_live"
+  ],
+  "evidence": "Real: ECB 15, Fed 20, BoE 50 items collected 21 Oct; metadata only (title/link/guid/date/categories) per policy",
+  "dependencies": [],
+  "limitations": "Feeds hold only recent items (no history); BoE terms = personal non-commercial use, AI use unclear -> metadata only",
+  "activation": "python -m agent.collectors run ecb_press_rss|fed_press_rss|boe_news_rss",
+  "next": "Link items to rate decisions / statement timestamps",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "WC4",
+  "area": "Data",
+  "milestone": "M7",
+  "capability": "BLS economic news release schedule (iCalendar) with reschedule/cancel detection",
+  "status": "verified",
+  "tests": [
+   "test_collectors",
+   "test_collectors_live"
+  ],
+  "evidence": "Real: 313 events (2025-2026) parsed, TZID US-Eastern -> UTC, 0 rejected; 2nd run 313 duplicates skipped",
+  "dependencies": [
+   "SEC_CONTACT_EMAIL (declared contact UA; BLS blocks anonymous bots)"
+  ],
+  "limitations": "Schedule only (no reference period field in the feed)",
+  "activation": "python -m agent.collectors run bls_release_calendar",
+  "next": "Use as the PIT availability calendar for BLS series (replace the month+2 assumption)",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "WC5",
+  "area": "Data",
+  "milestone": "M7",
+  "capability": "Eurostat euro-indicator release calendar (iCalendar)",
+  "status": "blocked",
+  "tests": [
+   "test_collectors"
+  ],
+  "evidence": "Parser tested on a real 3-event sample (fixture); live collection refused by the robots gate: ec.europa.eu/robots.txt answered 307 -> sorry.ec.europa.eu (HTML) on 21 Oct",
+  "dependencies": [
+   "ec.europa.eu robots.txt availability"
+  ],
+  "limitations": "Events are DATE-only (no clock time in the feed)",
+  "activation": "Automatic once robots.txt is served",
+  "next": "Re-try later; owner may decide whether a redirect to an outage page counts as 'unavailable' (RFC 9309 allows) or keep fail-closed",
+  "blocked_by": [
+   "data_source"
+  ],
+  "alternative": "Eurostat data API (already integrated) for values; calendar dates manually",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "WC6",
+  "area": "Data",
+  "milestone": "M7",
+  "capability": "Company IR RSS feeds",
+  "status": "blocked",
+  "tests": [
+   "test_collectors",
+   "test_collectors_live"
+  ],
+  "evidence": "Adapter implemented; policy 'unclear' (IR RSS pages state no usage terms) -> refused before any network access (tested live)",
+  "dependencies": [
+   "per-issuer terms review"
+  ],
+  "limitations": "Nothing collected",
+  "activation": "Add a reviewed per-issuer SourcePolicy",
+  "next": "Use SEC 8-K EX-99.1 (same press releases, permitted)",
+  "blocked_by": [
+   "licence"
+  ],
+  "alternative": "SEC 8-K EX-99.1 (WC2)",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ }
+]

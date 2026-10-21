@@ -1,5 +1,7 @@
 # invest-agent: personal multi-asset investment research platform (development repo)
 
+**New agents/chats: start at `docs/NEXT_AGENT_HANDOFF.md`; docs index and reading order: `docs/README.md`.**
+
 Research and decision-support tooling for Tiago. **No trading, no broker connections, no paid data, no API keys.** The output is research. Tiago makes every investment decision.
 
 ## Why this is a separate repository
@@ -19,9 +21,11 @@ Code copied from the pilot (pilot commit `4223a50e7c0a101d528f7adb48a66cbc9fdc38
   - a point-in-time store whose views refuse future data (`LeakageError`).
 - `agent/adapters/`: US Treasury par yield curve (risk-free; replaced FRED, see `docs/adr/ADR-0001-fred-remediation.md`) and ECB euro reference rates.
 - `agent/evaluation/metrics.py`: Brier, log loss, calibration bins/ECE, directional accuracy with Wilson CI, interval coverage.
+- `agent/agents/`: research agents (Fundamental Analyst, Red Team, Risk Manager, Forecast Auditor, Coordinator) with versioned specs, claim types, deterministic tools, licence + point-in-time packets, output validation, abstention, and providers (null, replay, Grok Bot host-session queue; OpenAI-compatible disabled). CLI: `python -m agent research …`.
+- `agent/evaluation/lifecycle.py`: forecast states, scoring vs baseline, error diagnosis, point-in-time memory (synthetic tests only).
 - `agent/backtest/`: daily event-driven simulator with next-bar fills, bps cost model, stats (Sharpe/Sortino/drawdown/turnover, bootstrap CI, deflated Sharpe), and an experiment registry that counts every configuration tried. **Validated on synthetic data only.**
 - `agent/registry.py`: forecast schema `forecast/2` (information cutoff, baseline, benchmark, outcome definition, scoring method, model/prompt/strategy/code versions) and append-only evaluation records.
-- Status: `PROJECT_STATUS.md`. Roadmap: `docs/ROADMAP_MULTI_ASSET.md`. Evaluation design: `docs/EVALUATION_PLAN.md`. Experiments: `experiments/EXPERIMENTS.md`. Publication: `PUBLISH_PLAN.md`, `SECURITY.md`.
+- Status: `PROJECT_STATUS.md`. Roadmap: `docs/IMPLEMENTATION_ROADMAP.md`. Evaluation design: `docs/FORECAST_EVALUATION.md`. Agent layer: `docs/AGENT_ARCHITECTURE.md`, `docs/AGENT_ROLES.md`. Learning (exists vs designed): `docs/CONTINUOUS_LEARNING.md`. Decisions: `docs/DECISION_LOG.md`. Risks: `docs/RISK_REGISTER.md`. Experiments: `experiments/EXPERIMENTS.md`. Publication: `PUBLISH_PLAN.md`, `SECURITY.md`.
 
 ## Company pipeline (deliverable 1, AAPL is a fixture/example only)
 `python -m agent analyze --ticker AAPL --cik 320193 --assumptions config/assumptions_AAPL_v1.json [--register] [--forecast-placeholder]`
@@ -35,6 +39,12 @@ Code copied from the pilot (pilot commit `4223a50e7c0a101d528f7adb48a66cbc9fdc38
 7. **Registry** (`agent/registry.py`): append-only, hash-chained `registry/registry.jsonl` for analyses and forecasts. Revisions are new versions that supersede the old ones, never edits. Null probabilities and intervals require a reason.
 
 Outputs: `analyses/<TICKER>/<record>/{report.md,bundle.json,refs.json}`.
+
+## Daily intelligence report (20 Oct)
+`python -m agent daily [--as-of YYYY-MM-DD] [--provider host_session|null|replay]`: pins inputs (SEC frames + companyfacts
+for a 25-issuer universe, Treasury, ECB), builds a precomputed research context, runs the ten-role DAG, registers the
+deterministic forecasts that pass the gate, evaluates matured forecasts, writes `daily/<as_of>/{report.md,manifest.json,health.json}`.
+Exit 10 = waiting for host-session answers in `daily/queue/`; re-run the same command to resume.
 
 ## Tests
 `.venv/bin/python -m unittest discover -s tests -t . -v`. The status of each capability is in `docs/VALIDATION_STATUS.md`.

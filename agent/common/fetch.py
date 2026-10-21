@@ -32,7 +32,11 @@ def _retryable_http(code: int) -> bool:
 def fetch(url: str, headers: dict | None = None, timeout: float = config.HTTP_TIMEOUT_S,
           attempts: int = config.HTTP_ATTEMPTS, backoff=config.HTTP_BACKOFF_S,
           sleep=time.sleep) -> FetchResult:
-    hdrs = {"User-Agent": config.user_agent(), "Accept-Encoding": "identity"}
+    try:
+        ua = config.user_agent(url)
+    except config.ConfigMissing as e:      # fail closed, no network access
+        return FetchResult(url, "blocked_config", None, None, str(e), 0, 0)
+    hdrs = {"User-Agent": ua, "Accept-Encoding": "identity"}
     hdrs.update(headers or {})
     t0 = time.monotonic()
     errors, last = [], None
