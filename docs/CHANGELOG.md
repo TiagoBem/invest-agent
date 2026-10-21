@@ -3,6 +3,7 @@
 Curated by day; the authoritative list is `git log`. Times are Europe/Lisbon. Decisions are in `DECISION_LOG.md`, experiment records in `EXPERIMENT_LEDGER.md`. [repo]
 
 ## 2026-10-21
+- **22:42–22:55, t19u (demo broker via API)**: `docs/DEMO_BROKER_API_RESEARCH.md` — XTB API gone since 14 Mar 2025; 15 brokers/venues compared from official sources; recommendation Alpaca Paper Only (+ optional Saxo SIM); demo-only adapter design (live-endpoint guard, kill switch, hash-chained broker ledger, reconciliation), not implemented (D-100).
 - **16:51–18:xx, t18u (full autonomy: free prices, report v3, more perspectives)**:
   - Free licensed price path found and built (D-095, `docs/FREE_PRICE_DATA.md`): IEX HIST C parser + validation vs SEC FTD official closes (`1033079`), Binance Vision + Fed DDP adapters, verdict table of 30+ sources (`3efe1bc`).
   - PX1 (16 trials) and PX2 (9 trials) pre-registered before results (`1033079`, `96bc7a5`); results `07bf516`: only H-EV3M (buybacks) passes; red team found and fixed a survival look-ahead (A1, `ebea492`), H-EV3M still passes; trend timing 0/9 (D-098, D-099).
