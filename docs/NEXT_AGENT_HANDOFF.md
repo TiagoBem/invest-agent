@@ -1,6 +1,6 @@
 # NEXT AGENT HANDOFF: read this first
 
-**Every new agent, chat or model starts here, before touching anything.** Then read `CURRENT_STATE.md` and `KNOWN_FAILURES_AND_LESSONS.md`. The full vision is in `PROJECT_MASTER_PLAN.md`. Reading order: `docs/README.md`. Updated 21 Oct 2026 ~09:50 Lisbon.
+**Every new agent, chat or model starts here, before touching anything.** Then read `CURRENT_STATE.md` and `KNOWN_FAILURES_AND_LESSONS.md`. The full vision is in `PROJECT_MASTER_PLAN.md`. Reading order: `docs/README.md`. Updated 21 Oct 2026 ~09:50 Lisbon; Alpaca paper section added ~23:40 Lisbon.
 
 ## Mission [chat, handoff]
 Build Tiago Bem's personal AI investment research agent, the "Crystal Ball":
@@ -22,6 +22,15 @@ Also in force [repo]:
 - never re-tune a rejected spec on the same data;
 - the locked holdout is opened once, under a frozen protocol;
 - no secrets in docs.
+
+## Alpaca PAPER account (since 21 Oct 2026, t20u; D-101..D-104)
+- Tiago's instruction: invest the Alpaca **paper** account autonomously from the daily reports, aiming at maximum growth. Paper money only; no real-money path exists in the code (host allow-list, `PA…` account assertion).
+- Daily: `.venv/bin/python scripts/alpaca_daily_cycle.py --submit` (weekdays ~15:00 Lisbon, a routine created by the parent). `--dry-run` (the default) is read-only and writes nothing. Re-runs on the same trading date and session phase only sync, reconcile and mark (idempotent).
+- Keys: only `~/.config/invest-agent/alpaca_paper.env` (0600). Never print, log or commit them; the publication gate scans their values.
+- Kill: `state/BROKER_KILL` (create it if Tiago writes "PARA"); automatic on −30% drawdown, reconciliation mismatch, ≥ 3 rejects. Re-arm only on Tiago's explicit message: remove the file and append a `rearm` record with the reason.
+- Ledger: `studies/paper/broker_ALPACA-PAPER-001.jsonl` (hash-chained; never edit). Summaries: `reports/alpaca_paper/<date>.md`. Protocol: `docs/protocols/ALPACA_PAPER_001_BASKET_SUBSET.md` (frozen).
+- Alpaca market data: in-memory only (D-102). Do not cache it to disk or publish series.
+- Report v3 is not in the 07:30 routine before 28 Oct, so the targets stay those of 21 Oct until then (buyback top-25, SPY, QQQ, ETH).
 
 ## Paths
 | What | Where |

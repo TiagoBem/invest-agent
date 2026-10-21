@@ -1,6 +1,6 @@
 # Demo / paper broker API research (t19u)
 
-Status: **research + design only**. Nothing implemented, no account created, no terms accepted, no key requested.
+Status: **implemented and live on the Alpaca paper account since 21 Oct 2026 23:18 Lisbon (D-101..D-104)**; at the time of this research (22:42–22:55) nothing was implemented, no account created, no terms accepted, no key requested. Sections 3–4 below are the original design; deviations are recorded in `docs/protocols/ALPACA_PAPER_001_BASKET_SUBSET.md`.
 Date of research: 21 Oct 2026, 22:42–22:55 Europe/Lisbon. Owner request (t19u): "Dá para usar a conta de testes da XTB via API? … criar uma conta de testes num sítio qualquer e utilizá-la via API integrada com este bot … pesquisa bem".
 Decision: D-100 (`DECISION_LOG.md`). Evidence (raw pages, Trading 212 / Alpaca terms PDFs, probe log): `/workspace/research-notes/_evidence_2026-10-21c/` (box only, not published: third-party copyrighted pages).
 

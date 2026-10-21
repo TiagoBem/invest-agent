@@ -1,4 +1,4 @@
-# Current state (verified 21 Oct 2026 ~09:46–09:50 Lisbon; t18u rows added ~18:00 Lisbon)
+# Current state (verified 21 Oct 2026 ~09:46–09:50 Lisbon; t18u rows added ~18:00 Lisbon; t20u Alpaca rows ~23:30 Lisbon)
 
 Reality check against `PROJECT_MASTER_PLAN.md`. Everything here is **[repo]**, measured at the time of writing unless tagged otherwise. The per-capability detail is in `CAPABILITY_MATRIX.md` (generated from `docs/data/capabilities.json`: 94 entries = 19 verified, 56 implemented_unvalidated, 10 partial, 9 blocked).
 
@@ -38,6 +38,8 @@ Reality check against `PROJECT_MASTER_PLAN.md`. Everything here is **[repo]**, m
 | Daily report v1 (in the routine) | [[level:validated real data]] | `daily/2026-10-21/report.md` |
 | Free-data adapters: IEX HIST, SEC FTD, Fed DDP, Binance Vision | [[level:validated real data]] | D-095; real fetches with manifests |
 | Paper ledger + sizing tiers | [[level:technically tested]] | D-096; `tests/test_paper_v3.py` |
+| **Alpaca PAPER broker adapter + risk gate + daily cycle (ALPACA-PAPER-001)** | [[level:validated real data]] | D-101..D-104: live on the Alpaca **paper** account since 21 Oct 23:18 Lisbon; 28 limit orders accepted (ETH filled, 27 equity orders queued for 22 Oct); reconciliation OK; 24 offline tests incl. live-host refusal (`tests/test_broker_alpaca.py`). Paper money only; P&L is not evidence of edge. Command: `.venv/bin/python scripts/alpaca_daily_cycle.py --submit` (weekdays ~15:00 Lisbon) |
+| Alpaca market data (IEX real-time, free plan) | [[level:validated real data]] | D-102: in-memory only (personal use; no storage/redistribution) |
 | Multi-perspective board + daily report v3 | [[level:technically tested]] | D-097; opt-in, sample `reports/daily_v3/2026-10-21.md` |
 | H-EV3M buyback signal | [[level:validated real data]] | D-098: SUPPORTED in development + red team; holdout sealed |
 | Daily report v2 (evidence grades) | [[level:technically tested]] | opt-in, not wired until after 27 Oct (D-054) |
@@ -54,7 +56,7 @@ Reality check against `PROJECT_MASTER_PLAN.md`. Everything here is **[repo]**, m
 | Prospective forecasts (DF-RATES/1, DF-FX/1) | [[level:in development]] | registered by the gate; first maturities 19/20 Nov 2026 |
 | F2 prospective batch F2P-2026-10-21 | [[level:in development]] | 2,830 forecasts registered 21 Oct before the filings (`e86aeca`); maturities 9 Nov–Dec 2026; verdict on the 2027-01-15 vintage (D-090) |
 | Continuous learning loop (diagnose → experiment → promote → rollback) | [[level:implemented]] | F6–F10; F11 blocked until outcomes mature |
-| Portfolio construction / risk / paper trading | [[level:implemented]] | P1–P4 code only; no paper portfolio yet |
+| Portfolio construction / risk / paper trading | [[level:implemented]] | P1–P4 code; simulated PAPER-v3-001 (€10k, D-096) and broker paper account ALPACA-PAPER-001 (100k USD, D-101) open since 21 Oct |
 | Web collection (policy gate, robots, RSS metadata) | [[level:validated real data]] | WC1–WC4 (opt-in) |
 | Publication (sanitised build + gitleaks) | [[level:validated real data]] | D-003; `5b515fb` |
 | Telegram / ntfy delivery | [[level:planned]] | [chat]; not started |
@@ -63,6 +65,8 @@ Reality check against `PROJECT_MASTER_PLAN.md`. Everything here is **[repo]**, m
 Full offline suite `.venv/bin/python -m unittest discover -s tests -t .` on 21 Oct 09:46 Lisbon: **315 tests, OK (7 skipped**: live or local-artefact tests). This includes `tests/test_docs_consistency.py` (2). `scripts/docs_ledger.py --check`: OK.
 
 ## Gaps that need Tiago
+- Alpaca paper keys were pasted in chat (t20u): regenerate them in the Alpaca dashboard when convenient and put the new ones only in `~/.config/invest-agent/alpaca_paper.env` (K16).
+- Kill switch for the paper account: write "PARA" (the agent creates `state/BROKER_KILL`); re-arming needs your explicit message.
 - Approve (or not) one month of EODHD 'EOD Historical All-World' (€19.99) to unblock the price-based event studies (D-092).
 - Approve or decline sending the EODHD / Sharadar / Ken French drafts.
 - Set numeric risk limits for any future real-money gate.

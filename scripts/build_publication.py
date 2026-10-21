@@ -116,6 +116,13 @@ def secret_values():
             k, _, v = line.partition("=")
             if k.strip() in SECRET_ENV and not vals.get(k.strip()):
                 vals[k.strip()] = v.strip().strip("'\"")
+    # Alpaca PAPER keys (D-101): read from their own 0600 box file at scan time, never written anywhere else
+    try:
+        sys.path.insert(0, str(REPO))
+        from agent.broker import guard as _bg
+        vals.update({k: v for k, v in _bg.secret_values().items() if not vals.get(k)})
+    except Exception as e:  # noqa: BLE001 - fail closed: refuse rather than publish unscanned
+        raise SystemExit(f"REFUSED: cannot load Alpaca secret values for the scan ({type(e).__name__})")
     return {k: v for k, v in vals.items() if v and len(v) >= 6}
 
 
