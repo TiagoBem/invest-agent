@@ -2,7 +2,7 @@ invest-agent sanitised export
 source commit: f371b4a0b98f1411dd3df3bb216c2245995ef024
 built: 2026-10-21
 gitleaks: no leaks found
-tests: Ran 342 tests in 47.639s |  | OK (skipped=14)
+tests: Ran 342 tests in 46.925s |  | OK (skipped=14)
 files kept: 539
 files excluded: 108
 secret-value scan: 3 values checked
