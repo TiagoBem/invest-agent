@@ -2,6 +2,9 @@
 
 Curated by day; the authoritative list is `git log`. Times are Europe/Lisbon. Decisions are in `DECISION_LOG.md`, experiment records in `EXPERIMENT_LEDGER.md`. [repo]
 
+## 2026-10-22
+- **08:40–08:50, report v3 for 22 Oct**: refreshed licence-gated inputs (studies store: Treasury 2026 and ECB hist snapshots; Binance Vision daily klines to 2026-10-21; IEX HIST index refreshed — 2026-10-21 not yet published, so stocks/ETF stay at 2026-10-20). Generated `reports/daily_v3/2026-10-22.md` with `--apply-ledger` (mark only). Fixed the day-2 re-entry bug and added the read-only Alpaca section (D-105).
+
 ## 2026-10-21
 - **23:08–23:40, t20u (Alpaca paper account live)**: Tiago created the Alpaca paper account and asked to start investing now. Built `agent/broker/` (host allow-list guard, paper assertion, limit-only adapter, in-memory IEX market data, pre-trade risk gate, signals from PAPER-v3-001, hash-chained broker ledger, idempotent cycle with reconciliation and kill switch) + `scripts/alpaca_daily_cycle.py` + 24 offline tests (`d8e8954`, D-101). Alpaca data licence: personal use, in-memory only (D-102). Execution protocol frozen before the first order (D-103). First portfolio 23:18: 28 limit orders accepted (25 buyback names ≈ 200 USD each, SPY/QQQ 3% each, ETH 1.76% filled), ≈ 87% cash (D-104). Publication secret-value gate now scans the Alpaca keys.
 - **22:42–22:55, t19u (demo broker via API)**: `docs/DEMO_BROKER_API_RESEARCH.md` — XTB API gone since 14 Mar 2025; 15 brokers/venues compared from official sources; recommendation Alpaca Paper Only (+ optional Saxo SIM); demo-only adapter design (live-endpoint guard, kill switch, hash-chained broker ledger, reconciliation), not implemented (D-100).

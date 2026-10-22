@@ -1,0 +1,160 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "QNT-1",
+        "claim_type": "model_derived_estimate",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:ranking:rule"
+        ],
+        "statement": "Under rule `R/1` (mean direction-aware percentile over eight screen metrics, at least five required) the three highest composite scores belong to General Motors, Meta Platforms and Alphabet, followed by Apple and McKesson.",
+        "value_refs": [
+          "T:rank:1467858:composite",
+          "T:rank:1467858:position",
+          "T:rank:1326801:composite",
+          "T:rank:1326801:position",
+          "T:rank:1652044:composite",
+          "T:rank:1652044:position",
+          "T:rank:320193:position",
+          "T:rank:927653:position"
+        ]
+      },
+      {
+        "claim_id": "QNT-2",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "QNT-1"
+        ],
+        "source_refs": [
+          "E:company:1467858",
+          "E:ranking:rule"
+        ],
+        "statement": "General Motors' first place looks fragile: it leans on an extreme ratio of free cash flow to net income, a large share-count reduction and strong free-cash-flow growth, while its operating margin is low. A different metric set or outlier treatment could move it materially.",
+        "value_refs": [
+          "T:screen:1467858:fcf_conversion",
+          "T:screen:1467858:share_change_yoy",
+          "T:screen:1467858:fcf_cagr_3y",
+          "T:screen:1467858:operating_margin"
+        ]
+      },
+      {
+        "claim_id": "QNT-3",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [
+          "QNT-1"
+        ],
+        "source_refs": [
+          "E:company:1326801",
+          "E:company:1652044"
+        ],
+        "statement": "Meta Platforms and Alphabet combine high operating margins, high free-cash-flow margins and high return-on-capital approximations, so their positions do not rest on a single outlier metric; both also show among the highest share-based compensation relative to revenue in the ranked set, which counts against them under `R/1`.",
+        "value_refs": [
+          "T:screen:1326801:operating_margin",
+          "T:screen:1326801:fcf_margin",
+          "T:screen:1326801:roic_approx",
+          "T:screen:1326801:sbc_to_revenue",
+          "T:screen:1652044:operating_margin",
+          "T:screen:1652044:fcf_margin",
+          "T:screen:1652044:roic_approx",
+          "T:screen:1652044:sbc_to_revenue"
+        ]
+      },
+      {
+        "claim_id": "QNT-4",
+        "claim_type": "model_derived_estimate",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:company:1618921"
+        ],
+        "statement": "Walgreens Boots Alliance ranks last, with negative operating margin, negative free-cash-flow margin and negative return-on-capital approximation; its latest fiscal year in the screen ends on 2024-08-31, older than every other ranked company, so the comparison is not contemporaneous.",
+        "value_refs": [
+          "T:rank:1618921:position",
+          "T:rank:1618921:composite",
+          "T:screen:1618921:operating_margin",
+          "T:screen:1618921:fcf_margin",
+          "T:screen:1618921:roic_approx"
+        ]
+      },
+      {
+        "claim_id": "QNT-5",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [],
+        "source_refs": [
+          "E:company:1071739",
+          "E:company:1156039"
+        ],
+        "statement": "Centene and Elevance Health rank just above Walgreens; Centene has a negative operating margin and negative free-cash-flow conversion, and Elevance shows a strongly negative three-year free-cash-flow growth rate.",
+        "value_refs": [
+          "T:rank:1071739:position",
+          "T:screen:1071739:operating_margin",
+          "T:screen:1071739:fcf_conversion",
+          "T:rank:1156039:position",
+          "T:screen:1156039:fcf_cagr_3y"
+        ]
+      },
+      {
+        "claim_id": "QNT-6",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:ranking:rule"
+        ],
+        "statement": "Several of the largest filers, including Berkshire Hathaway, JPMorgan Chase, Chevron, Ford, Home Depot, Kroger and The Cigna Group, are not ranked because too few screen metrics could be computed, and JD.com has no usable annual facts; the ranking therefore covers only part of the universe.",
+        "unknown_reason": "Where the excluded companies would rank is unknown because their missing metrics cannot be computed from the available SEC facts.",
+        "value_refs": [
+          "T:dq:universe:size",
+          "T:dq:rank:ranked",
+          "T:dq:rank:excluded"
+        ]
+      },
+      {
+        "claim_id": "QNT-7",
+        "claim_type": "interpretation",
+        "confidence": "high",
+        "derived_from": [
+          "QNT-1"
+        ],
+        "source_refs": [
+          "E:universe:rule",
+          "E:ranking:rule"
+        ],
+        "statement": "Known biases apply: the universe under `U/1` selects the largest current US-GAAP filers by revenue (size and survivorship bias), frames are not point-in-time, fiscal year ends differ across companies, and a mean-of-percentiles composite ignores business-model differences such as captive finance arms, insurers and distributors with structurally thin margins.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "QNT-8",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [
+          "QNT-1"
+        ],
+        "source_refs": [
+          "E:missing:prices",
+          "E:missing:news",
+          "E:missing:portfolio"
+        ],
+        "statement": "The ranking measures reported fundamentals only; it says nothing about valuation, expected return or suitability for any holder, and no ranked company should be described as cheap or attractive.",
+        "unknown_reason": "No validated price data, no licence-cleared news source and no owner holdings are in the packet.",
+        "value_refs": []
+      }
+    ],
+    "role": "quant_analyst",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-10-22T08:35:37+01:00",
+    "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+    "provider": "grok-bot-host-session",
+    "request_id": "be83c9c78395cb5fb37017f9"
+  }
+}

@@ -1,0 +1,760 @@
+{
+  "as_of": "2026-10-22",
+  "batch_id": "daily-2026-10-22",
+  "fetch_failures": [],
+  "frames_period": "CY2024",
+  "information_cutoff": "2026-10-22T08:34:28+01:00",
+  "n_universe": 25,
+  "network": {
+    "attempts": 2,
+    "by_host": {
+      "home.treasury.gov": 1,
+      "www.ecb.europa.eu": 1
+    },
+    "bytes": 85981,
+    "requests": 2
+  },
+  "pinned_at_lisbon": "2026-10-22T08:34:28+01:00",
+  "pinned_fallbacks": [
+    {
+      "name": "frames:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:45:57Z",
+      "snapshot_id": "S:sec_frames_RevenueFromContractWithCustomerExcludingAssessedTax_CY2024:875cdfe3cf289803",
+      "source_key": "sec_frames:RevenueFromContractWithCustomerExcludingAssessedTax:CY2024"
+    },
+    {
+      "name": "frames:Revenues",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:45:58Z",
+      "snapshot_id": "S:sec_frames_Revenues_CY2024:9288166d15745c32",
+      "source_key": "sec_frames:Revenues:CY2024"
+    },
+    {
+      "name": "companyfacts:104169",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:45:59Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0000104169:54ec3fbf36dc203d",
+      "source_key": "sec_companyfacts:CIK0000104169"
+    },
+    {
+      "name": "companyfacts:1018724",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:00Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0001018724:7549fb68446eee40",
+      "source_key": "sec_companyfacts:CIK0001018724"
+    },
+    {
+      "name": "companyfacts:731766",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:00Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0000731766:6c9dff59732b7c59",
+      "source_key": "sec_companyfacts:CIK0000731766"
+    },
+    {
+      "name": "companyfacts:320193",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:01Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0000320193:73a86c6aedc31f77",
+      "source_key": "sec_companyfacts:CIK0000320193"
+    },
+    {
+      "name": "companyfacts:64803",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:02Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0000064803:5c08d55a669ee073",
+      "source_key": "sec_companyfacts:CIK0000064803"
+    },
+    {
+      "name": "companyfacts:1067983",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:03Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0001067983:3fef3a683cac2db4",
+      "source_key": "sec_companyfacts:CIK0001067983"
+    },
+    {
+      "name": "companyfacts:927653",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:03Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0000927653:435891f1a2c1f818",
+      "source_key": "sec_companyfacts:CIK0000927653"
+    },
+    {
+      "name": "companyfacts:1652044",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:04Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0001652044:a017f26ee88cb4a6",
+      "source_key": "sec_companyfacts:CIK0001652044"
+    },
+    {
+      "name": "companyfacts:34088",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:05Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0000034088:9b95535419e5662e",
+      "source_key": "sec_companyfacts:CIK0000034088"
+    },
+    {
+      "name": "companyfacts:1140859",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:06Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0001140859:3dc134357c7d7cb1",
+      "source_key": "sec_companyfacts:CIK0001140859"
+    },
+    {
+      "name": "companyfacts:909832",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:06Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0000909832:b675ced201b27ede",
+      "source_key": "sec_companyfacts:CIK0000909832"
+    },
+    {
+      "name": "companyfacts:1739940",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:07Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0001739940:06975e153efb2f8d",
+      "source_key": "sec_companyfacts:CIK0001739940"
+    },
+    {
+      "name": "companyfacts:789019",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:08Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0000789019:f8aae2965b20ad0d",
+      "source_key": "sec_companyfacts:CIK0000789019"
+    },
+    {
+      "name": "companyfacts:721371",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:09Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0000721371:194e5c99b43f403c",
+      "source_key": "sec_companyfacts:CIK0000721371"
+    },
+    {
+      "name": "companyfacts:93410",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:10Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0000093410:c09b160603412cb4",
+      "source_key": "sec_companyfacts:CIK0000093410"
+    },
+    {
+      "name": "companyfacts:1467858",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:13Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0001467858:0aadbfd12c0d97ba",
+      "source_key": "sec_companyfacts:CIK0001467858"
+    },
+    {
+      "name": "companyfacts:37996",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:14Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0000037996:db9621054cffb365",
+      "source_key": "sec_companyfacts:CIK0000037996"
+    },
+    {
+      "name": "companyfacts:19617",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:15Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0000019617:f95a6fff40427c47",
+      "source_key": "sec_companyfacts:CIK0000019617"
+    },
+    {
+      "name": "companyfacts:1156039",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:16Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0001156039:91c27b3776dfc6c8",
+      "source_key": "sec_companyfacts:CIK0001156039"
+    },
+    {
+      "name": "companyfacts:1326801",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:17Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0001326801:7518e76d6dac2d01",
+      "source_key": "sec_companyfacts:CIK0001326801"
+    },
+    {
+      "name": "companyfacts:1071739",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:18Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0001071739:f060d4edfcc65500",
+      "source_key": "sec_companyfacts:CIK0001071739"
+    },
+    {
+      "name": "companyfacts:354950",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:18Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0000354950:aaf03befa1695d87",
+      "source_key": "sec_companyfacts:CIK0000354950"
+    },
+    {
+      "name": "companyfacts:1549802",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:19Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0001549802:02f1c17807c15f82",
+      "source_key": "sec_companyfacts:CIK0001549802"
+    },
+    {
+      "name": "companyfacts:1618921",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:20Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0001618921:cfe716ce77152f38",
+      "source_key": "sec_companyfacts:CIK0001618921"
+    },
+    {
+      "name": "companyfacts:56873",
+      "reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "retrieved_at_utc": "2026-10-20T14:46:21Z",
+      "snapshot_id": "S:sec_companyfacts_CIK0000056873:f960cd5977a109fb",
+      "source_key": "sec_companyfacts:CIK0000056873"
+    }
+  ],
+  "reused": false,
+  "schema": "daily_inputs/2",
+  "sec_status": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+  "snapshots": {
+    "companyfacts:1018724": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:00Z",
+      "sha256": "7549fb68446eee40e1f50a166fa06b2d2ee6349e07c8553a4828757e032d3cd4",
+      "snapshot_id": "S:sec_companyfacts_CIK0001018724:7549fb68446eee40",
+      "source_key": "sec_companyfacts:CIK0001018724",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json"
+    },
+    "companyfacts:104169": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:45:59Z",
+      "sha256": "54ec3fbf36dc203dd00a0333396b3df2b6695ecdf6cbb19b6ec41b053d86b517",
+      "snapshot_id": "S:sec_companyfacts_CIK0000104169:54ec3fbf36dc203d",
+      "source_key": "sec_companyfacts:CIK0000104169",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json"
+    },
+    "companyfacts:1067983": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:03Z",
+      "sha256": "3fef3a683cac2db4c08b6811eb74cfe84d3a81984524dc1104ea4fcbcba4ce1d",
+      "snapshot_id": "S:sec_companyfacts_CIK0001067983:3fef3a683cac2db4",
+      "source_key": "sec_companyfacts:CIK0001067983",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001067983.json"
+    },
+    "companyfacts:1071739": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:18Z",
+      "sha256": "f060d4edfcc65500cb96b3dbb7b96910f905abb8bfaa2674ec2b95a5fc325412",
+      "snapshot_id": "S:sec_companyfacts_CIK0001071739:f060d4edfcc65500",
+      "source_key": "sec_companyfacts:CIK0001071739",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001071739.json"
+    },
+    "companyfacts:1140859": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:06Z",
+      "sha256": "3dc134357c7d7cb1acfe534c4f2086a82e61b4c9367c091507c66b9efb8c863c",
+      "snapshot_id": "S:sec_companyfacts_CIK0001140859:3dc134357c7d7cb1",
+      "source_key": "sec_companyfacts:CIK0001140859",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001140859.json"
+    },
+    "companyfacts:1156039": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:16Z",
+      "sha256": "91c27b3776dfc6c81092359fbf01b326e9805832cf55ebe91c96e9d57f5481a0",
+      "snapshot_id": "S:sec_companyfacts_CIK0001156039:91c27b3776dfc6c8",
+      "source_key": "sec_companyfacts:CIK0001156039",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001156039.json"
+    },
+    "companyfacts:1326801": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:17Z",
+      "sha256": "7518e76d6dac2d016e1a3d1dec1cc55ff9ea3bdd58a151b16fcaa067a6c9d94e",
+      "snapshot_id": "S:sec_companyfacts_CIK0001326801:7518e76d6dac2d01",
+      "source_key": "sec_companyfacts:CIK0001326801",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json"
+    },
+    "companyfacts:1467858": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:13Z",
+      "sha256": "0aadbfd12c0d97ba9743acec6b3ad5b0b6082fab7fbc8f1edbbb7d38fe050e38",
+      "snapshot_id": "S:sec_companyfacts_CIK0001467858:0aadbfd12c0d97ba",
+      "source_key": "sec_companyfacts:CIK0001467858",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001467858.json"
+    },
+    "companyfacts:1549802": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:19Z",
+      "sha256": "02f1c17807c15f8201e7b966f899a43c348f54fa4d0e0d17dcac1034a9531625",
+      "snapshot_id": "S:sec_companyfacts_CIK0001549802:02f1c17807c15f82",
+      "source_key": "sec_companyfacts:CIK0001549802",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001549802.json"
+    },
+    "companyfacts:1618921": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:20Z",
+      "sha256": "cfe716ce77152f384dfac58ab96570c4dbea875bb25d3a44d9222497ee23868a",
+      "snapshot_id": "S:sec_companyfacts_CIK0001618921:cfe716ce77152f38",
+      "source_key": "sec_companyfacts:CIK0001618921",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001618921.json"
+    },
+    "companyfacts:1652044": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:04Z",
+      "sha256": "a017f26ee88cb4a639d1c1ddb06d53b4afe22f0ac89cabec7cd67c88919fe1c5",
+      "snapshot_id": "S:sec_companyfacts_CIK0001652044:a017f26ee88cb4a6",
+      "source_key": "sec_companyfacts:CIK0001652044",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json"
+    },
+    "companyfacts:1739940": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:07Z",
+      "sha256": "06975e153efb2f8d174088c59762b86507fab3a97aa14de13861c58a1585c697",
+      "snapshot_id": "S:sec_companyfacts_CIK0001739940:06975e153efb2f8d",
+      "source_key": "sec_companyfacts:CIK0001739940",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001739940.json"
+    },
+    "companyfacts:19617": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:15Z",
+      "sha256": "f95a6fff40427c47ed2adc30d31f10e3e42784c485c928cd8780053a8a2c4955",
+      "snapshot_id": "S:sec_companyfacts_CIK0000019617:f95a6fff40427c47",
+      "source_key": "sec_companyfacts:CIK0000019617",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000019617.json"
+    },
+    "companyfacts:320193": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:01Z",
+      "sha256": "73a86c6aedc31f77cac2ea4df5f80f0b3bd7e6eb58bb4e01444fbedf3afb9c43",
+      "snapshot_id": "S:sec_companyfacts_CIK0000320193:73a86c6aedc31f77",
+      "source_key": "sec_companyfacts:CIK0000320193",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json"
+    },
+    "companyfacts:34088": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:05Z",
+      "sha256": "9b95535419e5662e3deed01de803e83deead477a4c81316e1c45186368fdd8b8",
+      "snapshot_id": "S:sec_companyfacts_CIK0000034088:9b95535419e5662e",
+      "source_key": "sec_companyfacts:CIK0000034088",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000034088.json"
+    },
+    "companyfacts:354950": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:18Z",
+      "sha256": "aaf03befa1695d87ce1252bc08ca278b65be63782e46dc0b2858aab7a32c1be2",
+      "snapshot_id": "S:sec_companyfacts_CIK0000354950:aaf03befa1695d87",
+      "source_key": "sec_companyfacts:CIK0000354950",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000354950.json"
+    },
+    "companyfacts:37996": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:14Z",
+      "sha256": "db9621054cffb365bcb65cde1f53e4161fb26ac56ebf8a95b9066b3d2375203e",
+      "snapshot_id": "S:sec_companyfacts_CIK0000037996:db9621054cffb365",
+      "source_key": "sec_companyfacts:CIK0000037996",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000037996.json"
+    },
+    "companyfacts:56873": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:21Z",
+      "sha256": "f960cd5977a109fbba07f6fbb5da02280c3c4b71e4f89e01f7e46bd4610fe1a0",
+      "snapshot_id": "S:sec_companyfacts_CIK0000056873:f960cd5977a109fb",
+      "source_key": "sec_companyfacts:CIK0000056873",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000056873.json"
+    },
+    "companyfacts:64803": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:02Z",
+      "sha256": "5c08d55a669ee073f26bb7dc68826076bf640f0a2b5ac5b2161408f67f96e3ff",
+      "snapshot_id": "S:sec_companyfacts_CIK0000064803:5c08d55a669ee073",
+      "source_key": "sec_companyfacts:CIK0000064803",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000064803.json"
+    },
+    "companyfacts:721371": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:09Z",
+      "sha256": "194e5c99b43f403ca00a341eb7f330b5343e481f1d31148aa68f7f10bb6dec5d",
+      "snapshot_id": "S:sec_companyfacts_CIK0000721371:194e5c99b43f403c",
+      "source_key": "sec_companyfacts:CIK0000721371",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000721371.json"
+    },
+    "companyfacts:731766": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:00Z",
+      "sha256": "6c9dff59732b7c597542b2d5eadaae0313ca0de03defdba2c00203e693632d76",
+      "snapshot_id": "S:sec_companyfacts_CIK0000731766:6c9dff59732b7c59",
+      "source_key": "sec_companyfacts:CIK0000731766",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000731766.json"
+    },
+    "companyfacts:789019": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:08Z",
+      "sha256": "f8aae2965b20ad0df44bdf7ccbedf797d275b6b8dc030154a7a311361bb7246f",
+      "snapshot_id": "S:sec_companyfacts_CIK0000789019:f8aae2965b20ad0d",
+      "source_key": "sec_companyfacts:CIK0000789019",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json"
+    },
+    "companyfacts:909832": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:06Z",
+      "sha256": "b675ced201b27ede2b0d26ca6fd873befe96a1afa9679339a2d0b964187dcdff",
+      "snapshot_id": "S:sec_companyfacts_CIK0000909832:b675ced201b27ede",
+      "source_key": "sec_companyfacts:CIK0000909832",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000909832.json"
+    },
+    "companyfacts:927653": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:03Z",
+      "sha256": "435891f1a2c1f818252726af1c515add6885f06b80cc11aceeffc620f32c103d",
+      "snapshot_id": "S:sec_companyfacts_CIK0000927653:435891f1a2c1f818",
+      "source_key": "sec_companyfacts:CIK0000927653",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000927653.json"
+    },
+    "companyfacts:93410": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:46:10Z",
+      "sha256": "c09b160603412cb45acf1bb9bf3732e531dedfb548afa0e275fd8aefd7ab397e",
+      "snapshot_id": "S:sec_companyfacts_CIK0000093410:c09b160603412cb4",
+      "source_key": "sec_companyfacts:CIK0000093410",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000093410.json"
+    },
+    "ecb": {
+      "error": null,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-10-22T07:34:27Z",
+      "sha256": "d4753815f415b24f30bbc3e892abdc1211b655c0e2be4c92cb8365cb99cbd01a",
+      "snapshot_id": "S:ecb_eurofxref_hist90d:d4753815f415b24f",
+      "source_key": "ecb_eurofxref:hist90d",
+      "status": "ok",
+      "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml"
+    },
+    "frames:RevenueFromContractWithCustomerExcludingAssessedTax": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:45:57Z",
+      "sha256": "875cdfe3cf2898030db1b4d062d0a1a11e44a3d05dab173857f58ee76afb3689",
+      "snapshot_id": "S:sec_frames_RevenueFromContractWithCustomerExcludingAssessedTax_CY2024:875cdfe3cf289803",
+      "source_key": "sec_frames:RevenueFromContractWithCustomerExcludingAssessedTax:CY2024",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/frames/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax/USD/CY2024.json"
+    },
+    "frames:Revenues": {
+      "error": null,
+      "fallback_reason": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+      "http_status": 200,
+      "pinned_fallback": true,
+      "retrieved_at_utc": "2026-10-20T14:45:58Z",
+      "sha256": "9288166d15745c3276b91e4817a7d4fef7ea838df8af121d5d55ae71fb300701",
+      "snapshot_id": "S:sec_frames_Revenues_CY2024:9288166d15745c32",
+      "source_key": "sec_frames:Revenues:CY2024",
+      "status": "ok",
+      "url": "https://data.sec.gov/api/xbrl/frames/us-gaap/Revenues/USD/CY2024.json"
+    },
+    "treasury": {
+      "error": null,
+      "http_status": 200,
+      "retrieved_at_utc": "2026-10-22T07:34:27Z",
+      "sha256": "ff4aaf3d1bffb5f24e3e5bb81bcae30540a1e4bd60948f1012b32e9e658503a2",
+      "snapshot_id": "S:us_treasury_par_yield_2026:ff4aaf3d1bffb5f2",
+      "source_key": "us_treasury_par_yield:2026",
+      "status": "ok",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
+    }
+  },
+  "universe": [
+    {
+      "accn": "0000104169-26-000055",
+      "cik": 104169,
+      "name": "Walmart Inc.",
+      "period_end": "2025-01-31",
+      "revenue": 680985000000,
+      "tag": "Revenues"
+    },
+    {
+      "accn": "0001018724-26-000004",
+      "cik": 1018724,
+      "name": "AMAZON.COM, INC.",
+      "period_end": "2024-12-31",
+      "revenue": 637959000000,
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+    },
+    {
+      "accn": "0000731766-26-000062",
+      "cik": 731766,
+      "name": "UnitedHealth Group Incorporated",
+      "period_end": "2024-12-31",
+      "revenue": 400278000000,
+      "tag": "Revenues"
+    },
+    {
+      "accn": "0000320193-25-000079",
+      "cik": 320193,
+      "name": "Apple Inc.",
+      "period_end": "2024-09-28",
+      "revenue": 391035000000,
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+    },
+    {
+      "accn": "0000064803-26-000010",
+      "cik": 64803,
+      "name": "CVS HEALTH CORPORATION",
+      "period_end": "2024-12-31",
+      "revenue": 372809000000,
+      "tag": "Revenues"
+    },
+    {
+      "accn": "0001193125-26-083899",
+      "cik": 1067983,
+      "name": "BERKSHIRE HATHAWAY INC",
+      "period_end": "2024-12-31",
+      "revenue": 371433000000,
+      "tag": "Revenues"
+    },
+    {
+      "accn": "0000927653-26-000069",
+      "cik": 927653,
+      "name": "McKESSON CORPORATION",
+      "period_end": "2025-03-31",
+      "revenue": 359051000000,
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+    },
+    {
+      "accn": "0001652044-25-000014",
+      "cik": 1652044,
+      "name": "Alphabet Inc.",
+      "period_end": "2024-12-31",
+      "revenue": 350018000000,
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+    },
+    {
+      "accn": "0000034088-26-000045",
+      "cik": 34088,
+      "name": "Exxon Mobil Corporation",
+      "period_end": "2024-12-31",
+      "revenue": 349585000000,
+      "tag": "Revenues"
+    },
+    {
+      "accn": "0001140859-26-000012",
+      "cik": 1140859,
+      "name": "Cencora, Inc.",
+      "period_end": "2024-09-30",
+      "revenue": 293958599000,
+      "tag": "Revenues"
+    },
+    {
+      "accn": "0000909832-26-000093",
+      "cik": 909832,
+      "name": "COSTCO WHOLESALE CORP /NEW",
+      "period_end": "2024-09-01",
+      "revenue": 254453000000,
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+    },
+    {
+      "accn": "0001739940-26-000006",
+      "cik": 1739940,
+      "name": "The Cigna Group",
+      "period_end": "2024-12-31",
+      "revenue": 247121000000,
+      "tag": "Revenues"
+    },
+    {
+      "accn": "0001193125-26-323660",
+      "cik": 789019,
+      "name": "MICROSOFT CORPORATION",
+      "period_end": "2024-06-30",
+      "revenue": 245122000000,
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+    },
+    {
+      "accn": "0000721371-26-000038",
+      "cik": 721371,
+      "name": "Cardinal Health, Inc.",
+      "period_end": "2024-06-30",
+      "revenue": 226827000000,
+      "tag": "Revenues"
+    },
+    {
+      "accn": "0000093410-26-000078",
+      "cik": 93410,
+      "name": "Chevron Corp",
+      "period_end": "2024-12-31",
+      "revenue": 202792000000,
+      "tag": "Revenues"
+    },
+    {
+      "accn": "0001467858-26-000013",
+      "cik": 1467858,
+      "name": "GENERAL MOTORS COMPANY",
+      "period_end": "2024-12-31",
+      "revenue": 187442000000,
+      "tag": "Revenues"
+    },
+    {
+      "accn": "0000037996-26-000015",
+      "cik": 37996,
+      "name": "Ford Motor Co",
+      "period_end": "2024-12-31",
+      "revenue": 184992000000,
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+    },
+    {
+      "accn": "0001628280-26-008131",
+      "cik": 19617,
+      "name": "JPMorgan Chase & Co",
+      "period_end": "2024-12-31",
+      "revenue": 177556000000,
+      "tag": "Revenues"
+    },
+    {
+      "accn": "0001156039-26-000013",
+      "cik": 1156039,
+      "name": "ELEVANCE HEALTH, INC.",
+      "period_end": "2024-12-31",
+      "revenue": 177011000000,
+      "tag": "Revenues"
+    },
+    {
+      "accn": "0001628280-26-003942",
+      "cik": 1326801,
+      "name": "Meta Platforms, Inc.",
+      "period_end": "2024-12-31",
+      "revenue": 164501000000,
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+    },
+    {
+      "accn": "0001071739-26-000049",
+      "cik": 1071739,
+      "name": "Centene Corporation",
+      "period_end": "2024-12-31",
+      "revenue": 163071000000,
+      "tag": "Revenues"
+    },
+    {
+      "accn": "0001628280-26-019436",
+      "cik": 354950,
+      "name": "HOME DEPOT, INC.",
+      "period_end": "2025-02-02",
+      "revenue": 159514000000,
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+    },
+    {
+      "accn": "0001193125-25-083473",
+      "cik": 1549802,
+      "name": "JD.com, Inc.",
+      "period_end": "2024-12-31",
+      "revenue": 158758000000,
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+    },
+    {
+      "accn": "0001618921-24-000084",
+      "cik": 1618921,
+      "name": "WALGREENS BOOTS ALLIANCE, INC.",
+      "period_end": "2024-08-31",
+      "revenue": 147658000000,
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+    },
+    {
+      "accn": "0001104659-26-037723",
+      "cik": 56873,
+      "name": "KROGER CO",
+      "period_end": "2025-02-01",
+      "revenue": 147123000000,
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax"
+    }
+  ]
+}

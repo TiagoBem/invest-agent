@@ -7,8 +7,13 @@ work, what OUR tests say (evidence grade), who disagrees, a probability/range, a
 positions; a one-line-per-asset board of competing theories; new experiment results; facts/estimates/opinions.
 Never says 'certain'. When nothing passes the evidence bar it says so and only proposes small exploratory paper positions.
 
-Usage: daily_report_v3.py [--notional 10000] [--apply-ledger] [--out reports/daily_v3/<date>.md]
-  --apply-ledger writes the proposed paper entries/exits/marks to studies/paper/ledger.jsonl (hash-chained)."""
+Usage: daily_report_v3.py [--notional 10000] [--apply-ledger] [--no-alpaca] [--out reports/daily_v3/<date>.md]
+  --apply-ledger writes the proposed paper entries/exits/marks to studies/paper/ledger.jsonl (hash-chained).
+  Section 7 is a READ-ONLY snapshot of the Alpaca PAPER account (agent/broker/report_section.py; GET only); --no-alpaca skips it.
+
+Fix 2026-10-22 (blocking, D-105): from day 2 on, assets already held in the paper portfolio are no longer re-entered
+(the generator used to append a second '<today>-SPY' etc. entry every day, doubling exposure). Held assets are shown as
+'já em carteira → manter'; sizing changes happen only at the monthly review. Section 3 now shows the EUR marks."""
 import argparse, json, math, re, sys
 from datetime import date, datetime
 from pathlib import Path
@@ -44,6 +49,10 @@ def eur(x):
     return f"€{x:,.0f}".replace(",", " ")
 
 
+def eur2(x):
+    return f"€{x:,.2f}".replace(",", " ")
+
+
 def load_px1():
     p = ROOT / "reports/study_PX1_2026-10-21.json"
     return json.loads(p.read_text()) if p.exists() else None
@@ -74,6 +83,7 @@ def main():
     ap.add_argument("--apply-ledger", action="store_true")
     ap.add_argument("--ledger", default=str(ROOT / "studies/paper/ledger.jsonl"))
     ap.add_argument("--out", default=None)
+    ap.add_argument("--no-alpaca", action="store_true", help="skip the read-only Alpaca paper-account section")
     a = ap.parse_args()
     now = datetime.now(LIS)
     today = now.date().isoformat()
@@ -136,7 +146,10 @@ def main():
         mu = 0.5 * ev["pop_adj_ann"]
         sz = SZ.size(mu, spy_vol, "dev_supported", dd)
         amt = nav * sz["weight"]
-        L.append(f"### Recompras de ações: cabaz de {len(scr['members'])} empresas americanas — sugestão: **{eur(amt)}** ({sz['weight']:.1%}) · "
+        hb = next((p for p in st["positions"].values() if p["asset"] == "BASKET:H-EV3M"), None)
+        head = (f"já em carteira desde {hb['decision_date']} ({eur(hb['eur_amount'])}) → **manter**, sem compra nova (alvo de hoje {sz['weight']:.1%}; "
+                "ajusto só na revisão mensal)") if hb else f"sugestão: **{eur(amt)}** ({sz['weight']:.1%})"
+        L.append(f"### Recompras de ações: cabaz de {len(scr['members'])} empresas americanas — {head} · "
                  "grau: **B− (passou o teste de desenvolvimento e o red team; teste final por abrir)**")
         L.append(f"- **O sinal:** empresas que, no último relatório anual (10-K na SEC), gastaram em recompra de ações ≥ {scr['threshold']:.1%} dos seus ativos "
                  f"(10% mais intensas de {scr['with_signal']} empresas elegíveis em {scr['day']}). Maiores: "
@@ -164,9 +177,11 @@ def main():
                             "review_rule": "rebalance monthly; exit if the H-EV3M holdout fails",
                             "members": [{"symbol": m["symbol"], "cik": m["cik"], "price": m["price"]} for m in scr["members"]]})
 
+    held = {p["asset"]: p for p in st["positions"].values()}
     for score, s, x, mu, sz in top:
         wt = w[s]
         amt = nav * wt
+        hp = held.get(s)
         vol_m = x["vol"] / math.sqrt(12)
         mu_m = mu / 12
         p_up = NormalDist().cdf(mu_m / vol_m) if vol_m else 0.5
@@ -176,7 +191,9 @@ def main():
         bear = [k for k, v in x["views"].items() if v[0] is not None and v[0] < -0.15]
         lead = max(bull, key=lambda k: x["views"][k][0])
         ucits = MD.ETFS.get(s, (None, None, None))[2]
-        L.append(f"### {x['name']} ({s}) — sugestão: **{eur(amt)}** ({wt:.1%} da carteira simulada) · grau: **exploratório, não validado**")
+        head = (f"já em carteira desde {hp['decision_date']} ({eur(hp['eur_amount'])}) → **manter**, sem compra nova (alvo de hoje {wt:.1%})"
+                if hp else f"sugestão: **{eur(amt)}** ({wt:.1%} da carteira simulada)")
+        L.append(f"### {x['name']} ({s}) — {head} · grau: **exploratório, não validado**")
         L.append(f"- **O sinal:** {c['bulls']} de {c['n']} perspetivas a favor, {c['bears']} contra (consenso {c['score']:+.2f}). "
                  f"A mais forte: {PV.NAMES_PT[lead]} — {x['views'][lead][1]}.")
         L.append(f"- **Porque deveria funcionar:** {WHY[lead]}.")
@@ -190,6 +207,8 @@ def main():
         L.append(f"- **Rever/sair se:** o preço fechar abaixo da média de 10 meses num fim de mês; revisão a {review_day}."
                  + (f" Para dinheiro real usarias o equivalente UCITS ({ucits}), não o ETF dos EUA." if ucits else ""))
         L.append("")
+        if hp:
+            continue
         last_d, last_p = x["last"]
         px_ccy = "USD"
         fxv = fx
@@ -211,23 +230,36 @@ def main():
     if not st["positions"]:
         L.append("Ainda não há posições anteriores: a carteira simulada abre hoje com " + eur(nav) + ".")
     else:
+        rows, eq_now = [], st["cash_eur"]
         for pid, p in st["positions"].items():
             if p["asset"].startswith("BASKET:"):
                 bv = BB.basket_value(p.get("members", []))
                 basket_px[p["asset"]] = bv["index"]
-                L.append(f"- Cabaz {p['asset'][7:]}: {pct(bv['index'] / 100 - 1)} desde a entrada ({p['date']}); "
-                         f"{bv['missing']} nomes sem preço hoje. Hipótese continua de pé → **manter** (rebalanceio no fim do mês).")
+                v = p["qty"] * bv["index"] * fx; eq_now += v
+                rows.append(f"- Cabaz {p['asset'][7:]}: {pct(bv['index'] / 100 - 1)} em USD desde a entrada (preços de {bv['day']}); "
+                            f"marcação {eur2(v)} ({v - p['eur_amount']:+.2f} €); {bv['missing']} nomes sem preço. Hipótese continua de pé → **manter** (rebalanceio no fim do mês).")
                 continue
             x = assets.get(p["asset"])
             if not x:
-                L.append(f"- {p['asset']}: sem preço hoje (mantenho a última marcação).")
+                eq_now += p["last_eur_value"]
+                rows.append(f"- {p['asset']}: sem preço hoje (mantenho a última marcação, {eur(p['last_eur_value'])}).")
                 continue
-            cur = x["last"][1]; ret = cur / p["price"] - 1
+            cur_d, cur = x["last"]; ret = cur / p["price"] - 1
+            v = p["qty"] * cur * fx; eq_now += v
             trend_ok = x["views"].get("trend", (1,))[0] > 0
             call = "manter" if trend_ok else "sair"
-            L.append(f"- {p['asset']}: {pct(ret)} desde a entrada ({p['date']}). Tendência {'intacta' if trend_ok else 'quebrada'} → **{call}**.")
+            rows.append(f"- {p['asset']}: {pct(ret)} em USD desde a entrada ({p['price']:.2f} → {cur:.2f}, preço de {cur_d}); marcação {eur2(v)} "
+                        f"({v - p['eur_amount']:+.2f} €). Tendência {'intacta' if trend_ok else 'quebrada'} → **{call}**.")
             if not trend_ok:
                 exits.append((pid, x["last"]))
+        peak = max(st["peak_eur"], eq_now)
+        spy0 = next((m["benchmark_eur"] for m in st["marks"] if m.get("benchmark_eur")), None)
+        spy_now = (assets["SPY"]["last"][1] * fx) if "SPY" in assets else None
+        bench = f"; S&P 500 em euros no mesmo período {pct(spy_now / spy0 - 1, 2)}" if spy0 and spy_now else ""
+        L.append(f"**{st['open']['portfolio_id']}** (marcação de {today}, BCE {fx_d}): {eur2(eq_now)} ({pct(eq_now / st['open']['notional_eur'] - 1, 2)} desde a abertura "
+                 f"com {eur(st['open']['notional_eur'])}){bench}; liquidez {eur2(st['cash_eur'])}; queda desde o máximo {pct(eq_now / peak - 1, 2)}. "
+                 "Valores em euros incluem o efeito do câmbio.")
+        L.extend(rows)
     L.append("")
 
     # ---------- board ----------
@@ -270,6 +302,10 @@ def main():
         L.append(f"- [F] {sb['share_positive']:.0%} de {sb['n']} empresas americanas com surpresa de receita positiva nos últimos 90 dias (SEC).")
     L.append("- [E] Probabilidades e intervalos acima vêm da volatilidade histórica com uma vantagem pequena e encolhida; não são previsões validadas.")
     L.append("- [O] O meu juízo: sem sinal validado, o maior risco é sobre-apostar. Primeiro provar, depois aumentar.")
+    if not a.no_alpaca:
+        from agent.broker import guard as BG, report_section as RS
+        L.append("")
+        L.extend(RS.section_pt(start_equity=RS.start_equity_from_ledger(), kill=BG.kill_active(), heading="## 7."))
     text = "\n".join(L) + "\n"
     assert not BANNED.search(text), BANNED.search(text)
 

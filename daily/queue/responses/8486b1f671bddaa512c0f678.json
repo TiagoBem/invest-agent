@@ -1,0 +1,153 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "CHL-1",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "contradicts": [
+          "MAC-5"
+        ],
+        "derived_from": [
+          "MAC-4",
+          "MAC-5"
+        ],
+        "source_refs": [
+          "E:source_status:us_treasury"
+        ],
+        "statement": "The weekly decline across all tenors and the monthly rise across all tenors point in opposite directions; each rests on a single start date, so the weekly fall may be a partial retracement within a rising month rather than a change of direction. Without a measure of normal variation neither reading should be treated as a trend.",
+        "value_refs": [
+          "T:rates:chg:10Yr:1w",
+          "T:rates:chg:10Yr:1m",
+          "T:rates:chg:30Yr:1w",
+          "T:rates:chg:30Yr:1m"
+        ]
+      },
+      {
+        "claim_id": "CHL-2",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "contradicts": [
+          "MAC-3"
+        ],
+        "derived_from": [
+          "MAC-3"
+        ],
+        "source_refs": [],
+        "statement": "Calling the curve upward-sloping is accurate for the shape, but the ten-year minus two-year spread is narrow relative to the ten-year minus three-month spread; much of the slope sits in the bill and two-year segment, so the description says little about the long end on its own.",
+        "value_refs": [
+          "T:rates:spread:10y2y:2026-10-21",
+          "T:rates:spread:10y3m:2026-10-21"
+        ]
+      },
+      {
+        "claim_id": "CHL-3",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "contradicts": [
+          "MAC-7"
+        ],
+        "derived_from": [
+          "MAC-7"
+        ],
+        "source_refs": [
+          "E:source_status:ecb_eurofxref"
+        ],
+        "statement": "The weekly euro moves are small and mixed across currencies; the near-unchanged yen reading in particular is within what single-observation noise could produce, so only the monthly decline against all four currencies is a consistent pattern.",
+        "value_refs": [
+          "T:fx:chg:JPY:1w",
+          "T:fx:chg:USD:1w",
+          "T:fx:chg:USD:1m"
+        ]
+      },
+      {
+        "claim_id": "CHL-4",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "contradicts": [
+          "QNT-2"
+        ],
+        "derived_from": [
+          "QNT-2"
+        ],
+        "source_refs": [
+          "E:ranking:rule"
+        ],
+        "statement": "Calling General Motors' first place fragile is plausible but untested: the packet contains no alternative ranking or sensitivity run, and the margin over Meta Platforms in the composite is small, so the ordering of the top two could flip under a small change in either direction.",
+        "value_refs": [
+          "T:rank:1467858:composite",
+          "T:rank:1326801:composite"
+        ]
+      },
+      {
+        "claim_id": "CHL-5",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "contradicts": [
+          "QNT-5"
+        ],
+        "derived_from": [
+          "QNT-2",
+          "QNT-5"
+        ],
+        "source_refs": [
+          "E:ranking:rule"
+        ],
+        "statement": "Interpreting extreme free-cash-flow conversion as strength is ambiguous: a very high ratio can reflect depressed net income or working-capital release rather than durable cash generation, as the readings for General Motors, CVS Health and Cardinal Health may show, while Centene's negative ratio reflects a negative denominator or numerator rather than a comparable quantity.",
+        "value_refs": [
+          "T:screen:1467858:fcf_conversion",
+          "T:screen:64803:fcf_conversion",
+          "T:screen:721371:fcf_conversion",
+          "T:screen:1071739:fcf_conversion"
+        ]
+      },
+      {
+        "claim_id": "CHL-6",
+        "claim_type": "interpretation",
+        "confidence": "low",
+        "contradicts": [
+          "QNT-3"
+        ],
+        "derived_from": [
+          "QNT-3"
+        ],
+        "source_refs": [
+          "E:ranking:rule"
+        ],
+        "statement": "Treating share-based compensation as counting against Meta Platforms and Alphabet assumes all metrics are equally relevant; the ranking already absorbs it as one of eight percentiles, and no evidence here shows how their positions would change under another weighting.",
+        "value_refs": [
+          "T:screen:1326801:sbc_to_revenue",
+          "T:screen:1652044:sbc_to_revenue"
+        ]
+      },
+      {
+        "claim_id": "CHL-7",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [
+          "MAC-9",
+          "QNT-8"
+        ],
+        "source_refs": [
+          "E:missing:prices",
+          "E:missing:news",
+          "E:missing:portfolio"
+        ],
+        "statement": "Whether any of these macro or screen readings matter for prices or for the owner cannot be judged from the packet.",
+        "unknown_reason": "No validated prices, news or holdings are available.",
+        "value_refs": []
+      }
+    ],
+    "role": "challenger",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-10-22T08:36:28+01:00",
+    "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+    "provider": "grok-bot-host-session",
+    "request_id": "8486b1f671bddaa512c0f678"
+  }
+}
