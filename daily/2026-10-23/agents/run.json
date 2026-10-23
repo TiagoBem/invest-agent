@@ -1,0 +1,2205 @@
+{
+  "abstentions": [
+    {
+      "detail": "missing: ['T:price:validated:'] (system-applied, no LLM call)",
+      "reason": "required_evidence_missing",
+      "role": "technical_analyst"
+    },
+    {
+      "detail": "missing: ['E:news:'] (system-applied, no LLM call)",
+      "reason": "required_evidence_missing",
+      "role": "geopolitical_analyst"
+    },
+    {
+      "detail": "missing: ['E:news:'] (system-applied, no LLM call)",
+      "reason": "required_evidence_missing",
+      "role": "news_verifier"
+    },
+    {
+      "detail": "missing: ['E:portfolio:holdings'] (system-applied, no LLM call)",
+      "reason": "required_evidence_missing",
+      "role": "portfolio_analyst"
+    }
+  ],
+  "as_of": "2026-10-23",
+  "conflicts": [
+    {
+      "claim": "CHL-1",
+      "contradicts": "MAC-5",
+      "role": "challenger"
+    },
+    {
+      "claim": "CHL-2",
+      "contradicts": "MAC-4",
+      "role": "challenger"
+    },
+    {
+      "claim": "CHL-3",
+      "contradicts": "MAC-3",
+      "role": "challenger"
+    },
+    {
+      "claim": "CHL-4",
+      "contradicts": "MAC-7",
+      "role": "challenger"
+    },
+    {
+      "claim": "CHL-5",
+      "contradicts": "QNT-2",
+      "role": "challenger"
+    },
+    {
+      "claim": "CHL-6",
+      "contradicts": "QNT-5",
+      "role": "challenger"
+    },
+    {
+      "claim": "CHL-7",
+      "contradicts": "QNT-3",
+      "role": "challenger"
+    }
+  ],
+  "dag": {
+    "deps": {
+      "challenger": [
+        "macro_analyst",
+        "quant_analyst"
+      ],
+      "executive_synthesis": [
+        "macro_analyst",
+        "quant_analyst",
+        "technical_analyst",
+        "geopolitical_analyst",
+        "news_verifier",
+        "portfolio_analyst",
+        "challenger",
+        "risk_officer",
+        "forecast_auditor"
+      ],
+      "forecast_auditor": [
+        "risk_officer"
+      ],
+      "geopolitical_analyst": [],
+      "macro_analyst": [],
+      "news_verifier": [],
+      "portfolio_analyst": [],
+      "quant_analyst": [],
+      "risk_officer": [
+        "macro_analyst",
+        "quant_analyst"
+      ],
+      "technical_analyst": []
+    },
+    "layers": [
+      [
+        "macro_analyst",
+        "quant_analyst",
+        "technical_analyst",
+        "geopolitical_analyst",
+        "news_verifier",
+        "portfolio_analyst"
+      ],
+      [
+        "challenger",
+        "risk_officer"
+      ],
+      [
+        "forecast_auditor"
+      ],
+      [
+        "executive_synthesis"
+      ]
+    ],
+    "parallel": true,
+    "roles": [
+      "macro_analyst",
+      "quant_analyst",
+      "technical_analyst",
+      "geopolitical_analyst",
+      "news_verifier",
+      "portfolio_analyst",
+      "challenger",
+      "risk_officer",
+      "forecast_auditor",
+      "executive_synthesis"
+    ]
+  },
+  "dependencies": {
+    "distinct_data_sources": [
+      "source:ecb_eurofxref",
+      "source:internal",
+      "source:sec_edgar",
+      "source:us_treasury"
+    ],
+    "edges": [
+      {
+        "from": "MAC-1",
+        "to": "MAC-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-2",
+        "to": "MAC-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-4",
+        "to": "MAC-9",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-5",
+        "to": "MAC-9",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-7",
+        "to": "MAC-9",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-1",
+        "to": "QNT-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-1",
+        "to": "QNT-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-1",
+        "to": "QNT-7",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-1",
+        "to": "QNT-8",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-4",
+        "to": "CHL-1",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-5",
+        "to": "CHL-1",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-1",
+        "to": "MAC-5",
+        "type": "contradicts"
+      },
+      {
+        "from": "MAC-4",
+        "to": "CHL-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-2",
+        "to": "MAC-4",
+        "type": "contradicts"
+      },
+      {
+        "from": "MAC-3",
+        "to": "CHL-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-3",
+        "to": "MAC-3",
+        "type": "contradicts"
+      },
+      {
+        "from": "MAC-7",
+        "to": "CHL-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-4",
+        "to": "MAC-7",
+        "type": "contradicts"
+      },
+      {
+        "from": "QNT-2",
+        "to": "CHL-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-5",
+        "to": "QNT-2",
+        "type": "contradicts"
+      },
+      {
+        "from": "QNT-2",
+        "to": "CHL-6",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-5",
+        "to": "CHL-6",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-6",
+        "to": "QNT-5",
+        "type": "contradicts"
+      },
+      {
+        "from": "QNT-3",
+        "to": "CHL-7",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-7",
+        "to": "QNT-3",
+        "type": "contradicts"
+      },
+      {
+        "from": "MAC-9",
+        "to": "CHL-8",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-8",
+        "to": "CHL-8",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-9",
+        "to": "RKO-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-6",
+        "to": "RKO-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-4",
+        "to": "RKO-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-7",
+        "to": "RKO-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-2",
+        "to": "RKO-6",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-3",
+        "to": "RKO-8",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-1",
+        "to": "RKO-8",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-4",
+        "to": "AUD-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-5",
+        "to": "AUD-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-7",
+        "to": "AUD-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "AUD-1",
+        "to": "AUD-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "RKO-1",
+        "to": "EXS-1",
+        "type": "derived_from"
+      },
+      {
+        "from": "RKO-2",
+        "to": "EXS-1",
+        "type": "derived_from"
+      },
+      {
+        "from": "RKO-3",
+        "to": "EXS-1",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-3",
+        "to": "EXS-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-4",
+        "to": "EXS-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-5",
+        "to": "EXS-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-1",
+        "to": "EXS-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-2",
+        "to": "EXS-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-3",
+        "to": "EXS-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-6",
+        "to": "EXS-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-7",
+        "to": "EXS-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-4",
+        "to": "EXS-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-1",
+        "to": "EXS-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-2",
+        "to": "EXS-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-3",
+        "to": "EXS-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-4",
+        "to": "EXS-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-5",
+        "to": "EXS-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-5",
+        "to": "EXS-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-6",
+        "to": "EXS-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-7",
+        "to": "EXS-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-6",
+        "to": "EXS-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-7",
+        "to": "EXS-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "RKO-4",
+        "to": "EXS-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "RKO-5",
+        "to": "EXS-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "RKO-6",
+        "to": "EXS-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "RKO-7",
+        "to": "EXS-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "AUD-1",
+        "to": "EXS-6",
+        "type": "derived_from"
+      },
+      {
+        "from": "AUD-2",
+        "to": "EXS-6",
+        "type": "derived_from"
+      },
+      {
+        "from": "AUD-3",
+        "to": "EXS-6",
+        "type": "derived_from"
+      },
+      {
+        "from": "AUD-4",
+        "to": "EXS-6",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-5",
+        "to": "EXS-7",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-6",
+        "to": "EXS-7",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-8",
+        "to": "EXS-7",
+        "type": "derived_from"
+      },
+      {
+        "from": "RKO-4",
+        "to": "EXS-7",
+        "type": "derived_from"
+      },
+      {
+        "from": "RKO-8",
+        "to": "EXS-7",
+        "type": "derived_from"
+      }
+    ],
+    "evidence_base": {
+      "challenger": [
+        "E:company:789019",
+        "E:missing:news",
+        "E:missing:portfolio",
+        "E:missing:prices",
+        "E:ranking:rule",
+        "E:source_status:ecb_eurofxref",
+        "E:source_status:us_treasury",
+        "F:CIK1071739:capex:2025-12-31",
+        "F:CIK1071739:net_income:2025-12-31",
+        "F:CIK1071739:operating_cash_flow:2025-12-31",
+        "F:CIK1140859:capex:2025-09-30",
+        "F:CIK1140859:net_income:2025-09-30",
+        "F:CIK1140859:operating_cash_flow:2025-09-30",
+        "F:CIK1326801:revenue:2025-12-31",
+        "F:CIK1326801:sbc:2025-12-31",
+        "F:CIK1467858:capex:2025-12-31",
+        "F:CIK1467858:net_income:2025-12-31",
+        "F:CIK1467858:operating_cash_flow:2025-12-31",
+        "F:CIK1652044:revenue:2025-12-31",
+        "F:CIK1652044:sbc:2025-12-31",
+        "F:CIK320193:revenue:2025-09-27",
+        "F:CIK320193:sbc:2025-09-27",
+        "F:CIK64803:capex:2025-12-31",
+        "F:CIK64803:net_income:2025-12-31",
+        "F:CIK64803:operating_cash_flow:2025-12-31",
+        "F:CIK721371:capex:2026-06-30",
+        "F:CIK721371:net_income:2026-06-30",
+        "F:CIK721371:operating_cash_flow:2026-06-30",
+        "F:CIK789019:revenue:2026-06-30",
+        "F:CIK789019:sbc:2026-06-30",
+        "FX:EURCHF@2026-10-15",
+        "FX:EURCHF@2026-10-22",
+        "FX:EURGBP@2026-10-15",
+        "FX:EURGBP@2026-10-22",
+        "FX:EURUSD@2026-09-22",
+        "FX:EURUSD@2026-10-15",
+        "FX:EURUSD@2026-10-22",
+        "T:fx:chg:CHF:1w",
+        "T:fx:chg:GBP:1w",
+        "T:fx:chg:USD:1m",
+        "T:fx:chg:USD:1w",
+        "T:rank:1326801:composite",
+        "T:rank:1467858:composite",
+        "T:rates:chg:10Yr:1m",
+        "T:rates:chg:10Yr:1w",
+        "T:rates:chg:1Mo:1w",
+        "T:rates:chg:30Yr:1m",
+        "T:rates:chg:30Yr:1w",
+        "T:rates:chg:5Yr:1w",
+        "T:rates:chg:6Mo:1w",
+        "T:rates:spread:10y2y:2026-10-22",
+        "T:rates:spread:10y3m:2026-10-22",
+        "T:screen:1071739:fcf_conversion",
+        "T:screen:1140859:fcf_conversion",
+        "T:screen:1326801:fcf_cagr_3y",
+        "T:screen:1326801:fcf_conversion",
+        "T:screen:1326801:fcf_margin",
+        "T:screen:1326801:operating_margin",
+        "T:screen:1326801:revenue_cagr_3y",
+        "T:screen:1326801:roic_approx",
+        "T:screen:1326801:sbc_to_revenue",
+        "T:screen:1467858:fcf_cagr_3y",
+        "T:screen:1467858:fcf_conversion",
+        "T:screen:1467858:fcf_margin",
+        "T:screen:1467858:operating_margin",
+        "T:screen:1467858:revenue_cagr_3y",
+        "T:screen:1467858:sbc_to_revenue",
+        "T:screen:1467858:share_change_yoy",
+        "T:screen:1652044:sbc_to_revenue",
+        "T:screen:320193:sbc_to_revenue",
+        "T:screen:64803:fcf_conversion",
+        "T:screen:721371:fcf_conversion",
+        "T:screen:789019:sbc_to_revenue",
+        "UST:PAR:10Yr@2026-09-22",
+        "UST:PAR:10Yr@2026-10-15",
+        "UST:PAR:10Yr@2026-10-22",
+        "UST:PAR:1Mo@2026-10-15",
+        "UST:PAR:1Mo@2026-10-22",
+        "UST:PAR:2Yr@2026-10-22",
+        "UST:PAR:30Yr@2026-09-22",
+        "UST:PAR:30Yr@2026-10-15",
+        "UST:PAR:30Yr@2026-10-22",
+        "UST:PAR:3Mo@2026-10-22",
+        "UST:PAR:5Yr@2026-10-15",
+        "UST:PAR:5Yr@2026-10-22",
+        "UST:PAR:6Mo@2026-10-15",
+        "UST:PAR:6Mo@2026-10-22",
+        "source:ecb_eurofxref",
+        "source:sec_edgar",
+        "source:us_treasury"
+      ],
+      "executive_synthesis": [
+        "E:gate:forecast",
+        "E:missing:news",
+        "E:missing:nulls",
+        "E:missing:portfolio",
+        "E:missing:prices",
+        "E:ranking:rule",
+        "E:source_status:ecb_eurofxref",
+        "E:source_status:us_treasury",
+        "E:universe:rule",
+        "FX:EURUSD@2026-09-22",
+        "FX:EURUSD@2026-10-15",
+        "FX:EURUSD@2026-10-22",
+        "T:dq:fetch:failures",
+        "T:dq:rank:excluded",
+        "T:dq:universe:size",
+        "T:fx:chg:USD:1m",
+        "T:fx:chg:USD:1w",
+        "T:fx:obs:USD:2026-10-22",
+        "T:rank:1326801:composite",
+        "T:rank:1326801:position",
+        "T:rank:1467858:composite",
+        "T:rank:1467858:position",
+        "T:rank:1618921:composite",
+        "T:rank:1618921:position",
+        "T:rank:1652044:composite",
+        "T:rank:1652044:position",
+        "T:rates:chg:10Yr:1m",
+        "T:rates:chg:10Yr:1w",
+        "T:rates:obs:10Yr:2026-10-22",
+        "T:rates:spread:10y2y:2026-10-22",
+        "T:rates:spread:10y3m:2026-10-22",
+        "UST:PAR:10Yr@2026-09-22",
+        "UST:PAR:10Yr@2026-10-15",
+        "UST:PAR:10Yr@2026-10-22",
+        "UST:PAR:2Yr@2026-10-22",
+        "UST:PAR:3Mo@2026-10-22",
+        "source:ecb_eurofxref",
+        "source:internal",
+        "source:sec_edgar",
+        "source:us_treasury"
+      ],
+      "forecast_auditor": [
+        "E:gate:forecast"
+      ],
+      "geopolitical_analyst": [],
+      "macro_analyst": [
+        "E:missing:news",
+        "E:missing:portfolio",
+        "E:missing:prices",
+        "E:source_status:ecb_eurofxref",
+        "E:source_status:sec_edgar",
+        "E:source_status:us_treasury",
+        "FX:EURCHF@2026-09-22",
+        "FX:EURCHF@2026-10-15",
+        "FX:EURCHF@2026-10-22",
+        "FX:EURGBP@2026-09-22",
+        "FX:EURGBP@2026-10-15",
+        "FX:EURGBP@2026-10-22",
+        "FX:EURJPY@2026-09-22",
+        "FX:EURJPY@2026-10-15",
+        "FX:EURJPY@2026-10-22",
+        "FX:EURUSD@2026-09-22",
+        "FX:EURUSD@2026-10-15",
+        "FX:EURUSD@2026-10-22",
+        "T:dq:fetch:failures",
+        "T:dq:rank:excluded",
+        "T:dq:rank:ranked",
+        "T:dq:universe:size",
+        "T:fx:chg:CHF:1m",
+        "T:fx:chg:CHF:1w",
+        "T:fx:chg:GBP:1m",
+        "T:fx:chg:GBP:1w",
+        "T:fx:chg:JPY:1m",
+        "T:fx:chg:JPY:1w",
+        "T:fx:chg:USD:1m",
+        "T:fx:chg:USD:1w",
+        "T:fx:obs:CHF:2026-10-22",
+        "T:fx:obs:GBP:2026-10-22",
+        "T:fx:obs:JPY:2026-10-22",
+        "T:fx:obs:USD:2026-10-22",
+        "T:rates:chg:10Yr:1m",
+        "T:rates:chg:10Yr:1w",
+        "T:rates:chg:1Mo:1m",
+        "T:rates:chg:1Mo:1w",
+        "T:rates:chg:1Yr:1m",
+        "T:rates:chg:1Yr:1w",
+        "T:rates:chg:2Yr:1m",
+        "T:rates:chg:2Yr:1w",
+        "T:rates:chg:30Yr:1m",
+        "T:rates:chg:30Yr:1w",
+        "T:rates:chg:3Mo:1m",
+        "T:rates:chg:3Mo:1w",
+        "T:rates:chg:5Yr:1m",
+        "T:rates:chg:5Yr:1w",
+        "T:rates:chg:6Mo:1m",
+        "T:rates:chg:6Mo:1w",
+        "T:rates:obs:10Yr:2026-10-22",
+        "T:rates:obs:1Mo:2026-10-22",
+        "T:rates:obs:1Yr:2026-10-22",
+        "T:rates:obs:2Yr:2026-10-22",
+        "T:rates:obs:30Yr:2026-10-22",
+        "T:rates:obs:3Mo:2026-10-22",
+        "T:rates:obs:5Yr:2026-10-22",
+        "T:rates:obs:6Mo:2026-10-22",
+        "T:rates:spread:10y2y:2026-10-22",
+        "T:rates:spread:10y3m:2026-10-22",
+        "UST:PAR:10Yr@2026-09-22",
+        "UST:PAR:10Yr@2026-10-15",
+        "UST:PAR:10Yr@2026-10-22",
+        "UST:PAR:1Mo@2026-09-22",
+        "UST:PAR:1Mo@2026-10-15",
+        "UST:PAR:1Mo@2026-10-22",
+        "UST:PAR:1Yr@2026-09-22",
+        "UST:PAR:1Yr@2026-10-15",
+        "UST:PAR:1Yr@2026-10-22",
+        "UST:PAR:2Yr@2026-09-22",
+        "UST:PAR:2Yr@2026-10-15",
+        "UST:PAR:2Yr@2026-10-22",
+        "UST:PAR:30Yr@2026-09-22",
+        "UST:PAR:30Yr@2026-10-15",
+        "UST:PAR:30Yr@2026-10-22",
+        "UST:PAR:3Mo@2026-09-22",
+        "UST:PAR:3Mo@2026-10-15",
+        "UST:PAR:3Mo@2026-10-22",
+        "UST:PAR:5Yr@2026-09-22",
+        "UST:PAR:5Yr@2026-10-15",
+        "UST:PAR:5Yr@2026-10-22",
+        "UST:PAR:6Mo@2026-09-22",
+        "UST:PAR:6Mo@2026-10-15",
+        "UST:PAR:6Mo@2026-10-22",
+        "source:ecb_eurofxref",
+        "source:internal",
+        "source:us_treasury"
+      ],
+      "news_verifier": [],
+      "portfolio_analyst": [],
+      "quant_analyst": [
+        "E:company:1071739",
+        "E:company:1156039",
+        "E:company:1326801",
+        "E:company:1467858",
+        "E:company:1618921",
+        "E:company:1652044",
+        "E:missing:news",
+        "E:missing:portfolio",
+        "E:missing:prices",
+        "E:ranking:rule",
+        "E:universe:rule",
+        "F:CIK1071739:capex:2025-12-31",
+        "F:CIK1071739:net_income:2025-12-31",
+        "F:CIK1071739:operating_cash_flow:2025-12-31",
+        "F:CIK1071739:operating_income:2025-12-31",
+        "F:CIK1071739:revenue:2025-12-31",
+        "F:CIK1156039:capex:2022-12-31",
+        "F:CIK1156039:capex:2025-12-31",
+        "F:CIK1156039:operating_cash_flow:2022-12-31",
+        "F:CIK1156039:operating_cash_flow:2025-12-31",
+        "F:CIK1326801:capex:2025-12-31",
+        "F:CIK1326801:cash:2024-12-31",
+        "F:CIK1326801:cash:2025-12-31",
+        "F:CIK1326801:equity:2024-12-31",
+        "F:CIK1326801:equity:2025-12-31",
+        "F:CIK1326801:income_tax:2025-12-31",
+        "F:CIK1326801:lt_debt_total:2024-12-31",
+        "F:CIK1326801:lt_debt_total:2025-12-31",
+        "F:CIK1326801:operating_cash_flow:2025-12-31",
+        "F:CIK1326801:operating_income:2025-12-31",
+        "F:CIK1326801:pretax_income:2025-12-31",
+        "F:CIK1326801:revenue:2025-12-31",
+        "F:CIK1326801:sbc:2025-12-31",
+        "F:CIK1326801:securities_current:2024-12-31",
+        "F:CIK1326801:securities_current:2025-12-31",
+        "F:CIK1467858:capex:2022-12-31",
+        "F:CIK1467858:capex:2025-12-31",
+        "F:CIK1467858:net_income:2025-12-31",
+        "F:CIK1467858:operating_cash_flow:2022-12-31",
+        "F:CIK1467858:operating_cash_flow:2025-12-31",
+        "F:CIK1467858:operating_income:2025-12-31",
+        "F:CIK1467858:revenue:2025-12-31",
+        "F:CIK1467858:shares_outstanding:2024-12-31",
+        "F:CIK1467858:shares_outstanding:2025-12-31",
+        "F:CIK1618921:capex:2024-08-31",
+        "F:CIK1618921:cash:2023-08-31",
+        "F:CIK1618921:cash:2024-08-31",
+        "F:CIK1618921:equity:2023-08-31",
+        "F:CIK1618921:equity:2024-08-31",
+        "F:CIK1618921:income_tax:2024-08-31",
+        "F:CIK1618921:lt_debt_total:2023-08-31",
+        "F:CIK1618921:lt_debt_total:2024-08-31",
+        "F:CIK1618921:operating_cash_flow:2024-08-31",
+        "F:CIK1618921:operating_income:2024-08-31",
+        "F:CIK1618921:pretax_income:2024-08-31",
+        "F:CIK1618921:revenue:2024-08-31",
+        "F:CIK1618921:securities_current:2023-08-31",
+        "F:CIK1618921:securities_current:2024-08-31",
+        "F:CIK1618921:short_term_borrowings:2023-08-31",
+        "F:CIK1618921:short_term_borrowings:2024-08-31",
+        "F:CIK1652044:capex:2025-12-31",
+        "F:CIK1652044:cash:2024-12-31",
+        "F:CIK1652044:cash:2025-12-31",
+        "F:CIK1652044:commercial_paper:2024-12-31",
+        "F:CIK1652044:commercial_paper:2025-12-31",
+        "F:CIK1652044:equity:2024-12-31",
+        "F:CIK1652044:equity:2025-12-31",
+        "F:CIK1652044:income_tax:2025-12-31",
+        "F:CIK1652044:lt_debt_total:2024-12-31",
+        "F:CIK1652044:lt_debt_total:2025-12-31",
+        "F:CIK1652044:operating_cash_flow:2025-12-31",
+        "F:CIK1652044:operating_income:2025-12-31",
+        "F:CIK1652044:pretax_income:2025-12-31",
+        "F:CIK1652044:revenue:2025-12-31",
+        "F:CIK1652044:sbc:2025-12-31",
+        "F:CIK1652044:securities_current:2024-12-31",
+        "F:CIK1652044:securities_current:2025-12-31",
+        "T:dq:rank:excluded",
+        "T:dq:rank:ranked",
+        "T:dq:universe:size",
+        "T:rank:1071739:composite",
+        "T:rank:1071739:position",
+        "T:rank:1156039:composite",
+        "T:rank:1156039:position",
+        "T:rank:1326801:composite",
+        "T:rank:1326801:position",
+        "T:rank:1467858:composite",
+        "T:rank:1467858:position",
+        "T:rank:1618921:composite",
+        "T:rank:1618921:position",
+        "T:rank:1652044:composite",
+        "T:rank:1652044:position",
+        "T:rank:320193:composite",
+        "T:rank:320193:position",
+        "T:rank:927653:composite",
+        "T:rank:927653:position",
+        "T:screen:1071739:fcf_conversion",
+        "T:screen:1071739:operating_margin",
+        "T:screen:1156039:fcf_cagr_3y",
+        "T:screen:1326801:fcf_cagr_3y",
+        "T:screen:1326801:fcf_conversion",
+        "T:screen:1326801:fcf_margin",
+        "T:screen:1326801:operating_margin",
+        "T:screen:1326801:revenue_cagr_3y",
+        "T:screen:1326801:roic_approx",
+        "T:screen:1326801:sbc_to_revenue",
+        "T:screen:1467858:fcf_cagr_3y",
+        "T:screen:1467858:fcf_conversion",
+        "T:screen:1467858:fcf_margin",
+        "T:screen:1467858:operating_margin",
+        "T:screen:1467858:revenue_cagr_3y",
+        "T:screen:1467858:sbc_to_revenue",
+        "T:screen:1467858:share_change_yoy",
+        "T:screen:1618921:fcf_conversion",
+        "T:screen:1618921:fcf_margin",
+        "T:screen:1618921:operating_margin",
+        "T:screen:1618921:revenue_cagr_3y",
+        "T:screen:1618921:roic_approx",
+        "T:screen:1618921:sbc_to_revenue",
+        "T:screen:1652044:fcf_cagr_3y",
+        "T:screen:1652044:fcf_conversion",
+        "T:screen:1652044:fcf_margin",
+        "T:screen:1652044:operating_margin",
+        "T:screen:1652044:revenue_cagr_3y",
+        "T:screen:1652044:roic_approx",
+        "T:screen:1652044:sbc_to_revenue",
+        "T:screen:1652044:share_change_yoy",
+        "source:internal",
+        "source:sec_edgar"
+      ],
+      "risk_officer": [
+        "E:company:1618921",
+        "E:company:909832",
+        "E:missing:news",
+        "E:missing:portfolio",
+        "E:missing:prices",
+        "E:ranking:rule",
+        "E:source_status:ecb_eurofxref",
+        "E:source_status:fred",
+        "E:source_status:sec_edgar",
+        "E:source_status:stooq",
+        "E:source_status:us_treasury",
+        "E:source_status:yahoo_chart",
+        "E:universe:rule",
+        "F:CIK1071739:capex:2025-12-31",
+        "F:CIK1071739:net_income:2025-12-31",
+        "F:CIK1071739:operating_cash_flow:2025-12-31",
+        "F:CIK1467858:capex:2025-12-31",
+        "F:CIK1467858:net_income:2025-12-31",
+        "F:CIK1467858:operating_cash_flow:2025-12-31",
+        "T:dq:fetch:failures",
+        "T:dq:rank:excluded",
+        "T:dq:rank:ranked",
+        "T:dq:universe:size",
+        "T:rank:1618921:composite",
+        "T:rank:1618921:position",
+        "T:screen:1071739:fcf_conversion",
+        "T:screen:1467858:fcf_conversion",
+        "source:internal",
+        "source:sec_edgar"
+      ],
+      "technical_analyst": []
+    },
+    "independence_note": "All agents draw on the same packet sources; agreement between agents is NOT independent confirmation. Only differing evidence bases add information.",
+    "pairwise_overlap": [
+      {
+        "a": "macro_analyst",
+        "b": "quant_analyst",
+        "jaccard": 0.033,
+        "shared": 7
+      },
+      {
+        "a": "macro_analyst",
+        "b": "challenger",
+        "jaccard": 0.301,
+        "shared": 41
+      },
+      {
+        "a": "macro_analyst",
+        "b": "risk_officer",
+        "jaccard": 0.105,
+        "shared": 11
+      },
+      {
+        "a": "macro_analyst",
+        "b": "forecast_auditor",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "macro_analyst",
+        "b": "executive_synthesis",
+        "jaccard": 0.27,
+        "shared": 27
+      },
+      {
+        "a": "quant_analyst",
+        "b": "challenger",
+        "jaccard": 0.177,
+        "shared": 33
+      },
+      {
+        "a": "quant_analyst",
+        "b": "risk_officer",
+        "jaccard": 0.153,
+        "shared": 21
+      },
+      {
+        "a": "quant_analyst",
+        "b": "forecast_auditor",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "quant_analyst",
+        "b": "executive_synthesis",
+        "jaccard": 0.112,
+        "shared": 17
+      },
+      {
+        "a": "challenger",
+        "b": "risk_officer",
+        "jaccard": 0.144,
+        "shared": 15
+      },
+      {
+        "a": "challenger",
+        "b": "forecast_auditor",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "challenger",
+        "b": "executive_synthesis",
+        "jaccard": 0.238,
+        "shared": 25
+      },
+      {
+        "a": "risk_officer",
+        "b": "forecast_auditor",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "risk_officer",
+        "b": "executive_synthesis",
+        "jaccard": 0.255,
+        "shared": 14
+      },
+      {
+        "a": "forecast_auditor",
+        "b": "executive_synthesis",
+        "jaccard": 0.025,
+        "shared": 1
+      }
+    ]
+  },
+  "finished_at_lisbon": "2026-10-23T08:41:37+01:00",
+  "finished_at_utc": "2026-10-23T07:41:37Z",
+  "forecast_gate": {
+    "checks": {},
+    "decision": "per_proposal",
+    "items": [
+      {
+        "checks": {
+          "baseline_defined": true,
+          "benchmark_defined": true,
+          "evaluation_date_defined": true,
+          "horizon_defined": true,
+          "outcome_definition_defined": true,
+          "outcome_source_id_defined": true,
+          "outcome_source_validated": true,
+          "question_defined": true,
+          "scoring_method_defined": true
+        },
+        "decision": "register",
+        "key": "rates_10y_above",
+        "reasons": []
+      },
+      {
+        "checks": {
+          "baseline_defined": true,
+          "benchmark_defined": true,
+          "evaluation_date_defined": true,
+          "horizon_defined": true,
+          "outcome_definition_defined": true,
+          "outcome_source_id_defined": true,
+          "outcome_source_validated": true,
+          "question_defined": true,
+          "scoring_method_defined": true
+        },
+        "decision": "register",
+        "key": "fx_eurusd_interval80",
+        "reasons": []
+      }
+    ],
+    "reasons": [
+      "rates_10y_above: register",
+      "fx_eurusd_interval80: register"
+    ]
+  },
+  "information_cutoff": "2026-10-23T08:39:09+01:00",
+  "outputs": [
+    {
+      "claims": [
+        {
+          "claim_id": "MAC-1",
+          "claim_type": "observed_fact",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:source_status:us_treasury"
+          ],
+          "statement": "US Treasury par yields on the latest published date (2026-10-22) at the two-year, five-year, ten-year and thirty-year tenors.",
+          "value_refs": [
+            "T:rates:obs:2Yr:2026-10-22",
+            "T:rates:obs:5Yr:2026-10-22",
+            "T:rates:obs:10Yr:2026-10-22",
+            "T:rates:obs:30Yr:2026-10-22"
+          ]
+        },
+        {
+          "claim_id": "MAC-2",
+          "claim_type": "observed_fact",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:source_status:us_treasury"
+          ],
+          "statement": "Bill and one-year par yields on the same date at the one-month, three-month, six-month and one-year tenors.",
+          "value_refs": [
+            "T:rates:obs:1Mo:2026-10-22",
+            "T:rates:obs:3Mo:2026-10-22",
+            "T:rates:obs:6Mo:2026-10-22",
+            "T:rates:obs:1Yr:2026-10-22"
+          ]
+        },
+        {
+          "claim_id": "MAC-3",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [
+            "MAC-1",
+            "MAC-2"
+          ],
+          "source_refs": [
+            "E:source_status:us_treasury"
+          ],
+          "statement": "The par curve slopes upward on 2026-10-22: yields rise with each successive tenor, and the ten-year yield is above both the two-year and the three-month yield.",
+          "value_refs": [
+            "T:rates:spread:10y2y:2026-10-22",
+            "T:rates:spread:10y3m:2026-10-22"
+          ]
+        },
+        {
+          "claim_id": "MAC-4",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [],
+          "source_refs": [
+            "E:source_status:us_treasury"
+          ],
+          "statement": "Over the week from 2026-10-15 to 2026-10-22 every listed tenor fell; the declines were smallest at the bill tenors and grew with maturity, largest at the ten-year and thirty-year tenors. These are endpoint differences of single closing observations and the packet has no measure of normal weekly variation, so their significance is not established.",
+          "value_refs": [
+            "T:rates:chg:1Mo:1w",
+            "T:rates:chg:3Mo:1w",
+            "T:rates:chg:6Mo:1w",
+            "T:rates:chg:1Yr:1w",
+            "T:rates:chg:2Yr:1w",
+            "T:rates:chg:5Yr:1w",
+            "T:rates:chg:10Yr:1w",
+            "T:rates:chg:30Yr:1w"
+          ]
+        },
+        {
+          "claim_id": "MAC-5",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [],
+          "source_refs": [
+            "E:source_status:us_treasury"
+          ],
+          "statement": "Over the month from 2026-09-22 to 2026-10-22 the changes were mixed: the one-month, three-month and six-month yields rose, the one-year, two-year and five-year yields fell, and the ten-year and thirty-year yields were unchanged. Single-observation endpoint changes; significance not established.",
+          "value_refs": [
+            "T:rates:chg:1Mo:1m",
+            "T:rates:chg:3Mo:1m",
+            "T:rates:chg:6Mo:1m",
+            "T:rates:chg:1Yr:1m",
+            "T:rates:chg:2Yr:1m",
+            "T:rates:chg:5Yr:1m",
+            "T:rates:chg:10Yr:1m",
+            "T:rates:chg:30Yr:1m"
+          ]
+        },
+        {
+          "claim_id": "MAC-6",
+          "claim_type": "observed_fact",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:source_status:ecb_eurofxref"
+          ],
+          "statement": "ECB euro reference rates on 2026-10-22 against the US dollar, pound sterling, yen and Swiss franc.",
+          "value_refs": [
+            "T:fx:obs:USD:2026-10-22",
+            "T:fx:obs:GBP:2026-10-22",
+            "T:fx:obs:JPY:2026-10-22",
+            "T:fx:obs:CHF:2026-10-22"
+          ]
+        },
+        {
+          "claim_id": "MAC-7",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [],
+          "source_refs": [
+            "E:source_status:ecb_eurofxref"
+          ],
+          "statement": "Over the month to 2026-10-22 the euro reference rate fell against all four currencies. Over the week it was nearly unchanged against the dollar and fell against sterling, the yen and the Swiss franc. Single-observation endpoint changes; significance not established.",
+          "value_refs": [
+            "T:fx:chg:USD:1m",
+            "T:fx:chg:GBP:1m",
+            "T:fx:chg:JPY:1m",
+            "T:fx:chg:CHF:1m",
+            "T:fx:chg:USD:1w",
+            "T:fx:chg:GBP:1w",
+            "T:fx:chg:JPY:1w",
+            "T:fx:chg:CHF:1w"
+          ]
+        },
+        {
+          "claim_id": "MAC-8",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:source_status:sec_edgar"
+          ],
+          "statement": "The fundamental screening universe and how many companies were ranked or excluded, with no input fetch failures recorded in this run.",
+          "value_refs": [
+            "T:dq:universe:size",
+            "T:dq:rank:ranked",
+            "T:dq:rank:excluded",
+            "T:dq:fetch:failures"
+          ]
+        },
+        {
+          "claim_id": "MAC-9",
+          "claim_type": "unknown",
+          "confidence": "high",
+          "derived_from": [
+            "MAC-4",
+            "MAC-5",
+            "MAC-7"
+          ],
+          "source_refs": [
+            "E:missing:prices",
+            "E:missing:news",
+            "E:missing:portfolio"
+          ],
+          "statement": "Causes of the weekly decline in yields and of the mixed monthly changes, and any implication for equity, bond or currency prices or for a portfolio, cannot be concluded from this packet.",
+          "unknown_reason": "No validated market prices, no licence-cleared news or event source and no holdings are in the evidence packet.",
+          "value_refs": []
+        }
+      ],
+      "packet_sha256": "34d520b3831088317b850954ff12c7f669a34dbc80157585f47cb99a7fd8c879",
+      "produced_for_cutoff": "2026-10-23T08:39:09+01:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-10-23T08:40:04+01:00",
+        "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+        "provider": "grok-bot-host-session",
+        "request_id": "2523246327bb82505669c3df"
+      },
+      "role": "macro_analyst",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "QNT-1",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:ranking:rule"
+          ],
+          "statement": "Under rule `R/1` (mean direction-aware percentile over eight screen metrics, at least five required) the three highest composite scores belong to General Motors, Meta Platforms and Alphabet, followed by Apple and McKesson.",
+          "value_refs": [
+            "T:rank:1467858:composite",
+            "T:rank:1467858:position",
+            "T:rank:1326801:composite",
+            "T:rank:1326801:position",
+            "T:rank:1652044:composite",
+            "T:rank:1652044:position",
+            "T:rank:320193:position",
+            "T:rank:927653:position"
+          ]
+        },
+        {
+          "claim_id": "QNT-2",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "QNT-1"
+          ],
+          "source_refs": [
+            "E:company:1467858",
+            "E:ranking:rule"
+          ],
+          "statement": "General Motors' first place looks fragile: it leans on an extreme ratio of free cash flow to net income, a large share-count reduction and strong free-cash-flow growth, while its operating margin is low. A different metric set or outlier treatment could move it materially.",
+          "value_refs": [
+            "T:screen:1467858:fcf_conversion",
+            "T:screen:1467858:share_change_yoy",
+            "T:screen:1467858:fcf_cagr_3y",
+            "T:screen:1467858:operating_margin"
+          ]
+        },
+        {
+          "claim_id": "QNT-3",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [
+            "QNT-1"
+          ],
+          "source_refs": [
+            "E:company:1326801",
+            "E:company:1652044"
+          ],
+          "statement": "Meta Platforms and Alphabet combine high operating margins, high free-cash-flow margins and high return-on-capital approximations, so their positions do not rest on a single outlier metric; both also show among the highest share-based compensation relative to revenue in the ranked set, which counts against them under `R/1`.",
+          "value_refs": [
+            "T:screen:1326801:operating_margin",
+            "T:screen:1326801:fcf_margin",
+            "T:screen:1326801:roic_approx",
+            "T:screen:1326801:sbc_to_revenue",
+            "T:screen:1652044:operating_margin",
+            "T:screen:1652044:fcf_margin",
+            "T:screen:1652044:roic_approx",
+            "T:screen:1652044:sbc_to_revenue"
+          ]
+        },
+        {
+          "claim_id": "QNT-4",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:company:1618921"
+          ],
+          "statement": "Walgreens Boots Alliance ranks last, with negative operating margin, negative free-cash-flow margin and negative return-on-capital approximation; its latest fiscal year in the screen ends on 2024-08-31, older than every other ranked company, so the comparison is not contemporaneous.",
+          "value_refs": [
+            "T:rank:1618921:position",
+            "T:rank:1618921:composite",
+            "T:screen:1618921:operating_margin",
+            "T:screen:1618921:fcf_margin",
+            "T:screen:1618921:roic_approx"
+          ]
+        },
+        {
+          "claim_id": "QNT-5",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [],
+          "source_refs": [
+            "E:company:1071739",
+            "E:company:1156039"
+          ],
+          "statement": "Centene and Elevance Health rank just above Walgreens; Centene has a negative operating margin and negative free-cash-flow conversion, and Elevance shows a strongly negative three-year free-cash-flow growth rate.",
+          "value_refs": [
+            "T:rank:1071739:position",
+            "T:screen:1071739:operating_margin",
+            "T:screen:1071739:fcf_conversion",
+            "T:rank:1156039:position",
+            "T:screen:1156039:fcf_cagr_3y"
+          ]
+        },
+        {
+          "claim_id": "QNT-6",
+          "claim_type": "unknown",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:ranking:rule"
+          ],
+          "statement": "Several of the largest filers, including Berkshire Hathaway, JPMorgan Chase, Chevron, Ford, Home Depot, Kroger and The Cigna Group, are not ranked because too few screen metrics could be computed, and JD.com has no usable annual facts; the ranking therefore covers only part of the universe.",
+          "unknown_reason": "Where the excluded companies would rank is unknown because their missing metrics cannot be computed from the available SEC facts.",
+          "value_refs": [
+            "T:dq:universe:size",
+            "T:dq:rank:ranked",
+            "T:dq:rank:excluded"
+          ]
+        },
+        {
+          "claim_id": "QNT-7",
+          "claim_type": "interpretation",
+          "confidence": "high",
+          "derived_from": [
+            "QNT-1"
+          ],
+          "source_refs": [
+            "E:universe:rule",
+            "E:ranking:rule"
+          ],
+          "statement": "Known biases apply: the universe under `U/1` selects the largest current US-GAAP filers by revenue (size and survivorship bias), frames are not point-in-time, fiscal year ends differ across companies, and a mean-of-percentiles composite ignores business-model differences such as captive finance arms, insurers and distributors with structurally thin margins.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "QNT-8",
+          "claim_type": "unknown",
+          "confidence": "high",
+          "derived_from": [
+            "QNT-1"
+          ],
+          "source_refs": [
+            "E:missing:prices",
+            "E:missing:news",
+            "E:missing:portfolio"
+          ],
+          "statement": "The ranking measures reported fundamentals only; it says nothing about valuation, expected return or suitability for any holder, and no ranked company should be described as cheap or attractive.",
+          "unknown_reason": "No validated price data, no licence-cleared news source and no owner holdings are in the packet.",
+          "value_refs": []
+        }
+      ],
+      "packet_sha256": "01cdd79f6e8ae758a06262431dfb16a6b9b44a35c7cedffd88b048b53940229e",
+      "produced_for_cutoff": "2026-10-23T08:39:09+01:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-10-23T08:40:04+01:00",
+        "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+        "provider": "grok-bot-host-session",
+        "request_id": "024e2817b7d320f433426d9b"
+      },
+      "role": "quant_analyst",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "abstention_detail": "missing: ['T:price:validated:'] (system-applied, no LLM call)",
+      "abstention_reason": "required_evidence_missing",
+      "claims": [],
+      "packet_sha256": "9bea1d4fda12e9768f77cdccbf5748a337b3bfdd6579b4d6431c84e6f43d4749",
+      "produced_for_cutoff": "2026-10-23T08:39:09+01:00",
+      "role": "technical_analyst",
+      "spec_version": "1.0.0",
+      "status": "abstain"
+    },
+    {
+      "abstention_detail": "missing: ['E:news:'] (system-applied, no LLM call)",
+      "abstention_reason": "required_evidence_missing",
+      "claims": [],
+      "packet_sha256": "40e686adfa855b4c8196ccb5b30ee0e30077d59573af66562df7ed7e01208916",
+      "produced_for_cutoff": "2026-10-23T08:39:09+01:00",
+      "role": "geopolitical_analyst",
+      "spec_version": "1.0.0",
+      "status": "abstain"
+    },
+    {
+      "abstention_detail": "missing: ['E:news:'] (system-applied, no LLM call)",
+      "abstention_reason": "required_evidence_missing",
+      "claims": [],
+      "packet_sha256": "0472f6656f5b761e80ce1865565c04a74dc136955c0448dd9d6471deb7efeeda",
+      "produced_for_cutoff": "2026-10-23T08:39:09+01:00",
+      "role": "news_verifier",
+      "spec_version": "1.0.0",
+      "status": "abstain"
+    },
+    {
+      "abstention_detail": "missing: ['E:portfolio:holdings'] (system-applied, no LLM call)",
+      "abstention_reason": "required_evidence_missing",
+      "claims": [],
+      "packet_sha256": "82ca2e50907043c931819cdb640739c543536b40bccc5fa7a9cc8f677aa2b7f0",
+      "produced_for_cutoff": "2026-10-23T08:39:09+01:00",
+      "role": "portfolio_analyst",
+      "spec_version": "1.0.0",
+      "status": "abstain"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "CHL-1",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "contradicts": [
+            "MAC-5"
+          ],
+          "derived_from": [
+            "MAC-4",
+            "MAC-5"
+          ],
+          "source_refs": [
+            "E:source_status:us_treasury"
+          ],
+          "statement": "The monthly reading that the ten-year and thirty-year yields were unchanged hides the path: since both fell over the latest week, they must have risen earlier in the month, so 'unchanged' depends entirely on the single start date and says nothing about stability. Neither the weekly nor the monthly change should be read as a trend.",
+          "value_refs": [
+            "T:rates:chg:10Yr:1w",
+            "T:rates:chg:10Yr:1m",
+            "T:rates:chg:30Yr:1w",
+            "T:rates:chg:30Yr:1m"
+          ]
+        },
+        {
+          "claim_id": "CHL-2",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "contradicts": [
+            "MAC-4"
+          ],
+          "derived_from": [
+            "MAC-4"
+          ],
+          "source_refs": [
+            "E:source_status:us_treasury"
+          ],
+          "statement": "Saying the weekly declines grew with maturity overstates the pattern: the five-year, ten-year and thirty-year declines are nearly identical and the bill declines are equal to each other, so the evidence supports only a smaller fall at the short end than beyond the two-year tenor, not a smooth gradient.",
+          "value_refs": [
+            "T:rates:chg:1Mo:1w",
+            "T:rates:chg:6Mo:1w",
+            "T:rates:chg:5Yr:1w",
+            "T:rates:chg:10Yr:1w",
+            "T:rates:chg:30Yr:1w"
+          ]
+        },
+        {
+          "claim_id": "CHL-3",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "contradicts": [
+            "MAC-3"
+          ],
+          "derived_from": [
+            "MAC-3"
+          ],
+          "source_refs": [
+            "E:source_status:us_treasury"
+          ],
+          "statement": "Calling the curve upward-sloping is accurate for the shape, but the ten-year minus two-year spread is narrow relative to the ten-year minus three-month spread; much of the slope sits between bills and the two-year tenor, so the description says little about the long end on its own.",
+          "value_refs": [
+            "T:rates:spread:10y2y:2026-10-22",
+            "T:rates:spread:10y3m:2026-10-22"
+          ]
+        },
+        {
+          "claim_id": "CHL-4",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "contradicts": [
+            "MAC-7"
+          ],
+          "derived_from": [
+            "MAC-7"
+          ],
+          "source_refs": [
+            "E:source_status:ecb_eurofxref"
+          ],
+          "statement": "The weekly euro moves are small; the near-unchanged dollar reading is within what single-observation noise could produce, so only the monthly decline against all four currencies is a consistent pattern in the packet.",
+          "value_refs": [
+            "T:fx:chg:USD:1w",
+            "T:fx:chg:GBP:1w",
+            "T:fx:chg:CHF:1w",
+            "T:fx:chg:USD:1m"
+          ]
+        },
+        {
+          "claim_id": "CHL-5",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "contradicts": [
+            "QNT-2"
+          ],
+          "derived_from": [
+            "QNT-2"
+          ],
+          "source_refs": [
+            "E:ranking:rule"
+          ],
+          "statement": "Calling General Motors' first place fragile is plausible but untested: the packet contains no alternative ranking or sensitivity run, and the margin over Meta Platforms in the composite is small, so the ordering of the top two could flip under a small change in either direction.",
+          "value_refs": [
+            "T:rank:1467858:composite",
+            "T:rank:1326801:composite"
+          ]
+        },
+        {
+          "claim_id": "CHL-6",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "contradicts": [
+            "QNT-5"
+          ],
+          "derived_from": [
+            "QNT-2",
+            "QNT-5"
+          ],
+          "source_refs": [
+            "E:ranking:rule"
+          ],
+          "statement": "Extreme ratios of free cash flow to net income are not unique to General Motors: CVS Health, Cardinal Health and Cencora also have very high values, and Centene's negative value reflects a sign problem rather than a comparable quantity, so this metric mixes cash-generation quality with low or negative earnings and distorts ranks beyond the leader.",
+          "value_refs": [
+            "T:screen:1467858:fcf_conversion",
+            "T:screen:64803:fcf_conversion",
+            "T:screen:721371:fcf_conversion",
+            "T:screen:1140859:fcf_conversion",
+            "T:screen:1071739:fcf_conversion"
+          ]
+        },
+        {
+          "claim_id": "CHL-7",
+          "claim_type": "interpretation",
+          "confidence": "low",
+          "contradicts": [
+            "QNT-3"
+          ],
+          "derived_from": [
+            "QNT-3"
+          ],
+          "source_refs": [
+            "E:ranking:rule",
+            "E:company:789019"
+          ],
+          "statement": "Treating share-based compensation as counting against Meta Platforms and Alphabet assumes equal relevance of all metrics; the composite already absorbs it as one of eight percentiles, Microsoft and Apple also carry material share-based compensation, and no evidence here shows how positions would change under another weighting.",
+          "value_refs": [
+            "T:screen:1326801:sbc_to_revenue",
+            "T:screen:1652044:sbc_to_revenue",
+            "T:screen:789019:sbc_to_revenue",
+            "T:screen:320193:sbc_to_revenue"
+          ]
+        },
+        {
+          "claim_id": "CHL-8",
+          "claim_type": "unknown",
+          "confidence": "high",
+          "derived_from": [
+            "MAC-9",
+            "QNT-8"
+          ],
+          "source_refs": [
+            "E:missing:prices",
+            "E:missing:news",
+            "E:missing:portfolio"
+          ],
+          "statement": "Whether any of these macro or screen readings matter for prices or for the owner cannot be judged from the packet.",
+          "unknown_reason": "No validated prices, news or holdings are available.",
+          "value_refs": []
+        }
+      ],
+      "packet_sha256": "6f5915380830cc78db7e52f26c5fb343e985e5584773a176ba01498be15a1cc7",
+      "produced_for_cutoff": "2026-10-23T08:39:09+01:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-10-23T08:40:43+01:00",
+        "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+        "provider": "grok-bot-host-session",
+        "request_id": "79f04a142425541cb36cf72c"
+      },
+      "role": "challenger",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "RKO-1",
+          "claim_type": "unknown",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:missing:prices",
+            "E:source_status:yahoo_chart",
+            "E:source_status:stooq",
+            "E:source_status:fred"
+          ],
+          "statement": "Valuation, expected returns, technical signals and any entry or exit timing are ruled out for this run.",
+          "unknown_reason": "No validated, licence-cleared price source is configured.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "RKO-2",
+          "claim_type": "unknown",
+          "confidence": "high",
+          "derived_from": [
+            "MAC-9"
+          ],
+          "source_refs": [
+            "E:missing:news"
+          ],
+          "statement": "Event, geopolitical and news-driven risks, and the causes of the observed rate and currency moves, are not assessed.",
+          "unknown_reason": "No licence-cleared news or event source is integrated.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "RKO-3",
+          "claim_type": "unknown",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:missing:portfolio"
+          ],
+          "statement": "Exposure, concentration and suitability relative to the owner's holdings are not assessed.",
+          "unknown_reason": "Holdings have not been supplied.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "RKO-4",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "QNT-6"
+          ],
+          "source_refs": [
+            "E:ranking:rule",
+            "E:universe:rule"
+          ],
+          "statement": "Coverage risk: about a third of the universe is excluded from the ranking, and the exclusions are concentrated in financials, energy, insurance, autos and retail, so the ranking is not representative of the universe and sector composition drives part of the ordering.",
+          "value_refs": [
+            "T:dq:universe:size",
+            "T:dq:rank:ranked",
+            "T:dq:rank:excluded"
+          ]
+        },
+        {
+          "claim_id": "RKO-5",
+          "claim_type": "interpretation",
+          "confidence": "high",
+          "derived_from": [
+            "QNT-4",
+            "QNT-7"
+          ],
+          "source_refs": [
+            "E:company:1618921",
+            "E:company:909832",
+            "E:universe:rule"
+          ],
+          "statement": "Data-timing risk: fiscal year ends in the screen range from 2024-08-31 for Walgreens to 2026-08-30 for Costco, and universe membership uses frames that are not point-in-time, so cross-company comparisons mix different periods.",
+          "value_refs": [
+            "T:rank:1618921:position"
+          ]
+        },
+        {
+          "claim_id": "RKO-6",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "QNT-2"
+          ],
+          "source_refs": [
+            "E:ranking:rule"
+          ],
+          "statement": "Model risk: the composite gives equal weight to ratios with outliers and sign problems, so a single extreme or negative-denominator metric can move a company several places.",
+          "value_refs": [
+            "T:screen:1467858:fcf_conversion",
+            "T:screen:1071739:fcf_conversion"
+          ]
+        },
+        {
+          "claim_id": "RKO-7",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:source_status:us_treasury",
+            "E:source_status:ecb_eurofxref",
+            "E:source_status:sec_edgar",
+            "E:source_status:fred",
+            "E:source_status:yahoo_chart",
+            "E:source_status:stooq"
+          ],
+          "statement": "Provenance: Treasury, ECB and SEC sources are licence-cleared for AI use and no input fetch failures were recorded in this run; FRED is excluded by its terms and Yahoo and Stooq remain unvalidated.",
+          "value_refs": [
+            "T:dq:fetch:failures"
+          ]
+        },
+        {
+          "claim_id": "RKO-8",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "MAC-3",
+            "QNT-1"
+          ],
+          "source_refs": [
+            "E:ranking:rule",
+            "E:universe:rule"
+          ],
+          "statement": "Invalidation conditions: the macro description would be superseded by a revised Treasury or ECB publication for the same dates, and the screen conclusions by new or amended SEC filings, a change to `R/1` or `U/1`, or recovery of the missing metrics for excluded companies.",
+          "value_refs": []
+        }
+      ],
+      "packet_sha256": "cfcbf0ac6439ea851da7f4590a1c7da9b6920a2e37ab7b07ce25219d0a7cec0a",
+      "produced_for_cutoff": "2026-10-23T08:39:09+01:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-10-23T08:40:43+01:00",
+        "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+        "provider": "grok-bot-host-session",
+        "request_id": "af78e1af748c0c67bf7a1666"
+      },
+      "role": "risk_officer",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "AUD-1",
+          "claim_type": "interpretation",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:gate:forecast"
+          ],
+          "statement": "Both proposals are fully specified before the outcome is known: question, outcome definition, horizon, evaluation date, baseline, benchmark, scoring rule and an official outcome source that the deterministic gate accepts.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "AUD-2",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "MAC-4",
+            "MAC-5"
+          ],
+          "source_refs": [
+            "E:gate:forecast"
+          ],
+          "statement": "The ten-year proposal under `DF-RATES/1` is a Laplace-smoothed frequency of rises over overlapping windows; it extrapolates a longer history, its effective sample is much smaller than the window count, and it emits a high probability of a rise although the ten-year yield fell over the latest week and was unchanged over the month. It is acceptable only as a learning-loop exercise scored against the random-walk baseline, as labelled.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "AUD-3",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "MAC-7"
+          ],
+          "source_refs": [
+            "E:gate:forecast"
+          ],
+          "statement": "The euro proposal under `DF-FX/1` is a zero-drift interval centred on the latest reference rate from short realised volatility, while its baseline is the min-max range of the pinned window, which sits mostly above the current rate after the monthly decline; coverage scoring against that baseline therefore compares methods with different centring as well as width.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "AUD-4",
+          "claim_type": "interpretation",
+          "confidence": "high",
+          "derived_from": [
+            "AUD-1"
+          ],
+          "source_refs": [
+            "E:gate:forecast"
+          ],
+          "statement": "Neither proposal is a market view or evidence of skill; a single resolved case says nothing about either rule, and assessment needs many matured cases scored against their baselines with calibration, not hit rate alone.",
+          "value_refs": []
+        }
+      ],
+      "forecast_decision": {
+        "decision": "register",
+        "items": [
+          {
+            "decision": "register",
+            "key": "rates_10y_above",
+            "reasons": [
+              "measurable from the Treasury CSV; trend-frequency heuristic likely poorly calibrated, compared against the random-walk baseline"
+            ]
+          },
+          {
+            "decision": "register",
+            "key": "fx_eurusd_interval80",
+            "reasons": [
+              "measurable from ECB reference rates; baseline band is not centred on the reference value, noted for evaluation"
+            ]
+          }
+        ],
+        "reasons": [
+          "both designs are measurable from validated official outcome sources; registered as learning-loop exercises with no skill claim"
+        ]
+      },
+      "packet_sha256": "e1cd5cbcff1ebb42f678c2213d7916632be2f3f9569c14da58da4fb265f16425",
+      "produced_for_cutoff": "2026-10-23T08:39:09+01:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-10-23T08:41:10+01:00",
+        "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+        "provider": "grok-bot-host-session",
+        "request_id": "f1b7f8eef133ffd0425c8482"
+      },
+      "role": "forecast_auditor",
+      "spec_version": "1.1.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "EXS-1",
+          "claim_type": "interpretation",
+          "confidence": "high",
+          "derived_from": [
+            "RKO-1",
+            "RKO-2",
+            "RKO-3"
+          ],
+          "source_refs": [
+            "E:missing:prices",
+            "E:missing:news",
+            "E:missing:portfolio"
+          ],
+          "statement": "Nothing in today's run is actionable: without validated prices, news or holdings, no valuation, expected return, timing or portfolio statement can be made, and the technical, geopolitical, news and portfolio roles abstained for that reason.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "EXS-2",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [
+            "MAC-3",
+            "MAC-4",
+            "MAC-5",
+            "CHL-1",
+            "CHL-2",
+            "CHL-3"
+          ],
+          "source_refs": [
+            "E:source_status:us_treasury"
+          ],
+          "statement": "Rates: on 2026-10-22 the Treasury par curve slopes upward across all tenors, with most of the slope between bills and the two-year tenor. Over the week every tenor fell, less at the short end than beyond the two-year tenor; over the month the picture is mixed, with bills higher, one-year to five-year lower and the ten-year and thirty-year unchanged. The challenger notes that the unchanged long end hides a rise and then a fall within the month, so no trend is established.",
+          "value_refs": [
+            "T:rates:obs:10Yr:2026-10-22",
+            "T:rates:spread:10y2y:2026-10-22",
+            "T:rates:spread:10y3m:2026-10-22",
+            "T:rates:chg:10Yr:1w",
+            "T:rates:chg:10Yr:1m"
+          ]
+        },
+        {
+          "claim_id": "EXS-3",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [
+            "MAC-6",
+            "MAC-7",
+            "CHL-4"
+          ],
+          "source_refs": [
+            "E:source_status:ecb_eurofxref"
+          ],
+          "statement": "Exchange rates: over the month to 2026-10-22 the euro reference rate fell against the dollar, sterling, yen and Swiss franc; over the week it was nearly unchanged against the dollar and fell against the other three, so only the monthly decline is a consistent pattern.",
+          "value_refs": [
+            "T:fx:obs:USD:2026-10-22",
+            "T:fx:chg:USD:1m",
+            "T:fx:chg:USD:1w"
+          ]
+        },
+        {
+          "claim_id": "EXS-4",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "QNT-1",
+            "QNT-2",
+            "QNT-3",
+            "QNT-4",
+            "QNT-5",
+            "CHL-5",
+            "CHL-6",
+            "CHL-7"
+          ],
+          "source_refs": [
+            "E:ranking:rule"
+          ],
+          "statement": "Fundamentals: General Motors, Meta Platforms and Alphabet lead the reported-fundamentals ranking under `R/1`, and Walgreens Boots Alliance, Centene and Elevance Health trail it. General Motors' lead is narrow and rests on cash-conversion and buyback metrics whose interpretation is contested; this is a description of reported fundamentals, not a valuation or a signal.",
+          "value_refs": [
+            "T:rank:1467858:position",
+            "T:rank:1326801:position",
+            "T:rank:1652044:position",
+            "T:rank:1618921:position"
+          ]
+        },
+        {
+          "claim_id": "EXS-5",
+          "claim_type": "interpretation",
+          "confidence": "high",
+          "derived_from": [
+            "QNT-6",
+            "QNT-7",
+            "RKO-4",
+            "RKO-5",
+            "RKO-6",
+            "RKO-7"
+          ],
+          "source_refs": [
+            "E:universe:rule",
+            "E:missing:nulls"
+          ],
+          "statement": "Data quality: rates and exchange-rate inputs are complete with no fetch failures; about a third of the screening universe is not ranked, fiscal periods differ across companies, and universe frames are not point-in-time, so the ranking is not representative of the universe.",
+          "value_refs": [
+            "T:dq:universe:size",
+            "T:dq:rank:excluded",
+            "T:dq:fetch:failures"
+          ]
+        },
+        {
+          "claim_id": "EXS-6",
+          "claim_type": "interpretation",
+          "confidence": "high",
+          "derived_from": [
+            "AUD-1",
+            "AUD-2",
+            "AUD-3",
+            "AUD-4"
+          ],
+          "source_refs": [
+            "E:gate:forecast"
+          ],
+          "statement": "Forecasts: the gate accepted a ten-year Treasury direction forecast and a euro-dollar interval forecast and the auditor agreed; both are learning-loop exercises with no evidence of skill, the direction heuristic emits a high probability of a rise despite a flat month and a falling week and is expected to be poorly calibrated, and the euro baseline band is not centred on the current rate.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "EXS-7",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "CHL-5",
+            "CHL-6",
+            "CHL-8",
+            "RKO-4",
+            "RKO-8"
+          ],
+          "source_refs": [
+            "E:missing:prices",
+            "E:missing:news",
+            "E:missing:portfolio",
+            "E:ranking:rule"
+          ],
+          "statement": "Research next steps, not position actions: run a ranking sensitivity check with outlier-robust treatment of cash conversion and alternative weights; recover missing metrics for excluded companies; obtain a validated, licence-cleared price source and a news source; and obtain holdings if portfolio relevance is wanted.",
+          "value_refs": []
+        }
+      ],
+      "conflicts_surfaced": [
+        {
+          "claim_a": "CHL-1",
+          "claim_b": "MAC-5",
+          "note": "The unchanged monthly long-end reading is arithmetically correct but depends on a single start date and hides an intra-month rise and fall.",
+          "resolution": "both_partially"
+        },
+        {
+          "claim_a": "CHL-2",
+          "claim_b": "MAC-4",
+          "note": "Weekly declines were smaller at the short end, but the five-year, ten-year and thirty-year declines are nearly identical, so no smooth gradient is shown.",
+          "resolution": "both_partially"
+        },
+        {
+          "claim_a": "CHL-3",
+          "claim_b": "MAC-3",
+          "note": "The upward slope is correct; most of it sits between bills and the two-year tenor.",
+          "resolution": "both_partially"
+        },
+        {
+          "claim_a": "CHL-4",
+          "claim_b": "MAC-7",
+          "note": "Weekly euro directions are correct but small; only the monthly decline is consistent.",
+          "resolution": "both_partially"
+        },
+        {
+          "claim_a": "CHL-5",
+          "claim_b": "QNT-2",
+          "note": "Fragility of the top rank is plausible but untested without a sensitivity run.",
+          "resolution": "unresolved"
+        },
+        {
+          "claim_a": "CHL-6",
+          "claim_b": "QNT-5",
+          "note": "Extreme or negative cash-conversion ratios may not be comparable quantities; needs outlier-robust treatment to settle.",
+          "resolution": "unresolved"
+        },
+        {
+          "claim_a": "CHL-7",
+          "claim_b": "QNT-3",
+          "note": "Effect of share-based compensation on ranks is untested without an alternative weighting.",
+          "resolution": "unresolved"
+        }
+      ],
+      "packet_sha256": "62b83102227517b4f34569729a096f85ff280905e70d933547310b92deca3e43",
+      "produced_for_cutoff": "2026-10-23T08:39:09+01:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-10-23T08:41:36+01:00",
+        "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+        "provider": "grok-bot-host-session",
+        "request_id": "5ad0aa934c0d454f1c18b905"
+      },
+      "role": "executive_synthesis",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    }
+  ],
+  "pending_request_id": null,
+  "pending_request_ids": [],
+  "provider": "grok-bot-host-session",
+  "question": "Daily intelligence: describe today's official macro data and the SEC-based fundamental screen; state explicitly what cannot be concluded without validated prices, news and holdings.",
+  "schema": "research_run/1",
+  "status": "complete",
+  "steps": [
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-10-23T08:40:04+01:00",
+            "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+            "provider": "grok-bot-host-session",
+            "request_id": "2523246327bb82505669c3df"
+          },
+          "request_id": "2523246327bb82505669c3df",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "34d520b3831088317b850954ff12c7f669a34dbc80157585f47cb99a7fd8c879",
+      "prompt_version": "p1",
+      "role": "macro_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-10-23T08:40:04+01:00",
+            "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+            "provider": "grok-bot-host-session",
+            "request_id": "024e2817b7d320f433426d9b"
+          },
+          "request_id": "024e2817b7d320f433426d9b",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "01cdd79f6e8ae758a06262431dfb16a6b9b44a35c7cedffd88b048b53940229e",
+      "prompt_version": "p1",
+      "role": "quant_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [],
+      "excluded": [],
+      "packet_sha256": "9bea1d4fda12e9768f77cdccbf5748a337b3bfdd6579b4d6431c84e6f43d4749",
+      "prompt_version": "p1",
+      "role": "technical_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [],
+      "excluded": [],
+      "packet_sha256": "40e686adfa855b4c8196ccb5b30ee0e30077d59573af66562df7ed7e01208916",
+      "prompt_version": "p1",
+      "role": "geopolitical_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [],
+      "excluded": [],
+      "packet_sha256": "0472f6656f5b761e80ce1865565c04a74dc136955c0448dd9d6471deb7efeeda",
+      "prompt_version": "p1",
+      "role": "news_verifier",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [],
+      "excluded": [],
+      "packet_sha256": "82ca2e50907043c931819cdb640739c543536b40bccc5fa7a9cc8f677aa2b7f0",
+      "prompt_version": "p1",
+      "role": "portfolio_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-10-23T08:40:43+01:00",
+            "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+            "provider": "grok-bot-host-session",
+            "request_id": "79f04a142425541cb36cf72c"
+          },
+          "request_id": "79f04a142425541cb36cf72c",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "6f5915380830cc78db7e52f26c5fb343e985e5584773a176ba01498be15a1cc7",
+      "prompt_version": "p1",
+      "role": "challenger",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-10-23T08:40:43+01:00",
+            "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+            "provider": "grok-bot-host-session",
+            "request_id": "af78e1af748c0c67bf7a1666"
+          },
+          "request_id": "af78e1af748c0c67bf7a1666",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "cfcbf0ac6439ea851da7f4590a1c7da9b6920a2e37ab7b07ce25219d0a7cec0a",
+      "prompt_version": "p1",
+      "role": "risk_officer",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-10-23T08:41:10+01:00",
+            "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+            "provider": "grok-bot-host-session",
+            "request_id": "f1b7f8eef133ffd0425c8482"
+          },
+          "request_id": "f1b7f8eef133ffd0425c8482",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "e1cd5cbcff1ebb42f678c2213d7916632be2f3f9569c14da58da4fb265f16425",
+      "prompt_version": "p2",
+      "role": "forecast_auditor",
+      "spec_version": "1.1.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-10-23T08:41:36+01:00",
+            "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+            "provider": "grok-bot-host-session",
+            "request_id": "5ad0aa934c0d454f1c18b905"
+          },
+          "request_id": "5ad0aa934c0d454f1c18b905",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "62b83102227517b4f34569729a096f85ff280905e70d933547310b92deca3e43",
+      "prompt_version": "p1",
+      "role": "executive_synthesis",
+      "spec_version": "1.0.0"
+    }
+  ],
+  "ticker": "DAILY"
+}

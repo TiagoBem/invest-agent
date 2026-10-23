@@ -2,6 +2,9 @@
 
 Curated by day; the authoritative list is `git log`. Times are Europe/Lisbon. Decisions are in `DECISION_LOG.md`, experiment records in `EXPERIMENT_LEDGER.md`. [repo]
 
+## 2026-10-23
+- **08:45–09:05, report v3 for 23 Oct**: refreshed licence-gated inputs (studies store: Treasury 2026 and ECB hist snapshots to 2026-10-22; Binance Vision daily klines to 2026-10-22; IEX HIST 2026-10-21 published and built (first attempt failed on a truncated stream, retry OK; 261,828 bars); 2026-10-22 not yet published, so stocks/ETF at 2026-10-21). Generated `reports/daily_v3/2026-10-23.md` with `--apply-ledger` (mark only, D-105 hold logic: all four items 'manter', no new entries). PAPER-v3-001 €10,002.99 (+0.03%) vs SPY-in-EUR +0.62%. DECK (Alpaca basket, −8.5% vs entry at the 08:42 read) explained by its Q2 FY27 results after the 22 Oct close (8-K Item 2.02, revenue miss and lower FY revenue guide); no action, held by the basket rule.
+
 ## 2026-10-22
 - **08:40–08:50, report v3 for 22 Oct**: refreshed licence-gated inputs (studies store: Treasury 2026 and ECB hist snapshots; Binance Vision daily klines to 2026-10-21; IEX HIST index refreshed — 2026-10-21 not yet published, so stocks/ETF stay at 2026-10-20). Generated `reports/daily_v3/2026-10-22.md` with `--apply-ledger` (mark only). Fixed the day-2 re-entry bug and added the read-only Alpaca section (D-105).
 
