@@ -1,9 +1,9 @@
 invest-agent sanitised export
-source commit: a568db5f6a12edf192370fc4f13bb1cdba68e9ac
-built: 2026-10-23
+source commit: f79e8b066b3d7c5a77f26ab2cdfb4ead46fdc324
+built: 2026-10-24
 gitleaks: no leaks found
-tests: Ran 385 tests in 49.486s |  | OK (skipped=14)
-files kept: 634
+tests: Ran 385 tests in 49.558s |  | OK (skipped=14)
+files kept: 635
 files excluded: 116
 secret-value scan: 5 values checked
 redacted values: 2 in 1 files
@@ -360,6 +360,7 @@ b508dd2d48cc1d2a1aacd4b45a412aff97e6b21b4a01a6f0936bba098599e4c6  learning/learn
 c48051dd618384aaacdbe274c7face2ec3a4a4900df61bf675e8e282a3ed9c67  reports/F2_holdout_redteam_2026-10-21.json
 19d9e4ea8d4fc5d98e74c3f894a8b54ee482ea6e66cf81c9e971ebcd94e5a892  reports/alpaca_paper/2026-10-21.md
 a34c8bf572ad60599fb9b2f5bad492f214ae24b5f8296d4af2181593650a2a94  reports/alpaca_paper/2026-10-22.md
+9adbfde23b445b589a99136fe4e7e86e2db3799c02b83277579ae7a837157f12  reports/alpaca_paper/2026-10-23.md
 e4da33fa8cf914339d36561976c6d8ecfe394d87f8ffeb2a6d03d251f950abdc  reports/av_check_20261020T203835Z.json
 62f3ce5ad1716cf877d19aab6d551d8a877a143ef38c0d852026115ead6cc5d5  reports/batch1_audit_2026-10-20.md
 1dbc1bf3f7c1f638a039de4e25c91f6c90153c38400e6289e6e49ee3a6630f60  reports/batch1_audit_evidence_2026-10-20.json
@@ -567,7 +568,7 @@ b1f07a5c297c39ab2748d4d03623efe26b466cba268747c1c3a2094a04736e18  scripts/synthe
 685c7ffe7fb603dda5509fae4cf1dbb740832641e1998eb527c277ec0fe45d43  studies/experiments.jsonl
 6539473d0f0d3a1b401a6c9ece5e9216281fe130f896f9d7914dd53bfa1d882f  studies/forecasts/f2_prospective.jsonl
 120646d0d7fbbed82d06ae8aeaf4c3225ea33dfb833fe50381e16fd882b90a4d  studies/hypotheses/registry.jsonl
-c2924824b7352f221dfd9fc1e3702527b6704696abaf5cee4d6538188938528f  studies/paper/broker_ALPACA-PAPER-001.jsonl
+6563b5b65a302e9ca484a9a520e17f5f1216d94bcd8ed19f3901f25f6219eb4b  studies/paper/broker_ALPACA-PAPER-001.jsonl
 2293fa0d738b0917588d5b7ffc4cf50d39b2bc73648eb3199add5635093c0c0d  studies/paper/ledger.jsonl
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  tests/__init__.py
 ee91de24677ba940ebe1ae7357dc88afcea676eade4ca531f82f22bb5f1ea162  tests/agent_helpers.py
