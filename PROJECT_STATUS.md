@@ -2,6 +2,8 @@
 
 > Since 21 Oct 2026 the verified state summary is `docs/CURRENT_STATE.md` (status ladder) and new agents start at `docs/NEXT_AGENT_HANDOFF.md`. This file remains the dated progress log.
 
+> **26 Oct 2026:** multi-bot team + Debate Adversarial até ao Consenso (DAC) documented in `docs/TEAM_ADVERSARIAL_DEBATE.md` (D-106..D-108); bots not yet created.
+
 Single status page (kept at the root, see `docs/DECISION_LOG.md` D-009). Roadmap and gates: `docs/IMPLEMENTATION_ROADMAP.md`.
 Capability-by-capability status: `docs/CAPABILITY_MATRIX.md` (generated; 69 entries).
 

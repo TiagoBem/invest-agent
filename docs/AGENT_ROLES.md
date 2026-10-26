@@ -30,6 +30,9 @@ Prohibited for every role: digits in statements (quantities only via `value_refs
 
 DAG layers: [macro, quant, technical, geopolitical, news, portfolio] → [challenger, risk_officer] → [forecast_auditor] → [executive_synthesis].
 
+## Separate bots (since 26 Oct, D-106)
+The roles above run *inside* one report on one shared packet. On top of them, a team of separate Grok Bot teammates (ORQ, ADV, RSK, QNT, MAC, JUI, EXE) debates the decisions that come out of the report: `TEAM_ADVERSARIAL_DEBATE.md`. Bot prefixes refer to bots; the prefixes above refer to the JSON specs.
+
 ## Abstention reasons
 provider_unavailable, provider_timeout, insufficient_evidence, required_evidence_missing, licence_excluded_evidence, out_of_scope, invalid_output_after_retry.
 

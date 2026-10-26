@@ -2,6 +2,9 @@
 
 Curated by day; the authoritative list is `git log`. Times are Europe/Lisbon. Decisions are in `DECISION_LOG.md`, experiment records in `EXPERIMENT_LEDGER.md`. [repo]
 
+## 2026-10-26
+- **~01:00, t23u–t25u (multi-bot team + adversarial debate), Phase 0 = documentation only**: new living doc `docs/TEAM_ADVERSARIAL_DEBATE.md` (pt-PT): names of the strategy (multi-agent debate, debate-to-consensus, red/blue team, devil's advocate, Socratic critique, dialectic, ACH, pre-mortem) and our name **Debate Adversarial até ao Consenso (DAC)** / "Tribunal de Teses"; honest cost/limits (Smit et al. 2024; conformity; same base model); 7-bot roster ORQ + ADV, RSK, QNT, MAC, JUI, EXE with permissions, exclusions and seed briefs; daily protocol, consensus gate, stop rules, asymmetric overrule, H-DAC-1 (to be pre-registered); phases 0–4 and a quota-failure resume checklist. Decisions D-106..D-108; KNOWN_FAILURES K19 (23 Oct box restore wiped `.venv`; pilot missed 24 Oct). No bot created, no order placed.
+
 ## 2026-10-23
 - **08:45–09:05, report v3 for 23 Oct**: refreshed licence-gated inputs (studies store: Treasury 2026 and ECB hist snapshots to 2026-10-22; Binance Vision daily klines to 2026-10-22; IEX HIST 2026-10-21 published and built (first attempt failed on a truncated stream, retry OK; 261,828 bars); 2026-10-22 not yet published, so stocks/ETF at 2026-10-21). Generated `reports/daily_v3/2026-10-23.md` with `--apply-ledger` (mark only, D-105 hold logic: all four items 'manter', no new entries). PAPER-v3-001 €10,002.99 (+0.03%) vs SPY-in-EUR +0.62%. DECK (Alpaca basket, −8.5% vs entry at the 08:42 read) explained by its Q2 FY27 results after the 22 Oct close (8-K Item 2.02, revenue miss and lower FY revenue guide); no action, held by the basket rule.
 

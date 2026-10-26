@@ -32,6 +32,11 @@ Also in force [repo]:
 - Alpaca market data: in-memory only (D-102). Do not cache it to disk or publish series.
 - Report v3 is not in the 07:30 routine before 28 Oct, so the targets stay those of 21 Oct until then (buyback top-25, SPY, QQQ, ETH).
 
+## Multi-bot team and adversarial debate (since 26 Oct 2026, t25u; D-106..D-108)
+- Tiago asked for one Grok Bot per role, debating each other ("advogado do diabo") until a thesis nobody can refute, orchestrated by this bot; cost accepted. Spec: **`docs/TEAM_ADVERSARIAL_DEBATE.md`** (pt-PT).
+- Roster: ORQ (this bot, only git writer), ADV Devil's Advocate, RSK Risk Guardian (veto), QNT Quant & Research, MAC Macro & Events, JUI Calibration Judge, EXE Paper Executor (Alpaca paper only).
+- Status: Phase 0 (docs) done; **Phase 1 (CreateAgent) not done until the "Equipa (bots criados)" section of that doc lists the bots**. If resuming after a quota failure, follow its §7 checklist and never create duplicate bots.
+
 ## Paths
 | What | Where |
 |---|---|

@@ -3,6 +3,7 @@
 1. **`NEXT_AGENT_HANDOFF.md`**: **every new agent or chat reads this first** (mission, rules verbatim, state, next step).
 2. `CURRENT_STATE.md`: what is real today (status ladder, hashes, test counts).
 3. `PROJECT_MASTER_PLAN.md`: the full vision and ideal system (the "Crystal Ball"), goals, phases, criteria.
+   - **`TEAM_ADVERSARIAL_DEBATE.md`**: multi-bot team (ORQ, ADV, RSK, QNT, MAC, JUI, EXE) and the Debate Adversarial até ao Consenso protocol, phases and resume checklist (26 Oct, D-106..D-108).
    - `DEMO_BROKER_API_RESEARCH.md`: demo/paper broker APIs usable from Portugal, recommendation (Alpaca paper) and demo-only adapter design (21 Oct, D-100).
   - `MONEY_MACHINE_GAP_ANALYSIS.md`: capability gaps, growth math (Kelly, Sharpe needed per multiple, drawdown odds) and 35 ranked hypotheses (21 Oct).
 4. `KNOWN_FAILURES_AND_LESSONS.md`: mistakes already made; do not repeat them.
