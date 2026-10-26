@@ -1,0 +1,178 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "MAC-1",
+        "claim_type": "observed_fact",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:source_status:us_treasury"
+        ],
+        "statement": "US Treasury par yields on the latest published date (2026-10-23) at the two-year, five-year, ten-year and thirty-year tenors.",
+        "value_refs": [
+          "T:rates:obs:2Yr:2026-10-23",
+          "T:rates:obs:5Yr:2026-10-23",
+          "T:rates:obs:10Yr:2026-10-23",
+          "T:rates:obs:30Yr:2026-10-23"
+        ]
+      },
+      {
+        "claim_id": "MAC-2",
+        "claim_type": "observed_fact",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:source_status:us_treasury"
+        ],
+        "statement": "Bill and one-year yields on the same date at the one-month, three-month, six-month and one-year tenors.",
+        "value_refs": [
+          "T:rates:obs:1Mo:2026-10-23",
+          "T:rates:obs:3Mo:2026-10-23",
+          "T:rates:obs:6Mo:2026-10-23",
+          "T:rates:obs:1Yr:2026-10-23"
+        ]
+      },
+      {
+        "claim_id": "MAC-3",
+        "claim_type": "model_derived_estimate",
+        "confidence": "high",
+        "derived_from": [
+          "MAC-1",
+          "MAC-2"
+        ],
+        "source_refs": [],
+        "statement": "The par curve slopes upward on 2026-10-23: the ten-year yield is above both the two-year and the three-month yield, and yields rise with each successive tenor.",
+        "value_refs": [
+          "T:rates:spread:10y2y:2026-10-23",
+          "T:rates:spread:10y3m:2026-10-23"
+        ]
+      },
+      {
+        "claim_id": "MAC-4",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [],
+        "source_refs": [],
+        "statement": "Over the week from 2026-10-16 to 2026-10-23 every listed tenor fell; the decline was smallest at the one-month tenor and grew with maturity, the thirty-year falling most. These are endpoint differences of single closing observations and the packet contains no measure of normal weekly variation, so their significance is not established.",
+        "value_refs": [
+          "T:rates:chg:1Mo:1w",
+          "T:rates:chg:3Mo:1w",
+          "T:rates:chg:6Mo:1w",
+          "T:rates:chg:1Yr:1w",
+          "T:rates:chg:2Yr:1w",
+          "T:rates:chg:5Yr:1w",
+          "T:rates:chg:10Yr:1w",
+          "T:rates:chg:30Yr:1w"
+        ]
+      },
+      {
+        "claim_id": "MAC-5",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [],
+        "source_refs": [],
+        "statement": "Over the month from 2026-09-23 to 2026-10-23 the one-month and three-month yields rose while the six-month through thirty-year yields fell, the two-year and five-year falling most. Single-observation endpoint changes; no measure of normal variation is available.",
+        "value_refs": [
+          "T:rates:chg:1Mo:1m",
+          "T:rates:chg:3Mo:1m",
+          "T:rates:chg:6Mo:1m",
+          "T:rates:chg:1Yr:1m",
+          "T:rates:chg:2Yr:1m",
+          "T:rates:chg:5Yr:1m",
+          "T:rates:chg:10Yr:1m",
+          "T:rates:chg:30Yr:1m"
+        ]
+      },
+      {
+        "claim_id": "MAC-6",
+        "claim_type": "observed_fact",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:source_status:ecb_eurofxref"
+        ],
+        "statement": "ECB euro reference rates on 2026-10-23 against the US dollar, pound sterling, yen and Swiss franc.",
+        "value_refs": [
+          "T:fx:obs:USD:2026-10-23",
+          "T:fx:obs:GBP:2026-10-23",
+          "T:fx:obs:JPY:2026-10-23",
+          "T:fx:obs:CHF:2026-10-23"
+        ]
+      },
+      {
+        "claim_id": "MAC-7",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [],
+        "source_refs": [
+          "E:source_status:ecb_eurofxref"
+        ],
+        "statement": "Over both the week and the month to 2026-10-23 the euro's reference rate fell against all four currencies, most against the yen over the week and against the yen and sterling over the month. Single-observation endpoint changes; no measure of normal variation is available.",
+        "value_refs": [
+          "T:fx:chg:USD:1w",
+          "T:fx:chg:GBP:1w",
+          "T:fx:chg:JPY:1w",
+          "T:fx:chg:CHF:1w",
+          "T:fx:chg:USD:1m",
+          "T:fx:chg:GBP:1m",
+          "T:fx:chg:JPY:1m",
+          "T:fx:chg:CHF:1m"
+        ]
+      },
+      {
+        "claim_id": "MAC-8",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [
+          "MAC-4",
+          "MAC-5",
+          "MAC-7"
+        ],
+        "source_refs": [
+          "E:missing:news",
+          "E:missing:prices"
+        ],
+        "statement": "The causes of the rate and exchange-rate moves, and any implication for asset prices, cannot be assessed from this packet.",
+        "unknown_reason": "no licence-cleared news source and no validated price source are integrated",
+        "value_refs": []
+      },
+      {
+        "claim_id": "MAC-9",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:missing:portfolio"
+        ],
+        "statement": "Portfolio exposure to these rate and currency moves cannot be assessed.",
+        "unknown_reason": "holdings have not been supplied",
+        "value_refs": []
+      },
+      {
+        "claim_id": "MAC-10",
+        "claim_type": "model_derived_estimate",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:missing:nulls"
+        ],
+        "statement": "No input fetch failures were recorded in this run and no nulls were reported in the rates and exchange-rate series.",
+        "value_refs": [
+          "T:dq:fetch:failures"
+        ]
+      }
+    ],
+    "role": "macro_analyst",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-10-26T08:39:08+00:00",
+    "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+    "provider": "grok-bot-host-session",
+    "request_id": "718df087804490d3a5d686ae"
+  }
+}

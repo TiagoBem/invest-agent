@@ -2,6 +2,10 @@
 
 Curated by day; the authoritative list is `git log`. Times are Europe/Lisbon. Decisions are in `DECISION_LOG.md`, experiment records in `EXPERIMENT_LEDGER.md`. [repo]
 
+## 26 Oct 2026
+- **Commit privacy (D-112, t62u):** night sync refused on a personal email in a private commit message; rewrote the 4 unpushed private commits (messages + author email → noreply, trees unchanged), export builder now scans all `~/.config/invest-agent/*.env` values and redacts emails/secrets in quoted private logs. No force-push.
+- **GitHub authorship (D-110, t32u/t33u):** rewrote the 17 `main` export commits in place (author `Tiago Bem`, conventional subjects; trees unchanged; one force-with-lease). Future exports via `build_publication.py` / `sync_github.sh` keep the same rule; local `user.name`/`user.email` set to Tiago Bem.
+
 ## 2026-10-26 (Phase 1 — bots created)
 
 - **~01:10, DAC rehearsal (offline, ORQ-simulated):** `debate/2026-10-26/` question → QNT thesis → ADV critique → RSK sizing → JUI scorability → verdict (keep DECK until the 30 Oct rebalance; no execution, no Alpaca call, no bot messaged), hash-chained `ledger.jsonl`; seeded `debate/catalogo_objecoes.md` (OBJ-001 PEAD, OBJ-002 false independence). Lessons noted in `docs/TEAM_ADVERSARIAL_DEBATE.md` header.

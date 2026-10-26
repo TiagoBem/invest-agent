@@ -60,7 +60,7 @@ Body covering what changed, why, and what was verified.
 MSG
 )"
 ```
-The script refuses (and pushes nothing) inside the 07:15–09:30 quiet window, while a daily lock is held, if any gate fails, if the remote is not private / not owned by user TiagoBem, or if the push would not be a fast-forward. Never force. Never print tokens. Not wired into the daily routine before 27 Oct. Rules and exclusions: D-085, `reports/publication_audit_2026-10-21.md`, `PUBLISH_PLAN.md`.
+The script refuses (and pushes nothing) inside the 07:15–09:30 quiet window, while a daily lock is held, if any gate fails, if the remote is not private / not owned by user TiagoBem, or if the push would not be a fast-forward. Never force (except the one-off D-110 history rewrite already done). Never print tokens. Commit author is always `Tiago Bem (git author; GitHub noreply)`; subjects are conventional one-liners — never title a commit `Sanitised export…` (D-110). Not wired into the daily routine before 27 Oct. Rules and exclusions: D-085, `reports/publication_audit_2026-10-21.md`, `PUBLISH_PLAN.md`.
 
 ## Experiments and calendar in progress
 - **Pilot**: 20–26 Oct 2026, 07:30 Lisbon (D-001).

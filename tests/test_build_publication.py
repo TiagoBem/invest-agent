@@ -73,5 +73,29 @@ class SecretValues(unittest.TestCase):
         self.assertNotIn("ALPHAVANTAGE_API_KEY", vals)  # too short to scan meaningfully
 
 
+class CommitMessageSanitiser(unittest.TestCase):
+    """D-112: private commit messages quoted in export commits never carry personal emails or key values."""
+
+    def test_box_env_files_scanned_and_redacted(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as home:
+            cfg = Path(home) / ".config/invest-agent"
+            cfg.mkdir(parents=True)
+            (cfg / "demo.env").write_text("# comment\nDEMO_API_KEY=zz-fake-value-123456\nDEMO_BASE_URL=https://x.invalid\n")
+            personal = "someone" + "@" + "mail-provider.test"
+            with mock.patch.object(bp.Path, "home", return_value=Path(home)), \
+                    mock.patch.dict(os.environ, {"SEC_CONTACT_EMAIL": ""}, clear=False):
+                vals = bp.secret_values()
+                self.assertEqual(vals.get("DEMO_API_KEY"), "zz-fake-value-123456")
+                self.assertNotIn("DEMO_BASE_URL", vals)
+                noreply = "1+TiagoBem" + "@users.noreply.github.com"
+                out = bp.sanitise_log(f"Tiago Bem <{personal}> key zz-fake-value-123456 {noreply}")
+        self.assertNotIn(personal, out)
+        self.assertNotIn("zz-fake-value-123456", out)
+        self.assertIn("[redacted email]", out)
+        self.assertIn("[redacted]", out)
+        self.assertIn(noreply, out)
+
+
 if __name__ == "__main__":
     unittest.main()
