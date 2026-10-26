@@ -2,6 +2,13 @@
 
 Curated by day; the authoritative list is `git log`. Times are Europe/Lisbon. Decisions are in `DECISION_LOG.md`, experiment records in `EXPERIMENT_LEDGER.md`. [repo]
 
+## 2026-10-26 (Phase 1 — bots created)
+
+- **~01:10, DAC rehearsal (offline, ORQ-simulated):** `debate/2026-10-26/` question → QNT thesis → ADV critique → RSK sizing → JUI scorability → verdict (keep DECK until the 30 Oct rebalance; no execution, no Alpaca call, no bot messaged), hash-chained `ledger.jsonl`; seeded `debate/catalogo_objecoes.md` (OBJ-001 PEAD, OBJ-002 false independence). Lessons noted in `docs/TEAM_ADVERSARIAL_DEBATE.md` header.
+
+- Created six teammate bots for DAC: Advogado do Diabo, Guardião de Risco, Quant & Investigação, Macro & Eventos, Juiz de Calibração, Executor Paper. IDs in `docs/TEAM_ADVERSARIAL_DEBATE.md`. Decision **D-109**.
+- No trading; daily automated report path unchanged until after 27 Oct.
+
 ## 2026-10-26
 - **~01:00, t23u–t25u (multi-bot team + adversarial debate), Phase 0 = documentation only**: new living doc `docs/TEAM_ADVERSARIAL_DEBATE.md` (pt-PT): names of the strategy (multi-agent debate, debate-to-consensus, red/blue team, devil's advocate, Socratic critique, dialectic, ACH, pre-mortem) and our name **Debate Adversarial até ao Consenso (DAC)** / "Tribunal de Teses"; honest cost/limits (Smit et al. 2024; conformity; same base model); 7-bot roster ORQ + ADV, RSK, QNT, MAC, JUI, EXE with permissions, exclusions and seed briefs; daily protocol, consensus gate, stop rules, asymmetric overrule, H-DAC-1 (to be pre-registered); phases 0–4 and a quota-failure resume checklist. Decisions D-106..D-108; KNOWN_FAILURES K19 (23 Oct box restore wiped `.venv`; pilot missed 24 Oct). No bot created, no order placed.
 

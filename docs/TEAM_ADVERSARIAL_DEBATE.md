@@ -4,7 +4,9 @@
 
 Etiquetas de proveniência (as mesmas de `docs/README.md`): **[repo]** verificado no repositório, **[chat]** dito pelo Tiago, **[lit]** literatura publicada (referências no §10), **[inference]** proposta ou interpretação do agente.
 
-> **Estado em 26 out 2026 01:00:** é só documentação (Fase 0). **Ainda não existe nenhum bot novo.** Não foi colocada nenhuma ordem. Os papéis atuais (macro, quant, challenger, risk officer, auditor, síntese) continuam a ser *agentes dentro do mesmo relatório*, que partilham o mesmo pacote de dados (`AGENT_ROLES.md`) [repo].
+> **Ensaio da Fase 1 feito (26 out 2026, ~01:10 Lisboa):** debate offline sobre «manter a DECK até ao rebalanceamento mensal?» em `debate/2026-10-26/` (00_pergunta → 10_tese_QNT_r0 → 20_critica_ADV_r1 → 21_risco_RSK_r1 → 22_pontuavel_JUI → 90_veredicto, mais `ledger.jsonl` com cadeia de hashes). Veredicto: **manter até 30 out, sem execução**. Todos os papéis foram **simulados pelo ORQ**; nenhum bot foi contactado, nenhuma ordem. Lições: (1) decisões "manter por regra" com p = 0,5 não são mensuráveis pelo JUI, o pré-registo do H-DAC-1 tem de tratar disto; (2) sem bots reais não há independência. Catálogo semeado em `debate/catalogo_objecoes.md` (OBJ-001 PEAD, OBJ-002 independência falsa). Falta para fechar a Fase 1: o mesmo ensaio com os bots reais a responder.
+>
+> **Estado em 26 out 2026 01:05 (Lisboa):** Fase 0 concluída e Fase 1 iniciada. Seis bots novos foram criados (ADV, RSK, QNT, MAC, JUI, EXE); ver secção «Equipa (bots criados)». Não foi colocada nenhuma ordem. Até 27 out o relatório diário automático continua a usar os papéis *dentro* do mesmo relatório (`AGENT_ROLES.md`); o DAC ainda não está ligado à rotina [repo].
 
 ---
 
@@ -459,4 +461,16 @@ Quem retoma, seja o ORQ ou outro agente, faz isto **por esta ordem**:
 ---
 
 ## Equipa (bots criados)
-*Vazio até à Fase 1.* O ORQ preenche esta secção depois do CreateAgent com uma linha por bot: código, nome, identificador do teammate, data e hora (Lisboa), versão do brief.
+Criados pelo ORQ (Grok Bot) a **26 out 2026 01:05 (hora de Lisboa)**, brief-semente §3.4 + regras §3.1. Nenhum debate real nem ordem até ao ensaio.
+
+| Código | Nome | Identificador do teammate | Criado (Lisboa) | Brief |
+|---|---|---|---|---|
+| ORQ | Grok Bot (orquestrador) | eefec209-7ed6-46a6-b689-f36f8c40b89b | já existia | — |
+| ADV | Advogado do Diabo | d406e9f3-e7fd-4d77-b3d6-da95ac703a42 | 26 out 2026 01:05 | §3.4 ADV |
+| RSK | Guardião de Risco | 6537f2c2-0f5c-44eb-812e-0dfcdc4d2ccc | 26 out 2026 01:05 | §3.4 RSK |
+| QNT | Quant & Investigação | be23245e-adee-4bb1-8e87-a17534f9bb06 | 26 out 2026 01:05 | §3.4 QNT |
+| MAC | Macro & Eventos | f2962d39-7cf0-4e3e-86b5-349448025fb8 | 26 out 2026 01:05 | §3.4 MAC |
+| JUI | Juiz de Calibração | 6b3e9aa8-4e38-4d2b-a2b5-5001b5153853 | 26 out 2026 01:05 | §3.4 JUI |
+| EXE | Executor Paper | f36e9726-0090-461d-8076-57dd06964802 | 26 out 2026 01:05 | §3.4 EXE |
+
+**Nota:** se a quota falhar a meio de um CreateAgent, não criar de novo um bot cujo ID já esteja nesta tabela.
