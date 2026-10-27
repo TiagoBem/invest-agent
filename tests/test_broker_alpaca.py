@@ -378,7 +378,19 @@ class PublicationGate(unittest.TestCase):
             p = Path(d) / "a.env"
             p.write_text(f"ALPACA_PAPER_KEY_ID={KID}\nALPACA_PAPER_SECRET_KEY={SEC}\n")
             os.chmod(p, 0o600)
-            with mock.patch.dict(os.environ, {"INVEST_AGENT_ALPACA_ENV_FILE": str(p)}):
+            with mock.patch.dict(
+                os.environ,
+                {
+                    "INVEST_AGENT_ALPACA_ENV_FILE": str(p),
+                    "ALPACA_PAPER_KEY_ID": "",
+                    "ALPACA_PAPER_SECRET_KEY": "",
+                },
+                clear=False,
+            ):
+                # Drop empty overrides so the 0600 file wins over a live shell env.
+                for k in ("ALPACA_PAPER_KEY_ID", "ALPACA_PAPER_SECRET_KEY"):
+                    if not os.environ.get(k):
+                        os.environ.pop(k, None)
                 vals = bp.secret_values()
         self.assertEqual(vals.get("ALPACA_PAPER_KEY_ID"), KID)
         self.assertEqual(vals.get("ALPACA_PAPER_SECRET_KEY"), SEC)

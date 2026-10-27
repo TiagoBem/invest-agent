@@ -31,3 +31,5 @@ state/
 # daily run lock files (runtime only)
 daily/*/.lock
 studies/paper/*.lock
+studies/historical_sim/advanced/*.log
+studies/historical_sim/advanced/host_queue/

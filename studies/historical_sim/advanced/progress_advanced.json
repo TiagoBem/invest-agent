@@ -1,0 +1,51 @@
+{
+ "brain_days": {
+  "host": 1,
+  "rule_dac_v1": 1450
+ },
+ "brier_post_mean": {
+  "eurusd": 0.2503452781233237,
+  "us_mkt": 0.2519706618664401,
+  "ust10y": 0.2497508905570981
+ },
+ "brier_pre_mean": {
+  "eurusd": 0.25022777445885774,
+  "us_mkt": 0.2643503701351054,
+  "ust10y": 0.2507749969892455
+ },
+ "cadence": "daily_weekdays_force_advance",
+ "data_channels": {
+  "cpi": "BLS CPI-U NSA monthly",
+  "eurusd": "ECB ref from 1999",
+  "us_mkt": "JKP US market monthly",
+  "ust10y": "US Treasury par 10y daily from 1990"
+ },
+ "days_done": 1451,
+ "days_total": 6997,
+ "debate_helped": 1297,
+ "debate_hurt": 1453,
+ "drawdown": -0.008249147262002765,
+ "eta_seconds": 22.021015012596127,
+ "gaps": [
+  "GDELT not loaded locally (news channel empty)",
+  "no single-stock/daily equity bars before IEX",
+  "no LLM provider on box: rule_dac_v1 brain unless a host answers the file queue"
+ ],
+ "last_day": "2005-07-25",
+ "mid_run_usable": true,
+ "nav_paper": 0.9940224644248529,
+ "parametric_leakage_risk_days": 1,
+ "phase": "running",
+ "pid": 200542,
+ "schema": "historical_sim_advanced_progress/1",
+ "scored": {
+  "eurusd": 1412,
+  "us_mkt": 66,
+  "ust10y": 1272
+ },
+ "seconds_per_day_this_run": 0.003970612155174203,
+ "start_date": "2000-01-03",
+ "target_date": "2026-10-27",
+ "updated_utc": "2026-10-27T21:14:37Z",
+ "version": "hist-sim-adv-2026-10-27.1"
+}

@@ -1,0 +1,766 @@
+{
+  "analysis_record": "DAILY:2026-10-27:v1",
+  "as_of": "2026-10-27",
+  "bundle_sha256": "c2eb00e9e16b5025a8337d0529f2e6023f88caf6f62bb54603447a84bef0c416",
+  "code_dirty": false,
+  "code_git_commit": "cdfd3afed474feb3c373bb0df40099d8393e5c6b",
+  "errors": [],
+  "finished_at_lisbon": "2026-10-27T08:33:24+00:00",
+  "health": "ok",
+  "information_cutoff": "2026-10-27T08:31:07+00:00",
+  "invocations": [
+    {
+      "cpu_s": 1.247,
+      "errors": [],
+      "exit_code": 10,
+      "finished_at_lisbon": "2026-10-27T08:31:08+00:00",
+      "label": "routine start",
+      "llm": {
+        "accepted": 0,
+        "answered_by": {},
+        "pending": 2,
+        "provider_error": 0,
+        "rejected": 0,
+        "requests_written": 2,
+        "system_abstentions": 4
+      },
+      "n": 1,
+      "network": {
+        "attempts": 2,
+        "by_host": {
+          "home.treasury.gov": 1,
+          "www.ecb.europa.eu": 1
+        },
+        "bytes": 86223,
+        "requests": 2
+      },
+      "peak_rss_mb": 110.1,
+      "stages": [
+        {
+          "at_lisbon": "2026-10-27T08:31:07+00:00",
+          "cpu_s": 0.057,
+          "failures": [],
+          "pinned_fallbacks": 27,
+          "reused": false,
+          "stage": "inputs",
+          "status": "ok",
+          "wall_s": 0.598
+        },
+        {
+          "at_lisbon": "2026-10-27T08:31:08+00:00",
+          "cpu_s": 1.157,
+          "evidence": 37,
+          "stage": "bundle",
+          "status": "ok",
+          "tool_outputs": 236,
+          "wall_s": 1.157
+        },
+        {
+          "at_lisbon": "2026-10-27T08:31:08+00:00",
+          "cpu_s": 0.024,
+          "layers": [
+            [
+              "macro_analyst",
+              "quant_analyst",
+              "technical_analyst",
+              "geopolitical_analyst",
+              "news_verifier",
+              "portfolio_analyst"
+            ],
+            [
+              "challenger",
+              "risk_officer"
+            ],
+            [
+              "forecast_auditor"
+            ],
+            [
+              "executive_synthesis"
+            ]
+          ],
+          "memories": [
+            "MEM-00005",
+            "MEM-00004",
+            "MEM-00003",
+            "MEM-00002",
+            "MEM-00001"
+          ],
+          "pending": [
+            "f5cb97cacc69ffd3594804c3",
+            "2657129319715d0113438dcc"
+          ],
+          "stage": "agents",
+          "status": "awaiting_host_response",
+          "wall_s": 0.022
+        }
+      ],
+      "started_at_lisbon": "2026-10-27T08:31:06+00:00",
+      "status": "awaiting_host_response",
+      "wall_s": 1.787
+    },
+    {
+      "cpu_s": 0.893,
+      "errors": [],
+      "exit_code": 10,
+      "finished_at_lisbon": "2026-10-27T08:32:23+00:00",
+      "label": "routine resume 1",
+      "llm": {
+        "accepted": 2,
+        "answered_by": {
+          "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)": 2
+        },
+        "pending": 2,
+        "provider_error": 0,
+        "rejected": 0,
+        "requests_written": 4,
+        "system_abstentions": 4
+      },
+      "n": 2,
+      "network": {
+        "note": "inputs reused (pinned)",
+        "requests": 0
+      },
+      "peak_rss_mb": 107.7,
+      "stages": [
+        {
+          "at_lisbon": "2026-10-27T08:32:22+00:00",
+          "cpu_s": 0.0,
+          "failures": [],
+          "pinned_fallbacks": 27,
+          "reused": true,
+          "stage": "inputs",
+          "status": "ok",
+          "wall_s": 0.0
+        },
+        {
+          "at_lisbon": "2026-10-27T08:32:23+00:00",
+          "cpu_s": 0.854,
+          "evidence": 37,
+          "stage": "bundle",
+          "status": "ok",
+          "tool_outputs": 236,
+          "wall_s": 0.854
+        },
+        {
+          "at_lisbon": "2026-10-27T08:32:23+00:00",
+          "cpu_s": 0.031,
+          "layers": [
+            [
+              "macro_analyst",
+              "quant_analyst",
+              "technical_analyst",
+              "geopolitical_analyst",
+              "news_verifier",
+              "portfolio_analyst"
+            ],
+            [
+              "challenger",
+              "risk_officer"
+            ],
+            [
+              "forecast_auditor"
+            ],
+            [
+              "executive_synthesis"
+            ]
+          ],
+          "memories": [
+            "MEM-00005",
+            "MEM-00004",
+            "MEM-00003",
+            "MEM-00002",
+            "MEM-00001"
+          ],
+          "pending": [
+            "e37c3ba35866f3c990871290",
+            "1f3387e37038946355487b89"
+          ],
+          "stage": "agents",
+          "status": "awaiting_host_response",
+          "wall_s": 0.035
+        }
+      ],
+      "started_at_lisbon": "2026-10-27T08:32:22+00:00",
+      "status": "awaiting_host_response",
+      "wall_s": 0.897
+    },
+    {
+      "cpu_s": 0.897,
+      "errors": [],
+      "exit_code": 10,
+      "finished_at_lisbon": "2026-10-27T08:32:54+00:00",
+      "label": "routine resume 2",
+      "llm": {
+        "accepted": 4,
+        "answered_by": {
+          "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)": 4
+        },
+        "pending": 1,
+        "provider_error": 0,
+        "rejected": 0,
+        "requests_written": 5,
+        "system_abstentions": 4
+      },
+      "n": 3,
+      "network": {
+        "note": "inputs reused (pinned)",
+        "requests": 0
+      },
+      "peak_rss_mb": 107.8,
+      "stages": [
+        {
+          "at_lisbon": "2026-10-27T08:32:53+00:00",
+          "cpu_s": 0.0,
+          "failures": [],
+          "pinned_fallbacks": 27,
+          "reused": true,
+          "stage": "inputs",
+          "status": "ok",
+          "wall_s": 0.0
+        },
+        {
+          "at_lisbon": "2026-10-27T08:32:54+00:00",
+          "cpu_s": 0.857,
+          "evidence": 37,
+          "stage": "bundle",
+          "status": "ok",
+          "tool_outputs": 236,
+          "wall_s": 0.858
+        },
+        {
+          "at_lisbon": "2026-10-27T08:32:54+00:00",
+          "cpu_s": 0.032,
+          "layers": [
+            [
+              "macro_analyst",
+              "quant_analyst",
+              "technical_analyst",
+              "geopolitical_analyst",
+              "news_verifier",
+              "portfolio_analyst"
+            ],
+            [
+              "challenger",
+              "risk_officer"
+            ],
+            [
+              "forecast_auditor"
+            ],
+            [
+              "executive_synthesis"
+            ]
+          ],
+          "memories": [
+            "MEM-00005",
+            "MEM-00004",
+            "MEM-00003",
+            "MEM-00002",
+            "MEM-00001"
+          ],
+          "pending": [
+            "9ab69e65dbedd4dd8f3ad24c"
+          ],
+          "stage": "agents",
+          "status": "awaiting_host_response",
+          "wall_s": 0.031
+        }
+      ],
+      "started_at_lisbon": "2026-10-27T08:32:53+00:00",
+      "status": "awaiting_host_response",
+      "wall_s": 0.898
+    },
+    {
+      "cpu_s": 0.882,
+      "errors": [],
+      "exit_code": 10,
+      "finished_at_lisbon": "2026-10-27T08:33:08+00:00",
+      "label": "routine resume 3",
+      "llm": {
+        "accepted": 5,
+        "answered_by": {
+          "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)": 5
+        },
+        "pending": 1,
+        "provider_error": 0,
+        "rejected": 0,
+        "requests_written": 6,
+        "system_abstentions": 4
+      },
+      "n": 4,
+      "network": {
+        "note": "inputs reused (pinned)",
+        "requests": 0
+      },
+      "peak_rss_mb": 107.8,
+      "stages": [
+        {
+          "at_lisbon": "2026-10-27T08:33:07+00:00",
+          "cpu_s": 0.0,
+          "failures": [],
+          "pinned_fallbacks": 27,
+          "reused": true,
+          "stage": "inputs",
+          "status": "ok",
+          "wall_s": 0.0
+        },
+        {
+          "at_lisbon": "2026-10-27T08:33:08+00:00",
+          "cpu_s": 0.833,
+          "evidence": 37,
+          "stage": "bundle",
+          "status": "ok",
+          "tool_outputs": 236,
+          "wall_s": 0.834
+        },
+        {
+          "at_lisbon": "2026-10-27T08:33:08+00:00",
+          "cpu_s": 0.041,
+          "layers": [
+            [
+              "macro_analyst",
+              "quant_analyst",
+              "technical_analyst",
+              "geopolitical_analyst",
+              "news_verifier",
+              "portfolio_analyst"
+            ],
+            [
+              "challenger",
+              "risk_officer"
+            ],
+            [
+              "forecast_auditor"
+            ],
+            [
+              "executive_synthesis"
+            ]
+          ],
+          "memories": [
+            "MEM-00005",
+            "MEM-00004",
+            "MEM-00003",
+            "MEM-00002",
+            "MEM-00001"
+          ],
+          "pending": [
+            "1c6dca9b9922ca5bc1aca50e"
+          ],
+          "stage": "agents",
+          "status": "awaiting_host_response",
+          "wall_s": 0.04
+        }
+      ],
+      "started_at_lisbon": "2026-10-27T08:33:07+00:00",
+      "status": "awaiting_host_response",
+      "wall_s": 0.882
+    },
+    {
+      "cpu_s": 1.027,
+      "errors": [],
+      "exit_code": 0,
+      "finished_at_lisbon": "2026-10-27T08:33:24+00:00",
+      "label": "routine resume 4",
+      "llm": {
+        "accepted": 6,
+        "answered_by": {
+          "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)": 6
+        },
+        "pending": 0,
+        "provider_error": 0,
+        "rejected": 0,
+        "requests_written": 6,
+        "system_abstentions": 4
+      },
+      "n": 5,
+      "network": {
+        "note": "inputs reused (pinned)",
+        "requests": 0
+      },
+      "peak_rss_mb": 107.7,
+      "stages": [
+        {
+          "at_lisbon": "2026-10-27T08:33:23+00:00",
+          "cpu_s": 0.0,
+          "failures": [],
+          "pinned_fallbacks": 27,
+          "reused": true,
+          "stage": "inputs",
+          "status": "ok",
+          "wall_s": 0.0
+        },
+        {
+          "at_lisbon": "2026-10-27T08:33:24+00:00",
+          "cpu_s": 0.953,
+          "evidence": 37,
+          "stage": "bundle",
+          "status": "ok",
+          "tool_outputs": 236,
+          "wall_s": 0.953
+        },
+        {
+          "at_lisbon": "2026-10-27T08:33:24+00:00",
+          "cpu_s": 0.041,
+          "layers": [
+            [
+              "macro_analyst",
+              "quant_analyst",
+              "technical_analyst",
+              "geopolitical_analyst",
+              "news_verifier",
+              "portfolio_analyst"
+            ],
+            [
+              "challenger",
+              "risk_officer"
+            ],
+            [
+              "forecast_auditor"
+            ],
+            [
+              "executive_synthesis"
+            ]
+          ],
+          "memories": [
+            "MEM-00005",
+            "MEM-00004",
+            "MEM-00003",
+            "MEM-00002",
+            "MEM-00001"
+          ],
+          "pending": [],
+          "stage": "agents",
+          "status": "complete",
+          "wall_s": 0.042
+        },
+        {
+          "at_lisbon": "2026-10-27T08:33:24+00:00",
+          "cpu_s": 0.01,
+          "results": [
+            [
+              "rates_10y_above",
+              "registered",
+              "FC:UST10Y:above_latest:2026-10-27:v1"
+            ],
+            [
+              "fx_eurusd_interval80",
+              "registered",
+              "FC:EURUSD:interval80:2026-10-27:v1"
+            ]
+          ],
+          "skipped": [],
+          "stage": "forecasts",
+          "status": "ok",
+          "wall_s": 0.011
+        },
+        {
+          "actions": [
+            {
+              "action": "none",
+              "forecast": "FC:EURUSD:interval80:2026-10-20:v1",
+              "state": "open"
+            },
+            {
+              "action": "none",
+              "forecast": "FC:EURUSD:interval80:2026-10-21:v1",
+              "state": "open"
+            },
+            {
+              "action": "none",
+              "forecast": "FC:EURUSD:interval80:2026-10-22:v1",
+              "state": "open"
+            },
+            {
+              "action": "none",
+              "forecast": "FC:EURUSD:interval80:2026-10-23:v1",
+              "state": "open"
+            },
+            {
+              "action": "none",
+              "forecast": "FC:EURUSD:interval80:2026-10-26:v1",
+              "state": "open"
+            },
+            {
+              "action": "none",
+              "forecast": "FC:EURUSD:interval80:2026-10-27:v1",
+              "state": "open"
+            },
+            {
+              "action": "none",
+              "forecast": "FC:UST10Y:above_latest:2026-10-20:v1",
+              "state": "open"
+            },
+            {
+              "action": "none",
+              "forecast": "FC:UST10Y:above_latest:2026-10-21:v1",
+              "state": "open"
+            },
+            {
+              "action": "none",
+              "forecast": "FC:UST10Y:above_latest:2026-10-22:v1",
+              "state": "open"
+            },
+            {
+              "action": "none",
+              "forecast": "FC:UST10Y:above_latest:2026-10-23:v1",
+              "state": "open"
+            },
+            {
+              "action": "none",
+              "forecast": "FC:UST10Y:above_latest:2026-10-26:v1",
+              "state": "open"
+            },
+            {
+              "action": "none",
+              "forecast": "FC:UST10Y:above_latest:2026-10-27:v1",
+              "state": "open"
+            }
+          ],
+          "at_lisbon": "2026-10-27T08:33:24+00:00",
+          "cpu_s": 0.001,
+          "stage": "evaluation",
+          "status": "ok",
+          "wall_s": 0.001
+        },
+        {
+          "at_lisbon": "2026-10-27T08:33:24+00:00",
+          "cpu_s": 0.014,
+          "lint_problems": [],
+          "stage": "report",
+          "status": "ok",
+          "wall_s": 0.015
+        }
+      ],
+      "started_at_lisbon": "2026-10-27T08:33:23+00:00",
+      "status": "complete",
+      "wall_s": 1.03
+    }
+  ],
+  "llm": {
+    "accepted": 6,
+    "answered_by": {
+      "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)": 6
+    },
+    "pending": 0,
+    "provider_error": 0,
+    "rejected": 0,
+    "requests_written": 6,
+    "system_abstentions": 4
+  },
+  "memory": "MEM-00006",
+  "modules": {
+    "excluded": 8,
+    "forecast_proposals": 2,
+    "forecast_proposals_skipped": [],
+    "fx_outputs": 12,
+    "ranked": 17,
+    "rates_outputs": 26,
+    "roles": {
+      "challenger": "ok",
+      "executive_synthesis": "ok",
+      "forecast_auditor": "ok",
+      "geopolitical_analyst": "abstain",
+      "macro_analyst": "ok",
+      "news_verifier": "abstain",
+      "portfolio_analyst": "abstain",
+      "quant_analyst": "ok",
+      "risk_officer": "ok",
+      "technical_analyst": "abstain"
+    }
+  },
+  "network_this_invocation": {
+    "note": "inputs reused (pinned)",
+    "requests": 0
+  },
+  "provider": "grok-bot-host-session",
+  "resource_note": "wall/CPU/peak RSS are measured by this process; token usage is NOT measurable from the box; Grok Bot Usage % is readable only by Tiago in his account",
+  "run_id": "daily-2026-10-27",
+  "schema": "daily_manifest/2",
+  "sec_status": "blocked_config: SEC_CONTACT_EMAIL not set (SEC requests fail closed)",
+  "sources": [
+    {
+      "ai_use": true,
+      "pinned_fallback": 0,
+      "redistribution": true,
+      "snapshots_ok": 1,
+      "source_id": "ecb_eurofxref",
+      "storage": true,
+      "terms_status": "read",
+      "unavailable": 0
+    },
+    {
+      "ai_use": true,
+      "pinned_fallback": 27,
+      "redistribution": true,
+      "snapshots_ok": 0,
+      "source_id": "sec_edgar",
+      "storage": true,
+      "terms_status": "read",
+      "unavailable": 0
+    },
+    {
+      "ai_use": true,
+      "pinned_fallback": 0,
+      "redistribution": true,
+      "snapshots_ok": 1,
+      "source_id": "us_treasury",
+      "storage": true,
+      "terms_status": "read",
+      "unavailable": 0
+    }
+  ],
+  "stages": [
+    {
+      "at_lisbon": "2026-10-27T08:33:23+00:00",
+      "cpu_s": 0.0,
+      "failures": [],
+      "pinned_fallbacks": 27,
+      "reused": true,
+      "stage": "inputs",
+      "status": "ok",
+      "wall_s": 0.0
+    },
+    {
+      "at_lisbon": "2026-10-27T08:33:24+00:00",
+      "cpu_s": 0.953,
+      "evidence": 37,
+      "stage": "bundle",
+      "status": "ok",
+      "tool_outputs": 236,
+      "wall_s": 0.953
+    },
+    {
+      "at_lisbon": "2026-10-27T08:33:24+00:00",
+      "cpu_s": 0.041,
+      "layers": [
+        [
+          "macro_analyst",
+          "quant_analyst",
+          "technical_analyst",
+          "geopolitical_analyst",
+          "news_verifier",
+          "portfolio_analyst"
+        ],
+        [
+          "challenger",
+          "risk_officer"
+        ],
+        [
+          "forecast_auditor"
+        ],
+        [
+          "executive_synthesis"
+        ]
+      ],
+      "memories": [
+        "MEM-00005",
+        "MEM-00004",
+        "MEM-00003",
+        "MEM-00002",
+        "MEM-00001"
+      ],
+      "pending": [],
+      "stage": "agents",
+      "status": "complete",
+      "wall_s": 0.042
+    },
+    {
+      "at_lisbon": "2026-10-27T08:33:24+00:00",
+      "cpu_s": 0.01,
+      "results": [
+        [
+          "rates_10y_above",
+          "registered",
+          "FC:UST10Y:above_latest:2026-10-27:v1"
+        ],
+        [
+          "fx_eurusd_interval80",
+          "registered",
+          "FC:EURUSD:interval80:2026-10-27:v1"
+        ]
+      ],
+      "skipped": [],
+      "stage": "forecasts",
+      "status": "ok",
+      "wall_s": 0.011
+    },
+    {
+      "actions": [
+        {
+          "action": "none",
+          "forecast": "FC:EURUSD:interval80:2026-10-20:v1",
+          "state": "open"
+        },
+        {
+          "action": "none",
+          "forecast": "FC:EURUSD:interval80:2026-10-21:v1",
+          "state": "open"
+        },
+        {
+          "action": "none",
+          "forecast": "FC:EURUSD:interval80:2026-10-22:v1",
+          "state": "open"
+        },
+        {
+          "action": "none",
+          "forecast": "FC:EURUSD:interval80:2026-10-23:v1",
+          "state": "open"
+        },
+        {
+          "action": "none",
+          "forecast": "FC:EURUSD:interval80:2026-10-26:v1",
+          "state": "open"
+        },
+        {
+          "action": "none",
+          "forecast": "FC:EURUSD:interval80:2026-10-27:v1",
+          "state": "open"
+        },
+        {
+          "action": "none",
+          "forecast": "FC:UST10Y:above_latest:2026-10-20:v1",
+          "state": "open"
+        },
+        {
+          "action": "none",
+          "forecast": "FC:UST10Y:above_latest:2026-10-21:v1",
+          "state": "open"
+        },
+        {
+          "action": "none",
+          "forecast": "FC:UST10Y:above_latest:2026-10-22:v1",
+          "state": "open"
+        },
+        {
+          "action": "none",
+          "forecast": "FC:UST10Y:above_latest:2026-10-23:v1",
+          "state": "open"
+        },
+        {
+          "action": "none",
+          "forecast": "FC:UST10Y:above_latest:2026-10-26:v1",
+          "state": "open"
+        },
+        {
+          "action": "none",
+          "forecast": "FC:UST10Y:above_latest:2026-10-27:v1",
+          "state": "open"
+        }
+      ],
+      "at_lisbon": "2026-10-27T08:33:24+00:00",
+      "cpu_s": 0.001,
+      "stage": "evaluation",
+      "status": "ok",
+      "wall_s": 0.001
+    },
+    {
+      "at_lisbon": "2026-10-27T08:33:24+00:00",
+      "cpu_s": 0.014,
+      "lint_problems": [],
+      "stage": "report",
+      "status": "ok",
+      "wall_s": 0.015
+    }
+  ],
+  "started_at_lisbon": "2026-10-27T08:33:23+00:00",
+  "status": "complete"
+}
