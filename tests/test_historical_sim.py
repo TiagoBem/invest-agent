@@ -305,6 +305,7 @@ class AdvancedDaily(unittest.TestCase):
                                     max_days=2, start=date(2000, 1, 7))
             elapsed = time.monotonic() - t0
             self.assertLess(elapsed, 2.0)
+            self.assertEqual((date(2000, 1, 10) - date(2000, 1, 7)).days, 3)
             self.assertEqual(progress["days_completed"], 2)
             self.assertEqual(progress["last_as_of"][:10], "2000-01-10")
             self.assertEqual(progress["days_debate_ok"], 2)
@@ -413,9 +414,155 @@ class AdvancedDaily(unittest.TestCase):
             self.assertEqual(progress["days_completed"], 1)
             self.assertEqual(progress["days_debate_timeout"], 1)
             self.assertEqual(progress["start_date"], "2000-01-03")
+            self.assertEqual(progress["tree"], "advanced_lived")
+            self.assertTrue(progress["rule_tree_untouched"])
+            self.assertFalse(progress["retry_timeouts"])
             self.assertFalse((Path(td) / "ledger.jsonl").exists())
             self.assertFalse((Path(td) / "progress.json").exists())
         self.assertEqual(before, (weekly_ledger.read_bytes(), weekly_progress.read_bytes()))
+
+    def test_lived_tree_does_not_open_rule_or_weekly_files(self):
+        from historical_sim.advanced_batch import run_advanced
+        from historical_sim.clock import LIVED_DIR_NAME, lived_studies_dir
+        rule = ROOT / "studies" / "historical_sim" / "advanced"
+        weekly = ROOT / "studies" / "historical_sim"
+        watched = [
+            rule / "lessons.jsonl",
+            rule / "decisions.jsonl",
+            rule / "progress_advanced.json",
+            rule / "state.json",
+            weekly / "ledger.jsonl",
+            weekly / "progress.json",
+        ]
+        before = [p.read_bytes() for p in watched]
+        self.assertEqual(lived_studies_dir().name, LIVED_DIR_NAME)
+        self.assertNotEqual(lived_studies_dir().resolve(), rule.resolve())
+        with self.assertRaises(RuntimeError):
+            run_advanced(Corpus(), rule / "ledger_advanced.jsonl", rule / "progress_advanced.json",
+                         rule / "lessons.jsonl", max_days=1)
+        with self.assertRaises(RuntimeError):
+            run_advanced(Corpus(), weekly / "ledger.jsonl", weekly / "progress_advanced.json",
+                         weekly / "lessons.jsonl", max_days=1)
+        with self.assertRaises(RuntimeError):
+            run_advanced(Corpus(), weekly / "ledger_advanced.jsonl", weekly / "progress.json",
+                         rule / "lessons.jsonl", max_days=1)
+        self.assertEqual(before, [p.read_bytes() for p in watched])
+
+    def test_lesson_dual_read_prefers_lived_then_rule(self):
+        from historical_sim.lessons import append_lesson, lessons_for_paper, read_lessons
+        from historical_sim import read_lessons as reader
+        self.assertFalse(hasattr(reader, "OUT"))
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            rule = td / "rule.jsonl"
+            lived = td / "lived.jsonl"
+            rule.write_text(
+                "\n".join([
+                    json.dumps({"record_type": "day", "day": "2000-01-03", "as_of": "2000-01-03T21:00:00Z",
+                                "lesson": "rule day", "brain": "rule_dac_v1",
+                                "gaps": ["gdelt_not_loaded_locally"]}),
+                    json.dumps({"record_type": "day", "day": "2000-01-04", "as_of": "2000-01-04T21:00:00Z",
+                                "lesson": "rule only", "brain": "rule_dac_v1"}),
+                    json.dumps({"record_type": "consolidated", "day": "2000-02-01", "month": "2000-01",
+                                "lesson": "month rollup", "brain": "orchestrator_stats"}),
+                ]) + "\n",
+                encoding="utf-8",
+            )
+            append_lesson(lived, {"as_of": "2000-01-03T21:00:00Z", "available_at": "2000-01-03T21:00:00Z",
+                                  "lesson": "lived day", "debate_status": "ok"})
+            rows = lessons_for_paper(root="auto", rule_path=rule, lived_path=lived)
+            days = {r["as_of"][:10]: r for r in rows if r.get("record_type") != "consolidated"}
+            self.assertEqual(days["2000-01-03"]["lesson"], "lived day")
+            self.assertEqual(days["2000-01-03"]["source_root"], "advanced_lived")
+            self.assertEqual(days["2000-01-04"]["lesson"], "rule only")
+            self.assertEqual(days["2000-01-04"]["source_root"], "advanced")
+            cons = [r for r in rows if r.get("record_type") == "consolidated"]
+            self.assertEqual(len(cons), 1)
+            self.assertEqual(cons[0]["source_root"], "advanced")
+            self.assertEqual(cons[0]["lesson"], "month rollup")
+            early = lessons_for_paper(datetime(2000, 1, 3, 21, tzinfo=timezone.utc),
+                                      root="auto", rule_path=rule, lived_path=lived)
+            self.assertEqual([r["as_of"][:10] for r in early], ["2000-01-03"])
+            rule_only = lessons_for_paper(root="advanced", rule_path=rule, lived_path=lived)
+            self.assertIn("rule day", [r["lesson"] for r in rule_only])
+            self.assertTrue(all(r["source_root"] == "advanced" for r in rule_only))
+            lived_only = lessons_for_paper(root="advanced_lived", rule_path=rule, lived_path=lived)
+            self.assertEqual([r["lesson"] for r in lived_only], ["lived day"])
+            append_lesson(lived, {"as_of": "2000-01-03T21:00:00Z", "available_at": "2000-01-03T21:00:00Z",
+                                  "lesson": "lived retry", "debate_status": "ok"}, supersede=True)
+            self.assertEqual(len(read_lessons(lived)), 2)
+            merged = lessons_for_paper(root="auto", rule_path=rule, lived_path=lived)
+            winner = [r for r in merged if r.get("as_of", "").startswith("2000-01-03")][0]
+            self.assertEqual(winner["lesson"], "lived retry")
+        rule_file = ROOT / "studies" / "historical_sim" / "advanced" / "lessons.jsonl"
+        before = rule_file.read_bytes()
+        sample = reader.tail(1, "day", "advanced")
+        self.assertEqual(sample[0]["source_root"], "advanced")
+        self.assertEqual(sample[0]["record_type"], "day")
+        self.assertEqual(rule_file.read_bytes(), before)
+
+    def test_retry_timeouts_reopens_only_retryable_days(self):
+        from historical_sim.advanced_batch import _reopen, run_advanced
+        from historical_sim.debate_file import FileDebateProvider
+        from historical_sim.lessons import lessons_for_paper
+        from agent.common import hashchain
+        self.assertFalse(_reopen({"debate_status": "ok"}, True))
+        self.assertFalse(_reopen({"debate_status": "m0_gate_rejected"}, True))
+        self.assertFalse(_reopen({"debate_status": "debate_timeout"}, False))
+        self.assertTrue(_reopen({"debate_status": "debate_timeout"}, True))
+        self.assertTrue(_reopen({"debate_status": "debate_malformed"}, True))
+        self.assertTrue(_reopen({"debate_status": "debate_unavailable"}, True))
+        self.assertFalse(_reopen(None, True))
+
+        class Counting:
+            def __init__(self):
+                self.calls = []
+
+            def complete(self, req):
+                self.calls.append(req["packet"]["as_of"][:10])
+                return {"output": _debate_body(f"lived {req['packet']['as_of'][:10]}")}
+
+        with tempfile.TemporaryDirectory() as td:
+            ledger_p, progress_p, lessons_p, queue = self._paths(td)
+            run_advanced(self._corpus(), ledger_p, progress_p, lessons_p,
+                         provider=FileDebateProvider(queue, wait_seconds=0.05, poll=0.01),
+                         max_days=1, start=date(2000, 1, 3))
+            self.assertEqual(Ledger(ledger_p).days()[0]["debate_status"], "debate_timeout")
+            folder = queue / "2000-01-04"
+            folder.mkdir(parents=True)
+            (folder / "response.json").write_text(json.dumps(_debate_body("day two")), encoding="utf-8")
+            (queue / "2000-01-03" / "response.json").write_text(
+                json.dumps(_debate_body("late response must wait for the flag")), encoding="utf-8")
+            held = run_advanced(self._corpus(), ledger_p, progress_p, lessons_p,
+                                provider=FileDebateProvider(queue, wait_seconds=2.0, poll=0.01),
+                                max_days=2, start=date(2000, 1, 3))
+            self.assertEqual(held["days_debate_timeout"], 1)
+            self.assertEqual(held["days_debate_ok"], 1)
+            self.assertFalse(held["retry_timeouts"])
+            frozen = ledger_p.read_bytes()
+            counter = Counting()
+            opened = run_advanced(self._corpus(), ledger_p, progress_p, lessons_p,
+                                  provider=counter, max_days=2, start=date(2000, 1, 3),
+                                  retry_timeouts=True)
+            self.assertEqual(counter.calls, ["2000-01-03"])
+            self.assertTrue(opened["retry_timeouts"])
+            self.assertEqual(opened["days_completed"], 2)
+            self.assertEqual(opened["days_debate_ok"], 2)
+            self.assertEqual(opened["days_debate_timeout"], 0)
+            self.assertTrue(ledger_p.read_bytes().startswith(frozen))
+            days = Ledger(ledger_p).days()
+            self.assertEqual([e["as_of"][:10] for e in days], ["2000-01-03", "2000-01-04", "2000-01-03"])
+            self.assertEqual(days[-1]["debate_status"], "ok")
+            merged = lessons_for_paper(root="advanced_lived", lived_path=lessons_p)
+            by_day = {r["as_of"][:10]: r["lesson"] for r in merged}
+            self.assertEqual(by_day["2000-01-03"], "lived 2000-01-03")
+            self.assertEqual(by_day["2000-01-04"], "day two")
+            self.assertTrue(hashchain.verify(lessons_p).ok)
+            again = Counting()
+            run_advanced(self._corpus(), ledger_p, progress_p, lessons_p,
+                         provider=again, max_days=2, start=date(2000, 1, 3), retry_timeouts=True)
+            self.assertEqual(again.calls, [])
+            self.assertEqual(len(Ledger(ledger_p).days()), 3)
 
 
 if __name__ == "__main__":

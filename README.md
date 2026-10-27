@@ -67,13 +67,13 @@ Rules: `docs/protocols/ALPACA_PAPER_002_AGGRESSIVE_GROWTH.md` (D-113). A missing
 
 ## Advanced historical sim (paper experience, not orders)
 
-Separate from the 1979 weekly ledger. NYSE sessions from 2000-01-03 through 2026-10-27, one debate per session via files (no API key). Start it only when something is writing `studies/historical_sim/debate_queue/<date>/response.json`:
+Separate from the 1979 weekly ledger and from the rule_dac_v1 tree in `studies/historical_sim/advanced/`. The lived pass writes `studies/historical_sim/advanced_lived/`. NYSE sessions from 2000-01-03 through 2026-10-27, one debate per session via files (no API key). Start the runner only together with a responder writing `studies/historical_sim/advanced_lived/debate_queue/<date>/response.json`. For a max-reasoning host set `HIST_SIM_DEBATE_WAIT` to 120–300 (the shell default is 180):
 
 ```bash
-bash scripts/historical_sim/run_advanced.sh
+HIST_SIM_DEBATE_WAIT=180 bash scripts/historical_sim/run_advanced.sh
 ```
 
-About 19 hours if replies take ~10s, about 56 hours if every session uses the 30s wait. The same command resumes. Lessons already written: `agent.learning.hist_sim_lessons.lessons_for_paper`. Write-up: `docs/proposals/HISTORICAL_SIM_ADVANCED_2026-10-27.md`.
+About 19 hours if replies take ~10s, about 56 hours at a 30s wait, about 337 hours if every session uses the full 180s. The same command resumes and does not reopen days already debated. `--retry-timeouts` reopens timeout and malformed days by appending a row. Morning read (lived lesson for a day, else the rule lesson): `agent.learning.hist_sim_lessons.lessons_for_paper`. Write-up: `docs/proposals/HISTORICAL_SIM_ADVANCED_2026-10-27.md`.
 
 ## Tests
 `.venv/bin/python -m unittest discover -s tests -t . -v`. The status of each capability is in `docs/VALIDATION_STATUS.md`.

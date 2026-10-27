@@ -1,9 +1,10 @@
 """Historical operational-experience simulation (not weight training).
 
-Weekly as-of clock (1979, `ledger.jsonl`) and a separate daily advanced clock
-(2000 NYSE sessions, `ledger_advanced.jsonl`, `lessons.jsonl`). Point-in-time
-gate, deterministic M0, external score only after publication. Importing this
-package puts the repo root on sys.path so `agent.*` imports work from the CLI.
+Weekly as-of clock (1979, `ledger.jsonl`), the rule_dac_v1 daily tree
+(`studies/historical_sim/advanced/`), and a separate lived file-queue clock
+(`studies/historical_sim/advanced_lived/`). Point-in-time gate, deterministic M0,
+external score only after publication. Importing this package puts the repo
+root on sys.path so `agent.*` imports work from the CLI.
 """
 from __future__ import annotations
 

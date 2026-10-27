@@ -85,17 +85,20 @@ If `validate` fails twice for the same id, abstain with `--reason invalid_output
 
 ### 2b. Metacog section: advanced hist-sim lessons (from 28 Oct 2026, read-only)
 
-The advanced daily DAC+M0 hist-sim (`docs/proposals/HIST_SIM_ADVANCED_DAC_M0_2026-10-27.md`) writes to
-`studies/historical_sim/advanced/`. Every line is final once written and uses only data published by its as-of,
-so the morning ORQ may read it **mid-run**. Read-only; do not restart or edit the run.
+Two advanced daily trees. Read both. Do not restart or edit either run from the morning routine.
+
+- `studies/historical_sim/advanced/` is rule_dac_v1 (`docs/proposals/HIST_SIM_ADVANCED_DAC_M0_2026-10-27.md`). Every line is final once written.
+- `studies/historical_sim/advanced_lived/` is the lived file-queue DAC+M0 pass. It may be absent or partial. It does not replace the rule files.
+
+`--root auto` (the default) keeps the latest lived lesson for a day when one exists, otherwise the rule lesson. Consolidated lines stay on the rule file.
 
 ```bash
-python3 -m scripts.historical_sim.read_lessons --n 5                 # last 5 monthly consolidated lessons
-python3 -m scripts.historical_sim.read_lessons --n 10 --kind day     # last 10 daily lessons
+python3 -m scripts.historical_sim.read_lessons --n 5 --root auto              # last 5 monthly consolidated lessons
+python3 -m scripts.historical_sim.read_lessons --n 10 --kind day --root auto  # last 10 daily; lived wins per day
+python3 -m scripts.historical_sim.read_lessons --n 5 --root advanced          # rule tree only
 ```
 
-Quote at most 3 lines into the metacognition section, labelled "hist-sim experience (rule_dac_v1, not evidence of
-live edge)". Lines with `parametric_leakage_risk: true` (host/LLM-answered days) must be flagged as such.
+Quote at most 3 lines into the metacognition section, labelled with `source_root` ("hist-sim experience, not evidence of live edge"). Lines with `parametric_leakage_risk: true` (host or lived-model days) must be flagged as such. The same merge is `agent.learning.hist_sim_lessons.lessons_for_paper` (`root="auto"`).
 
 ### 3. Summarise and message
 

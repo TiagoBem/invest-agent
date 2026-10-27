@@ -2,7 +2,7 @@
 
 Not weight training. The system walks an as-of clock from **1979-01-02** to **2026-10-27**, one week at a time, and keeps a ledger of what the deterministic book did with information that was already published. Nothing in this runner updates model weights.
 
-The weekly ledger and `progress.json` stay the baseline. The daily advanced mode (2000-01-03, separate files) is `docs/proposals/HISTORICAL_SIM_ADVANCED_2026-10-27.md`. It does not append to this ledger.
+The weekly ledger and `progress.json` stay the baseline. The daily rule_dac_v1 tree is `studies/historical_sim/advanced/`. The lived file-queue pass is `studies/historical_sim/advanced_lived/` (`docs/proposals/HISTORICAL_SIM_ADVANCED_2026-10-27.md`). Neither appends to this ledger. The lived runner refuses to open `ledger.jsonl` and `progress.json`.
 
 Code: `scripts/historical_sim/`. Experience ledger and progress: `studies/historical_sim/`. Raw downloads stay in `data-cache/historical_sim/` (gitignored).
 

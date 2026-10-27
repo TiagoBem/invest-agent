@@ -32,7 +32,8 @@ from agent.debate.m0 import sizing_probability
 from . import __version__
 from .sessions import iter_trading_days, trading_day_count
 from .clock import (ADVANCED_LEDGER_NAME, ADVANCED_PROGRESS_NAME, ADVANCED_QUEUE_NAME, ADVANCED_RULES,
-                    ADVANCED_START, ADVANCED_VERSION, STUDIES, TARGET, WEEKLY_BASELINE_NAMES, as_of_dt)
+                    ADVANCED_START, ADVANCED_VERSION, LIVED_DIR_NAME, RETRYABLE_DEBATE_STATUSES, RULE_DIR_NAME,
+                    STUDIES, TARGET, WEEKLY_BASELINE_NAMES, as_of_dt, lived_studies_dir)
 from .cycle import (begin_day, commit_market, finish_record, fresh_book, market_proposal, proposal_public)
 from .debate_file import DebateMalformed, FileDebateProvider
 from .ledger import Ledger
@@ -48,10 +49,34 @@ def _parse(s: str) -> datetime:
 
 
 def _refuse_weekly(path: Path) -> None:
+    """Refuse the 1979 weekly files and any path inside the rule_dac_v1 tree.
+
+    Lived output belongs under studies/historical_sim/advanced_lived/. A file named
+    ledger.jsonl or progress.json is refused wherever it sits, including a temp dir.
+    """
+    path = Path(path)
     if path.name in WEEKLY_BASELINE_NAMES:
         raise RuntimeError(
-            f"refusing to write {path}: that name is the weekly baseline from the 1979 run. "
-            "Advanced mode uses ledger_advanced.jsonl, progress_advanced.json and lessons.jsonl."
+            f"refusing to open {path}: that name is the weekly 1979 baseline. "
+            "The lived pass writes under studies/historical_sim/advanced_lived/ "
+            "(ledger_advanced.jsonl, progress_advanced.json, lessons.jsonl)."
+        )
+    resolved = path.resolve()
+    root = STUDIES.resolve()
+    weekly = {root / "ledger.jsonl", root / "progress.json"}
+    if resolved in weekly:
+        raise RuntimeError(f"refusing to open {path}: weekly 1979 baseline.")
+    if resolved == root or resolved.parent == root:
+        raise RuntimeError(
+            f"refusing to open {path}: studies/historical_sim/ holds the weekly baseline. "
+            f"Lived output goes in {LIVED_DIR_NAME}/."
+        )
+    rule = (root / RULE_DIR_NAME).resolve()
+    if resolved == rule or rule in resolved.parents:
+        raise RuntimeError(
+            f"refusing to open {path}: studies/historical_sim/{RULE_DIR_NAME}/ is the "
+            "rule_dac_v1 baseline and is not rewritten by the lived pass. "
+            f"Write under studies/historical_sim/{LIVED_DIR_NAME}/."
         )
 
 
@@ -145,25 +170,6 @@ def _debate_block(applied: dict, seconds: float) -> dict:
     return block
 
 
-def _restore(ledger: Ledger):
-    book = fresh_book()
-    experience: list[dict] = []
-    days = ledger.days()
-    if days:
-        last = days[-1]
-        book["nav"] = last["nav"]
-        book["peak"] = last["peak"]
-        book["weight"] = last["market"].get("weight") or 0.0
-        book["earns"] = last["market"].get("earns")
-        book["p_up"] = last["market"].get("p_up")
-        geo = last.get("geo") or {}
-        book["geo_pending"] = geo if geo.get("status") == "call" else None
-        book["as_of"] = _parse(last["as_of"])
-        for e in days:
-            experience.extend(e.get("settled") or [])
-    return book, experience, days
-
-
 def _base_progress(start: date, target: date, total: int, wait_s: float) -> dict:
     low = round(total * 10)
     high = round(total * wait_s)
@@ -179,8 +185,12 @@ def _base_progress(start: date, target: date, total: int, wait_s: float) -> dict
         "why_start": (
             "First NYSE session on or after 2000-01-01. 2000-01-01 was a Saturday and "
             "2000-01-02 a Sunday, so the session is Monday 2000-01-03. The weekly 1979 "
-            "ledger is a separate baseline and is not written by this mode."
+            "ledger and the rule_dac_v1 tree under advanced/ are separate baselines and "
+            "are not written by this mode."
         ),
+        "tree": LIVED_DIR_NAME,
+        "rule_tree": f"studies/historical_sim/{RULE_DIR_NAME}",
+        "rule_tree_untouched": True,
         "days_total": total,
         "days_completed": 0,
         "days_debate_ok": 0,
@@ -203,51 +213,86 @@ def _base_progress(start: date, target: date, total: int, wait_s: float) -> dict
         "eta_plan_note": (
             f"{total} NYSE sessions. About {low / 3600:.1f}h if each debate returns in 10s; "
             f"about {high / 3600:.1f}h if every session waits {wait_s:g}s. "
-            "The clock does not sleep between sessions. Re-running resumes. "
+            "Max-reasoning hosts should set HIST_SIM_DEBATE_WAIT in 120-300s "
+            "(the shell default is 180s, about 337h if every session uses the full wait). "
+            "The clock does not sleep between sessions, including weekends. "
+            "Re-running resumes and does not reopen ok or m0_gate_rejected days. "
             "eta_seconds is this process's measured rate, not the 10s plan."
         ),
         "weekly_baseline_untouched": ["ledger.jsonl", "progress.json"],
+        "retry_timeouts": False,
         "wall_started_utc": _now(),
         "gaps_last": [],
     }
 
 
+def _latest_days(days: list[dict]) -> list[dict]:
+    """Last ledger row per session day, in first-seen order. Superseding retries append."""
+    order: list[str] = []
+    by: dict[str, dict] = {}
+    for rec in days:
+        key = rec["as_of"][:10]
+        if key not in by:
+            order.append(key)
+        by[key] = rec
+    return [by[k] for k in order]
+
+
 def _tally(progress: dict, days: list[dict], lessons_n: int, scheduler_note: str | None = None) -> None:
-    progress["days_completed"] = len({e["as_of"][:10] for e in days})
-    progress["days_debate_ok"] = sum(1 for e in days if e.get("debate_status") == "ok")
-    progress["days_debate_timeout"] = sum(1 for e in days if e.get("debate_status") == "debate_timeout")
-    progress["days_debate_malformed"] = sum(1 for e in days if e.get("debate_status") == "debate_malformed")
-    progress["days_debate_unavailable"] = sum(1 for e in days if e.get("debate_status") == "debate_unavailable")
-    progress["days_m0_gate_rejected"] = sum(1 for e in days if e.get("debate_status") == "m0_gate_rejected")
+    latest = _latest_days(days)
+    progress["days_completed"] = len(latest)
+    progress["days_debate_ok"] = sum(1 for e in latest if e.get("debate_status") == "ok")
+    progress["days_debate_timeout"] = sum(1 for e in latest if e.get("debate_status") == "debate_timeout")
+    progress["days_debate_malformed"] = sum(1 for e in latest if e.get("debate_status") == "debate_malformed")
+    progress["days_debate_unavailable"] = sum(1 for e in latest if e.get("debate_status") == "debate_unavailable")
+    progress["days_m0_gate_rejected"] = sum(1 for e in latest if e.get("debate_status") == "m0_gate_rejected")
     progress["lessons_appended"] = lessons_n
-    progress["market_decisions"] = sum(1 for e in days if e.get("market", {}).get("action") == "set")
-    progress["market_holds"] = sum(1 for e in days if e.get("market", {}).get("action") == "hold")
-    progress["market_abstain"] = sum(1 for e in days if e.get("market", {}).get("action") == "abstain")
-    progress["market_scored"] = sum(1 for e in days for s in e.get("settled") or []
+    progress["market_decisions"] = sum(1 for e in latest if e.get("market", {}).get("action") == "set")
+    progress["market_holds"] = sum(1 for e in latest if e.get("market", {}).get("action") == "hold")
+    progress["market_abstain"] = sum(1 for e in latest if e.get("market", {}).get("action") == "abstain")
+    progress["market_scored"] = sum(1 for e in latest for s in e.get("settled") or []
                                     if s.get("kind") == "market" and s.get("brier") is not None)
-    if days:
-        progress["last_as_of"] = days[-1]["as_of"]
-        progress["nav"] = days[-1]["nav"]
-        progress["gaps_last"] = days[-1].get("gaps") or []
-        progress["mode"] = days[-1].get("mode")
+    if latest:
+        progress["last_as_of"] = latest[-1]["as_of"]
+        progress["nav"] = latest[-1]["nav"]
+        progress["gaps_last"] = latest[-1].get("gaps") or []
+        progress["mode"] = latest[-1].get("mode")
     if scheduler_note:
         progress["note"] = scheduler_note
+
+
+def _apply_snapshot(book: dict, rec: dict) -> None:
+    book["nav"] = rec["nav"]
+    book["peak"] = rec["peak"]
+    book["weight"] = rec["market"].get("weight") or 0.0
+    book["earns"] = rec["market"].get("earns")
+    book["p_up"] = rec["market"].get("p_up")
+    geo = rec.get("geo") or {}
+    book["geo_pending"] = geo if geo.get("status") == "call" else None
+    book["as_of"] = _parse(rec["as_of"])
+
+
+def _reopen(rec: dict | None, retry_timeouts: bool) -> bool:
+    """True only for a retryable status when the flag is on. ok days stay closed."""
+    if rec is None or not retry_timeouts:
+        return False
+    return rec.get("debate_status") in RETRYABLE_DEBATE_STATUSES
 
 
 def run_advanced(corpus, ledger_path: Path, progress_path: Path, lessons_path: Path,
                  provider=None, max_days: int | None = None, start: date | None = None,
                  target: date | None = None, queue_dir: Path | None = None,
-                 wait_seconds: float = 30.0) -> dict:
+                 wait_seconds: float = 180.0, retry_timeouts: bool = False) -> dict:
     ledger_path = Path(ledger_path)
     progress_path = Path(progress_path)
     lessons_path = Path(lessons_path)
-    for path in (ledger_path, progress_path, lessons_path):
+    queue_dir = Path(queue_dir or (ledger_path.parent / ADVANCED_QUEUE_NAME))
+    for path in (ledger_path, progress_path, lessons_path, queue_dir):
         _refuse_weekly(path)
     start = start or ADVANCED_START
     target = target or TARGET
     if start > target:
         raise RuntimeError(f"advanced start {start} is after target {target}")
-    queue_dir = Path(queue_dir or (ledger_path.parent / ADVANCED_QUEUE_NAME))
     if provider is None:
         provider = FileDebateProvider(queue_dir, wait_seconds=wait_seconds)
     sessions = list(iter_trading_days(start, target))
@@ -272,23 +317,39 @@ def run_advanced(corpus, ledger_path: Path, progress_path: Path, lessons_path: P
             "debate_rule": (
                 "Every NYSE session, before the decision is logged: write debate_queue/<date>/packet.json and "
                 "wait for response.json (blind_p, challenger, judge_p, m0_pre, m0_post, lesson). "
-                "Timeout logs debate_timeout and uses deterministic M0 for that session only. The clock still advances."
+                "Timeout logs debate_timeout and uses deterministic M0 for that session only. The clock still advances. "
+                "A later run does not reopen ok or m0_gate_rejected days. --retry-timeouts reopens only "
+                "debate_timeout, debate_malformed, and debate_unavailable by appending a new row."
             ),
             "gdelt_rule": "visible only when as-of >= DATEADDED + 1 calendar day 00:00 UTC; missing corpus is a gap code",
             "iex_rule": "single-name lookup is legal from 2016-12-12 and is a gap when no bar file is loaded",
             "not": "weight training",
             "weekly_ledger": "not modified",
         })
-    book, experience, existing = _restore(ledger)
-    done_asof = {e["as_of"][:10] for e in existing}
+    raw_days = ledger.days()
+    latest_map = {e["as_of"][:10]: e for e in _latest_days(raw_days)}
     progress = _base_progress(start, target, total, wait_seconds)
-    _tally(progress, existing, _lesson_count(lessons_path))
+    progress["retry_timeouts"] = bool(retry_timeouts)
+    if retry_timeouts:
+        progress["retry_note"] = (
+            "Reopens debate_timeout, debate_malformed, and debate_unavailable only, by appending a new "
+            "ledger row and a new lesson. ok and m0_gate_rejected stay frozen. A later frozen day keeps "
+            "the book snapshot it recorded; redoing an earlier timeout does not rewrite that day. "
+            "Lesson readers keep the latest row per day."
+        )
+    _tally(progress, raw_days, _lesson_count(lessons_path))
     started = time.monotonic()
     n_this = 0
-    prev_dt = book["as_of"]
+    book = fresh_book()
+    experience: list[dict] = []
+    prev_dt = None
     for d in sessions:
-        if _iso_day(d) in done_asof:
-            prev_dt = as_of_dt(d)
+        key = _iso_day(d)
+        prior = latest_map.get(key)
+        if prior is not None and not _reopen(prior, retry_timeouts):
+            _apply_snapshot(book, prior)
+            experience.extend(prior.get("settled") or [])
+            prev_dt = book["as_of"]
             continue
         as_of = as_of_dt(d)
         opened = begin_day(corpus, as_of, book, experience, prev_dt)
@@ -304,8 +365,8 @@ def run_advanced(corpus, ledger_path: Path, progress_path: Path, lessons_path: P
                 "prompt": "see packet prompt",
                 "packet": packet,
                 "m0_proposal": public,
-                "attempt": 1,
-                "previous_errors": [],
+                "attempt": 2 if prior is not None else 1,
+                "previous_errors": [prior.get("debate_status")] if prior is not None else [],
             })
             parsed = result.get("output") if isinstance(result, dict) else None
             if not isinstance(parsed, dict) or "lesson" not in parsed:
@@ -347,15 +408,14 @@ def run_advanced(corpus, ledger_path: Path, progress_path: Path, lessons_path: P
             "weight": market_action.get("weight"),
             "p_up": market_action.get("p_up"),
         }
-        append_lesson(lessons_path, lesson_rec)
+        append_lesson(lessons_path, lesson_rec, supersede=prior is not None)
         ledger.append(rec)
         book["as_of"] = as_of
         prev_dt = as_of
         n_this += 1
-        done_asof.add(_iso_day(d))
-        days_now = existing + [rec]
-        existing = days_now
-        _tally(progress, days_now, _lesson_count(lessons_path))
+        raw_days.append(rec)
+        latest_map[key] = rec
+        _tally(progress, raw_days, _lesson_count(lessons_path))
         elapsed = max(time.monotonic() - started, 1e-6)
         remaining = max(total - progress["days_completed"], 0)
         progress["eta_seconds"] = 0.0 if remaining == 0 else round(elapsed / n_this * remaining, 3)
@@ -397,13 +457,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--from", dest="from_date", default=ADVANCED_START.isoformat())
     ap.add_argument("--step", choices=["daily"], default="daily")
     ap.add_argument("--to", dest="to_date", default=TARGET.isoformat())
-    ap.add_argument("--wait-seconds", type=float, default=30.0)
+    ap.add_argument("--wait-seconds", type=float, default=180.0,
+                    help="seconds to wait for response.json (max-reasoning hosts: 120-300)")
     ap.add_argument("--max-days", type=int, default=0)
-    ap.add_argument("--studies-dir", default=None)
+    ap.add_argument("--studies-dir", default=None,
+                    help="lived output directory (default studies/historical_sim/advanced_lived)")
     ap.add_argument("--queue-dir", default=None)
+    ap.add_argument("--retry-timeouts", action="store_true",
+                    help="re-open debate_timeout, debate_malformed, and debate_unavailable days")
     ap.add_argument("--status", action="store_true")
     args = ap.parse_args(argv)
-    studies = Path(args.studies_dir) if args.studies_dir else STUDIES
+    studies = Path(args.studies_dir) if args.studies_dir else lived_studies_dir()
     progress_path = studies / ADVANCED_PROGRESS_NAME
     if args.status:
         if not progress_path.exists():
@@ -426,10 +490,12 @@ def main(argv: list[str] | None = None) -> int:
         target=target,
         queue_dir=Path(args.queue_dir) if args.queue_dir else studies / ADVANCED_QUEUE_NAME,
         wait_seconds=args.wait_seconds,
+        retry_timeouts=args.retry_timeouts,
     )
     brief_keys = ("phase", "start_date", "target_date", "days_completed", "days_total", "last_as_of",
                   "days_debate_ok", "days_debate_timeout", "days_debate_malformed", "lessons_appended",
-                  "eta_seconds", "eta_plan_note", "wall_seconds", "nav", "gaps_last")
+                  "eta_seconds", "eta_plan_note", "wall_seconds", "nav", "gaps_last", "tree",
+                  "rule_tree_untouched", "retry_timeouts")
     print(json.dumps({k: progress[k] for k in brief_keys if k in progress}, indent=1, default=str))
     return 0 if progress.get("phase") in ("done", "partial") else 1
 

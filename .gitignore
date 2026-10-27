@@ -4,6 +4,8 @@ data-cache/
 studies/historical_sim/*.lock
 # Advanced-sim debate queue is runtime (packet.json / response.json). The README stays.
 studies/historical_sim/debate_queue/*/
+studies/historical_sim/advanced_lived/debate_queue/*/
+studies/historical_sim/advanced_lived/*.log
 __pycache__/
 *.pyc
 scratch/
