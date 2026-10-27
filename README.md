@@ -1,6 +1,6 @@
 # invest-agent: personal multi-asset investment research platform (development repo)
 
-**New agents/chats: start at `docs/NEXT_AGENT_HANDOFF.md`; docs index and reading order: `docs/README.md`.**
+**New agents: start at `docs/PROJECT_CONTEXT.md`** (single entry point: purpose, DAC team, historical simulation, routines, runtime state, risks), then `docs/NEXT_AGENT_HANDOFF.md` for the verbatim rules. Docs index and reading order: `docs/README.md`.
 
 Research and decision-support tooling for Tiago. **No trading, no broker connections, no paid data, no API keys.** The output is research. Tiago makes every investment decision.
 

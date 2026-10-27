@@ -1,5 +1,7 @@
 # NEXT AGENT HANDOFF: read this first
 
+> **Hub (27 Oct 2026):** `PROJECT_CONTEXT.md` is now the single entry point and links the onboarding set (`DAC_OPERATIONS.md`, `HIST_SIM_GUIDE.md`, `OPERATIONS_ROUTINES_AND_CONTINUITY.md`). This page remains the verbatim source of the standing rules.
+
 **Every new agent, chat or model starts here, before touching anything.** Then read `CURRENT_STATE.md` and `KNOWN_FAILURES_AND_LESSONS.md`. The full vision is in `PROJECT_MASTER_PLAN.md`. Reading order: `docs/README.md`. Updated 27 Oct 2026 evening (Lisbon) for the 28 Oct paper open.
 
 ## 28 Oct 2026 morning (operators)

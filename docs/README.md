@@ -1,5 +1,6 @@
 # docs/ index: read in this order
 
+0. **`PROJECT_CONTEXT.md`**: the hub for any agent new to the repo. It links the onboarding set `DAC_OPERATIONS.md` (team in practice, protocols 002/M0/brakes, expertise injection), `HIST_SIM_GUIDE.md` (the historical simulation end to end) and `OPERATIONS_ROUTINES_AND_CONTINUITY.md` (routines, quota pause/resume, publication). Read it before item 1.
 1. **`NEXT_AGENT_HANDOFF.md`**: **every new agent or chat reads this first** (mission, rules verbatim, state, next step).
 2. `CURRENT_STATE.md`: what is real today (status ladder, hashes, test counts).
 3. `PROJECT_MASTER_PLAN.md`: the full vision and ideal system (the "Crystal Ball"), goals, phases, criteria.
