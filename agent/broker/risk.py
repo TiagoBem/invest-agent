@@ -23,6 +23,14 @@ class Limits:
     min_trade_usd: float = 25.0                                     # ... and >= 25 USD
     open_buffer_min: int = 15
     close_buffer_min: int = 15
+    # Protocol 002 only. None keeps the 001 gate unchanged.
+    max_bet_frac: float | None = None
+    max_risk_per_bet: float | None = None
+    tactical_total: float | None = None
+    core_total: float | None = None
+    day_brake_dd: float | None = None
+    week_brake_dd: float | None = None
+    loss_streak_postmortem: int | None = None
 
     def as_dict(self):
         return dict(self.__dict__)
@@ -43,8 +51,11 @@ def check_order(o: dict, ctx: dict, L: Limits = LIMITS) -> list[str]:
     notional = o["qty"] * o["limit_price"]
     if ctx.get("killed"):
         v.append(f"kill switch active: {ctx['killed']}")
-    if o.get("type", "limit") != "limit":
-        v.append("only limit orders allowed")
+    order_type = o.get("type", "limit")
+    if order_type not in ("limit", "stop_limit"):
+        v.append("only limit or stop-limit orders allowed")
+    if order_type == "stop_limit" and o["side"] != "sell":
+        v.append("stop-limit is an exit only")
     if o["symbol"] not in ctx["allow_list"]:
         v.append("symbol not in the report-v3 allow-list")
     if o["qty"] <= 0 or o["limit_price"] <= 0:
@@ -57,10 +68,16 @@ def check_order(o: dict, ctx: dict, L: Limits = LIMITS) -> list[str]:
         v.append(f"single order > {L.max_order_frac:.0%} of equity")
     ref = o["ref_price"]
     if o["side"] == "buy":
-        if o["limit_price"] > ref * (1 + L.limit_band) + 1e-9:
+        if order_type == "limit" and o["limit_price"] > ref * (1 + L.limit_band) + 1e-9:
             v.append("buy limit above reference +0.5%")
         if ctx["dd"] <= L.brake_dd:
             v.append("drawdown brake (-20%): new buys blocked")
+        if L.day_brake_dd is not None and ctx.get("day_dd", 0.0) <= L.day_brake_dd:
+            v.append(f"day brake ({L.day_brake_dd:.0%}): new buys blocked")
+        if L.week_brake_dd is not None and ctx.get("week_dd", 0.0) <= L.week_brake_dd:
+            v.append(f"week brake ({L.week_brake_dd:.0%}): new buys blocked")
+        if L.loss_streak_postmortem and ctx.get("loss_streak", 0) >= L.loss_streak_postmortem:
+            v.append(f"{L.loss_streak_postmortem} losses: postmortem required before new buys")
         if ctx["gross_committed"] + notional > L.max_gross * eq + 1e-6:
             v.append("gross exposure would exceed 100% of equity (no leverage)")
         if notional > ctx["cash_free"] + 1e-6:
@@ -72,11 +89,29 @@ def check_order(o: dict, ctx: dict, L: Limits = LIMITS) -> list[str]:
             v.append(f"tier cap {cap:.0%} exceeded")
         if o["tier"] == "exploratory" and ctx.get("exploratory_after", 0) > L.exploratory_total * 1.02 + 1e-9:
             v.append(f"exploratory total cap {L.exploratory_total:.0%} exceeded")
+        if o["tier"] == "tactical" and L.tactical_total is not None and ctx.get("tactical_after", 0) > L.tactical_total * 1.02 + 1e-9:
+            v.append(f"tactical sleeve cap {L.tactical_total:.0%} exceeded")
+        if o["tier"] == "core" and L.core_total is not None and ctx.get("core_after", 0) > L.core_total * 1.02 + 1e-9:
+            v.append(f"core sleeve cap {L.core_total:.0%} exceeded")
+        if o["tier"] == "tactical" and L.max_bet_frac is not None and notional > L.max_bet_frac * eq + 1e-6:
+            v.append(f"tactical bet > {L.max_bet_frac:.0%} of equity")
+        if o["tier"] == "tactical" and L.max_risk_per_bet is not None:
+            stop = o.get("stop_price")
+            if not stop or stop <= 0 or stop >= ref:
+                v.append("tactical buy needs a stop below the reference (stop-limit exit)")
+            else:
+                risk_frac = ((ref - float(stop)) / ref) * (notional / eq)
+                if risk_frac > L.max_risk_per_bet + 1e-12:
+                    v.append(f"risk per bet {risk_frac:.3%} > {L.max_risk_per_bet:.1%}")
     else:
-        if o["limit_price"] < ref * (1 - L.limit_band) - 1e-9:
+        if order_type != "stop_limit" and o["limit_price"] < ref * (1 - L.limit_band) - 1e-9:
             v.append("sell limit below reference -0.5%")
+        if order_type == "stop_limit":
+            stop = o.get("stop_price") or 0
+            if stop <= 0 or o["limit_price"] > stop + 1e-9:
+                v.append("stop-limit sell needs limit_price at or below stop_price")
         if not L.allow_short and o["qty"] > ctx["held_qty"] - ctx["pending_sell_qty"] + 1e-9:
             v.append("sell exceeds held quantity (no shorting in v1)")
-        if o["symbol"] in ctx.get("bought_today", set()):
+        if o["symbol"] in ctx.get("bought_today", set()) and order_type != "stop_limit" and not o.get("session_close"):
             v.append("no same-day round trip (PDT hygiene)")
     return v

@@ -1,9 +1,11 @@
-"""One idempotent rebalance cycle for ALPACA-PAPER-001 (D-101). Used by scripts/alpaca_daily_cycle.py.
+"""One idempotent rebalance cycle for the Alpaca PAPER account (D-101, protocol 002 in D-113).
 
 Order of operations: guards -> account (paper assertion) -> sync fills of our orders -> kill / drawdown checks ->
-reconcile -> plan from report-v3 targets -> pre-trade risk gate -> ledger intent (BEFORE submit) -> submit ->
+reconcile -> plan targets -> pre-trade risk gate -> ledger intent (BEFORE submit) -> submit ->
 re-sync -> reconcile -> mark -> cycle record -> pt-PT summary.
-Dry-run (default for safety unless --submit): talks to the paper API read-only, writes NOTHING (no ledger, no file)."""
+Dry-run (default unless --submit): talks to the paper API read-only, writes NOTHING (no ledger, no kill file).
+Dry-run reconciliation applies unsynced fills in memory so a late fill is not a false kill.
+Protocol 001 stays the default. Protocol 002 is selected with --protocol 002. No live host is reachable."""
 from __future__ import annotations
 
 import fcntl
@@ -21,6 +23,7 @@ from .alpaca_paper import AlpacaPaper, round_limit
 from .http import HTTPError
 from .ledger import BrokerLedger, PORTFOLIO_ID, cid_for, norm
 from .market_data import AlpacaData, reference_price
+from . import protocols as PROTO
 
 NY = ZoneInfo("America/New_York")
 REPO = Path(__file__).resolve().parents[2]
@@ -58,10 +61,52 @@ def session_info(clock: dict, now: datetime):
             "next_open": clock["next_open"]}
 
 
+def resolve_phase(protocol_id: str, sess: dict, requested: str) -> str:
+    """001 auto keeps pre_open/in_session. 002 auto adds open/midday/close. Explicit midday/close are exit-only."""
+    if requested in ("midday", "close"):
+        return requested
+    if protocol_id != "002":
+        return sess["phase"]
+    if requested == "open":
+        return "open"
+    if not sess.get("is_open"):
+        return "pre_open"
+    if sess.get("mins_to_close", 999) <= 45:
+        return "close"
+    if sess.get("mins_since_open", 0) >= 90:
+        return "midday"
+    return "open"
+
+
+def window_drawdowns(st: dict, equity: float, trading_date: str) -> tuple[float, float]:
+    """Day and ISO-week drawdowns versus prior marks. No marks yet -> 0, so a new book is not pre-braked."""
+    marks = [m for m in st.get("marks") or [] if m.get("trading_date") and m.get("equity")]
+    prior = [m for m in marks if m["trading_date"] < trading_date]
+    start = None
+    if st.get("open"):
+        start = st["open"].get("start_equity", st["open"].get("start_cash"))
+    day_base = prior[-1]["equity"] if prior else (start or equity)
+    day_dd = equity / day_base - 1 if day_base else 0.0
+    try:
+        d = datetime.fromisoformat(trading_date).date()
+    except ValueError:
+        return day_dd, day_dd
+    monday = (d - timedelta(days=d.weekday())).isoformat()
+    before = [m for m in marks if m["trading_date"] < monday]
+    if before:
+        week_base = before[-1]["equity"]
+    elif prior:
+        week_base = prior[0]["equity"]
+    else:
+        week_base = day_base
+    week_dd = equity / week_base - 1 if week_base else 0.0
+    return day_dd, week_dd
+
+
 class Cycle:
     def __init__(self, broker=None, data=None, ledger: BrokerLedger | None = None, paper_ledger=None, submit=False,
-                 kill_file: Path | None = None, summary_dir: Path | None = None, now=None, sleep=time.sleep, limits=risk.LIMITS,
-                 basket_n=signals.BASKET_N):
+                 kill_file: Path | None = None, summary_dir: Path | None = None, now=None, sleep=time.sleep, limits=None,
+                 basket_n=signals.BASKET_N, protocol="001", session_phase="auto", debate_dir=None):
         self.broker = broker or AlpacaPaper()
         self.data = data or AlpacaData(self.broker.creds)
         self.ledger = ledger or BrokerLedger()
@@ -70,8 +115,15 @@ class Cycle:
         self.kill_file = kill_file or guard.KILL_FILE
         self.summary_dir = Path(summary_dir or SUMMARY_DIR)
         self.now = now or (lambda: datetime.now(timezone.utc))
-        self.sleep, self.L, self.basket_n = sleep, limits, basket_n
+        self.protocol_id = "002" if str(protocol) in ("002", "ALPACA-PAPER-002") else "001"
+        self.protocol_path = PROTO.protocol_path(self.protocol_id)
+        self.L = limits if limits is not None else PROTO.limits_for(self.protocol_id)
+        self.session_phase = session_phase or "auto"
+        self.debate_dir = Path(debate_dir) if debate_dir else None
+        self.phase = "pre_open"
+        self.sleep, self.basket_n = sleep, basket_n
         self.log, self.plan, self.blocked, self.results, self.recon = [], [], [], [], None
+        self.protocol_meta = None
 
     # ---------------- helpers ----------------
     def _rec(self, rec):
@@ -82,19 +134,41 @@ class Cycle:
     def _open_if_needed(self, acct):
         if self.ledger.state()["open"]:
             return
-        proto = hashlib.sha256(PROTOCOL.read_bytes()).hexdigest() if PROTOCOL.exists() else None
+        proto = hashlib.sha256(self.protocol_path.read_bytes()).hexdigest() if self.protocol_path.exists() else None
+        decisions = ["D-093", "D-096", "D-100", "D-101", "D-103"]
+        if self.protocol_id == "002":
+            decisions = decisions + ["D-113", "D-114"]
         self._rec({"record_type": "open", "start_cash": _f(acct["cash"]), "start_equity": _f(acct["equity"]),
                    "account_id_sha256": hashlib.sha256(acct["account_number"].encode()).hexdigest(),
                    "account_currency": acct.get("currency"), "alpaca_multiplier": acct.get("multiplier"),
-                   "rules": {**self.L.as_dict(), "decisions": ["D-093", "D-096", "D-100", "D-101", "D-103"], "long_only": True,
-                             "order_type": "limit only", "basket_n": self.basket_n},
+                   "rules": {**self.L.as_dict(), "decisions": decisions, "long_only": True,
+                             "order_type": "limit; stop-limit exits on 002", "basket_n": self.basket_n,
+                             "protocol_id": f"ALPACA-PAPER-{self.protocol_id}"},
                    "benchmark": {"id": "SPY", "note": "SPY price return from Alpaca IEX (in-memory) vs equity"},
-                   "protocol": {"path": str(PROTOCOL.relative_to(REPO)), "sha256": proto}})
+                   "protocol": {"protocol_id": f"ALPACA-PAPER-{self.protocol_id}",
+                                "path": str(self.protocol_path.relative_to(REPO)), "sha256": proto}})
+
+    def _note_protocol(self):
+        """Record the protocol hash. Fresh books already stored it on `open`. An existing 001 book gets an
+        append-only `protocol` record. Dry-run stores the meta in memory and writes nothing."""
+        sha = hashlib.sha256(self.protocol_path.read_bytes()).hexdigest() if self.protocol_path.exists() else None
+        meta = {"protocol_id": f"ALPACA-PAPER-{self.protocol_id}", "path": str(self.protocol_path.relative_to(REPO)), "sha256": sha}
+        self.protocol_meta = meta
+        if not self.submit or not sha:
+            return
+        st = self.ledger.state()
+        cur = st.get("protocol_rec") or (st.get("open") or {}).get("protocol") or {}
+        if cur.get("sha256") == sha and cur.get("path") == meta["path"]:
+            return
+        self._rec({"record_type": "protocol", **meta})
 
     def sync_orders(self):
-        """Record fill deltas / terminal states for every ledger order that has a broker id and is not terminal."""
+        """Record fill deltas / terminal states for every ledger order that has a broker id and is not terminal.
+
+        Returns the records. Dry-run does not write them (`_rec` is a no-op); the caller passes them to
+        `reconcile(..., extra=)` so a late fill is not a false mismatch."""
         st = self.ledger.state()
-        n = 0
+        records = []
         for cid, o in st["orders"].items():
             if not o["broker_order_id"] or o["ended"]:
                 continue
@@ -105,19 +179,24 @@ class Cycle:
                 dv = fq * fp - o["filled_value"]
                 px = dv / dq if dq else fp
                 ac = o["intent"].get("asset_class", "us_equity")
-                self._rec({"record_type": "fill", "cid": cid, "broker_order_id": o["broker_order_id"], "symbol": o["intent"]["symbol"],
-                           "side": o["intent"]["side"], "qty": dq, "price": px, "broker_filled_at": b.get("filled_at"),
-                           "modelled_cost_usd": dq * px * COST_BPS.get(ac, 10.0) / 1e4})
-                n += 1
+                rec = {"record_type": "fill", "cid": cid, "broker_order_id": o["broker_order_id"], "symbol": o["intent"]["symbol"],
+                       "side": o["intent"]["side"], "qty": dq, "price": px, "broker_filled_at": b.get("filled_at"),
+                       "modelled_cost_usd": dq * px * COST_BPS.get(ac, 10.0) / 1e4}
+                records.append(rec)
+                self._rec(rec)
             if b.get("status") in TERMINAL:
-                self._rec({"record_type": "order_end", "cid": cid, "status": b["status"], "broker_status_at": b.get("updated_at")})
+                rec = {"record_type": "order_end", "cid": cid, "status": b["status"], "broker_status_at": b.get("updated_at")}
+                records.append(rec)
+                self._rec(rec)
             elif b.get("status") != o["status"] and self.submit:
-                self._rec({"record_type": "ack", "cid": cid, "broker_order_id": o["broker_order_id"], "status": b.get("status")})
-        return n
+                rec = {"record_type": "ack", "cid": cid, "broker_order_id": o["broker_order_id"], "status": b.get("status")}
+                records.append(rec)
+                self._rec(rec)
+        return records
 
-    def reconcile(self, acct=None):
+    def reconcile(self, acct=None, extra=None):
         acct = acct or self.broker.account()
-        st = self.ledger.state()
+        st = self.ledger.state(extra or ())
         bpos = {norm(p["symbol"]): p for p in self.broker.positions()}
         diffs = []
         for s in sorted(set(bpos) | set(st["positions"])):
@@ -134,7 +213,8 @@ class Cycle:
         cash_tol = 0.05 + 0.003 * sum(_f(p.get("cost_basis")) for p in bpos.values() if p.get("asset_class") == "crypto")
         if st["open"] and abs(bc - st["cash"]) > cash_tol:
             diffs.append({"cash_broker": round(bc, 4), "cash_ledger": round(st["cash"], 4)})
-        self.recon = {"ok": not diffs, "diffs": diffs, "n_positions": len(bpos)}
+        self.recon = {"ok": not diffs, "diffs": diffs, "n_positions": len(bpos),
+                      "unsynced_fills": sum(1 for r in (extra or ()) if r.get("record_type") == "fill")}
         return self.recon
 
     def mark(self, acct, sess):
@@ -168,6 +248,11 @@ class Cycle:
 
     # ---------------- planning ----------------
     def build_targets(self, brake):
+        if self.protocol_id == "002":
+            return self._build_targets_002(brake)
+        return self._build_targets_001(brake)
+
+    def _build_targets_001(self, brake):
         raw = signals.raw_targets(self.paper_ledger)
         eq_syms, cr_syms = [], []
         for r in raw:
@@ -199,6 +284,95 @@ class Cycle:
         targets, notes = signals.expand(raw, info, refs, self.basket_n, brake)
         return targets, notes, refs, info, raw
 
+    def _debate_path(self) -> Path:
+        if self.debate_dir:
+            return self.debate_dir
+        return REPO / "debate" / self.now().astimezone(LISBON).date().isoformat()
+
+    def _loss_streak_for_gate(self) -> int:
+        streak = self.ledger.state().get("loss_streak") or 0
+        need = self.L.loss_streak_postmortem
+        if not need or streak < need:
+            return streak
+        path = self._debate_path() / "postmortem.md"
+        if not path.is_file():
+            self.log.append(f"postmortem required after {streak} consecutive losses")
+            return streak
+        text = path.read_text(errors="replace")
+        if "POSTMORTEM" not in text or len(text.strip()) < 40:
+            self.log.append("postmortem file is missing the POSTMORTEM marker")
+            return streak
+        try:
+            rel = str(path.relative_to(REPO))
+        except ValueError:
+            rel = path.name
+        self._rec({"record_type": "postmortem", "path": rel, "loss_streak": streak})
+        return 0
+
+    def _build_targets_002(self, brake):
+        raw = [r for r in signals.raw_targets(self.paper_ledger) if str(r["asset"]).startswith("BASKET:")]
+        for r in raw:
+            r["weight"] = PROTO.BUYBACK_WEIGHT
+            r["tier"] = "dev_supported"
+        orders, err = PROTO.load_orders_intent(self._debate_path() / "orders_intent.json")
+        if err:
+            self.log.append(err)
+        tactical = []
+        for order in orders:
+            sized, why = PROTO.size_tactical(order)
+            if why:
+                sym = order.get("symbol") if isinstance(order, dict) else "?"
+                self.blocked.append({"symbol": sym, "reason": why})
+                continue
+            tactical.append(sized)
+        eq_syms = ["SPY", "QQQ"]
+        for r in raw:
+            eq_syms += [m["symbol"] for m in (r["members"] or [])[: self.basket_n * 3]]
+        eq_syms += [t["symbol"] for t in tactical]
+        snaps = self.data.stock_snapshots(sorted(set(eq_syms))) if eq_syms else {}
+        refs = {s: reference_price(v) for s, v in snaps.items()}
+        info = {}
+        for r in raw:
+            chosen = 0
+            for m in r["members"] or []:
+                s = m["symbol"]
+                try:
+                    info[s] = self.broker.asset(s)
+                except HTTPError:
+                    info[s] = {}
+                px = (refs.get(s) or (None,))[0]
+                ok = info[s].get("tradable") and info[s].get("status") == "active" and px and px >= signals.MIN_PX
+                chosen += bool(ok)
+                if chosen >= self.basket_n:
+                    break
+        for s in ["SPY", "QQQ", *[t["symbol"] for t in tactical]]:
+            if s in info:
+                continue
+            try:
+                info[s] = self.broker.asset(s)
+            except HTTPError:
+                info[s] = {}
+        targets, notes = signals.expand(raw, info, refs, self.basket_n, brake, caps=dict(self.L.caps))
+        scale = 0.5 if brake else 1.0
+        have = {t["symbol"] for t in targets}
+        for sym, w in PROTO.CORE_WEIGHTS:
+            px = (refs.get(sym) or (None,))[0]
+            a = info.get(sym) or {}
+            if not (a.get("tradable") and a.get("status") == "active" and px):
+                self.blocked.append({"symbol": sym, "reason": "core sleeve: not tradable or no reference price"})
+                continue
+            targets.append({"symbol": sym, "tier": "core", "weight": w * scale, "thesis_id": "ALPACA-PAPER-002 core",
+                            "signal_ref": {"protocol": "ALPACA-PAPER-002", "sleeve": "core"}})
+            have.add(sym)
+        for t in tactical:
+            if t["symbol"] in have:
+                self.blocked.append({"symbol": t["symbol"], "reason": "already in the core or buyback sleeve"})
+                continue
+            targets.append({**t, "weight": t["weight"] * scale})
+            have.add(t["symbol"])
+        notes.append({"sleeve": "core", "weights": {s: w for s, w in PROTO.CORE_WEIGHTS}, "tactical_orders": len(tactical)})
+        return targets, notes, refs, info, raw
+
     def run(self):
         guard.check_environment()
         lockp = REPO / "state" / "alpaca_cycle.lock"
@@ -219,7 +393,11 @@ class Cycle:
         if not v.ok:
             raise hashchain.IntegrityError(f"broker ledger broken at {v.first_broken_index}: {v.reason}")
         self._open_if_needed(acct)
-        self.sync_orders()
+        self._note_protocol()
+        phase = resolve_phase(self.protocol_id, sess, self.session_phase)
+        sess = {**sess, "phase": phase}
+        self.phase = phase
+        pending = self.sync_orders()
         st = self.ledger.state()
         killed = guard.kill_active(self.kill_file) or st["killed"]
         eq = _f(acct["equity"])
@@ -236,11 +414,13 @@ class Cycle:
                     self.broker.cancel_all()
                 except HTTPError as e:
                     self.log.append(f"cancel_all failed: {e}")
-        rec = self.reconcile(acct)
+        extra = [] if self.submit else pending
+        rec = self.reconcile(acct, extra=extra)
         if not rec["ok"]:
             self.sleep(2)
-            self.sync_orders()
-            rec = self.reconcile()
+            pending = self.sync_orders()
+            extra = [] if self.submit else pending
+            rec = self.reconcile(extra=extra)
             if not rec["ok"] and not killed:
                 self.kill(f"reconciliation mismatch: {rec['diffs'][:5]}")
                 killed = "reconciliation mismatch"
@@ -309,7 +489,22 @@ class Cycle:
             t = next((t for t in tmap.values() if norm(t["symbol"]) == s), None)
             if t:
                 tier_w[t["tier"]] = tier_w.get(t["tier"], 0.0) + abs(_f(p.get("market_value"))) / eq
+        if self.phase == "close":
+            for t in tmap.values():
+                if t.get("tier") == "tactical" or t.get("day_trade"):
+                    t["weight"] = 0.0
+                    t["session_close"] = True
+            for o in st["orders"].values():
+                intent = o["intent"]
+                if intent.get("tier") == "tactical" and intent.get("side") == "buy":
+                    sym = intent["symbol"]
+                    if norm(sym) in bpos and not any(norm(x) == norm(sym) and tmap[x].get("tier") == "tactical" for x in tmap):
+                        tmap[sym] = {"symbol": sym, "tier": "tactical", "weight": 0.0, "day_trade": True, "session_close": True,
+                                     "thesis_id": intent.get("thesis_id"), "signal_ref": intent.get("signal_ref"),
+                                     "stop_price": intent.get("stop_price")}
         allow = set(tmap)
+        day_dd, week_dd = window_drawdowns(st, eq, sess["trading_date"])
+        loss_streak = self._loss_streak_for_gate()
         intents = []
         for sym, t in tmap.items():
             k = norm(sym)
@@ -328,12 +523,20 @@ class Cycle:
             tgt_qty = t["weight"] * eq / ref
             delta = tgt_qty - cur
             tgt_val = tgt_qty * ref
-            if t["weight"] > 0 and abs(delta) * ref < max(self.L.min_trade_usd, self.L.rebalance_band * tgt_val):
+            if self.protocol_id == "002" and t["tier"] in ("core", "dev_supported"):
+                band = self.L.min_trade_usd
+            else:
+                band = max(self.L.min_trade_usd, self.L.rebalance_band * tgt_val)
+            if t["weight"] > 0 and abs(delta) * ref < band:
                 continue
             if t["weight"] == 0 and held - ps <= 1e-9:
                 continue
             side = "buy" if delta > 0 else "sell"
+            if side == "buy" and self.phase in ("midday", "close"):
+                self.blocked.append({"symbol": sym, "reason": f"exit-only phase {self.phase}"})
+                continue
             qty = abs(delta) if t["weight"] > 0 else held - ps
+            tranche = False
             fractionable = a.get("fractionable", crypto)
             if crypto:
                 qty = math.floor(qty * 1e8) / 1e8
@@ -355,31 +558,70 @@ class Cycle:
             else:
                 lim = round_limit(ref * (1 + self.L.limit_band) if side == "buy" else ref * (1 - self.L.limit_band), side)
                 tif = "day"
-            if not crypto and sess["is_open"] and (sess["mins_since_open"] < self.L.open_buffer_min or sess["mins_to_close"] < self.L.close_buffer_min):
+            if side == "buy" and self.protocol_id == "002" and t["tier"] in ("core", "dev_supported") and lim > 0:
+                cap_qty = (self.L.max_order_frac * eq) / lim
+                if qty > cap_qty + 1e-9:
+                    qty = math.floor(cap_qty * 1e6) / 1e6
+                    tranche = True
+                    if qty <= 0:
+                        self.blocked.append({"symbol": sym, "reason": "tranche rounds to 0"})
+                        continue
+            in_buffer = (not crypto and sess["is_open"] and (
+                sess["mins_since_open"] < self.L.open_buffer_min or sess["mins_to_close"] < self.L.close_buffer_min))
+            if in_buffer and not (self.phase == "close" and side == "sell"):
                 self.blocked.append({"symbol": sym, "reason": "first/last 15 minutes of the session"})
                 continue
             intents.append({"symbol": sym, "side": side, "qty": qty, "limit_price": lim, "ref_price": ref, "ref_source": src, "tif": tif,
                             "tier": t["tier"], "weight_target": t["weight"], "thesis_id": t["thesis_id"], "rank": t.get("rank"),
                             "signal_ref": t["signal_ref"], "asset_class": "crypto" if crypto else "us_equity",
-                            "fractionable": bool(fractionable), "held_qty": held, "pending_buy": pb, "pending_sell": ps})
+                            "fractionable": bool(fractionable), "held_qty": held, "pending_buy": pb, "pending_sell": ps,
+                            "order_type": "limit", "stop_price": t.get("stop_price"), "session_close": bool(t.get("session_close")),
+                            "tranche": tranche, "pre_debate_p": t.get("pre_debate_p"), "post_debate_p": t.get("post_debate_p"),
+                            "sizing_p": t.get("sizing_p"), "anti_escalation": t.get("anti_escalation")})
+        if self.protocol_id == "002" and self.phase != "close":
+            planned_sell = {norm(i["symbol"]) for i in intents if i["side"] == "sell"}
+            open_sell = {norm(o["symbol"]) for o in opn if o["side"] == "sell"}
+            for sym, t in tmap.items():
+                if t.get("tier") != "tactical" or not t.get("stop_price") or t.get("weight", 0) <= 0:
+                    continue
+                k = norm(sym)
+                held = _f(bpos.get(k, {}).get("qty"))
+                if held <= 1e-9 or k in planned_sell or k in open_sell:
+                    continue
+                stop = float(t["stop_price"])
+                lim = round_limit(stop * (1 - self.L.limit_band), "sell")
+                ref, src = refs.get(sym) or (_f(bpos.get(k, {}).get("current_price")), "Alpaca position current_price")
+                intents.append({"symbol": sym, "side": "sell", "qty": held, "limit_price": lim, "stop_price": stop,
+                                "ref_price": ref or stop, "ref_source": src, "tif": "day", "tier": "tactical",
+                                "weight_target": t.get("weight"), "thesis_id": t.get("thesis_id"), "rank": None,
+                                "signal_ref": t.get("signal_ref"), "asset_class": "us_equity", "fractionable": True,
+                                "held_qty": held, "pending_buy": 0.0, "pending_sell": 0.0, "order_type": "stop_limit",
+                                "session_close": False, "tranche": False})
         intents.sort(key=lambda i: (i["side"] != "sell", i.get("rank") or 0))
         expl_now = tier_w.get("exploratory", 0.0)
+        tactical_now = tier_w.get("tactical", 0.0)
+        core_now = tier_w.get("core", 0.0)
         rejects = 0
         for seq, it in enumerate(intents):
             notional = it["qty"] * it["limit_price"]
             tier_after = (tier_w.get(it["tier"], 0.0) + notional / eq) if it["tier"] != "dev_supported" else (tier_w.get("dev_supported", 0.0) + notional / eq)
             per_pos_after = (_f(bpos.get(norm(it["symbol"]), {}).get("market_value")) + it["pending_buy"] * it["limit_price"] + notional) / eq
+            buy = it["side"] == "buy"
             ctx = {"equity": eq, "cash_free": cash_free, "gross_committed": gross, "held_qty": it["held_qty"], "pending_sell_qty": it["pending_sell"],
                    "orders_today": orders_today, "turnover_today": turnover, "allow_list": allow, "dd": dd, "killed": None,
-                   "bought_today": bought_today, "exploratory_after": expl_now + (notional / eq if it["tier"] == "exploratory" else 0.0)}
-            o = {**it, "type": "limit", "tier": it["tier"] if it["tier"] != "exit" else "exploratory",
+                   "bought_today": bought_today, "exploratory_after": expl_now + (notional / eq if it["tier"] == "exploratory" and buy else 0.0),
+                   "tactical_after": tactical_now + (notional / eq if it["tier"] == "tactical" and buy else 0.0),
+                   "core_after": core_now + (notional / eq if it["tier"] == "core" and buy else 0.0),
+                   "day_dd": day_dd, "week_dd": week_dd, "loss_streak": loss_streak}
+            o = {**it, "type": it.get("order_type") or "limit", "tier": it["tier"] if it["tier"] != "exit" else "exploratory",
                  "tier_weight_after": tier_after if it["tier"] == "dev_supported" else per_pos_after}
             viol = risk.check_order(o, ctx, self.L) if it["tier"] != "exit" or it["side"] == "buy" else risk.check_order({**o, "side": "sell"}, ctx, self.L)
             if viol:
                 self.blocked.append({"symbol": it["symbol"], "side": it["side"], "qty": it["qty"], "reason": "; ".join(viol)})
                 continue
             intent = {"record_type": "intent", "portfolio_id": PORTFOLIO_ID, "trading_date": sess["trading_date"], "phase": sess["phase"],
-                      "seq": seq, **it, "modelled_cost_bps": COST_BPS[it["asset_class"]], "limits_version": "D-101"}
+                      "seq": seq, **it, "modelled_cost_bps": COST_BPS[it["asset_class"]],
+                      "limits_version": "D-113" if self.protocol_id == "002" else "D-101"}
             intent["cid"] = cid_for(intent)
             self.plan.append(intent)
             # running context
@@ -388,6 +630,10 @@ class Cycle:
                 tier_w[it["tier"]] = tier_w.get(it["tier"], 0.0) + notional / eq
                 if it["tier"] == "exploratory":
                     expl_now += notional / eq
+                if it["tier"] == "tactical":
+                    tactical_now += notional / eq
+                if it["tier"] == "core":
+                    core_now += notional / eq
                 bought_today.add(norm(it["symbol"]))
             orders_today += 1
             turnover += notional
@@ -397,7 +643,10 @@ class Cycle:
             body_hash = hashlib.sha256(hashchain.canonical_json({k: intent[k] for k in ("symbol", "side", "qty", "limit_price", "tif", "cid")})).hexdigest()
             self._rec({"record_type": "submit", "cid": intent["cid"], "request_sha256": body_hash})
             try:
-                r = self.broker.submit_limit(it["symbol"], it["side"], it["qty"], it["limit_price"], it["tif"], intent["cid"])
+                if it.get("order_type") == "stop_limit":
+                    r = self.broker.submit_stop_limit(it["symbol"], it["qty"], it["stop_price"], it["limit_price"], it["tif"], intent["cid"])
+                else:
+                    r = self.broker.submit_limit(it["symbol"], it["side"], it["qty"], it["limit_price"], it["tif"], intent["cid"])
                 self._rec({"record_type": "ack", "cid": intent["cid"], "broker_order_id": r["id"], "status": r.get("status")})
                 self.results.append({"symbol": it["symbol"], "side": it["side"], "qty": it["qty"], "limit": it["limit_price"], "tif": it["tif"],
                                      "status": r.get("status"), "id": r["id"], "cid": intent["cid"]})
@@ -418,10 +667,10 @@ def eur(x):
 def summary_pt(c: Cycle, out: dict) -> str:
     now = datetime.now(timezone.utc).astimezone(LISBON)
     m = out["mark"]
-    L = [f"## Conta demo Alpaca (dinheiro fictício) — {now:%d/%m/%Y %H:%M} (Lisboa) · modo {out['mode']}", ""]
+    s = out["session"]
+    L = [f"## Conta demo Alpaca (dinheiro fictício) — {now:%d/%m/%Y %H:%M} (Lisboa) · modo {out['mode']} · protocolo {c.protocol_id} · fase {s.get('phase')}", ""]
     L.append(f"- **Património:** {eur(m['equity'])} USD · liquidez {eur(m['cash'])} USD · investido {eur(m['long_market_value'])} USD · "
              f"queda desde o máximo {m['drawdown']:.1%} · património 'sombra' após custos estimados {eur(m['shadow_equity'])} USD.")
-    s = out["session"]
     L.append(f"- **Sessão:** {'mercado aberto' if s['is_open'] else 'mercado fechado; ordens de ações ficam para a abertura de ' + s['trading_date']}.")
     if out.get("killed"):
         L.append(f"- 🛑 **Travão de emergência ativo:** {out['killed']}. Nenhuma ordem nova até reveres.")
@@ -438,6 +687,10 @@ def summary_pt(c: Cycle, out: dict) -> str:
     if out["blocked"]:
         L.append(f"- **Bloqueadas pelas regras ({len(out['blocked'])}):** " + "; ".join(f"{b['symbol']}: {b['reason']}" for b in out["blocked"][:10]))
     r = out["recon"] or {}
-    L.append(f"- **Reconciliação:** {'OK' if r.get('ok') else 'DIFERENÇAS ' + str(r.get('diffs'))[:300]} ({r.get('n_positions', 0)} posições).")
+    if r.get("ok") and r.get("unsynced_fills"):
+        L.append(f"- **Reconciliação:** OK ({r['unsynced_fills']} execuções ainda não escritas no livro; o dry-run não grava — "
+                 f"o próximo --submit grava-as). ({r.get('n_positions', 0)} posições).")
+    else:
+        L.append(f"- **Reconciliação:** {'OK' if r.get('ok') else 'DIFERENÇAS ' + str(r.get('diffs'))[:300]} ({r.get('n_positions', 0)} posições).")
     L.append("- Lembrete: a conta demo não simula derrapagem nem dividendos; o resultado real seria pior. Não é prova de vantagem.")
     return "\n".join(L)

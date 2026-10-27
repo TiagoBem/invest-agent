@@ -383,6 +383,20 @@ Consenso quer dizer "sobreviveu ao melhor ataque que conseguimos fazer hoje". **
 
 ---
 
+### 4.8 Metacognição M0 (D-114, aprovado por voz a 27 out 2026)
+Gate **determinístico**. Nenhum LLM decide o tamanho.
+Cada aposta tática traz quatro campos (esquema `debate/schema/m0_metacognition.schema.json`; código `agent/debate/m0.py`):
+
+| Campo | Significado |
+|---|---|
+| `pre_debate_p` | Probabilidade escrita **antes** de ver críticas (ronda 0 às cegas) |
+| `post_debate_p` | Probabilidade depois do veredicto |
+| `change_reason` | Obrigatório se as duas diferem |
+| `new_evidence` | Ids de evidência que **não** estavam no pacote às cegas. Lista vazia = sem evidência nova |
+
+Regra anti-escalada: se `post_debate_p` sobe e `new_evidence` está vazio, o tamanho usa `pre_debate_p`. O peso proposto (feito com a probabilidade posterior) é multiplicado por `pre_debate_p / post_debate_p`. Uma subida de confiança sem evidência nova não aumenta a aposta. Se a confiança desce, ou há ids novos, usa-se `post_debate_p`.
+O intent tático aprovado vai para `debate/<data>/orders_intent.json` (esquema `debate/schema/orders_intent.schema.json`). Sem esse ficheiro, a manga tática fica a zero.
+
 ## 5. Decisões (copiadas para `DECISION_LOG.md`)
 - **D-106:** adotar uma equipa multi-bot (ORQ + ADV, RSK, QNT, MAC, JUI, EXE), cada um como teammate Grok Bot separado. Decidido pelo Tiago em t24u–t25u; a composição é do agente.
 - **D-107:** adotar o Debate Adversarial até ao Consenso (DAC) com:

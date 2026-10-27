@@ -5,14 +5,16 @@ Precedence (highest first):
   2. the box env file  ~/.config/invest-agent/env  (dir 0700, file 0600; override path with INVEST_AGENT_ENV_FILE)
   3. (CLI commands only, unchanged) repo-local config.local.env via config.load_local_env
 
-The daily routine does NOT call this module during the 21–27 Oct 2026 unattended test (it keeps the pinned SEC
-fallback); standalone studies and check scripts do. Values are never logged; `describe()` reports only which names
-are set and where they came from."""
+From 28 Oct 2026 (D-115) the daily CLI may call this module, and only through `cli.maybe_load_box_env()` when
+`INVEST_AGENT_DAILY_BOX_ENV=1` (the wrapper sets that unless `--no-box-env`). `agent/daily/*` does not import it.
+Values are never logged; `describe()` reports only which names are set and where they came from."""
 import os
 import stat
 from pathlib import Path
 
 DEFAULT_PATH = Path.home() / ".config" / "invest-agent" / "env"
+# Automation on the box runs with this file (D-115). HOME may not be /home/box.
+BOX_ENV_PATH = Path("/home/box/.config/invest-agent/env")
 KNOWN = ("SEC_CONTACT_EMAIL", "ALPHAVANTAGE_API_KEY")
 
 
@@ -22,6 +24,21 @@ class InsecureSettingsFile(Exception):
 
 def path() -> Path:
     return Path(os.environ.get("INVEST_AGENT_ENV_FILE") or DEFAULT_PATH)
+
+
+def automation_env_path() -> Path | None:
+    """File the daily routine reads when box-env is opted in.
+
+    Order: INVEST_AGENT_ENV_FILE, then /home/box/.config/invest-agent/env if it exists,
+    then ~/.config/invest-agent/env if it exists. Never returns a value from the file.
+    """
+    override = os.environ.get("INVEST_AGENT_ENV_FILE")
+    if override:
+        return Path(override)
+    if BOX_ENV_PATH.is_file():
+        return BOX_ENV_PATH
+    home = Path.home() / ".config" / "invest-agent" / "env"
+    return home if home.is_file() else None
 
 
 def read_file(p: Path | None = None) -> dict:
