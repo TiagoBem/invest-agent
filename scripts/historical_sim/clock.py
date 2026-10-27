@@ -17,6 +17,15 @@ START = date(1979, 1, 2)
 TARGET = date(2026, 10, 27)
 FULL_MODE_FROM = date(2016, 12, 12)  # IEX HIST daily bars exist from this date; not before
 RULES_VERSION = "hist-sim-2026-10-27.1"
+# Daily advanced mode. Separate files so a re-run cannot rewrite the weekly baseline.
+ADVANCED_START = date(2000, 1, 3)
+ADVANCED_RULES = "hist-sim-advanced-2026-10-27.1"
+ADVANCED_VERSION = "hist-sim-advanced-2026-10-27.1"
+ADVANCED_LEDGER_NAME = "ledger_advanced.jsonl"
+ADVANCED_PROGRESS_NAME = "progress_advanced.json"
+ADVANCED_LESSONS_NAME = "lessons.jsonl"
+ADVANCED_QUEUE_NAME = "debate_queue"
+WEEKLY_BASELINE_NAMES = frozenset({"ledger.jsonl", "progress.json"})
 
 # Deadline the owner asked ORQ to judge reachability against (Lisbon = WET = UTC on this date).
 LISBON_DEADLINE = datetime(2026, 10, 28, 7, 30, tzinfo=timezone.utc)

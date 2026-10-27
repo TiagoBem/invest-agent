@@ -5,6 +5,8 @@
     python3 scripts/historical_sim/cli.py step
     python3 scripts/historical_sim/cli.py status
     python3 scripts/historical_sim/cli.py run
+
+    python3 scripts/historical_sim/cli.py --mode advanced --from 2000-01-03 --step daily
 """
 from __future__ import annotations
 
@@ -44,7 +46,46 @@ def cmd_status() -> int:
     return 0
 
 
+def _wants_advanced(argv: list[str]) -> bool:
+    if argv and argv[0] == "advanced":
+        return True
+    if "--mode" in argv:
+        i = argv.index("--mode")
+        if i + 1 < len(argv) and argv[i + 1] == "advanced":
+            return True
+    if "--step" in argv:
+        i = argv.index("--step")
+        if i + 1 < len(argv) and argv[i + 1] == "daily":
+            return True
+    return False
+
+
+def _advanced_argv(argv: list[str]) -> list[str]:
+    """Drop the markers the weekly parser does not know. Keep flags advanced_batch.main understands."""
+    out = []
+    i = 0
+    while i < len(argv):
+        tok = argv[i]
+        if tok == "advanced":
+            i += 1
+            continue
+        if tok == "--mode" and i + 1 < len(argv) and argv[i + 1] == "advanced":
+            i += 2
+            continue
+        if tok == "status":
+            out.append("--status")
+            i += 1
+            continue
+        out.append(tok)
+        i += 1
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if _wants_advanced(argv):
+        from historical_sim.advanced_batch import main as advanced_main
+        return advanced_main(_advanced_argv(argv))
     ap = argparse.ArgumentParser(description="Historical operational-experience sim (not weight training)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("prepare")

@@ -1,9 +1,9 @@
 """Historical operational-experience simulation (not weight training).
 
-Weekly as-of clock, point-in-time data gate, deterministic decisions, an external
-orchestrator that scores outcomes only after they are published, and an append-only
-experience ledger. Importing this package puts the repo root on sys.path so
-`agent.*` imports work when the CLI is launched as a script.
+Weekly as-of clock (1979, `ledger.jsonl`) and a separate daily advanced clock
+(2000 NYSE sessions, `ledger_advanced.jsonl`, `lessons.jsonl`). Point-in-time
+gate, deterministic M0, external score only after publication. Importing this
+package puts the repo root on sys.path so `agent.*` imports work from the CLI.
 """
 from __future__ import annotations
 

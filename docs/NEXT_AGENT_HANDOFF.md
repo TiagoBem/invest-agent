@@ -82,6 +82,7 @@ The script refuses (and pushes nothing) inside the 07:15–09:30 quiet window, w
 - **F2 prospective batch `F2P-2026-10-21`** (D-090): 2,830 frozen-model revenue forecasts in `studies/forecasts/f2_prospective.jsonl`, registered before the filings. Calendar-Q3 10-Qs arrive ~9–16 Nov 2026 (+5 days with an NT filing); fiscal-Q4 10-Ks through late Dec. On each new SEC bulk vintage run `scripts/f2_prospective_score.py --facts <zip>` (outcomes filed on/before 21 Oct are void); the final verdict uses the 2027-01-15 vintage (H-SF2P-OLS).
 - **Locked holdout window**: 2024-10..2026-09. F2 was opened once on 21 Oct (PASS, accuracy only, `a3670fc`). Every other hypothesis remains sealed.
 - **After 27 Oct**: wire daily report v2 (D-054); a rehearsal with `SEC_CONTACT_EMAIL` visible to the routine (K7; prepared patch `patches/D-072_sec_daily_env_after_2026-10-27.patch`, not applied); GDELT stays out of the daily run unless Tiago decides otherwise (D-030).
+- **Advanced historical sim (D-116)**: do not rewrite `studies/historical_sim/ledger.jsonl`. Overnight loop, when an executor is filling the debate queue: `bash scripts/historical_sim/run_advanced.sh`. Contract: `studies/historical_sim/debate_queue/README.md`. Paper routine reads finished lessons with `agent.learning.hist_sim_lessons.lessons_for_paper`. About 19–56h, resume-safe. Details: `docs/proposals/HISTORICAL_SIM_ADVANCED_2026-10-27.md`.
 
 ## Priorities (in order)
 1. Keep the test week and pilot clean; read the daily reports for anomalies.

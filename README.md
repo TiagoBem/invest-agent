@@ -65,6 +65,16 @@ Exit-only later in the US session (tactical sleeve flattens on `close`):
 
 Rules: `docs/protocols/ALPACA_PAPER_002_AGGRESSIVE_GROWTH.md` (D-113). A missing `debate/<Lisbon date>/orders_intent.json` means no tactical orders. The SEC contact for the morning routine is loaded by `scripts/daily_routine.sh` from `/home/box/.config/invest-agent/env` (D-115); the value is never printed.
 
+## Advanced historical sim (paper experience, not orders)
+
+Separate from the 1979 weekly ledger. NYSE sessions from 2000-01-03 through 2026-10-27, one debate per session via files (no API key). Start it only when something is writing `studies/historical_sim/debate_queue/<date>/response.json`:
+
+```bash
+bash scripts/historical_sim/run_advanced.sh
+```
+
+About 19 hours if replies take ~10s, about 56 hours if every session uses the 30s wait. The same command resumes. Lessons already written: `agent.learning.hist_sim_lessons.lessons_for_paper`. Write-up: `docs/proposals/HISTORICAL_SIM_ADVANCED_2026-10-27.md`.
+
 ## Tests
 `.venv/bin/python -m unittest discover -s tests -t . -v`. The status of each capability is in `docs/VALIDATION_STATUS.md`.
 

@@ -205,5 +205,218 @@ class DebateCadence(unittest.TestCase):
         self.assertIsNone(s.due(date(1979, 2, 6), date(1979, 1, 30), True))
 
 
+def _debate_body(lesson, *, pre=0.55, post=0.52, evidence=None):
+    return {
+        "blind_p": pre,
+        "challenger": "the packet only has published months; a missing feed is a gap",
+        "judge_p": post,
+        "m0_pre": pre,
+        "m0_post": post,
+        "change_reason": "challenger weighed the gaps" if pre != post else "",
+        "new_evidence": list(evidence or []),
+        "lesson": lesson,
+    }
+
+
+class AdvancedDaily(unittest.TestCase):
+    def test_daily_grid_from_2000(self):
+        from historical_sim.sessions import (first_session_on_or_after, is_nyse_session, iter_trading_days,
+                                             trading_day_count)
+        days = list(iter_trading_days(date(2000, 1, 3), TARGET))
+        self.assertEqual(first_session_on_or_after(date(2000, 1, 1)), date(2000, 1, 3))
+        self.assertEqual(days[0], date(2000, 1, 3))
+        self.assertEqual(days[-1], TARGET)
+        self.assertEqual(len(days), 6742)
+        self.assertEqual(trading_day_count(date(2000, 1, 3), TARGET), 6742)
+        self.assertTrue(all(is_nyse_session(d) and d.weekday() < 5 for d in days))
+        closed = [date(2000, 1, 1), date(2000, 1, 2), date(2000, 1, 17), date(2001, 9, 11), date(2001, 9, 14),
+                  date(2004, 6, 11), date(2007, 1, 2), date(2012, 10, 29), date(2018, 12, 5), date(2022, 6, 20),
+                  date(2025, 1, 9), date(2026, 4, 3), date(2026, 7, 3)]
+        self.assertTrue(all(d not in days for d in closed))
+        # 2021-06-18 was a federal Juneteenth observance and an NYSE session.
+        self.assertIn(date(2021, 6, 18), days)
+        self.assertIn(date(2016, 12, 12), days)
+        self.assertLess(abs(6742 * 10 / 3600 - 19), 1.0)
+        self.assertLess(abs(6742 * 30 / 3600 - 56), 1.0)
+
+    def _corpus(self):
+        rets = [0.01, -0.02, 0.015, 0.005, -0.01, 0.02, 0.004, 0.012, -0.008, 0.009,
+                0.003, -0.006, 0.011, -0.004, 0.123456, -0.02]
+        mkt = _mkt_months(1977, 11, 16, rets)
+        secret = _pt(datetime(2000, 1, 5, tzinfo=timezone.utc), "1999-12-31", 0.424242)
+        future = _pt(datetime(2026, 1, 1, tzinfo=timezone.utc), "2025-12-31", 9.99)
+        return Corpus(mkt=mkt + [secret, future])
+
+    def _paths(self, td):
+        td = Path(td)
+        return td / "ledger_advanced.jsonl", td / "progress_advanced.json", td / "lessons.jsonl", td / "debate_queue"
+
+    def test_force_advance_and_file_round_trip_and_lessons(self):
+        from historical_sim.advanced_batch import apply_debate, run_advanced
+        from historical_sim.debate_file import FileDebateProvider
+        from historical_sim.lessons import lessons_for_paper
+        import threading
+        # Gate wiring: confidence rose with no new evidence, so the new weight is scaled and p stays at pre.
+        gated = apply_debate({"action": "set", "weight": 0.03, "p_up": 0.55},
+                             _debate_body("scale", pre=0.40, post=0.80))
+        self.assertTrue(gated["anti_escalation"])
+        self.assertAlmostEqual(gated["weight_scale"], 0.5)
+        self.assertEqual(gated["p_override"], 0.40)
+        with tempfile.TemporaryDirectory() as td:
+            ledger_p, progress_p, lessons_p, queue = self._paths(td)
+            # Provider-level round trip: the response arrives only after packet.json is on disk.
+            prov = FileDebateProvider(queue, wait_seconds=2.0, poll=0.02)
+            packet = {"as_of": "2000-01-03T21:00:00Z", "gaps": ["gdelt_unpublished"], "mkt_tail": [],
+                      "experience_tail": []}
+
+            def writer():
+                day = queue / "2000-01-03"
+                for _ in range(100):
+                    if (day / "packet.json").exists():
+                        break
+                    time.sleep(0.02)
+                (day / "response.json").write_text(json.dumps(_debate_body(
+                    "Missing GDELT is a gap, not a quiet week.", evidence=["gdelt_unpublished"])), encoding="utf-8")
+
+            th = threading.Thread(target=writer)
+            th.start()
+            out = prov.complete({"packet": packet, "m0_proposal": {"action": "abstain"}})
+            th.join()
+            self.assertEqual(out["output"]["blind_p"], 0.55)
+            self.assertEqual(out["output"]["lesson"], "Missing GDELT is a gap, not a quiet week.")
+            written = json.loads((queue / "2000-01-03" / "packet.json").read_text(encoding="utf-8"))
+            self.assertEqual(written["packet"]["gaps"], ["gdelt_unpublished"])
+            self.assertNotIn("9.99", json.dumps(written))
+            # That queue dir is reused below; drop the probe day so the batch writes a fresh packet.
+            (queue / "2000-01-03" / "response.json").unlink()
+
+            def seed(days):
+                for d in days:
+                    folder = queue / d
+                    folder.mkdir(parents=True, exist_ok=True)
+                    (folder / "response.json").write_text(json.dumps(_debate_body(
+                        f"lesson {d}", evidence=[])), encoding="utf-8")
+
+            # Friday 2000-01-07 then Monday 2000-01-10. Responses are already there, so the wait returns at once.
+            seed(["2000-01-07", "2000-01-10"])
+            t0 = time.monotonic()
+            progress = run_advanced(self._corpus(), ledger_p, progress_p, lessons_p,
+                                    provider=FileDebateProvider(queue, wait_seconds=30.0, poll=0.01),
+                                    max_days=2, start=date(2000, 1, 7))
+            elapsed = time.monotonic() - t0
+            self.assertLess(elapsed, 2.0)
+            self.assertEqual(progress["days_completed"], 2)
+            self.assertEqual(progress["last_as_of"][:10], "2000-01-10")
+            self.assertEqual(progress["days_debate_ok"], 2)
+            self.assertEqual(progress["cadence"], "daily")
+            ledger = Ledger(ledger_p)
+            self.assertTrue(ledger.verify().ok)
+            self.assertEqual([e["as_of"][:10] for e in ledger.days()], ["2000-01-07", "2000-01-10"])
+            self.assertEqual(ledger.entries()[0]["record_type"], "run_open")
+            self.assertEqual(ledger.entries()[0]["weekly_ledger"], "not modified")
+            lessons = lessons_for_paper(path=lessons_p)
+            self.assertEqual([e["lesson"] for e in lessons], ["lesson 2000-01-07", "lesson 2000-01-10"])
+            early = lessons_for_paper(datetime(2000, 1, 7, 21, tzinfo=timezone.utc), lessons_p)
+            self.assertEqual(len(early), 1)
+            self.assertEqual(early[0]["as_of"][:10], "2000-01-07")
+            # Resume appends the next session once and does not duplicate lessons.
+            seed(["2000-01-11"])
+            again = run_advanced(self._corpus(), ledger_p, progress_p, lessons_p,
+                                 provider=FileDebateProvider(queue, wait_seconds=30.0, poll=0.01),
+                                 max_days=3, start=date(2000, 1, 7))
+            self.assertEqual(again["days_completed"], 3)
+            self.assertEqual(again["lessons_appended"], 3)
+            self.assertEqual(len(lessons_for_paper(path=lessons_p)), 3)
+            from agent.common import hashchain
+            self.assertTrue(hashchain.verify(lessons_p).ok)
+
+    def test_timeout_advances_and_packet_has_no_future(self):
+        from historical_sim.advanced_batch import run_advanced
+        from historical_sim.debate_file import FileDebateProvider
+        corpus = self._corpus()
+        with tempfile.TemporaryDirectory() as td:
+            ledger_p, progress_p, lessons_p, queue = self._paths(td)
+            t0 = time.monotonic()
+            progress = run_advanced(corpus, ledger_p, progress_p, lessons_p,
+                                    provider=FileDebateProvider(queue, wait_seconds=0.05, poll=0.01),
+                                    max_days=2, start=date(2000, 1, 3))
+            self.assertLess(time.monotonic() - t0, 2.0)
+            self.assertEqual(progress["days_debate_timeout"], 2)
+            self.assertEqual(progress["phase"], "partial")
+            days = Ledger(ledger_p).days()
+            self.assertEqual([e["as_of"][:10] for e in days], ["2000-01-03", "2000-01-04"])
+            self.assertTrue(all(e["debate_status"] == "debate_timeout" for e in days))
+            blob = json.dumps(days) + (lessons_p.read_text(encoding="utf-8"))
+            self.assertNotIn("0.424242", blob)
+            self.assertNotIn("9.99", blob)
+            self.assertIn("debate_timeout", lessons_p.read_text(encoding="utf-8"))
+            for day in ("2000-01-03", "2000-01-04"):
+                body = json.loads((queue / day / "packet.json").read_text(encoding="utf-8"))
+                text = json.dumps(body)
+                self.assertNotIn("0.424242", text)
+                self.assertNotIn("9.99", text)
+                self.assertIn("gdelt_unpublished", body["packet"]["gaps"])
+                self.assertIsNone(body["packet"]["iex"])
+                self.assertNotIn("iex_bars_not_loaded", body["packet"]["gaps"])
+                self.assertTrue(all(p["pub"] <= body["as_of"] for p in body["packet"]["mkt_tail"]))
+        with tempfile.TemporaryDirectory() as td:
+            ledger_p, progress_p, lessons_p, queue = self._paths(td)
+            run_advanced(corpus, ledger_p, progress_p, lessons_p,
+                         provider=FileDebateProvider(queue, wait_seconds=0.05, poll=0.01),
+                         max_days=1, start=date(2016, 12, 12), target=date(2016, 12, 12))
+            full = json.loads((queue / "2016-12-12" / "packet.json").read_text(encoding="utf-8"))
+            self.assertEqual(full["packet"]["mode"], "full")
+            self.assertIn("iex_bars_not_loaded", full["packet"]["gaps"])
+            self.assertIsNone(full["packet"]["iex"])
+            self.assertNotIn("9.99", json.dumps(full))
+
+    def test_malformed_response_falls_back_without_stopping(self):
+        from historical_sim.advanced_batch import run_advanced
+        from historical_sim.debate_file import FileDebateProvider
+        with tempfile.TemporaryDirectory() as td:
+            ledger_p, progress_p, lessons_p, queue = self._paths(td)
+            folder = queue / "2000-01-03"
+            folder.mkdir(parents=True)
+            (folder / "response.json").write_text(json.dumps({"blind_p": 0.4, "lesson": "2008-09-15 was already known"}),
+                                                  encoding="utf-8")
+            progress = run_advanced(self._corpus(), ledger_p, progress_p, lessons_p,
+                                    provider=FileDebateProvider(queue, wait_seconds=1.0, poll=0.01),
+                                    max_days=1, start=date(2000, 1, 3))
+            self.assertEqual(progress["days_completed"], 1)
+            self.assertEqual(progress["days_debate_malformed"], 1)
+            day = Ledger(ledger_p).days()[0]
+            self.assertEqual(day["debate_status"], "debate_malformed")
+            self.assertIsNone(day["debate"]["challenger"])
+            self.assertIn("M0 only", lessons_p.read_text(encoding="utf-8"))
+
+    def test_weekly_baseline_names_are_refused(self):
+        from historical_sim.advanced_batch import run_advanced
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            with self.assertRaises(RuntimeError):
+                run_advanced(Corpus(), td / "ledger.jsonl", td / "progress_advanced.json", td / "lessons.jsonl",
+                             max_days=1)
+            with self.assertRaises(RuntimeError):
+                run_advanced(Corpus(), td / "ledger_advanced.jsonl", td / "progress.json", td / "lessons.jsonl",
+                             max_days=1)
+
+    def test_cli_advanced_flags_do_not_touch_weekly_files(self):
+        from historical_sim.cli import main
+        weekly_ledger = ROOT / "studies" / "historical_sim" / "ledger.jsonl"
+        weekly_progress = ROOT / "studies" / "historical_sim" / "progress.json"
+        before = (weekly_ledger.read_bytes(), weekly_progress.read_bytes())
+        with tempfile.TemporaryDirectory() as td:
+            code = main(["--mode", "advanced", "--from", "2000-01-03", "--step", "daily",
+                         "--max-days", "1", "--studies-dir", td, "--wait-seconds", "0.05"])
+            self.assertEqual(code, 0)
+            progress = json.loads((Path(td) / "progress_advanced.json").read_text(encoding="utf-8"))
+            self.assertEqual(progress["days_completed"], 1)
+            self.assertEqual(progress["days_debate_timeout"], 1)
+            self.assertEqual(progress["start_date"], "2000-01-03")
+            self.assertFalse((Path(td) / "ledger.jsonl").exists())
+            self.assertFalse((Path(td) / "progress.json").exists())
+        self.assertEqual(before, (weekly_ledger.read_bytes(), weekly_progress.read_bytes()))
+
+
 if __name__ == "__main__":
     unittest.main()
