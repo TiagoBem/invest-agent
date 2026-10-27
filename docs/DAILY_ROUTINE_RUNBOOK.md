@@ -83,6 +83,20 @@ Validation rules enforced by `validate`/`answer` (an invalid answer is refused a
 If `validate` fails twice for the same id, abstain with `--reason invalid_output_after_retry`. If a request shows
 `previous_errors`, the pipeline rejected an earlier answer: fix the answer, not the code.
 
+### 2b. Metacog section: advanced hist-sim lessons (from 28 Oct 2026, read-only)
+
+The advanced daily DAC+M0 hist-sim (`docs/proposals/HIST_SIM_ADVANCED_DAC_M0_2026-10-27.md`) writes to
+`studies/historical_sim/advanced/`. Every line is final once written and uses only data published by its as-of,
+so the morning ORQ may read it **mid-run**. Read-only; do not restart or edit the run.
+
+```bash
+python3 -m scripts.historical_sim.read_lessons --n 5                 # last 5 monthly consolidated lessons
+python3 -m scripts.historical_sim.read_lessons --n 10 --kind day     # last 10 daily lessons
+```
+
+Quote at most 3 lines into the metacognition section, labelled "hist-sim experience (rule_dac_v1, not evidence of
+live edge)". Lines with `parametric_leakage_risk: true` (host/LLM-answered days) must be flagged as such.
+
 ### 3. Summarise and message
 
 ```bash

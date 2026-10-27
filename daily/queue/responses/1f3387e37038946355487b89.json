@@ -1,0 +1,149 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "RKO-1",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:missing:prices",
+          "E:source_status:yahoo_chart",
+          "E:source_status:stooq",
+          "E:source_status:fred"
+        ],
+        "statement": "Valuation, expected returns, technical signals and any entry or exit timing are ruled out for this run.",
+        "unknown_reason": "No validated, licence-cleared price source is configured.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "RKO-2",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [
+          "MAC-8"
+        ],
+        "source_refs": [
+          "E:missing:news"
+        ],
+        "statement": "Event, geopolitical and news-driven risks, and the causes of the observed rate and currency moves, are not assessed.",
+        "unknown_reason": "No licence-cleared news or event source is integrated.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "RKO-3",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [
+          "MAC-9"
+        ],
+        "source_refs": [
+          "E:missing:portfolio"
+        ],
+        "statement": "Exposure, concentration and suitability relative to the owner's holdings are not assessed.",
+        "unknown_reason": "Holdings have not been supplied.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "RKO-4",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "QNT-6"
+        ],
+        "source_refs": [
+          "E:ranking:rule",
+          "E:universe:rule"
+        ],
+        "statement": "Coverage risk: about a third of the universe is excluded from the ranking, across financials, a conglomerate, energy, autos, insurance, retail and a foreign filer, so the ranking is not representative of the universe and sector composition drives part of the ordering.",
+        "value_refs": [
+          "T:dq:universe:size",
+          "T:dq:rank:ranked",
+          "T:dq:rank:excluded"
+        ]
+      },
+      {
+        "claim_id": "RKO-5",
+        "claim_type": "interpretation",
+        "confidence": "high",
+        "derived_from": [
+          "QNT-5",
+          "QNT-7"
+        ],
+        "source_refs": [
+          "E:company:1618921",
+          "E:company:909832",
+          "E:universe:rule"
+        ],
+        "statement": "Data-timing risk: fiscal year ends in the screen range from 2024-08-31 for Walgreens to 2026-08-30 for Costco, and universe membership uses frames that are not point-in-time, so cross-company comparisons mix different periods.",
+        "value_refs": [
+          "T:rank:1618921:position"
+        ]
+      },
+      {
+        "claim_id": "RKO-6",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "QNT-2",
+          "QNT-3"
+        ],
+        "source_refs": [
+          "E:ranking:rule"
+        ],
+        "statement": "Model risk: the composite gives equal weight to ratios with outliers and sign problems, so a single extreme or negative-denominator metric can move a company several places.",
+        "value_refs": [
+          "T:screen:1467858:fcf_conversion",
+          "T:screen:1071739:fcf_conversion"
+        ]
+      },
+      {
+        "claim_id": "RKO-7",
+        "claim_type": "model_derived_estimate",
+        "confidence": "high",
+        "derived_from": [
+          "MAC-1",
+          "MAC-6"
+        ],
+        "source_refs": [
+          "E:source_status:us_treasury",
+          "E:source_status:ecb_eurofxref",
+          "E:source_status:sec_edgar",
+          "E:source_status:fred",
+          "E:source_status:yahoo_chart",
+          "E:source_status:stooq"
+        ],
+        "statement": "Provenance: Treasury, ECB and SEC sources are licence-cleared for AI use and no input fetch failures were recorded in this run; FRED is excluded by its terms and Yahoo and Stooq remain unvalidated.",
+        "value_refs": [
+          "T:dq:fetch:failures"
+        ]
+      },
+      {
+        "claim_id": "RKO-8",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "MAC-3",
+          "QNT-1"
+        ],
+        "source_refs": [
+          "E:ranking:rule",
+          "E:universe:rule"
+        ],
+        "statement": "Invalidation conditions: the macro description would be superseded by newer or revised Treasury or ECB publications after 2026-10-26, and the screen conclusions by new or amended SEC filings, a change to `R/1` or `U/1`, or recovery of the missing metrics for excluded companies.",
+        "value_refs": []
+      }
+    ],
+    "role": "risk_officer",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-10-27T08:32:53+00:00",
+    "produced_by": "unattended routine turn (Teste do relat\u00f3rio di\u00e1rio autom\u00e1tico)",
+    "provider": "grok-bot-host-session",
+    "request_id": "1f3387e37038946355487b89"
+  }
+}

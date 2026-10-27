@@ -1,0 +1,47 @@
+{
+  "checks": {
+    "chains": [
+      {
+        "detail": {
+          "entries": 21,
+          "first_broken_index": null,
+          "head_hash": "8724dc36426fcc1c5bdef90311e11a4bb0f74230309208f0edbee69d931f28f1",
+          "ok": true,
+          "reason": null
+        },
+        "ok": true,
+        "path": "/workspace/invest-agent/registry/registry.jsonl"
+      },
+      {
+        "detail": {
+          "entries": 7,
+          "first_broken_index": null,
+          "head_hash": "0bec520301e9a3b4b7a250add304d18196fb206fd5ef442a294e7a13419b698a",
+          "ok": true,
+          "reason": null
+        },
+        "ok": true,
+        "path": "/workspace/invest-agent/learning/learning.jsonl"
+      },
+      {
+        "detail": {
+          "entries": 50,
+          "first_broken_index": null,
+          "head_hash": "edc5dd1a249c204d3c1d6ff2d3936fa580c4a3258e6d1bf37f0490f80abc28a5",
+          "ok": true,
+          "reason": null
+        },
+        "ok": true,
+        "path": "/workspace/invest-agent/data/snapshots/manifest.jsonl"
+      }
+    ],
+    "fetch_failures": [],
+    "queue": {
+      "pending": [],
+      "unanswered": []
+    },
+    "report_lint": [],
+    "stale": {}
+  },
+  "status": "ok"
+}
