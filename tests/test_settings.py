@@ -42,6 +42,20 @@ class Settings(unittest.TestCase):
         self.assertEqual(settings.read_file(Path(self.d.name) / "none"), {})
 
     def test_daily_path_does_not_load_box_file(self):
+        # D-115: only agent/cli.py may reach settings, and only via maybe_load_box_env()
+        # (INVEST_AGENT_DAILY_BOX_ENV=1). agent/daily/* and the wrapper never import it.
         root = Path(__file__).resolve().parents[1]
-        for f in list((root / "agent" / "daily").glob("*.py")) + [root / "agent" / "cli.py", root / "scripts" / "daily_routine.sh"]:
-            self.assertNotIn("settings", f.read_text().replace("SETTINGS", ""), f"{f} must not load box settings (test week)")
+        for f in list((root / "agent" / "daily").glob("*.py")) + [root / "scripts" / "daily_routine.sh"]:
+            self.assertNotIn("settings", f.read_text().replace("SETTINGS", ""), f"{f} must not load box settings")
+        cli = (root / "agent" / "cli.py").read_text()
+        self.assertEqual(cli.count("from .common import settings"), 1)
+        self.assertIn('INVEST_AGENT_DAILY_BOX_ENV") != "1"', cli)
+
+    def test_automation_env_path_prefers_box_then_override(self):
+        with mock.patch.dict(os.environ, {}, clear=True), mock.patch.object(settings, "BOX_ENV_PATH", self.p):
+            self.assertEqual(settings.automation_env_path(), self.p)
+        other = Path(self.d.name) / "other.env"
+        other.write_text("SEC_CONTACT_EMAIL=unittest-other@mail.org\n")
+        os.chmod(other, 0o600)
+        with mock.patch.dict(os.environ, {"INVEST_AGENT_ENV_FILE": str(other)}, clear=True), mock.patch.object(settings, "BOX_ENV_PATH", self.p):
+            self.assertEqual(settings.automation_env_path(), other)

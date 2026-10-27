@@ -194,6 +194,25 @@ def cmd_analyze(a) -> int:
     return 0
 
 
+def maybe_load_box_env() -> str:
+    """Opt-in (INVEST_AGENT_DAILY_BOX_ENV=1): export SEC_CONTACT_EMAIL from the box env file into this process when the
+    process env lacks it (process env wins; 0600 enforced by settings). Returns the origin label only, never the value.
+
+    The file is /home/box/.config/invest-agent/env when that path exists, unless INVEST_AGENT_ENV_FILE is set.
+    """
+    import os
+    if os.environ.get("INVEST_AGENT_DAILY_BOX_ENV") != "1":
+        return "not_loaded"
+    from .common import settings
+    candidate = settings.automation_env_path()
+    if candidate is None:
+        return "unset"
+    try:
+        return settings.load(("SEC_CONTACT_EMAIL",), candidate)["SEC_CONTACT_EMAIL"]
+    except settings.InsecureSettingsFile:
+        return "refused_insecure_file"
+
+
 def cmd_daily(a) -> int:
     from .agents import providers as PR
     from .daily.pipeline import run_daily
@@ -201,6 +220,7 @@ def cmd_daily(a) -> int:
     from datetime import datetime as _dt
     base = a.base_dir.resolve()
     config.load_local_env(base)
+    print("SEC_CONTACT_EMAIL origin: " + maybe_load_box_env(), file=sys.stderr)
     as_of = a.as_of or _dt.now(ZoneInfo("Europe/Lisbon")).date().isoformat()
     cfg = json.loads((base / a.provider_config).read_text())
     if a.provider:

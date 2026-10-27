@@ -2,6 +2,9 @@
 
 Curated by day; the authoritative list is `git log`. Times are Europe/Lisbon. Decisions are in `DECISION_LOG.md`, experiment records in `EXPERIMENT_LEDGER.md`. [repo]
 
+## 27 Oct 2026
+- **Evening, voice (D-113..D-115, APPROVED for inclusion):** froze `docs/protocols/ALPACA_PAPER_002_AGGRESSIVE_GROWTH.md` (60/10/30 paper allocation, per-bet caps, stop-limit exits, −3%/−8%/5-loss brakes on top of the 001 brakes). The paper cycle takes `--protocol 002`, reads `debate/<date>/orders_intent.json`, and treats midday/close as exit-only. Dry-run reconciliation applies late fills in memory (26 Oct false kill). M0 gate: `agent/debate/m0.py`. Daily routine loads `SEC_CONTACT_EMAIL` from `/home/box/.config/invest-agent/env` unless `--no-box-env`. Paper only.
+
 ## 26 Oct 2026
 - **Commit privacy (D-112, t62u):** night sync refused on a personal email in a private commit message; rewrote the 4 unpushed private commits (messages + author email → noreply, trees unchanged), export builder now scans all `~/.config/invest-agent/*.env` values and redacts emails/secrets in quoted private logs. No force-push.
 - **GitHub authorship (D-110, t32u/t33u):** rewrote the 17 `main` export commits in place (author `Tiago Bem`, conventional subjects; trees unchanged; one force-with-lease). Future exports via `build_publication.py` / `sync_github.sh` keep the same rule; local `user.name`/`user.email` set to Tiago Bem.
