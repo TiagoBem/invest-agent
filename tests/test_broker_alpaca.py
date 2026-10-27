@@ -323,6 +323,26 @@ class CycleTests(unittest.TestCase):
         self.assertTrue(out["killed"])
         self.assertFalse(any(m == "POST" for m, _ in fa.calls))
 
+    def test_dry_run_late_fill_is_not_a_false_kill(self):
+        """26 Oct incident: a fill that landed after --submit must not kill a later --dry-run."""
+        fa = FakeAlpaca()
+        first = self.cycle(fa, submit=True).run()
+        self.assertFalse(first["killed"], first["recon"])
+        oid = next(i for i, o in fa.orders.items() if o["symbol"] == "SPY")
+        o = fa.orders[oid]
+        qty, px = float(o["qty"]), float(o["limit_price"])
+        o.update(status="filled", filled_qty=o["qty"], filled_avg_price=o["limit_price"])
+        fa.cash -= qty * px
+        fa.positions["SPY"] = {"qty": qty, "cls": "us_equity", "cost": qty * px}
+        dry = self.cycle(fa, submit=False).run()
+        self.assertFalse(dry["killed"], dry["recon"])
+        self.assertTrue(dry["recon"]["ok"], dry["recon"])
+        self.assertGreaterEqual(dry["recon"].get("unsynced_fills") or 0, 1)
+        self.assertFalse(self.kill.exists())
+        spy_fills = [e for e in BrokerLedger(self.p / "broker.jsonl").entries()
+                     if e["record_type"] == "fill" and e.get("symbol") == "SPY"]
+        self.assertEqual(spy_fills, [])
+
     def test_drawdown_stop_flattens(self):
         fa = FakeAlpaca()
         self.cycle(fa).run()

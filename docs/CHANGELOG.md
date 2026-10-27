@@ -3,6 +3,7 @@
 Curated by day; the authoritative list is `git log`. Times are Europe/Lisbon. Decisions are in `DECISION_LOG.md`, experiment records in `EXPERIMENT_LEDGER.md`. [repo]
 
 ## 27 Oct 2026
+- **Evening, voice (D-113..D-115, APPROVED for inclusion):** froze `docs/protocols/ALPACA_PAPER_002_AGGRESSIVE_GROWTH.md` (60/10/30 paper allocation, per-bet caps, stop-limit exits, −3%/−8%/5-loss brakes on top of the 001 brakes). The paper cycle takes `--protocol 002`, reads `debate/<date>/orders_intent.json`, and treats midday/close as exit-only. Dry-run reconciliation applies late fills in memory (26 Oct false kill). M0 gate: `agent/debate/m0.py`. Daily routine loads `SEC_CONTACT_EMAIL` from `/home/box/.config/invest-agent/env` unless `--no-box-env`. Paper only.
 - Historical operational-experience sim (not weight training): accelerated weekly runner from 1979-01-02, point-in-time gate, orchestrator scoring, experience ledger. GDELT uses DATEADDED plus one calendar day, not the event date. Reduced mode until 2016-12-12. See `docs/proposals/HISTORICAL_OPERATIONAL_SIM_2026-10-27.md`.
 
 ## 26 Oct 2026

@@ -46,6 +46,25 @@ for a 25-issuer universe, Treasury, ECB), builds a precomputed research context,
 deterministic forecasts that pass the gate, evaluates matured forecasts, writes `daily/<as_of>/{report.md,manifest.json,health.json}`.
 Exit 10 = waiting for host-session answers in `daily/queue/`; re-run the same command to resume.
 
+## Alpaca paper, day 1 (28 Oct 2026) — for ORQ
+
+Paper account only. Protocol 002 is opt-in; the default remains protocol 001. There is no live-trading host.
+Run from the repo root, dry-run first (writes nothing, including no kill file). Read the printed plan. Only then submit.
+
+```bash
+.venv/bin/python scripts/alpaca_daily_cycle.py --protocol 002 --dry-run
+.venv/bin/python scripts/alpaca_daily_cycle.py --protocol 002 --submit
+```
+
+Exit-only later in the US session (tactical sleeve flattens on `close`):
+
+```bash
+.venv/bin/python scripts/alpaca_daily_cycle.py --protocol 002 --session-phase midday --dry-run
+.venv/bin/python scripts/alpaca_daily_cycle.py --protocol 002 --session-phase close --submit
+```
+
+Rules: `docs/protocols/ALPACA_PAPER_002_AGGRESSIVE_GROWTH.md` (D-113). A missing `debate/<Lisbon date>/orders_intent.json` means no tactical orders. The SEC contact for the morning routine is loaded by `scripts/daily_routine.sh` from `/home/box/.config/invest-agent/env` (D-115); the value is never printed.
+
 ## Tests
 `.venv/bin/python -m unittest discover -s tests -t . -v`. The status of each capability is in `docs/VALIDATION_STATUS.md`.
 

@@ -30,7 +30,7 @@ predictive value.
 | Date | today in Europe/Lisbon (`TZ=Europe/Lisbon date +%F`) — the wrapper's default |
 | Provider | `host_session` (`grok-bot-host-session`, model `unreported`) |
 | Responder label (`--by`) | `unattended routine turn (Teste do relatório diário automático)` |
-| Optional env | `SEC_CONTACT_EMAIL` (unset ⇒ SEC requests fail closed, pinned SEC snapshots used and labelled) |
+| Optional env | `SEC_CONTACT_EMAIL`. From 28 Oct (D-115) the wrapper sets `INVEST_AGENT_DAILY_BOX_ENV=1` unless `--no-box-env`, and the CLI reads it from `/home/box/.config/invest-agent/env` when that file exists (else `~/.config/invest-agent/env`; `INVEST_AGENT_ENV_FILE` overrides the path). Process env wins. The value is never printed; stderr shows only the origin. `--no-box-env` keeps the test-week fail-closed behaviour |
 
 ## Procedure
 

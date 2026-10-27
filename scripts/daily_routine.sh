@@ -1,22 +1,34 @@
 #!/usr/bin/env bash
 # Daily routine wrapper — see docs/DAILY_ROUTINE_RUNBOOK.md.
-# Usage: scripts/daily_routine.sh [--as-of YYYY-MM-DD] [--label TEXT] [--rehearsal DIR]
+# Usage: scripts/daily_routine.sh [--as-of YYYY-MM-DD] [--label TEXT] [--rehearsal DIR] [--box-env] [--no-box-env]
+#   --box-env        read SEC_CONTACT_EMAIL from the box env file (default since D-115; 28 Oct 2026)
+#   --no-box-env     pinned test-week behaviour: do not read the box env file
 #   --rehearsal DIR  run against a separate base dir (copied from the repo's config/, data/, registry/, learning/,
 #                    experiments/ on first use) so the real registry is never touched. DIR must be under scratch/.
+# Box env file (D-072 / D-115): /home/box/.config/invest-agent/env when that file exists, else
+# ~/.config/invest-agent/env, unless INVEST_AGENT_ENV_FILE is set. Process env wins. The value is never printed.
 # Exit code = pipeline exit code: 0 complete, 10 awaiting host-session answers, 2 failed, 11 locked (another run active),
 #             3 wrapper precondition failed.
 set -u
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO" || exit 3
 AS_OF="$(TZ=Europe/Lisbon date +%F)"; LABEL="${INVEST_AGENT_INVOCATION_LABEL:-manual}"; BASE="$REPO"; REHEARSAL=""
+BOX_ENV=1
 while [ $# -gt 0 ]; do
   case "$1" in
     --as-of) AS_OF="$2"; shift 2;;
     --label) LABEL="$2"; shift 2;;
     --rehearsal) REHEARSAL="$2"; shift 2;;
+    --box-env) BOX_ENV=1; shift;;
+    --no-box-env) BOX_ENV=0; shift;;
     *) echo "unknown argument: $1" >&2; exit 3;;
   esac
 done
+if [ "$BOX_ENV" = 1 ]; then
+  export INVEST_AGENT_DAILY_BOX_ENV=1
+else
+  unset INVEST_AGENT_DAILY_BOX_ENV
+fi
 PY="$REPO/.venv/bin/python"
 [ -x "$PY" ] || { echo "precondition: $PY missing" >&2; exit 3; }
 if [ -n "$REHEARSAL" ]; then
@@ -35,7 +47,7 @@ AV="unset"; test -n "${ALPHAVANTAGE_API_KEY:-}" && AV="set"
 {
   echo "start_lisbon=$(TZ=Europe/Lisbon date -Iseconds) as_of=$AS_OF base=$BASE label=$LABEL"
   echo "git_head=$(git -C "$REPO" rev-parse --short HEAD) dirty=$(git -C "$REPO" status --porcelain | wc -l)"
-  echo "env: SEC_CONTACT_EMAIL=$SEC ALPHAVANTAGE_API_KEY=$AV (values never printed)"
+  echo "env: SEC_CONTACT_EMAIL=$SEC ALPHAVANTAGE_API_KEY=$AV (values never printed) box_env=${INVEST_AGENT_DAILY_BOX_ENV:-0}"
 } | tee "$LOG"
 START=$(date +%s)
 INVEST_AGENT_INVOCATION_LABEL="$LABEL" "$PY" -m agent --base-dir "$BASE" daily --as-of "$AS_OF" --provider host_session 2>&1 | tee -a "$LOG"

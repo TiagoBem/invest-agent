@@ -2,7 +2,8 @@
 
 ONLY https://paper-api.alpaca.markets is reachable (guard.ALLOWED_HOSTS); there is no code path to a live host.
 Order constraints enforced here (pre-trade gate lives in agent/broker/risk.py; this layer re-checks the basics):
-  * limit orders only (type='limit'), side buy/sell, no short selling (sell qty <= held qty),
+  * entries are limit orders (type='limit'); tactical protective exits may be stop-limit sells,
+  * side buy/sell, no short selling (sell qty <= held qty),
   * time_in_force: 'day' for US equities/ETFs, 'gtc' for crypto (Alpaca crypto accepts gtc/ioc),
   * client_order_id is mandatory (idempotency: a retry with the same id cannot double-submit)."""
 from __future__ import annotations
@@ -69,6 +70,20 @@ class AlpacaPaper:
                 "limit_price": _fmt_px(limit_price), "client_order_id": client_order_id}
         if extended_hours:
             body["extended_hours"] = True
+        return self.http.request("POST", self._url("orders"), body=body)
+
+    def submit_stop_limit(self, symbol: str, qty: float, stop_price: float, limit_price: float, tif: str, client_order_id: str):
+        """Sell stop-limit only. Paper host. Used for protocol 002 protective exits, never for entries."""
+        if qty <= 0 or stop_price <= 0 or limit_price <= 0:
+            raise guard.BrokerGuardError("qty, stop and limit must be positive")
+        if limit_price > stop_price + 1e-9:
+            raise guard.BrokerGuardError("stop-limit sell requires limit_price at or below stop_price")
+        if tif not in ("day", "gtc"):
+            raise guard.BrokerGuardError(f"time_in_force {tif!r} not allowed")
+        if not client_order_id:
+            raise guard.BrokerGuardError("client_order_id required")
+        body = {"symbol": symbol, "qty": _fmt_qty(qty), "side": "sell", "type": "stop_limit", "time_in_force": tif,
+                "stop_price": _fmt_px(stop_price), "limit_price": _fmt_px(limit_price), "client_order_id": client_order_id}
         return self.http.request("POST", self._url("orders"), body=body)
 
     def cancel(self, oid: str):

@@ -1,6 +1,19 @@
 # NEXT AGENT HANDOFF: read this first
 
-**Every new agent, chat or model starts here, before touching anything.** Then read `CURRENT_STATE.md` and `KNOWN_FAILURES_AND_LESSONS.md`. The full vision is in `PROJECT_MASTER_PLAN.md`. Reading order: `docs/README.md`. Updated 21 Oct 2026 ~09:50 Lisbon; Alpaca paper section added ~23:40 Lisbon.
+**Every new agent, chat or model starts here, before touching anything.** Then read `CURRENT_STATE.md` and `KNOWN_FAILURES_AND_LESSONS.md`. The full vision is in `PROJECT_MASTER_PLAN.md`. Reading order: `docs/README.md`. Updated 27 Oct 2026 evening (Lisbon) for the 28 Oct paper open.
+
+## 28 Oct 2026 morning (operators)
+
+Paper only. No live host. D-113, D-114 and D-115 are **APPROVED** by Tiago, voice, 27 Oct evening, for inclusion. Nothing else was approved that evening.
+
+1. Daily report (SEC contact): `scripts/daily_routine.sh` (box env is on; `--no-box-env` keeps the old fail-closed behaviour). The address is read from `/home/box/.config/invest-agent/env` when that file exists. The value is never printed.
+2. Alpaca paper, protocol 002, **dry-run first** (writes nothing), read the plan, then submit:
+   ```bash
+   .venv/bin/python scripts/alpaca_daily_cycle.py --protocol 002 --dry-run
+   .venv/bin/python scripts/alpaca_daily_cycle.py --protocol 002 --submit
+   ```
+   Later the same US session, exits only: `--session-phase midday` then `--session-phase close` (close flattens the tactical sleeve). Details: root `README.md` and `docs/protocols/ALPACA_PAPER_002_AGGRESSIVE_GROWTH.md`.
+3. Tactical bets exist only if `debate/<Lisbon date>/orders_intent.json` is present and valid. M0: if confidence rose with no new evidence, size off the pre-debate probability (`agent/debate/m0.py`).
 
 ## Mission [chat, handoff]
 Build Tiago Bem's personal AI investment research agent, the "Crystal Ball":
@@ -17,7 +30,7 @@ Ambition is maximal. **Status claims are evidence-only.**
 
 Also in force [repo]:
 - quiet window 07:15–09:30 Lisbon (pilot plus daily run);
-- daily path behaviour unchanged until after 27 Oct;
+- daily path: the 21–27 Oct freeze has ended for D-113 (protocol 002, opt-in), D-114 (M0) and D-115 (SEC box env) only;
 - new research goes in new modules (D-032);
 - never re-tune a rejected spec on the same data;
 - the locked holdout is opened once, under a frozen protocol;

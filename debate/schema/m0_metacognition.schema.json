@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "invest-agent/debate/m0_metacognition",
+  "title": "Metacognition M0",
+  "description": "Blind pre-debate and post-debate probabilities. The sizing gate is agent/debate/m0.py (deterministic). If post_debate_p is higher than pre_debate_p and new_evidence is empty, sizing uses pre_debate_p.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["pre_debate_p", "post_debate_p", "change_reason", "new_evidence"],
+  "properties": {
+    "pre_debate_p": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Probability written before the author sees any critique (blind round 0)."
+    },
+    "post_debate_p": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Probability after the debate verdict."
+    },
+    "change_reason": {
+      "type": "string",
+      "description": "Required when the two probabilities differ. Empty when they are equal."
+    },
+    "new_evidence": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "description": "Evidence ids that were not in the blind pre-debate packet. Empty means no new evidence."
+    },
+    "sizing_p": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Filled by the gate. Equals pre_debate_p when confidence rose without new evidence; otherwise post_debate_p."
+    },
+    "anti_escalation": {
+      "type": "boolean",
+      "description": "True when sizing_p was held at the pre-debate probability."
+    }
+  }
+}

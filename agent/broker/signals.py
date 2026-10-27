@@ -47,14 +47,15 @@ def raw_targets(paper_ledger: PaperLedger | None = None):
     return out
 
 
-def expand(raw, asset_info: dict, ref_prices: dict, n_basket: int = BASKET_N, brake: bool = False):
+def expand(raw, asset_info: dict, ref_prices: dict, n_basket: int = BASKET_N, brake: bool = False, caps: dict | None = None):
     """raw targets -> per-symbol targets [{symbol, tier, weight, thesis_id, signal_ref, rank?}] + notes.
     asset_info[symbol] = Alpaca asset dict; ref_prices[symbol] = (price, source)."""
     targets, notes = [], []
     expl = {}
+    caps = caps or SZ.CAPS
     for r in raw:
         if r["asset"].startswith("BASKET:"):
-            w = min(r["weight"], SZ.CAPS[r["tier"]])
+            w = min(r["weight"], caps.get(r["tier"], 0.0))
             chosen, skipped = [], []
             for rank, m in enumerate(r["members"] or [], 1):
                 s = m["symbol"]

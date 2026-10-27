@@ -15,7 +15,9 @@ Record types (D-100 §4.6):
   reconcile  {ok, diffs}
   kill / rearm {reason}
   cycle      {trading_date, phase, mode, n_intents, n_submitted, status}
-State is always replayed from the chain."""
+  protocol   {protocol_id, path, sha256}          (append-only adoption of a later protocol; open is never rewritten)
+  postmortem {path, loss_streak}                  (resets the consecutive-loss brake)
+State is always replayed from the chain. `state(extra=...)` replays unsaved records in memory (dry-run fills)."""
 from __future__ import annotations
 
 import hashlib
@@ -52,11 +54,12 @@ class BrokerLedger:
         rec = {"portfolio_id": PORTFOLIO_ID, **rec, "created_at_utc": iso_utc(t), "created_at_lisbon": iso_lisbon(t)}
         return hashchain.append(self.path, rec)
 
-    def state(self):
-        es = self.entries()
+    def state(self, extra=()):
+        es = list(self.entries()) + list(extra or ())
         op = next((e for e in es if e["record_type"] == "open"), None)
         st = {"open": op, "cash": float(op["start_cash"]) if op else 0.0, "positions": {}, "orders": {}, "peak_equity": float(op["start_cash"]) if op else 0.0,
-              "cum_modelled_cost": 0.0, "killed": None, "cycles": [], "marks": []}
+              "cum_modelled_cost": 0.0, "killed": None, "cycles": [], "marks": [], "loss_streak": 0,
+              "protocol_rec": None, "postmortem": None}
         for e in es:
             t = e["record_type"]
             if t == "intent":
@@ -78,6 +81,11 @@ class BrokerLedger:
                 if sign > 0:
                     p["cost"] += e["qty"] * e["price"]
                 elif p["qty"] > 0:
+                    avg = p["cost"] / p["qty"]
+                    if e["price"] < avg - 1e-9:
+                        st["loss_streak"] += 1
+                    else:
+                        st["loss_streak"] = 0
                     p["cost"] *= max(0.0, 1 - e["qty"] / p["qty"])
                 p["qty"] += sign * e["qty"]
                 st["cash"] -= sign * e["qty"] * e["price"] + e.get("fee_usd", 0.0)
@@ -100,6 +108,11 @@ class BrokerLedger:
                 st["killed"] = None
             elif t == "cycle":
                 st["cycles"].append(e)
+            elif t == "protocol":
+                st["protocol_rec"] = e
+            elif t == "postmortem":
+                st["loss_streak"] = 0
+                st["postmortem"] = e
         return st
 
     def submits_on(self, trading_date: str) -> int:
