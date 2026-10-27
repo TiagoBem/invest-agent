@@ -1,5 +1,7 @@
 # environments / caches
 .venv/
+data-cache/
+studies/historical_sim/*.lock
 __pycache__/
 *.pyc
 scratch/
