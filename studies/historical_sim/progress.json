@@ -1,0 +1,106 @@
+{
+ "checkpoint_2000_as_of": "2000-01-04",
+ "code_version": "hist-sim-2026-10-27.1",
+ "coverage_by_decade": {
+  "1970s": {
+   "cpi_months": 120,
+   "fx_days": 0,
+   "gdelt_buckets_published": 0,
+   "gdelt_event_days": 365,
+   "mkt_months": 120,
+   "mkt_publications": 120,
+   "ust_days": 0
+  },
+  "1980s": {
+   "cpi_months": 120,
+   "fx_days": 0,
+   "gdelt_buckets_published": 0,
+   "gdelt_event_days": 0,
+   "mkt_months": 120,
+   "mkt_publications": 120,
+   "ust_days": 0
+  },
+  "1990s": {
+   "cpi_months": 120,
+   "fx_days": 259,
+   "gdelt_buckets_published": 0,
+   "gdelt_event_days": 0,
+   "mkt_months": 120,
+   "mkt_publications": 120,
+   "ust_days": 2503
+  },
+  "2000s": {
+   "cpi_months": 120,
+   "fx_days": 2557,
+   "gdelt_buckets_published": 0,
+   "gdelt_event_days": 0,
+   "mkt_months": 120,
+   "mkt_publications": 120,
+   "ust_days": 2501
+  },
+  "2010s": {
+   "cpi_months": 120,
+   "fx_days": 2559,
+   "gdelt_buckets_published": 729,
+   "gdelt_event_days": 0,
+   "mkt_months": 120,
+   "mkt_publications": 120,
+   "ust_days": 2501
+  },
+  "2020s": {
+   "cpi_months": 80,
+   "fx_days": 1748,
+   "gdelt_buckets_published": 0,
+   "gdelt_event_days": 0,
+   "mkt_months": 72,
+   "mkt_publications": 73,
+   "ust_days": 1706
+  }
+ },
+ "eta_seconds": 0.0,
+ "full_mode_from": "2016-12-12",
+ "last_as_of": "2026-10-27T21:00:00Z",
+ "llm_cadence": "blocked_no_provider",
+ "llm_switches": [
+  {
+   "after_attempts": 1,
+   "to": "blocked_no_provider"
+  }
+ ],
+ "market_abstain": 0,
+ "market_decisions": 565,
+ "market_holds": 1931,
+ "market_scored": 564,
+ "mode": "full",
+ "mode_switches": [
+  {
+   "as_of": "2016-12-13T21:00:00Z",
+   "from": "reduced",
+   "to": "full"
+  }
+ ],
+ "months_llm_attempted": 1,
+ "months_llm_completed": 0,
+ "nav": 1.041072132350723,
+ "on_track_weekly_path": true,
+ "phase": "done",
+ "reachable_by_0730_lisbon_28_oct": {
+  "deadline_utc": "2026-10-28T07:30:00Z",
+  "full_gdelt_corpus": false,
+  "llm_monthly_debates": false,
+  "reason_if_not": "no LLM provider on this box; debates fail closed (no fabricated transcript). GDELT corpus this run is the local 1979 sample only; later years are a gap, not a filled series.",
+  "weekly_deterministic": true
+ },
+ "rules_version": "hist-sim-2026-10-27.1",
+ "schema": "historical_sim_progress/1",
+ "shock_weeks": 52,
+ "start_date": "1979-01-02",
+ "target_date": "2026-10-27",
+ "updated_utc": "2026-10-27T20:40:37Z",
+ "wall_seconds": 87.225,
+ "wall_started_utc": "2026-10-27T20:39:10Z",
+ "weeks_completed": 2496,
+ "weeks_total": 2496,
+ "weeks_with_gdelt_visible": 717,
+ "why_start": "Locked 27 Oct 2026: 1979-01-02 is the first US trading day after GDELT 1.0's nominal start (1979-01-01 was a US holiday). Prices and macro exist earlier (JKP US market from 1926) but the brief requires news and geopolitics as well. GDELT rows are not treated as known on their SQL event date: publication is the calendar day after DATEADDED."
+}

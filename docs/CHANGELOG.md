@@ -2,6 +2,9 @@
 
 Curated by day; the authoritative list is `git log`. Times are Europe/Lisbon. Decisions are in `DECISION_LOG.md`, experiment records in `EXPERIMENT_LEDGER.md`. [repo]
 
+## 27 Oct 2026
+- Historical operational-experience sim (not weight training): accelerated weekly runner from 1979-01-02, point-in-time gate, orchestrator scoring, experience ledger. GDELT uses DATEADDED plus one calendar day, not the event date. Reduced mode until 2016-12-12. See `docs/proposals/HISTORICAL_OPERATIONAL_SIM_2026-10-27.md`.
+
 ## 26 Oct 2026
 - **Commit privacy (D-112, t62u):** night sync refused on a personal email in a private commit message; rewrote the 4 unpushed private commits (messages + author email → noreply, trees unchanged), export builder now scans all `~/.config/invest-agent/*.env` values and redacts emails/secrets in quoted private logs. No force-push.
 - **GitHub authorship (D-110, t32u/t33u):** rewrote the 17 `main` export commits in place (author `Tiago Bem`, conventional subjects; trees unchanged; one force-with-lease). Future exports via `build_publication.py` / `sync_github.sh` keep the same rule; local `user.name`/`user.email` set to Tiago Bem.
