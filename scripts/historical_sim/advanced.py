@@ -10,7 +10,12 @@ studies/historical_sim/advanced/ (the weekly ledger is untouched):
   state.json              resume checkpoint (written after every day)
 
 Usable mid-run: every line is final once written and only uses data published by its
-as-of; readers can tail lessons.jsonl at any time (see read_lessons.py).
+as-of; readers can tail lessons.jsonl at any time (`read_lessons.py --root advanced`).
+
+The lived file-queue pass (`advanced_batch.py`) does not write this directory.
+Its ledger and lessons live under `studies/historical_sim/advanced_lived/`.
+`read_lessons.py --root auto` prefers a lived lesson for a day and otherwise
+uses this file. Do not delete or truncate these outputs to make room for it.
 """
 from __future__ import annotations
 

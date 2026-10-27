@@ -17,6 +17,26 @@ START = date(1979, 1, 2)
 TARGET = date(2026, 10, 27)
 FULL_MODE_FROM = date(2016, 12, 12)  # IEX HIST daily bars exist from this date; not before
 RULES_VERSION = "hist-sim-2026-10-27.1"
+# Lived daily mode. Separate files so a re-run cannot rewrite the weekly baseline
+# or the rule_dac_v1 tree under studies/historical_sim/advanced/.
+ADVANCED_START = date(2000, 1, 3)
+ADVANCED_RULES = "hist-sim-advanced-lived-2026-10-27.2"
+ADVANCED_VERSION = "hist-sim-advanced-lived-2026-10-27.2"
+ADVANCED_LEDGER_NAME = "ledger_advanced.jsonl"
+ADVANCED_PROGRESS_NAME = "progress_advanced.json"
+ADVANCED_LESSONS_NAME = "lessons.jsonl"
+ADVANCED_QUEUE_NAME = "debate_queue"
+LIVED_DIR_NAME = "advanced_lived"
+RULE_DIR_NAME = "advanced"
+WEEKLY_BASELINE_NAMES = frozenset({"ledger.jsonl", "progress.json"})
+# Statuses a later pass may reopen. ok and m0_gate_rejected stay frozen.
+RETRYABLE_DEBATE_STATUSES = frozenset({"debate_timeout", "debate_malformed", "debate_unavailable"})
+DECISIVE_DEBATE_STATUSES = frozenset({"ok", "m0_gate_rejected"})
+
+
+def lived_studies_dir() -> Path:
+    """Default output directory for the lived file-queue pass. Not the rule tree."""
+    return STUDIES / LIVED_DIR_NAME
 
 # Deadline the owner asked ORQ to judge reachability against (Lisbon = WET = UTC on this date).
 LISBON_DEADLINE = datetime(2026, 10, 28, 7, 30, tzinfo=timezone.utc)

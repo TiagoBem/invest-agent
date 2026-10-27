@@ -28,6 +28,9 @@ class Ledger:
     def weeks(self) -> list[dict]:
         return [e for e in self.entries() if e.get("record_type") == "week"]
 
+    def days(self) -> list[dict]:
+        return [e for e in self.entries() if e.get("record_type") == "day"]
+
 
 def _parse(s: str) -> datetime:
     return datetime.fromisoformat(s.replace("Z", "+00:00"))
@@ -37,7 +40,7 @@ def agent_view(entries: list[dict], as_of: datetime) -> list[dict]:
     """Weeks whose as-of is <= the clock, with settlements already on those weeks only."""
     out = []
     for e in entries:
-        if e.get("record_type") != "week":
+        if e.get("record_type") not in ("week", "day"):
             continue
         if _parse(e["as_of"]) <= as_of:
             out.append(e)

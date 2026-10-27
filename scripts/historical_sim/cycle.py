@@ -155,7 +155,11 @@ def decide_market(packet: dict, nav: float, peak: float) -> dict:
             "score": score, "drawdown": dd, "sizing": sized, "overlay": overlay}
 
 
-def run_week(corpus: Corpus, as_of: datetime, book: dict, experience: list[dict], prev: datetime | None) -> dict:
+def begin_day(corpus: Corpus, as_of: datetime, book: dict, experience: list[dict], prev: datetime | None) -> dict:
+    """Settle anything already published, then build the packet. Does not choose the next weight.
+
+    The packet is the only object a debate may see. The book weight is unchanged here.
+    """
     if prev is not None and as_of <= prev:
         raise LeakageError(f"clock refused to move backward or stall: {as_of.isoformat()} <= {prev.isoformat()}")
     new_mkt = [p for p in visible_points(corpus.mkt, corpus._mkt_pubs, as_of)
@@ -189,47 +193,98 @@ def run_week(corpus: Corpus, as_of: datetime, book: dict, experience: list[dict]
         experience.append(geo_settled)
 
     packet = build_packet(corpus, as_of, experience)
-    # conflict-share history uses only rows already visible
     hist = _geo_history(corpus, as_of)
     packet["geo_hist_n"] = len(hist)
-    mode = packet["mode"]
-    if book.get("earns") is None:
-        decision = decide_market(packet, book["nav"], book["peak"])
-        if decision["action"] == "set":
-            share = None
-            if packet["gdelt_week_events"]:
-                share = packet["gdelt_week_conflict"] / packet["gdelt_week_events"]
-            prior = [h["share"] for h in hist if h["week_end"] < as_of.date().isoformat()]
-            if share is not None and len(prior) >= 8:
-                prior_sorted = sorted(prior)
-                med = prior_sorted[len(prior_sorted) // 2]
-                if share > med:
-                    decision["weight"] *= 0.5
-                    decision["overlay"] = "geo_conflict_above_median_half_weight"
-                    decision["sizing"] = dict(decision["sizing"], weight=decision["weight"],
-                                               notes=list(decision["sizing"].get("notes") or []) + [decision["overlay"]])
-        book["weight"] = decision["weight"]
-        book["earns"] = decision["earns"]
-        book["p_up"] = decision["p_up"]
-        market_action = decision
-    else:
-        market_action = {"action": "hold", "weight": book["weight"], "earns": book["earns"],
-                         "p_up": book.get("p_up"), "model": "M0_deterministic", "reason": "awaiting_monthly_print"}
-
-    geo_call = _geo_call(packet, hist)
-    book["geo_pending"] = geo_call
     shock, shock_reasons = _shock(corpus, as_of, prev, settled, new_mkt, packet)
-    if mode == "full":
+    if packet["mode"] == "full":
         # explicit gate: allowed to ask, not allowed to invent
         single_stock_bar(as_of, "IEX")
-    return {
-        "record_type": "week",
+    return {"packet": packet, "hist": hist, "settled": settled, "shock": shock, "shock_reasons": shock_reasons}
+
+
+def _apply_geo_overlay(decision: dict, packet: dict, hist: list[dict], as_of: datetime) -> None:
+    if decision.get("action") != "set":
+        return
+    share = None
+    if packet["gdelt_week_events"]:
+        share = packet["gdelt_week_conflict"] / packet["gdelt_week_events"]
+    prior = [h["share"] for h in hist if h["week_end"] < as_of.date().isoformat()]
+    if share is not None and len(prior) >= 8:
+        prior_sorted = sorted(prior)
+        med = prior_sorted[len(prior_sorted) // 2]
+        if share > med:
+            decision["weight"] *= 0.5
+            decision["overlay"] = "geo_conflict_above_median_half_weight"
+            decision["sizing"] = dict(decision["sizing"], weight=decision["weight"],
+                                       notes=list(decision["sizing"].get("notes") or []) + [decision["overlay"]])
+
+
+def market_proposal(packet: dict, book: dict, hist: list[dict], as_of: datetime) -> dict:
+    """Deterministic M0 proposal from the packet. Does not mutate the book."""
+    if book.get("earns") is None:
+        decision = decide_market(packet, book["nav"], book["peak"])
+        _apply_geo_overlay(decision, packet, hist, as_of)
+        return decision
+    return {"action": "hold", "weight": book["weight"], "earns": book["earns"],
+            "p_up": book.get("p_up"), "model": "M0_deterministic", "reason": "awaiting_monthly_print"}
+
+
+def proposal_public(decision: dict) -> dict:
+    """Fields a debate may see. No sizing object, no corpus."""
+    keep = ("action", "weight", "earns", "reason", "p_up", "model", "mom", "vol_ann", "score", "drawdown", "overlay")
+    out = {k: decision[k] for k in keep if k in decision}
+    if "sizing" in decision:
+        out["sizing_weight"] = decision["sizing"]["weight"]
+        out["sizing_notes"] = list(decision["sizing"].get("notes") or [])
+    return out
+
+
+def commit_market(book: dict, proposal: dict, *, p_override: float | None = None,
+                  weight_scale: float = 1.0, model: str | None = None) -> dict:
+    """Write the proposal onto the book. Weekly calls pass no override and scale 1.
+
+    A new weight (including an abstention that clears the book) is applied only when
+    no month is already open. On a hold, only an explicit p_override replaces the
+    open month's probability. Weight does not change between monthly prints.
+    """
+    action = {k: proposal[k] for k in proposal}
+    if book.get("earns") is None:
+        if action.get("action") == "set" and weight_scale != 1.0:
+            action["weight"] = float(action["weight"]) * float(weight_scale)
+            note = "m0_anti_escalation_pre_over_post"
+            prev = action.get("overlay")
+            action["overlay"] = note if not prev else f"{prev}+{note}"
+            if isinstance(action.get("sizing"), dict):
+                notes = list(action["sizing"].get("notes") or [])
+                notes.append(note)
+                action["sizing"] = dict(action["sizing"], weight=action["weight"], notes=notes)
+        if action.get("action") == "set" and p_override is not None:
+            action["p_up"] = float(p_override)
+            action["model"] = model or "M0_after_debate"
+        book["weight"] = action["weight"]
+        book["earns"] = action["earns"]
+        book["p_up"] = action["p_up"]
+        return action
+    if p_override is not None:
+        action["p_up_prev"] = book.get("p_up")
+        action["p_up"] = float(p_override)
+        action["model"] = model or "M0_after_debate"
+        book["p_up"] = action["p_up"]
+    return action
+
+
+def finish_record(as_of: datetime, book: dict, packet: dict, settled: list, shock: bool, shock_reasons: list,
+                  market_action: dict, geo_call: dict, record_type: str = "week", extra: dict | None = None) -> dict:
+    market = {k: market_action[k] for k in market_action if k != "sizing"}
+    if "sizing" in market_action:
+        market["sizing_weight"] = market_action["sizing"]["weight"]
+        market["sizing_notes"] = market_action["sizing"].get("notes")
+    rec = {
+        "record_type": record_type,
         "as_of": _iso(as_of),
-        "mode": mode,
+        "mode": packet["mode"],
         "gaps": packet["gaps"],
-        "market": {k: market_action[k] for k in market_action if k != "sizing"} | (
-            {"sizing_weight": market_action["sizing"]["weight"], "sizing_notes": market_action["sizing"].get("notes")}
-            if "sizing" in market_action else {}),
+        "market": market,
         "geo": geo_call,
         "settled": settled,
         "shock": shock,
@@ -244,6 +299,19 @@ def run_week(corpus: Corpus, as_of: datetime, book: dict, experience: list[dict]
         "eurusd": packet["eurusd"],
         "leakage_ok": True,
     }
+    if extra:
+        rec.update(extra)
+    return rec
+
+
+def run_week(corpus: Corpus, as_of: datetime, book: dict, experience: list[dict], prev: datetime | None) -> dict:
+    opened = begin_day(corpus, as_of, book, experience, prev)
+    proposal = market_proposal(opened["packet"], book, opened["hist"], as_of)
+    market_action = commit_market(book, proposal)
+    geo_call = _geo_call(opened["packet"], opened["hist"])
+    book["geo_pending"] = geo_call
+    return finish_record(as_of, book, opened["packet"], opened["settled"], opened["shock"],
+                         opened["shock_reasons"], market_action, geo_call)
 
 
 def _settle_geo(book, corpus, as_of) -> dict | None:
