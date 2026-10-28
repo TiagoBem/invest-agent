@@ -70,6 +70,9 @@ def render(inputs, bundle, aux, run, forecasts, evaluation, health_status, manif
             if flag == "fail":
                 line += " **Price validation failed** (IEX versus in-memory SIP above `0.5%`)."
             L.append(line)
+        series_ids = sorted(k for k in O if k.startswith("T:price:series:iex:"))
+        if series_ids:
+            L.append("Multi-day IEX series (venue closes, not a signal): " + ", ".join(f"`{k}`" for k in series_ids) + ".")
         L.append("")
     if news_ids:
         L.append("- News evidence ids: " + ", ".join(f"`{i}`" for i in news_ids) + ". Titles from the Benzinga wire are not stored.")
@@ -147,7 +150,8 @@ def render(inputs, bundle, aux, run, forecasts, evaluation, health_status, manif
                  f"scoring `{p['scoring_method']}`; outcome source `{p['outcome_source_id']}`. **{'registered' if f.get('record_id') else f['status']}**"
                  + (f" as `{f['record_id']}`." if f.get("record_id") else f": {f.get('reason')}."))
     L += ["- These exist to exercise the learning loop on outcomes that official sources measure reliably. They are not market views.", "",
-          f"- Day packet: `debate/{as_of}/00_pacote.json` (calendar block, evidence keys). A later resume of this date rewrites that file from the pinned inputs.", ""]
+          f"- Day packet: `debate/{as_of}/00_pacote.json` (calendar, IEX series, Treasury `T:rates:ust`, ECB `T:fx:ecb:eurusd`). "
+          "A later resume of this date rewrites that file from the pinned inputs.", ""]
     L += ["## Learning loop status", ""]
     if evaluation:
         for a in evaluation:

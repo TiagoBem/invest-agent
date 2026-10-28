@@ -85,8 +85,8 @@ One writer per file. Bots share the box but **not** memory or conversation; an a
 | 28–30 Oct | From 2 Nov | Step | Who |
 |---|---|---|---|
 | 07:15–09:30 | same | Quiet window: daily pipeline 07:30, report; no debate, no sync | routine |
-| 07:30 | 07:30 | `scripts/daily_routine.sh` (SEC contact visible via D-115) + report. With the box env on, the same run pins D-111 evidence and writes `debate/<date>/00_pacote.json` (IEX closes, news metadata, paper holdings, calendar). A later resume of that date rewrites the packet from the pinned inputs | routine (ORQ) |
-| 09:30 | 09:30 | Treat `debate/<date>/00_pacote.json` as frozen after the last morning resume; attach each role's `INJECT_<ROLE>.md` as a prior. Do not rebuild prices or news by hand | ORQ |
+| 07:30 | 07:30 | `scripts/daily_routine.sh` (SEC contact visible via D-115) + report. With the box env on, the same run pins D-111 evidence and writes `debate/<date>/00_pacote.json` (IEX closes and multi-day series, Treasury `T:rates:ust`, ECB `T:fx:ecb:eurusd`, news metadata, paper holdings, calendar). A later resume of that date rewrites the packet from the pinned inputs | routine (ORQ) |
+| 09:30 | 09:30 | Treat `debate/<date>/00_pacote.json` as frozen after the last morning resume (IEX series, `T:rates:ust`, `T:fx:ecb:eurusd`, calendar); attach each role's `INJECT_<ROLE>.md` as a prior. Do not rebuild prices or news by hand. If the calendar store is stale, run `scripts/refresh_dac_calendars.py` before this freeze (opt-in; not part of the 07:30 routine) | ORQ |
 | 09:45–11:00 | 09:45–11:30 | Round 0 blind theses; scorability | QNT, MAC → JUI |
 | 11:00–12:15 | 11:30–13:00 | Round 1 (+2 if new material objections): ADV attack, RSK size/exit, revisions | ADV, RSK, authors |
 | by 12:45 | by 13:45 | Verdict + forecast pre-registration + Decisão do dia | JUI → ORQ |
@@ -190,5 +190,20 @@ Host-in-role, not per-bot; leakage-flagged; `us_mkt` too small (n ≈ 32) for co
 | 0 Documentation (D-106..D-108) | done 26 Oct |
 | 1 Create bots + rehearsal (D-109) | bots created 26 Oct 01:05; rehearsal simulated by ORQ |
 | 2 Wire to the daily routine | from 28 Oct: 09:30 DAC routine, EXE cycles, H-DAC-1 pre-registration due before the first real debate |
-| 3 Post-27-Oct items | SEC env (D-115) done; DF-RATES/2, report v3 in the morning routine, Fed DDP endpoints before 9 Nov pending |
+| 3 Post-27-Oct items | SEC env (D-115) done; DF-RATES/2, report v3 in the morning routine, Fed DDP endpoints before 9 Nov pending. H.10/H.15 enter the day packet when the adapter returns a package; the package URL itself may die that week |
 | 4 Conditional expansion | second ADV, crypto or technical bot only if H-DAC-1 shows value |
+
+---
+
+## 8. Evidence gaps from 28 Oct 2026 DAC r0/r1
+
+r0/r1 abstained. That was the right call on the packet they were given. The rows below are what the freeze was missing and what a later freeze contains. They do not turn the abstain into a trade.
+
+| Gap | What r1 could cite | Why the abstain was correct | What a later freeze contains |
+|---|---|---|---|
+| QNT momentum | 27 single-session IEX closes (`T:price:validated:iex`) | one print is not a path | `T:price:series:iex:<SYM>`: last 60 cached IEX sessions for holdings and for universe names that have a ticker. Fewer than 20 sessions stays a gap. The SIP cross-check is still the latest session only; the SIP series is not stored |
+| MAC transmission into the FOMC | holdings, Benzinga metadata, the FOMC clock | no yield, no EURUSD, no press title inside the freeze | `T:rates:ust:*` and `T:fx:ecb:eurusd` (level, change, and a recent path) from the morning Treasury and ECB snapshots. Fed H.10/H.15 keys when `fed_ddp` returns a package. Fed/ECB press RSS titles in the calendar block after a refresh; statement bodies are not stored |
+| GDELT | one attempt (`attempts=1`) | HTTP 429 or an empty list left the news gap without a retry | 5 second gate, backoff on 429, metadata only. Empty after retries stays an explicit gap |
+| Calendar freshness | static FOMC (28 Oct) and ECB (29 Oct) meetings; vintage files only if they were already on disk | policy titles were not refreshed | `python scripts/refresh_dac_calendars.py --cik <CIK...>` writes BLS iCal, SEC 8-K item 2.02, Fed press RSS, ECB press RSS and Eurostat iCal into the collections store (`INVEST_AGENT_COLLECT_DIR`, else `~/.local/share/invest-agent/collections`, which the packet reads when the box env is on). `--print` lists the commands and does not fetch. Not wired into `daily_routine.sh`. No third-party earnings calendar. BEA still has no adapter |
+
+Still not free, and not filled by this change: prices before December 2016, dividends, official consolidated closes, non-US single names.

@@ -1,11 +1,13 @@
-"""DAC day packet `debate/<YYYY-MM-DD>/00_pacote.json` (D-111).
+"""DAC day packet `debate/<YYYY-MM-DD>/00_pacote.json` (D-111, deepened after the 28 Oct r1 abstain).
 
 The calendar block is filled from vintage JSONL already on disk (8-K item 2.02, BLS iCal, Fed and ECB press RSS,
 Eurostat iCal when a file exists) plus the near-term FOMC and ECB meetings recorded in the 28 Oct plan.
 This module reads those files with the stdlib. It does not run a collection and it does not import the web-collection
-package, so the morning pipeline stays independent of that stack.
+package, so the morning pipeline stays independent of that stack. `calendar_refresh_commands` is the opt-in
+refresh path (BLS iCal, SEC 8-K item 2.02, Fed and ECB press RSS). It is not a third-party earnings calendar.
 
-Alpaca price series are not written here. A price row carries the IEX close and the cross-check flag only.
+Alpaca price series are not written here. A validated price row carries the IEX close and the cross-check flag only.
+`T:price:series:iex:<SYM>` is the IEX close path. Treasury and ECB cite keys are `T:rates:ust:*` and `T:fx:ecb:eurusd`.
 """
 from __future__ import annotations
 
@@ -35,6 +37,29 @@ _SOURCES = (
     ("ecb_press_rss", "ecb_press"),
     ("eurostat_release_calendar", "eurostat"),
 )
+
+# Opt-in collectors that fill the store this module reads. Not called by the morning pipeline.
+CALENDAR_REFRESH_ADAPTERS = (
+    "bls_release_calendar",
+    "fed_press_rss",
+    "ecb_press_rss",
+    "eurostat_release_calendar",
+)
+
+
+def calendar_refresh_commands(ciks: list[int] | None = None, store: str | None = None) -> list[list[str]]:
+    """Argv lists for `python -m agent.collectors run`. SEC 8-K item 2.02 is included only when CIKs are given.
+
+    BEA has no adapter here. This is not a third-party earnings calendar.
+    """
+    base = ["python", "-m", "agent.collectors", "run"]
+    store_args = ["--store", store] if store else []
+    cmds = []
+    if ciks:
+        cmds.append(base + ["sec_8k_earnings", "--cik", *[str(int(c)) for c in ciks]] + store_args)
+    for name in CALENDAR_REFRESH_ADAPTERS:
+        cmds.append(base + [name] + store_args)
+    return cmds
 
 
 def store_dirs(base: Path) -> list[Path]:
@@ -162,6 +187,16 @@ def calendar_for(base: Path, as_of: str) -> dict:
     return calendar_block(as_of, records)
 
 
+def _compact(o: dict) -> dict:
+    return {"output_id": o.get("output_id"), "value": o.get("value"), "unit": o.get("unit"),
+            "available_at": o.get("available_at"), "sources": o.get("sources"), "label": o.get("label"),
+            "meta": o.get("meta") or {}}
+
+
+def _select(bundle: dict, pred) -> list[dict]:
+    return [_compact(o) for o in bundle.get("tool_outputs") or [] if pred(o.get("output_id") or "")]
+
+
 def _price_rows(bundle: dict) -> list[dict]:
     out = []
     for o in bundle.get("tool_outputs") or []:
@@ -182,18 +217,36 @@ def _evidence_ids(bundle: dict, prefix: str) -> list[str]:
 def build_day_packet(inputs: dict, bundle: dict, bundle_sha256: str | None = None) -> dict:
     fe = inputs.get("free_evidence") or {}
     cal = fe.get("calendar") or calendar_block(inputs["as_of"], {})
+    prices = _price_rows(bundle)
+    series = _select(bundle, lambda i: i.startswith("T:price:series:iex:"))
+    rates = _select(bundle, lambda i: i.startswith("T:rates:ust:"))
+    fx = _select(bundle, lambda i: i.startswith("T:fx:ecb:"))
+    fed = _select(bundle, lambda i: i.startswith("T:rates:fed_h15:") or i.startswith("T:fx:fed_h10:"))
     return {"schema": "dac_packet/1", "as_of": inputs["as_of"], "information_cutoff": inputs.get("information_cutoff"),
             "bundle_sha256": bundle_sha256,
-            "evidence_keys": {"prices": [r["output_id"] for r in _price_rows(bundle)],
+            "evidence_keys": {"prices": [r["output_id"] for r in prices],
+                              "price_series": [r["output_id"] for r in series],
                               "news": _evidence_ids(bundle, "E:news:"),
-                              "holdings": _evidence_ids(bundle, "E:portfolio:holdings")},
-            "prices": _price_rows(bundle),
+                              "holdings": _evidence_ids(bundle, "E:portfolio:holdings"),
+                              "rates": [r["output_id"] for r in rates],
+                              "fx": [r["output_id"] for r in fx],
+                              "fed": [r["output_id"] for r in fed]},
+            "prices": prices,
+            "price_series": series,
+            "rates": rates,
+            "fx": fx,
+            "fed": fed,
             "news": [e for e in bundle.get("evidence") or [] if str(e.get("evidence_id", "")).startswith("E:news:")],
             "holdings": next((e for e in bundle.get("evidence") or [] if e.get("evidence_id") == "E:portfolio:holdings"), None),
             "calendar": cal,
             "gaps": list(fe.get("gaps") or []),
-            "note": "IEX HIST closes may be stored (D-095). Alpaca SIP bars are not stored; only the cross-check flag is. "
-                    "Benzinga titles are not stored. Blocked vendors are not used."}
+            "note": "IEX HIST closes and multi-day series may be stored (D-095). Alpaca SIP is an in-memory cross-check "
+                    "of the latest session only; Alpaca series are not stored. Benzinga titles are not stored. "
+                    "Cite T:rates:ust and T:fx:ecb:eurusd for the morning Treasury and ECB snapshots. "
+                    "Fed H.10/H.15 keys are present only when the DDP adapter returned them. "
+                    "Fed and ECB press RSS titles sit in the calendar block when that store has been refreshed; "
+                    "statement bodies are not stored. Still not free: pre-2016 history, dividends, non-US single stocks. "
+                    "Blocked vendors are not used."}
 
 
 def write_day_packet(base: Path, inputs: dict, bundle: dict, bundle_sha256: str | None = None) -> Path:

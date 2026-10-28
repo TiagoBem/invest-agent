@@ -9,7 +9,7 @@ from ..adapters import ecb_fx as ECB, treasury as TSY
 from ..analytics import macro as MAC, screen as S
 from ..core import contracts as C
 from ..snapshots import SnapshotStore
-from .free_evidence import empty_free_evidence
+from .free_evidence import SERIES_PREFERRED_DAYS, empty_free_evidence
 
 TOOL_CATALOG = {
     "rates": "US Treasury daily par yield curve: levels, spreads, changes (us_treasury, public domain)",
@@ -56,8 +56,22 @@ def _apply_free(fe: dict, cutoff: str):
                              f"{p['symbol']} absolute relative difference of the in-memory SIP cross-check",
                              chk["rel_diff"], "ratio", [oid], ["internal"], p["available_at"],
                              {"status": chk.get("status"), "threshold": chk.get("threshold"), "feed": chk.get("feed")}))
-    if outs:
-        cat["market_price"] = "IEX HIST session close (D-095), with an in-memory Alpaca SIP cross-check flag when a paper account is configured"
+    for row in fe.get("price_series") or []:
+        closes = [c for c in (row.get("closes") or []) if _avail_ok(c.get("available_at"), cutoff) and c.get("close")]
+        if not closes or not row.get("symbol"):
+            continue
+        sym = row["symbol"]
+        outs.append(_out(f"T:price:series:iex:{sym}", "market_price", f"{sym} IEX daily close series",
+                         [{"session": c["session"], "close": c["close"]} for c in closes], "series", [],
+                         ["iex_hist"], closes[-1]["available_at"],
+                         {"sessions": len(closes), "basis": "IEX HIST venue closes only. Alpaca series are not stored."}))
+    for o in fe.get("fed_outputs") or []:
+        if o.get("available_at") and not _avail_ok(o.get("available_at"), cutoff):
+            continue
+        outs.append(o)
+    if any(o.get("tool") == "market_price" for o in outs):
+        cat["market_price"] = ("IEX HIST session close and multi-day close series (D-095). "
+                               "Alpaca SIP is an in-memory flag on the latest session only")
     for e in fe.get("news") or []:
         if e.get("available_at") and not _avail_ok(e.get("available_at"), cutoff):
             continue
@@ -106,6 +120,64 @@ def _avail_ok(available_at, cutoff) -> bool:
     return a <= c
 
 
+def cite_aliases(outputs: list[dict]) -> list[dict]:
+    """Cite ids MAC can use: T:rates:ust:* from Treasury prints, T:fx:ecb:eurusd from the USD-per-EUR print."""
+    extra = []
+    for o in outputs:
+        oid = o.get("output_id") or ""
+        base_inputs = [oid] + list(o.get("inputs") or [])
+        if oid.startswith("T:rates:obs:"):
+            extra.append({**o, "output_id": "T:rates:ust:" + oid[len("T:rates:obs:"):], "inputs": base_inputs})
+        elif oid.startswith("T:rates:chg:"):
+            extra.append({**o, "output_id": "T:rates:ust:chg:" + oid[len("T:rates:chg:"):], "inputs": base_inputs})
+        elif oid.startswith("T:rates:spread:"):
+            extra.append({**o, "output_id": "T:rates:ust:spread:" + oid[len("T:rates:spread:"):], "inputs": base_inputs})
+        elif oid.startswith("T:fx:obs:") or oid.startswith("T:fx:chg:"):
+            parts = oid.split(":")
+            cur = parts[3]
+            name = "eurusd" if cur == "USD" else "eur" + cur.lower()
+            if oid.startswith("T:fx:obs:"):
+                extra.append({**o, "output_id": f"T:fx:ecb:{name}:{parts[4]}", "inputs": base_inputs})
+            else:
+                extra.append({**o, "output_id": f"T:fx:ecb:{name}:chg:{parts[4]}", "inputs": base_inputs})
+    return extra
+
+
+def macro_series(rates_obs, fx_obs, cutoff: str, n: int = SERIES_PREFERRED_DAYS) -> list[dict]:
+    """Recent Treasury par yields and the ECB EURUSD path, point in time, from the morning snapshots."""
+    from datetime import datetime
+    cut = datetime.fromisoformat(cutoff)
+
+    def pit(obs):
+        rows = [o for o in obs if o.value is not None and datetime.fromisoformat(o.publication_time) <= cut]
+        rows.sort(key=lambda o: o.observation_time)
+        return rows[-n:]
+
+    outs = []
+    by = {}
+    for o in rates_obs or []:
+        by.setdefault(o.series_id, []).append(o)
+    for tenor, word in MAC.TENOR_WORDS.items():
+        tail = pit(by.get(TSY.series_id(tenor), []))
+        if not tail:
+            continue
+        key = tenor.replace(" ", "")
+        outs.append(_out(f"T:rates:ust:series:{key}", "rates", f"US Treasury par yield series, {word} tenor",
+                         [{"session": o.observation_time[:10], "value": o.value / 100} for o in tail], "series", [],
+                         ["us_treasury"], tail[-1].publication_time,
+                         {"sessions": len(tail), "series": TSY.series_id(tenor)}))
+    for cur in MAC.FX:
+        tail = pit([o for o in (fx_obs or []) if o.series_id == f"FX:EUR{cur}"])
+        if not tail:
+            continue
+        name = "eurusd" if cur == "USD" else "eur" + cur.lower()
+        outs.append(_out(f"T:fx:ecb:{name}:series", "fx", f"ECB euro reference series, {cur} per EUR",
+                         [{"session": o.observation_time[:10], "value": o.value} for o in tail], "series", [],
+                         ["ecb_eurofxref"], tail[-1].publication_time,
+                         {"sessions": len(tail), "series": f"FX:EUR{cur}"}))
+    return outs
+
+
 def build(base, inputs: dict) -> tuple[dict, dict]:
     """Returns (bundle, aux). aux carries parsed observations and screen results for the report and forecasts."""
     st = SnapshotStore(base)
@@ -121,6 +193,7 @@ def build(base, inputs: dict) -> tuple[dict, dict]:
     fx_obs = ECB.parse(st.load_bytes(ee), ee["snapshot_id"], ee["retrieved_at_utc"]) if ee else []
     r_out, r_null = MAC.rates_outputs(rates_obs, cutoff) if rates_obs else ([], [{"item": "rates", "reason": "Treasury snapshot unavailable"}])
     f_out, f_null = MAC.fx_outputs(fx_obs, cutoff) if fx_obs else ([], [{"item": "fx", "reason": "ECB snapshot unavailable"}])
+    macro_extra = cite_aliases(r_out + f_out) + macro_series(rates_obs, fx_obs, cutoff)
     companies = []
     for u in inputs["universe"]:
         e = entry(f"companyfacts:{u['cik']}")
@@ -167,6 +240,8 @@ def build(base, inputs: dict) -> tuple[dict, dict]:
         sids.append("gdelt")
     if any("benzinga" in str(e.get("evidence_id", "")) for e in free_ev):
         sids.append("alpaca_benzinga_meta")
+    if any(str(o.get("output_id", "")).startswith(("T:rates:fed_h15:", "T:fx:fed_h10:")) for o in free_outs):
+        sids.append("fed_ddp")
     for sid in sids:
         c = C.view(sid, inputs["information_cutoff"])
         ev.append({"evidence_id": f"E:source_status:{sid}", "kind": "source_status", "sources": ["internal"], "available_at": None,
@@ -176,6 +251,6 @@ def build(base, inputs: dict) -> tuple[dict, dict]:
     ev.append({"evidence_id": "E:missing:nulls", "kind": "missing_data", "sources": ["internal"], "available_at": None,
                "content": {"rates_fx_nulls": r_null + f_null}})
     bundle = {"kind": "precomputed", "ticker": "DAILY", "as_of": as_of, "tool_catalog": catalog,
-              "tool_outputs": r_out + f_out + s_out + free_outs + dq, "evidence": ev}
+              "tool_outputs": r_out + f_out + macro_extra + s_out + free_outs + dq, "evidence": ev}
     aux = {"rates_obs": rates_obs, "fx_obs": fx_obs, "companies": companies, "ranking": ranking, "nulls": r_null + f_null}
     return bundle, aux

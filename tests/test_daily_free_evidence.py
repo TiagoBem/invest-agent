@@ -16,10 +16,13 @@ from agent.citations import lint
 from agent.core import contracts as C
 from agent.daily import bundle as B
 from agent.daily import pipeline as P
-from agent.daily.free_evidence import (REL_DIFF_MAX, benzinga_rows, choose_session, collect_live, cross_check,
-                                       equity_symbols, gdelt_evidence, holdings_from_ledger, positions_from_api,
-                                       price_records)
-from agent.debate.day_packet import calendar_block, read_source, write_day_packet
+from agent.common.fetch import FetchResult
+from agent.daily.bundle import cite_aliases, macro_series
+from agent.daily.free_evidence import (REL_DIFF_MAX, SERIES_MIN_DAYS, SERIES_PREFERRED_DAYS, benzinga_rows,
+                                       choose_session, collect_live, cross_check, equity_symbols, fed_rows,
+                                       gdelt_evidence, holdings_from_ledger, iex_series, parse_ticker_map,
+                                       positions_from_api, price_records, series_symbols, session_available_at)
+from agent.debate.day_packet import calendar_block, calendar_refresh_commands, read_source, write_day_packet
 from tests.helpers import TempBase
 from tests.test_daily import AS_OF, Fetch
 
@@ -176,7 +179,19 @@ class BundleRoles(unittest.TestCase):
         holdings = {"portfolio_id": "ALPACA-PAPER-001", "source": "broker_ledger", "cash": 1000.0,
                     "positions": [{"symbol": "SPY", "qty": 2.0, "avg_cost": 90.0}, {"symbol": "QQQ", "qty": 1.0, "avg_cost": 40.0}]}
         cal = calendar_block(date.today().isoformat(), {})
-        return {"schema": "free_evidence/1", "prices": prices, "news": news, "holdings": holdings, "calendar": cal, "gaps": []}
+        closes = {}
+        for p in prices:
+            end = date.fromisoformat(p["session"])
+            days, d = [], end
+            while len(days) < SERIES_PREFERRED_DAYS:
+                if d.weekday() < 5:
+                    days.append(d.isoformat())
+                d -= timedelta(days=1)
+            closes[p["symbol"]] = [{"session": s, "close": p["close"], "trades": p["trades"],
+                                    "available_at": session_available_at(s)} for s in sorted(days)]
+        series = [{"symbol": s, "closes": rows} for s, rows in sorted(closes.items())]
+        return {"schema": "free_evidence/1", "prices": prices, "price_series": series, "news": news,
+                "holdings": holdings, "fed_outputs": [], "calendar": cal, "gaps": []}
 
     def test_roles_no_longer_missing_required_evidence(self):
         fe = self._fe()
@@ -221,8 +236,18 @@ class BundleRoles(unittest.TestCase):
             self.assertTrue(pkt["evidence_keys"]["prices"])
             self.assertTrue(pkt["evidence_keys"]["news"])
             self.assertEqual(pkt["evidence_keys"]["holdings"], ["E:portfolio:holdings"])
+            self.assertTrue(any(k == "T:price:series:iex:SPY" for k in pkt["evidence_keys"]["price_series"]))
+            self.assertTrue(any(k == "T:price:series:iex:QQQ" for k in pkt["evidence_keys"]["price_series"]))
+            spy_series = next(r for r in pkt["price_series"] if r["output_id"] == "T:price:series:iex:SPY")
+            self.assertGreaterEqual(len(spy_series["value"]), SERIES_MIN_DAYS)
+            self.assertEqual(len(spy_series["value"]), SERIES_PREFERRED_DAYS)
+            self.assertTrue(any(k.startswith("T:rates:ust:") for k in pkt["evidence_keys"]["rates"]))
+            self.assertTrue(any(k.startswith("T:fx:ecb:eurusd") for k in pkt["evidence_keys"]["fx"]))
+            self.assertTrue(pkt["calendar"]["meetings"])
             self.assertNotIn(str(SIP), json.dumps(pkt))
             self.assertNotIn(HEADLINE, json.dumps(pkt))
+            self.assertIn("T:price:series:iex:SPY", md)
+            self.assertNotIn(str(SIP), md)
 
     def test_without_fixtures_the_four_roles_still_abstain(self):
         with TempBase() as base:
@@ -288,3 +313,196 @@ class SourceHygiene(unittest.TestCase):
             body = json.loads(path.read_text())
             self.assertIn("meetings", body["calendar"])
             self.assertEqual(body["gaps"], ["prices: no IEX bar"])
+            self.assertEqual(body["evidence_keys"]["price_series"], [])
+            self.assertEqual(body["evidence_keys"]["rates"], [])
+            self.assertEqual(body["evidence_keys"]["fx"], [])
+
+
+def _weekdays(n, end):
+    d, out = date.fromisoformat(end), []
+    while len(out) < n:
+        if d.weekday() < 5:
+            out.append(d.isoformat())
+        d -= timedelta(days=1)
+    return sorted(out)
+
+
+class SeriesAndMacro(unittest.TestCase):
+    def test_series_is_iex_only_and_covers_universe_tickers(self):
+        sessions = _weekdays(SERIES_PREFERRED_DAYS, "2026-10-27")
+        symbols = series_symbols({"positions": [{"symbol": "SPY"}, {"symbol": "ETH/USD"}]},
+                                 [{"cik": 320193, "ticker": "AAPL"}, {"cik": 1, "name": "No ticker"}])
+        self.assertEqual(symbols, ["AAPL", "SPY"])
+        by = iex_series(symbols, sessions, lambda d: {"SPY": {"close": 10.0, "trades": 2}, "AAPL": {"close": 4.0, "trades": 2}})
+        self.assertEqual(len(by["SPY"]), SERIES_PREFERRED_DAYS)
+        self.assertGreaterEqual(len(by["AAPL"]), SERIES_MIN_DAYS)
+        self.assertNotIn("sip", json.dumps(by).lower())
+        mapped = parse_ticker_map(json.dumps({"0": {"cik_str": 320193, "ticker": "AAPL", "title": "SECRETNAME"}}).encode())
+        self.assertEqual(mapped, {320193: "AAPL"})
+        self.assertNotIn("SECRETNAME", json.dumps(mapped))
+
+    def test_short_series_is_a_gap_and_sip_stays_out_of_the_path(self):
+        sessions = ["2026-10-23", "2026-10-26", "2026-10-27"]
+
+        def load(d):
+            return {"SPY": {"close": 10.0 + sessions.index(d), "trades": 2}}
+
+        def fetcher(url, headers=None, **kw):
+            return FetchResult(url, "ok", 200, GDELT_BODY, None, 1, 1)
+
+        with TempBase() as base, mock.patch("agent.daily.free_evidence._live_positions",
+                                            return_value={"portfolio_id": "ALPACA-PAPER-001", "source": "alpaca_paper_positions",
+                                                          "cash": 1.0, "positions": [{"symbol": "SPY", "qty": 1.0, "avg_cost": 1.0}]}), \
+                mock.patch("agent.daily.free_evidence._sip_closes", return_value={"SPY": SIP}), \
+                mock.patch("agent.daily.free_evidence._benzinga_items", return_value=[]):
+            fe = collect_live(base, "2026-10-28", fetcher, CUT, iex_days=lambda: sessions, iex_load=load,
+                              holdings={"portfolio_id": "ALPACA-PAPER-001", "source": "broker_ledger", "cash": 1.0,
+                                        "positions": [{"symbol": "SPY", "qty": 1.0, "avg_cost": 1.0}]},
+                              creds={"key_id": "k", "secret": "s", "base_url": "https://paper-api.alpaca.markets/v2"},
+                              fed_loader=lambda c: ([], []))
+        self.assertTrue(any("need at least 20" in g for g in fe["gaps"]))
+        self.assertEqual(len(fe["price_series"][0]["closes"]), 3)
+        self.assertNotIn(str(SIP), json.dumps(fe["price_series"]))
+        self.assertEqual(fe["prices"][0]["price_validation"]["status"], "fail")
+        self.assertNotIn(str(SIP), json.dumps(fe))
+
+    def test_universe_map_is_titles_dropped_and_unresolved_without_box_env_is_a_gap(self):
+        sessions = _weekdays(SERIES_MIN_DAYS, "2026-10-27")
+        body = json.dumps({"0": {"cik_str": 320193, "ticker": "AAPL", "title": "SECRETNAME"}}).encode()
+
+        def fetcher(url, headers=None, **kw):
+            if "company_tickers" in url:
+                return FetchResult(url, "ok", 200, body, None, 1, 1)
+            return FetchResult(url, "ok", 200, GDELT_BODY, None, 1, 1)
+
+        holdings = {"portfolio_id": "ALPACA-PAPER-001", "source": "broker_ledger", "cash": 1.0,
+                    "positions": [{"symbol": "SPY", "qty": 1.0, "avg_cost": 1.0}]}
+        creds = {"key_id": "k", "secret": "s", "base_url": "https://paper-api.alpaca.markets/v2"}
+        with TempBase() as base, mock.patch.dict(os.environ, {"INVEST_AGENT_DAILY_BOX_ENV": "1"}), \
+                mock.patch("agent.daily.free_evidence._live_positions",
+                           return_value={"portfolio_id": "ALPACA-PAPER-001", "source": "x", "cash": 1.0,
+                                         "positions": holdings["positions"]}), \
+                mock.patch("agent.daily.free_evidence._sip_closes", return_value={}), \
+                mock.patch("agent.daily.free_evidence._benzinga_items", return_value=[]):
+            fe = collect_live(base, "2026-10-28", fetcher, CUT, iex_days=lambda: sessions,
+                              iex_load=lambda d: {"SPY": {"close": 5.0, "trades": 1}, "AAPL": {"close": 6.0, "trades": 1}},
+                              holdings=holdings, universe=[{"cik": 320193, "name": "Apple"}], creds=creds,
+                              fed_loader=lambda c: ([], []))
+        self.assertEqual({r["symbol"] for r in fe["price_series"]}, {"AAPL", "SPY"})
+        self.assertNotIn("SECRETNAME", json.dumps(fe))
+        self.assertGreaterEqual(len(fe["price_series"][0]["closes"]), SERIES_MIN_DAYS)
+        with TempBase() as base, mock.patch("agent.daily.free_evidence._live_positions", side_effect=RuntimeError("off")), \
+                mock.patch("agent.daily.free_evidence._try_alpaca_creds", side_effect=RuntimeError("off")):
+            bare = collect_live(base, "2026-10-28", fetcher, CUT, iex_days=lambda: sessions,
+                                iex_load=lambda d: {"SPY": {"close": 5.0, "trades": 1}},
+                                holdings=holdings, universe=[{"cik": 1, "name": "Nameless"}],
+                                fed_loader=lambda c: ([], []))
+        self.assertTrue(any("universe symbols unresolved" in g for g in bare["gaps"]))
+        self.assertEqual([r["symbol"] for r in bare["price_series"]], ["SPY"])
+
+    def test_macro_cite_keys_and_fed_point_in_time(self):
+        from agent.adapters import ecb_fx as ECB
+        from agent.adapters import treasury as TSY
+        from agent.analytics import macro as MAC
+        from tests.test_daily import DAYS, ecb_xml, treasury_csv
+        cutoff = DAYS[-1].isoformat() + "T23:00:00+00:00"
+        rates = TSY.parse(treasury_csv(), "S:t", "2026-01-01T00:00:00Z")
+        fx = ECB.parse(ecb_xml(), "S:e", "2026-01-01T00:00:00Z")
+        outs, _ = MAC.rates_outputs(rates, cutoff)
+        fx_outs, _ = MAC.fx_outputs(fx, cutoff)
+        aliases = cite_aliases(outs + fx_outs)
+        self.assertTrue(any(a["output_id"].startswith("T:rates:ust:10Yr:") for a in aliases))
+        self.assertTrue(any(a["output_id"].startswith("T:fx:ecb:eurusd:") and ":chg:" not in a["output_id"]
+                            and not a["output_id"].endswith(":series") for a in aliases))
+        series = macro_series(rates, fx, cutoff)
+        ten = next(o for o in series if o["output_id"] == "T:rates:ust:series:10Yr")
+        eurusd = next(o for o in series if o["output_id"] == "T:fx:ecb:eurusd:series")
+        self.assertEqual(len(ten["value"]), SERIES_PREFERRED_DAYS)
+        self.assertGreaterEqual(len(eurusd["value"]), SERIES_MIN_DAYS)
+        rows = fed_rows({"RIFLGFCY10_N.B": {"desc": "10-year", "unit": "Percent",
+                                            "obs": {"2026-10-27": 4.01, "2026-10-29": 9.99}},
+                         "RIFSPFF_N.B": {"desc": "funds", "unit": "Percent", "obs": {"2026-10-27": 4.5}}},
+                        "H15", CUT)
+        blob = json.dumps(rows)
+        self.assertIn("T:rates:fed_h15:RIFLGFCY10:2026-10-27", blob)
+        self.assertIn("T:rates:fed_h15:series:RIFLGFCY10", blob)
+        self.assertNotIn("9.99", blob)
+        h10 = fed_rows({"JRXWTFB_N.B": {"desc": "dollar", "unit": "Index", "obs": {"2026-10-27": 120.0}}}, "H10", CUT)
+        self.assertTrue(h10[0]["output_id"].startswith("T:fx:fed_h10:"))
+
+
+class GdeltRetry(unittest.TestCase):
+    def _collect(self, fetcher, sleep, clock):
+        holdings = {"portfolio_id": "ALPACA-PAPER-001", "source": "broker_ledger", "cash": 1.0, "positions": []}
+        with TempBase() as base, mock.patch("agent.daily.free_evidence._live_positions", side_effect=RuntimeError("off")), \
+                mock.patch("agent.daily.free_evidence._try_alpaca_creds", side_effect=RuntimeError("off")):
+            return collect_live(base, "2026-10-28", fetcher, CUT, holdings=holdings, iex_days=lambda: [],
+                                fed_loader=lambda c: ([], []), gdelt_sleep=sleep, gdelt_clock=clock)
+
+    def test_429_backoff_then_metadata_only(self):
+        t = [0.0]
+        slept = []
+
+        def sleep(s):
+            slept.append(s)
+            t[0] += s
+
+        calls = []
+        secret = b"ARTICLEBODY-not-stored"
+
+        def fetcher(url, headers=None, **kw):
+            calls.append(kw.get("attempts"))
+            if len(calls) == 1:
+                return FetchResult(url, "http_error", 429, secret, "HTTP 429", 1, 1)
+            return FetchResult(url, "ok", 200, GDELT_BODY, None, 1, 1)
+
+        fe = self._collect(fetcher, sleep, lambda: t[0])
+        self.assertEqual(slept, [5.0])
+        self.assertEqual(calls, [1, 1])
+        self.assertTrue(any(e["evidence_id"].startswith("E:news:gdelt:") for e in fe["news"]))
+        blob = json.dumps(fe)
+        self.assertNotIn("ARTICLEBODY-not-stored", blob)
+        self.assertIn("METADATA ONLY", blob)
+        self.assertNotIn("news: GDELT HTTP 429 after retries", fe["gaps"])
+
+    def test_429_exhausted_stays_an_explicit_gap(self):
+        t = [0.0]
+        slept = []
+
+        def sleep(s):
+            slept.append(s)
+            t[0] += s
+
+        secret = b"ARTICLEBODY-not-stored"
+
+        def fetcher(url, headers=None, **kw):
+            return FetchResult(url, "http_error", 429, secret, "HTTP 429", 1, 1)
+
+        fe = self._collect(fetcher, sleep, lambda: t[0])
+        self.assertEqual(slept, [5.0, 10.0])
+        self.assertIn("news: GDELT HTTP 429 after retries", fe["gaps"])
+        self.assertFalse(any("gdelt" in e.get("evidence_id", "") for e in fe["news"]))
+        self.assertNotIn("ARTICLEBODY-not-stored", json.dumps(fe))
+
+
+class CalendarRefresh(unittest.TestCase):
+    def test_commands_are_the_cleared_collectors_only(self):
+        cmds = calendar_refresh_commands([320193, 789019], "/tmp/collections")
+        text = " ".join(" ".join(c) for c in cmds)
+        self.assertIn("sec_8k_earnings", text)
+        self.assertIn("320193", text)
+        for name in ("bls_release_calendar", "fed_press_rss", "ecb_press_rss", "eurostat_release_calendar"):
+            self.assertIn(name, text)
+        for banned in ("yahoo", "zacks", "earningswhispers", "tipranks", "nasdaq"):
+            self.assertNotIn(banned, text.lower())
+        self.assertTrue(text.index("sec_8k_earnings") < text.index("bls_release_calendar"))
+        no_cik = calendar_refresh_commands()
+        self.assertFalse(any("sec_8k_earnings" in " ".join(c) for c in no_cik))
+        import subprocess
+        import sys
+        proc = subprocess.run([sys.executable, "scripts/refresh_dac_calendars.py", "--print", "--cik", "320193"],
+                              cwd=ROOT, capture_output=True, text=True, check=False)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("bls_release_calendar", proc.stdout)
+        self.assertIn("sec_8k_earnings", proc.stdout)
+        self.assertNotIn("http", proc.stdout.lower())
