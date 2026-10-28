@@ -1,13 +1,15 @@
 """Stage 2: deterministic research context (bundle kind "precomputed") from pinned, licence-cleared inputs only.
 
-Tools with NO validated source (market_price, news, portfolio) are present in the catalog with no outputs, and
-explicit E:missing:* evidence says why; roles that require them abstain without an LLM call."""
+When `inputs["free_evidence"]` carries IEX closes, news metadata or paper holdings (D-111), the matching tool
+outputs and evidence are emitted and the E:missing:* item for that key is left out. Otherwise the catalog entry
+stays empty and the role abstains without an LLM call."""
 import json
 
 from ..adapters import ecb_fx as ECB, treasury as TSY
 from ..analytics import macro as MAC, screen as S
 from ..core import contracts as C
 from ..snapshots import SnapshotStore
+from .free_evidence import empty_free_evidence
 
 TOOL_CATALOG = {
     "rates": "US Treasury daily par yield curve: levels, spreads, changes (us_treasury, public domain)",
@@ -37,6 +39,73 @@ def _out(oid, tool, label, value, unit, inputs, sources, available_at, meta=None
             "available_at": available_at, "null_reason": None, "meta": meta or {}}
 
 
+def _apply_free(fe: dict, cutoff: str):
+    """-> (tool outputs, evidence, catalog overrides). Prices are IEX only; the SIP close is not in `fe`."""
+    outs, ev, cat = [], [], {}
+    for p in fe.get("prices") or []:
+        if not _avail_ok(p.get("available_at"), cutoff):
+            continue
+        oid = f"T:price:validated:iex:{p['symbol']}:{p['session']}"
+        chk = p.get("price_validation") or {"status": "unchecked"}
+        outs.append(_out(oid, "market_price", f"{p['symbol']} IEX session close", p["close"], "USD/share", [],
+                         ["iex_hist"], p["available_at"],
+                         {"price_validation": chk, "trades": p.get("trades"),
+                          "basis": "IEX HIST venue close (D-095). Alpaca SIP is an in-memory flag only."}))
+        if chk.get("rel_diff") is not None:
+            outs.append(_out(f"T:price:validated:iex:{p['symbol']}:rel_diff", "market_price",
+                             f"{p['symbol']} absolute relative difference of the in-memory SIP cross-check",
+                             chk["rel_diff"], "ratio", [oid], ["internal"], p["available_at"],
+                             {"status": chk.get("status"), "threshold": chk.get("threshold"), "feed": chk.get("feed")}))
+    if outs:
+        cat["market_price"] = "IEX HIST session close (D-095), with an in-memory Alpaca SIP cross-check flag when a paper account is configured"
+    for e in fe.get("news") or []:
+        if e.get("available_at") and not _avail_ok(e.get("available_at"), cutoff):
+            continue
+        ev.append(e)
+    if any(str(e.get("evidence_id", "")).startswith("E:news:") for e in ev):
+        cat["news"] = "GDELT article-list metadata and/or Alpaca/Benzinga id, URL, time and symbols (titles paraphrased, not stored)"
+        n_g = sum(len((e.get("content") or {}).get("items") or []) for e in ev if ":gdelt:" in e["evidence_id"])
+        n_b = sum(len((e.get("content") or {}).get("items") or []) for e in ev if "benzinga" in e["evidence_id"])
+        if n_g:
+            outs.append(_out("T:news:items:gdelt", "news", "GDELT metadata articles in the packet", n_g, "count", [], ["gdelt"], None))
+        if n_b:
+            outs.append(_out("T:news:items:benzinga", "news", "Benzinga metadata items in the packet", n_b, "count", [],
+                             ["alpaca_benzinga_meta"], None))
+    h = fe.get("holdings")
+    if h and (h.get("positions") is not None):
+        ev.append({"evidence_id": "E:portfolio:holdings", "kind": "portfolio", "sources": ["internal"], "available_at": None,
+                   "content": {"portfolio_id": h.get("portfolio_id"), "source": h.get("source"), "cash": h.get("cash"),
+                               "positions": h.get("positions") or [],
+                               "note": "Paper account records. Live marks are not stored."}})
+        poss = h.get("positions") or []
+        outs.append(_out("T:portfolio:positions:count", "portfolio", "Open paper positions", len(poss), "count",
+                         ["E:portfolio:holdings"], ["internal"], None))
+        if h.get("cash") is not None:
+            outs.append(_out("T:portfolio:cash", "portfolio", "Paper cash balance", h["cash"], "USD",
+                             ["E:portfolio:holdings"], ["internal"], None))
+        for p in poss:
+            sym = p["symbol"]
+            outs.append(_out(f"T:portfolio:qty:{sym}", "portfolio", f"{sym} paper quantity", p["qty"], "quantity",
+                             ["E:portfolio:holdings"], ["internal"], None))
+            if p.get("avg_cost") is not None:
+                outs.append(_out(f"T:portfolio:avg_cost:{sym}", "portfolio", f"{sym} average entry", p["avg_cost"],
+                                 "USD/share", ["E:portfolio:holdings"], ["internal"], None))
+        cat["portfolio"] = "Alpaca paper ledger or paper positions (own-account records; not a market-data series)"
+    return outs, ev, cat
+
+
+def _avail_ok(available_at, cutoff) -> bool:
+    if not available_at:
+        return True
+    from datetime import datetime
+    try:
+        a = datetime.fromisoformat(str(available_at).replace("Z", "+00:00"))
+        c = datetime.fromisoformat(str(cutoff).replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return a <= c
+
+
 def build(base, inputs: dict) -> tuple[dict, dict]:
     """Returns (bundle, aux). aux carries parsed observations and screen results for the report and forecasts."""
     st = SnapshotStore(base)
@@ -63,17 +132,42 @@ def build(base, inputs: dict) -> tuple[dict, dict]:
         companies.append(S.company_screen(cf, u["cik"], u["name"], as_of))
     ranking = S.rank(companies)
     s_out, s_ev = S.outputs(inputs["universe"], companies, ranking) if companies else ([], [])
+    fe = inputs.get("free_evidence") or empty_free_evidence(as_of)
+    free_outs, free_ev, cat = _apply_free(fe, cutoff)
+    catalog = dict(TOOL_CATALOG)
+    catalog.update(cat)
+    present = {"prices": any(o["output_id"].startswith("T:price:validated:") for o in free_outs),
+               "news": any(str(e.get("evidence_id", "")).startswith("E:news:") for e in free_ev),
+               "portfolio": any(e.get("evidence_id") == "E:portfolio:holdings" for e in free_ev)}
     dq = [
         _out("T:dq:universe:size", "data_quality", "Companies in the screening universe", len(inputs["universe"]), "count", [], ["internal"], None),
         _out("T:dq:rank:ranked", "data_quality", "Companies ranked (enough screen metrics)", len(ranking["ranked"]), "count", [], ["internal"], None),
         _out("T:dq:rank:excluded", "data_quality", "Companies excluded from the ranking", len(ranking["excluded"]), "count", [], ["internal"], None),
         _out("T:dq:fetch:failures", "data_quality", "Input fetch failures in this run", len(inputs["fetch_failures"]), "count", [], ["internal"], None),
     ]
-    ev = list(s_ev)
+    if present["prices"]:
+        dq.append(_out("T:dq:prices:symbols", "data_quality", "Symbols with an IEX validated close",
+                       sum(1 for o in free_outs if o["output_id"].startswith("T:price:validated:iex:") and not o["output_id"].endswith(":rel_diff")),
+                       "count", [], ["internal"], None))
+    ev = list(s_ev) + free_ev
+    gap_tags = {"prices": ("price", "iex"), "news": ("news", "benzinga", "gdelt"), "portfolio": ("holding",)}
     for k, txt in MISSING.items():
+        if present[k]:
+            continue
+        content = {"missing": k, "explanation": txt}
+        hits = [g for g in (fe.get("gaps") or []) if any(t in g.lower() for t in gap_tags[k])]
+        if hits:
+            content["gaps"] = hits
         ev.append({"evidence_id": f"E:missing:{k}", "kind": "missing_data", "sources": ["internal"], "available_at": None,
-                   "content": {"missing": k, "explanation": txt}})
-    for sid in ("us_treasury", "ecb_eurofxref", "sec_edgar", "yahoo_chart", "fred", "stooq"):
+                   "content": content})
+    sids = ["us_treasury", "ecb_eurofxref", "sec_edgar", "yahoo_chart", "fred", "stooq"]
+    if present["prices"]:
+        sids.append("iex_hist")
+    if any(":gdelt:" in str(e.get("evidence_id", "")) for e in free_ev):
+        sids.append("gdelt")
+    if any("benzinga" in str(e.get("evidence_id", "")) for e in free_ev):
+        sids.append("alpaca_benzinga_meta")
+    for sid in sids:
         c = C.view(sid, inputs["information_cutoff"])
         ev.append({"evidence_id": f"E:source_status:{sid}", "kind": "source_status", "sources": ["internal"], "available_at": None,
                    "content": {"source_id": sid, "name": c.name, "validated_outcome_source": C.outcome_source_ok(sid),
@@ -81,7 +175,7 @@ def build(base, inputs: dict) -> tuple[dict, dict]:
                                "notes": c.notes}})
     ev.append({"evidence_id": "E:missing:nulls", "kind": "missing_data", "sources": ["internal"], "available_at": None,
                "content": {"rates_fx_nulls": r_null + f_null}})
-    bundle = {"kind": "precomputed", "ticker": "DAILY", "as_of": as_of, "tool_catalog": TOOL_CATALOG,
-              "tool_outputs": r_out + f_out + s_out + dq, "evidence": ev}
+    bundle = {"kind": "precomputed", "ticker": "DAILY", "as_of": as_of, "tool_catalog": catalog,
+              "tool_outputs": r_out + f_out + s_out + free_outs + dq, "evidence": ev}
     aux = {"rates_obs": rates_obs, "fx_obs": fx_obs, "companies": companies, "ranking": ranking, "nulls": r_null + f_null}
     return bundle, aux

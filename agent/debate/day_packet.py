@@ -1,0 +1,205 @@
+"""DAC day packet `debate/<YYYY-MM-DD>/00_pacote.json` (D-111).
+
+The calendar block is filled from vintage JSONL already on disk (8-K item 2.02, BLS iCal, Fed and ECB press RSS,
+Eurostat iCal when a file exists) plus the near-term FOMC and ECB meetings recorded in the 28 Oct plan.
+This module reads those files with the stdlib. It does not run a collection and it does not import the web-collection
+package, so the morning pipeline stays independent of that stack.
+
+Alpaca price series are not written here. A price row carries the IEX close and the cross-check flag only.
+"""
+from __future__ import annotations
+
+import json
+import os
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+# Same default as the vintage store, duplicated so this file does not import that package.
+_DEFAULT_STORE = Path.home() / ".local" / "share" / "invest-agent" / "collections"
+
+# Near-term meetings already written into the 28 Oct plan. Lisbon is UTC+0 on these dates (WEST ended 25 Oct 2026);
+# 14:00 America/New_York (EDT, UTC-4) is 18:00 UTC. Not a third-party earnings calendar.
+STATIC_MEETINGS = (
+    {"source_id": "fomc_public_schedule", "summary": "FOMC policy decision",
+     "start": "2026-10-28T18:00:00+00:00",
+     "attribution": "Board of Governors public schedule, as recorded in the 28 Oct daily plan (18:00 Europe/Lisbon)."},
+    {"source_id": "ecb_public_schedule", "summary": "ECB monetary policy decision",
+     "start": "2026-10-29T13:15:00+00:00",
+     "attribution": "ECB public schedule, as recorded in the 28 Oct daily plan (13:15 Europe/Lisbon)."},
+)
+
+_SOURCES = (
+    ("sec_edgar", "earnings_8k"),
+    ("bls_release_calendar", "bls"),
+    ("fed_press_rss", "fed_press"),
+    ("ecb_press_rss", "ecb_press"),
+    ("eurostat_release_calendar", "eurostat"),
+)
+
+
+def store_dirs(base: Path) -> list[Path]:
+    paths = [Path(base) / "collections"]
+    env = os.environ.get("INVEST_AGENT_COLLECT_DIR")
+    if env:
+        paths.append(Path(env))
+    if os.environ.get("INVEST_AGENT_DAILY_BOX_ENV") == "1":
+        paths.append(_DEFAULT_STORE)
+    out, seen = [], set()
+    for p in paths:
+        key = str(p)
+        if key not in seen:
+            seen.add(key)
+            out.append(p)
+    return out
+
+
+def _latest(rows: list[dict]) -> list[dict]:
+    latest = {}
+    for r in rows:
+        latest[r.get("record_key")] = r
+    return list(latest.values())
+
+
+def read_source(dirs: list[Path], source_id: str) -> list[dict] | None:
+    """None when no vintage file exists (unavailable). [] when the file exists and has no rows."""
+    found = False
+    rows = []
+    for d in dirs:
+        p = d / source_id / "records.jsonl"
+        if not p.exists():
+            continue
+        found = True
+        for line in p.read_text().splitlines():
+            if line.strip():
+                rows.append(json.loads(line))
+    return _latest(rows) if found else None
+
+
+def _in_window(day: str | None, lo: str, hi: str) -> bool:
+    return bool(day) and lo <= day[:10] <= hi
+
+
+def _ics_events(rows, lo, hi):
+    out = []
+    for r in rows or []:
+        p = r.get("payload") or {}
+        start = p.get("start") or ""
+        if not _in_window(start, lo, hi):
+            continue
+        out.append({"summary": p.get("summary"), "start": start, "uid": p.get("uid")})
+    return out
+
+
+def _rss_events(rows, lo, hi):
+    out = []
+    for r in rows or []:
+        p = r.get("payload") or {}
+        pub = p.get("published") or ""
+        if not _in_window(pub, lo, hi):
+            continue
+        out.append({"title": p.get("title"), "link": p.get("link"), "published": pub, "guid": p.get("guid")})
+    return out
+
+
+def _earnings_events(rows, lo, hi):
+    out = []
+    for r in rows or []:
+        p = r.get("payload") or {}
+        if p.get("form") not in (None, "8-K", "8-K/A"):
+            continue
+        items = p.get("items") or ""
+        if items and "2.02" not in items:
+            continue
+        acc = p.get("accepted_utc") or ""
+        if not _in_window(acc, lo, hi):
+            continue
+        out.append({"company": p.get("company"), "tickers": p.get("tickers") or [], "accepted_utc": acc,
+                    "accession": p.get("accession"), "items": items})
+    return out
+
+
+def _section(rows, events):
+    if rows is None:
+        return {"status": "unavailable", "events": []}
+    return {"status": "ok", "events": events}
+
+
+def calendar_block(as_of: str, records: dict | None = None, *, past_days: int = 7, future_days: int = 21) -> dict:
+    """records: source_id -> list of vintage rows, or None when that source was not on disk.
+    A missing key means unavailable. An empty list means the file was read and nothing matched.
+    """
+    records = records or {}
+    day = date.fromisoformat(as_of)
+    lo = (day - timedelta(days=past_days)).isoformat()
+    hi = (day + timedelta(days=future_days)).isoformat()
+    builders = {
+        "sec_edgar": _earnings_events,
+        "bls_release_calendar": _ics_events,
+        "eurostat_release_calendar": _ics_events,
+        "fed_press_rss": _rss_events,
+        "ecb_press_rss": _rss_events,
+    }
+    block = {}
+    for source_id, name in _SOURCES:
+        rows = records.get(source_id) if source_id in records else None
+        events = builders[source_id](rows, lo, hi) if rows else []
+        block[name] = _section(rows, events)
+    meetings = [dict(m) for m in STATIC_MEETINGS if _in_window(m["start"], lo, hi)]
+    block["meetings"] = meetings
+    block["window"] = {"from": lo, "to": hi}
+    block["bea_ics"] = {"status": "unavailable", "events": [],
+                        "reason": "no BEA calendar adapter in this repo; not fetched"}
+    return block
+
+
+def calendar_for(base: Path, as_of: str) -> dict:
+    dirs = store_dirs(base)
+    records = {}
+    for source_id, _name in _SOURCES:
+        rows = read_source(dirs, source_id)
+        if rows is not None:
+            records[source_id] = rows
+    return calendar_block(as_of, records)
+
+
+def _price_rows(bundle: dict) -> list[dict]:
+    out = []
+    for o in bundle.get("tool_outputs") or []:
+        oid = o.get("output_id") or ""
+        if not oid.startswith("T:price:validated:iex:") or oid.endswith(":rel_diff"):
+            continue
+        parts = oid.split(":")
+        out.append({"output_id": oid, "symbol": parts[4] if len(parts) > 5 else None,
+                    "session": parts[5] if len(parts) > 5 else None, "close": o.get("value"),
+                    "price_validation": (o.get("meta") or {}).get("price_validation")})
+    return out
+
+
+def _evidence_ids(bundle: dict, prefix: str) -> list[str]:
+    return [e["evidence_id"] for e in bundle.get("evidence") or [] if str(e.get("evidence_id", "")).startswith(prefix)]
+
+
+def build_day_packet(inputs: dict, bundle: dict, bundle_sha256: str | None = None) -> dict:
+    fe = inputs.get("free_evidence") or {}
+    cal = fe.get("calendar") or calendar_block(inputs["as_of"], {})
+    return {"schema": "dac_packet/1", "as_of": inputs["as_of"], "information_cutoff": inputs.get("information_cutoff"),
+            "bundle_sha256": bundle_sha256,
+            "evidence_keys": {"prices": [r["output_id"] for r in _price_rows(bundle)],
+                              "news": _evidence_ids(bundle, "E:news:"),
+                              "holdings": _evidence_ids(bundle, "E:portfolio:holdings")},
+            "prices": _price_rows(bundle),
+            "news": [e for e in bundle.get("evidence") or [] if str(e.get("evidence_id", "")).startswith("E:news:")],
+            "holdings": next((e for e in bundle.get("evidence") or [] if e.get("evidence_id") == "E:portfolio:holdings"), None),
+            "calendar": cal,
+            "gaps": list(fe.get("gaps") or []),
+            "note": "IEX HIST closes may be stored (D-095). Alpaca SIP bars are not stored; only the cross-check flag is. "
+                    "Benzinga titles are not stored. Blocked vendors are not used."}
+
+
+def write_day_packet(base: Path, inputs: dict, bundle: dict, bundle_sha256: str | None = None) -> Path:
+    body = build_day_packet(inputs, bundle, bundle_sha256)
+    dest = Path(base) / "debate" / inputs["as_of"]
+    dest.mkdir(parents=True, exist_ok=True)
+    path = dest / "00_pacote.json"
+    path.write_text(json.dumps(body, indent=2, sort_keys=True))
+    return path

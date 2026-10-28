@@ -48,6 +48,14 @@ class AlpacaData:
         r = self.http.request("GET", f"{DATA}/v1beta3/crypto/us/snapshots", params={"symbols": ",".join(symbols)})
         return (r or {}).get("snapshots", {})
 
+    def news(self, symbols, limit=50, start=None, end=None):
+        """Benzinga headlines via the Alpaca news endpoint. In-memory only: callers must drop titles before any write
+        (see agent.broker.news.metadata_only). include_content is false so article bodies are not requested."""
+        params = {"symbols": ",".join(symbols), "limit": limit, "include_content": "false", "exclude_contentless": "true",
+                  "start": start, "end": end}
+        r = self.http.request("GET", f"{DATA}/v1beta1/news", params=params)
+        return (r or {}).get("news") or []
+
 
 def reference_price(snap: dict) -> tuple[float | None, str]:
     """Reference for a limit: today's IEX daily close if present, else latest IEX trade, else previous daily close."""

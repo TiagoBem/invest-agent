@@ -331,7 +331,32 @@ register(SourceContract("gdelt", "GDELT Project (DOC 2.0 API, event/GKG datasets
                         notes="'All datasets released by the GDELT Project are available for unlimited and unrestricted use for any "
                               "academic, commercial, or governmental use of any kind without fee.' Covers GDELT metadata (URLs, "
                               "titles, tone, timestamps), NOT the linked articles (publisher copyright). Rate limit: one request per "
-                              "five seconds (HTTP 429 observed). No adapter yet."))
+                              "five seconds (HTTP 429 observed). Adapter: agent/adapters/gdelt.py. Daily packet: D-111(c)."))
+register(SourceContract(
+    "iex_hist", "IEX HIST TOPS daily bars (IEX venue prints)", ("equity", "etf"),
+    "https://www.iex.io/legal/hist-data-terms", "read", "2026-10-21",
+    True, True, True,
+    attribution="Data provided for free by IEX. By accessing or using IEX Historical Data, you agree to the IEX Historical Data Terms of Use.",
+    notes="D-095. Storage, derived values and AI use are permitted. Redistribution requires the attribution sentence. "
+          "The close is the last regular-session IEX trade, not the official consolidated close. SEC fails-to-deliver "
+          "official previous-day closes are the offline validation cross-check, not a second daily series.",
+    timestamps={"observation": "session date (America/New_York regular hours)",
+                "publication": "next midnight America/New_York (conservative; the pcap is published after the session)",
+                "effective": "session date"},
+    changes=({"effective_from": "2026-10-21T18:00:00+01:00", "basis": "D-095 IEX HIST terms read",
+              "before": {"allowed_storage": None, "allowed_ai_use": None, "allowed_redistribution": None,
+                         "terms_status": "not_read"}},)))
+register(SourceContract(
+    "alpaca_benzinga_meta", "Alpaca/Benzinga news metadata (id, URL, time, symbols) and our paraphrase", ("news",),
+    "https://s3.amazonaws.com/files.alpaca.markets/disclosures/library/TermsAndConditions.pdf", "read", "2026-10-26",
+    True, False, True,
+    attribution="News metadata via Alpaca; titles are not copied into the stored record.",
+    notes="D-111(b) and D-102. The headline and body stay in memory for the paraphrase step and are not written. "
+          "The stored record is id, URL, time, symbols, and a paraphrase that does not copy the title. "
+          "Not a market-data series. No redistribution of Alpaca content.",
+    changes=({"effective_from": "2026-10-26T22:00:00+00:00", "basis": "D-111(b)",
+              "before": {"allowed_storage": None, "allowed_ai_use": None, "allowed_redistribution": False,
+                         "terms_status": "not_read"}},)))
 register(SourceContract("coingecko_public", "CoinGecko keyless public API", ("crypto",),
                         "https://www.coingecko.com/en/api_terms", "partially_read", "2026-10-20", False, False, None,
                         attribution="Data provided by CoinGecko",

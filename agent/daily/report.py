@@ -21,14 +21,22 @@ def render(inputs, bundle, aux, run, forecasts, evaluation, health_status, manif
         return sorted(k for k in O if k.startswith(prefix))
 
     as_of, cutoff = inputs["as_of"], inputs["information_cutoff"]
+    prices = [k for k in O if k.startswith("T:price:validated:iex:") and not k.endswith(":rel_diff")]
+    news_ids = [e["evidence_id"] for e in bundle.get("evidence", []) if str(e.get("evidence_id", "")).startswith("E:news:")]
+    held = any(e.get("evidence_id") == "E:portfolio:holdings" for e in bundle.get("evidence", []))
     L = [f"# Daily intelligence report: {as_of}", "",
          f"- Run `daily-{as_of}`; information cutoff `{cutoff}` (Europe/Lisbon); agents provider `{run['provider']}`; "
          f"health `{health_status}`; manifest `{manifest_rel}`.",
          "- **Not investment advice.** Research aid only; the owner makes every decision. No orders, no trading.", "",
-         "## Actionability", "",
-         "**No actionable price-based conclusion is possible today.** No validated, licence-cleared market price source is "
-         "configured, so this report contains no valuation, expected return, timing, entry/exit or opportunity call. "
-         "Everything below is a description of official data and of reported fundamentals.", ""]
+         "## Actionability", ""]
+    if prices:
+        L += ["Validated IEX session closes are in this run (venue trades, not the official consolidated close). "
+              "They are a reference for research, not a trading signal, a valuation, or an expected return. "
+              "An in-memory SIP cross-check is flagged on each close when a paper account is configured.", ""]
+    else:
+        L += ["**No actionable price-based conclusion is possible today.** No validated, licence-cleared market price source is "
+              "configured, so this report contains no valuation, expected return, timing, entry/exit or opportunity call. "
+              "Everything below is a description of official data and of reported fundamentals.", ""]
     L += ["## Data status", "",
           "| Input | Source key | Snapshot | Status | Retrieved (UTC) |", "|---|---|---|---|---|"]
     for name, s in sorted(inputs["snapshots"].items(), key=lambda kv: (not kv[0].startswith(("treasury", "ecb", "frames")), kv[0])):
@@ -42,10 +50,34 @@ def render(inputs, bundle, aux, run, forecasts, evaluation, health_status, manif
     if inputs.get("sec_status") and inputs["sec_status"] != "configured":
         L += ["", f"- SEC status: `{inputs['sec_status']}`. No SEC request was made; SEC inputs are earlier pinned "
               "snapshots (retrieval times above), not today's data."]
+    px_words = f"Prices: IEX closes for {cite('T:dq:prices:symbols')}." if prices else "Prices: **missing** (no validated source)."
+    news_words = "News: metadata is in the packet." if news_ids else "News: **missing** (no licence-cleared source)."
+    hold_words = (f"Holdings: paper book supplied; open positions {cite('T:portfolio:positions:count')}"
+                  + (f"; cash {cite('T:portfolio:cash')}" if "T:portfolio:cash" in O else "") + ".") if held else "Holdings: **not supplied**."
     L += ["", f"- SEC companyfacts: `{fresh}` of `{len(cf)}` fetched today; `{len(pf)}` from pinned snapshots. "
           f"Universe size {cite('T:dq:universe:size')}; ranked {cite('T:dq:rank:ranked')}; excluded {cite('T:dq:rank:excluded')}; "
           f"fetch failures {cite('T:dq:fetch:failures')}.",
-          "- Prices: **missing** (no validated source). News: **missing** (no licence-cleared source). Holdings: **not supplied**.", ""]
+          f"- {px_words} {news_words} {hold_words}", ""]
+    if prices:
+        L.append("### Validated prices (IEX HIST)")
+        L.append("")
+        for oid in sorted(prices):
+            sym, session = oid.split(":")[4], oid.split(":")[5]
+            flag = (O[oid].meta.get("price_validation") or {}).get("status", "unchecked")
+            rel = f"T:price:validated:iex:{sym}:rel_diff"
+            extra = f" Absolute relative difference {cite(rel)}." if rel in O else ""
+            line = f"- `{sym}` session `{session}`: {cite(oid)}; cross-check `{flag}`.{extra}"
+            if flag == "fail":
+                line += " **Price validation failed** (IEX versus in-memory SIP above `0.5%`)."
+            L.append(line)
+        L.append("")
+    if news_ids:
+        L.append("- News evidence ids: " + ", ".join(f"`{i}`" for i in news_ids) + ". Titles from the Benzinga wire are not stored.")
+        if "T:news:items:gdelt" in O:
+            L.append(f"- GDELT metadata articles: {cite('T:news:items:gdelt')}.")
+        if "T:news:items:benzinga" in O:
+            L.append(f"- Benzinga metadata items: {cite('T:news:items:benzinga')}.")
+        L.append("")
     for n in aux["nulls"]:
         L.append(f"- Not computed: `{n['item']}`: {n['reason']}")
     L += ["", "## Macro snapshot (official data)", "", "### US Treasury par yield curve", "",
@@ -90,10 +122,13 @@ def render(inputs, bundle, aux, run, forecasts, evaluation, health_status, manif
     L += [f"- {AR_name(x['name'])} (`CIK{x['cik']}`): `{x['reason']}`" for x in rk["excluded"]] or ["- None."]
     L += ["", "## Opportunities", "",
           "| Field | Status |", "|---|---|",
-          "| Validated price | **unknown**: no validated source |", "| Valuation (multiples, DCF vs price) | **not computed** |",
-          "| Expected return | **not estimated** |", "| Timing / technical signal | **not available** (technical analyst abstained) |",
-          "| News / catalysts | **not available** (no licence-cleared news source) |",
-          "| Fit with holdings | **unknown**: holdings not supplied |", "| Actionable | **no** |", "",
+          "| Validated price | " + ("IEX closes are in this report" if prices else "**unknown**: no validated source") + " |",
+          "| Valuation (multiples, DCF vs price) | **not computed** |",
+          "| Expected return | **not estimated** |",
+          "| Timing / technical signal | " + ("see the technical analyst section" if prices else "**not available** (technical analyst abstained)") + " |",
+          "| News / catalysts | " + ("metadata in the packet" if news_ids else "**not available** (no licence-cleared news source)") + " |",
+          "| Fit with holdings | " + ("paper book in the packet" if held else "**unknown**: holdings not supplied") + " |",
+          "| Actionable | **no** |", "",
           "A high fundamental rank is a reason to research a company, not to buy it.", ""]
     md_agents, _ = AR.render(run, bundle, state=st, appendix=False, level=2)
     L += md_agents.splitlines() + [""]
@@ -111,7 +146,8 @@ def render(inputs, bundle, aux, run, forecasts, evaluation, health_status, manif
         L.append(f"- `{p['key']}` (`{p['rule']}`): {p['question']} Forecast: {val}. Evaluation date `{p['evaluation_date']}`; "
                  f"scoring `{p['scoring_method']}`; outcome source `{p['outcome_source_id']}`. **{'registered' if f.get('record_id') else f['status']}**"
                  + (f" as `{f['record_id']}`." if f.get("record_id") else f": {f.get('reason')}."))
-    L += ["- These exist to exercise the learning loop on outcomes that official sources measure reliably. They are not market views.", ""]
+    L += ["- These exist to exercise the learning loop on outcomes that official sources measure reliably. They are not market views.", "",
+          f"- Day packet: `debate/{as_of}/00_pacote.json` (calendar block, evidence keys). A later resume of this date rewrites that file from the pinned inputs.", ""]
     L += ["## Learning loop status", ""]
     if evaluation:
         for a in evaluation:

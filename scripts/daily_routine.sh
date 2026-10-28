@@ -47,7 +47,7 @@ AV="unset"; test -n "${ALPHAVANTAGE_API_KEY:-}" && AV="set"
 {
   echo "start_lisbon=$(TZ=Europe/Lisbon date -Iseconds) as_of=$AS_OF base=$BASE label=$LABEL"
   echo "git_head=$(git -C "$REPO" rev-parse --short HEAD) dirty=$(git -C "$REPO" status --porcelain | wc -l)"
-  echo "env: SEC_CONTACT_EMAIL=$SEC ALPHAVANTAGE_API_KEY=$AV (values never printed) box_env=${INVEST_AGENT_DAILY_BOX_ENV:-0}"
+  echo "env: SEC_CONTACT_EMAIL=$SEC ALPHAVANTAGE_API_KEY=$AV (values never printed) box_env=${INVEST_AGENT_DAILY_BOX_ENV:-0} free_evidence=$([ "$BOX_ENV" = 1 ] && echo on || echo off)"
 } | tee "$LOG"
 START=$(date +%s)
 INVEST_AGENT_INVOCATION_LABEL="$LABEL" "$PY" -m agent --base-dir "$BASE" daily --as-of "$AS_OF" --provider host_session 2>&1 | tee -a "$LOG"

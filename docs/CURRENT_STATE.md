@@ -1,5 +1,7 @@
 # Current state (verified 21 Oct 2026 ~09:46–09:50 Lisbon; t18u rows added ~18:00 Lisbon; t20u Alpaca rows ~23:30 Lisbon)
 
+**Update 28 Oct 2026 (D-111 wiring, implementation, not a new decision).** The morning pipeline emits `T:price:validated:iex` from the IEX HIST cache when the paper book has equity symbols, an in-memory Alpaca SIP cross-check flag (the SIP series is not written), `E:news:` from GDELT metadata and/or Alpaca/Benzinga id-URL-time-symbols, and `E:portfolio:holdings` from the paper ledger or paper positions. It also writes `debate/<date>/00_pacote.json` with a calendar block (8-K 2.02, BLS iCal, Fed/ECB RSS, Eurostat iCal when those vintage files exist, plus the static FOMC 28 Oct and ECB 29 Oct meetings). Live calls run only when `INVEST_AGENT_DAILY_BOX_ENV=1`, which `scripts/daily_routine.sh` sets unless `--no-box-env`. Without those inputs the four roles still abstain for `required_evidence_missing`. Blocked vendors were not added.
+
 Reality check against `PROJECT_MASTER_PLAN.md`. Everything here is **[repo]**, measured at the time of writing unless tagged otherwise. The per-capability detail is in `CAPABILITY_MATRIX.md` (generated from `docs/data/capabilities.json`: 94 entries = 19 verified, 56 implemented_unvalidated, 10 partial, 9 blocked).
 
 **Status ladder** (each level includes the previous; machine-checked `level:` tags in the Components table): planned → in development → implemented → technically tested → validated real data → validated OOS → validated prospective → approved for use. Side states: blocked, rejected.
