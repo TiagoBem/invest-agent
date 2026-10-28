@@ -4,6 +4,7 @@ Recovery: daily/<as_of>/inputs.json pins snapshot ids and the information cutoff
 reuses them unless refresh=True, so request ids (which hash the packets) are reproduced and queued host-session
 answers are picked up."""
 import json
+import os
 import time
 from datetime import date
 from pathlib import Path
@@ -17,6 +18,7 @@ from ..common.fetch import fetch as default_fetch
 from ..common.timeutil import iso_lisbon, now_utc
 from ..snapshots import SnapshotStore
 from ..sources import cik10, sec_companyfacts_url
+from .free_evidence import collect_live, empty_free_evidence
 
 FRAMES_PERIOD = "CY2024"
 
@@ -30,7 +32,7 @@ def _rec(e):
 
 
 def fetch_inputs(base: Path, as_of: str, n_universe: int = 25, fetcher=default_fetch, sec_sleep: float = 0.25,
-                 refresh: bool = False, cutoff: str | None = None) -> dict:
+                 refresh: bool = False, cutoff: str | None = None, free_evidence: dict | None = None) -> dict:
     """SEC fetches run only when SEC_CONTACT_EMAIL is configured; otherwise (and on any SEC fetch failure) the latest
     pinned OK snapshot for the same source key is used and labelled pinned_fallback with its original retrieval time."""
     p = run_dir(base, as_of) / "inputs.json"
@@ -93,10 +95,17 @@ def fetch_inputs(base: Path, as_of: str, n_universe: int = 25, fetcher=default_f
     universe = S.build_universe(frames, n_universe) if frames else []
     for u in universe:
         take(f"companyfacts:{u['cik']}", f"sec_companyfacts:CIK{cik10(u['cik'])}", sec_companyfacts_url(u["cik"]), "json", sec=True)
+    provisional = cutoff or iso_lisbon(now_utc())
+    if free_evidence is not None:
+        fe = free_evidence
+    elif os.environ.get("INVEST_AGENT_DAILY_BOX_ENV") == "1":
+        fe = collect_live(base, as_of, counting, provisional)
+    else:
+        fe = empty_free_evidence(as_of)
     t = now_utc()
     d = {"schema": "daily_inputs/2", "as_of": as_of, "batch_id": batch, "frames_period": FRAMES_PERIOD, "n_universe": n_universe,
          "snapshots": got, "universe": universe, "fetch_failures": failures, "pinned_fallbacks": fallbacks,
-         "sec_status": config.sec_status(), "network": net,
+         "sec_status": config.sec_status(), "network": net, "free_evidence": fe,
          "information_cutoff": cutoff or iso_lisbon(t), "pinned_at_lisbon": iso_lisbon(t), "reused": False}
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(d, indent=2, sort_keys=True))

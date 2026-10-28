@@ -85,8 +85,8 @@ One writer per file. Bots share the box but **not** memory or conversation; an a
 | 28–30 Oct | From 2 Nov | Step | Who |
 |---|---|---|---|
 | 07:15–09:30 | same | Quiet window: daily pipeline 07:30, report; no debate, no sync | routine |
-| 07:30 | 07:30 | `scripts/daily_routine.sh` (SEC contact visible via D-115) + report; hist-sim lessons (§2b) | routine (ORQ) |
-| 09:30 | 09:30 | Freeze `debate/<date>/00_pacote.json`; attach each role's `INJECT_<ROLE>.md` as a prior | ORQ |
+| 07:30 | 07:30 | `scripts/daily_routine.sh` (SEC contact visible via D-115) + report. With the box env on, the same run pins D-111 evidence and writes `debate/<date>/00_pacote.json` (IEX closes, news metadata, paper holdings, calendar). A later resume of that date rewrites the packet from the pinned inputs | routine (ORQ) |
+| 09:30 | 09:30 | Treat `debate/<date>/00_pacote.json` as frozen after the last morning resume; attach each role's `INJECT_<ROLE>.md` as a prior. Do not rebuild prices or news by hand | ORQ |
 | 09:45–11:00 | 09:45–11:30 | Round 0 blind theses; scorability | QNT, MAC → JUI |
 | 11:00–12:15 | 11:30–13:00 | Round 1 (+2 if new material objections): ADV attack, RSK size/exit, revisions | ADV, RSK, authors |
 | by 12:45 | by 13:45 | Verdict + forecast pre-registration + Decisão do dia | JUI → ORQ |

@@ -19,6 +19,7 @@ from ..learning.log import LearningLog
 from ..learning.maturity import evaluate_due
 from ..learning.memory import as_evidence, recall, remember
 from ..registry import Registry, git_state
+from ..debate.day_packet import write_day_packet
 from . import bundle as B, forecasts as FC, health as H, inputs as I, outcomes as OC, report as R
 
 QUESTION = ("Daily intelligence: describe today's official macro data and the SEC-based fundamental screen; state explicitly "
@@ -55,7 +56,7 @@ def _llm_counts(res) -> dict:
 
 
 def run_daily(base: Path, as_of: str, provider, queue_dir=None, n_universe=25, fetcher=None, refresh=False, parallel=True,
-              cutoff=None, invocation_label: str | None = None) -> tuple[int, dict]:
+              cutoff=None, invocation_label: str | None = None, free_evidence: dict | None = None) -> tuple[int, dict]:
     """Locked, resumable wrapper. Every invocation is appended to manifest["invocations"] with wall/CPU time per step,
     peak RSS, network and LLM request counts; the top-level manifest describes the latest invocation."""
     import fcntl
@@ -74,7 +75,7 @@ def run_daily(base: Path, as_of: str, provider, queue_dir=None, n_universe=25, f
     started = iso_lisbon(now_utc())
     m = {}
     try:
-        code, m = _run(base, as_of, provider, queue_dir, n_universe, fetcher, refresh, parallel, cutoff)
+        code, m = _run(base, as_of, provider, queue_dir, n_universe, fetcher, refresh, parallel, cutoff, free_evidence)
         err = None
     except Exception as e:                       # record, never hide
         fr = traceback.extract_tb(e.__traceback__)[-1]
@@ -115,13 +116,13 @@ def _sources(inputs) -> list:
     return sorted(out.values(), key=lambda x: x["source_id"])
 
 
-def _run(base, as_of, provider, queue_dir, n_universe, fetcher, refresh, parallel, cutoff) -> tuple[int, dict]:
+def _run(base, as_of, provider, queue_dir, n_universe, fetcher, refresh, parallel, cutoff, free_evidence=None) -> tuple[int, dict]:
     rd = I.run_dir(base, as_of)
     m = {"schema": "daily_manifest/2", "run_id": f"daily-{as_of}", "as_of": as_of, "provider": provider.name,
          "started_at_lisbon": iso_lisbon(now_utc()), "stages": [], "errors": [], **git_state(REPO_ROOT),
          "_mark": (time.perf_counter(), _cpu())}
     kw = {"fetcher": fetcher} if fetcher else {}
-    inputs = I.fetch_inputs(base, as_of, n_universe, refresh=refresh, cutoff=cutoff, **kw)
+    inputs = I.fetch_inputs(base, as_of, n_universe, refresh=refresh, cutoff=cutoff, free_evidence=free_evidence, **kw)
     cutoff = inputs["information_cutoff"]
     m["information_cutoff"] = cutoff
     m["sec_status"] = inputs.get("sec_status")
@@ -133,7 +134,16 @@ def _run(base, as_of, provider, queue_dir, n_universe, fetcher, refresh, paralle
     bundle, aux = B.build(base, inputs)
     (rd / "bundle.json").write_text(json.dumps(bundle, indent=2, sort_keys=True))
     m["bundle_sha256"] = sha256_hex(canonical_json(bundle))
-    _stage(m, "bundle", "ok", tool_outputs=len(bundle["tool_outputs"]), evidence=len(bundle["evidence"]))
+    write_day_packet(base, inputs, bundle, m["bundle_sha256"])
+    fe = inputs.get("free_evidence") or {}
+    m["dac_packet"] = f"debate/{as_of}/00_pacote.json"
+    m["free_evidence"] = {"prices": sum(1 for o in bundle["tool_outputs"] if str(o["output_id"]).startswith("T:price:validated:iex:")
+                                        and not str(o["output_id"]).endswith(":rel_diff")),
+                          "news": sum(1 for e in bundle["evidence"] if str(e.get("evidence_id", "")).startswith("E:news:")),
+                          "holdings": any(e.get("evidence_id") == "E:portfolio:holdings" for e in bundle["evidence"]),
+                          "gaps": list(fe.get("gaps") or [])}
+    _stage(m, "bundle", "ok", tool_outputs=len(bundle["tool_outputs"]), evidence=len(bundle["evidence"]),
+           dac_packet=m["dac_packet"])
     llog = LearningLog(base / "learning" / "learning.jsonl")
     mem = recall(llog, cutoff, "DAILY")
     props, skipped = FC.proposals(aux, as_of, cutoff)

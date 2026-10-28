@@ -66,11 +66,17 @@ Then loop on the exit code (max 8 invocations in total):
 .venv/bin/python scripts/host_answer.py abstain  <request_id> --reason insufficient_evidence --detail "<why>" --by "$BY"
 ```
 
-Answer every id that `list` prints, then resume. Typical sequence: layer 1 (macro_analyst, quant_analyst) →
-layer 2 (challenger, risk_officer) → layer 3 (forecast_auditor) → layer 4 (executive_synthesis): four resumes.
-Since 20 Oct 20:45 the macro packet also contains ECB euro reference rates (`T:fx:*`), which may be cited.
-technical_analyst, geopolitical_analyst, news_analyst and portfolio_analyst are abstained by the system (missing
-validated prices / news / holdings) and never reach the queue.
+Answer every id that `list` prints, then resume. Typical sequence when prices, news and holdings are all missing:
+layer 1 (macro_analyst, quant_analyst) → layer 2 (challenger, risk_officer) → layer 3 (forecast_auditor) →
+layer 4 (executive_synthesis): four resumes. Since 20 Oct 20:45 the macro packet also contains ECB euro reference
+rates (`T:fx:*`), which may be cited.
+
+From 28 Oct (D-111 wiring) the morning wrapper turns free evidence on with the box env (the default). When the
+pinned inputs actually contain an IEX close, `E:news:` or `E:portfolio:holdings`, technical_analyst,
+geopolitical_analyst, news_verifier and portfolio_analyst are no longer system-abstained for
+`required_evidence_missing` and they join layer 1. They still never reach the queue when that key is absent
+(no IEX bar, GDELT and Benzinga both empty, or no paper ledger). A resume rewrites `debate/<D>/00_pacote.json`
+from the pinned inputs, so attach role briefs only after the last resume.
 
 Validation rules enforced by `validate`/`answer` (an invalid answer is refused and nothing is written):
 - every quantity is a `value_refs` entry naming a tool output id from the packet; statements contain no digits
@@ -121,6 +127,7 @@ The message to Tiago contains: date/time (Lisbon), status, exit code, report pat
 | Report / references | `daily/<D>/report.md`, `daily/<D>/refs.json` |
 | Health | `daily/<D>/health.json` |
 | Manifest | `daily/<D>/manifest.json` |
+| DAC day packet (rewritten on each resume from the pinned inputs) | `debate/<D>/00_pacote.json` |
 | Queue | `daily/queue/requests/<id>.json`, `daily/queue/responses/<id>.json` |
 | Registry (forecasts, `DAILY:<D>` analysis record) | `registry/registry.jsonl` (hash-chained) |
 | Learning log / memory | `learning/learning.jsonl` |
@@ -145,6 +152,25 @@ The message to Tiago contains: date/time (Lisbon), status, exit code, report pat
   bytes change, which supersedes the analysis record — never the forecasts).
 - A per-date lock (`daily/<D>/.lock`) makes a concurrent second run exit 11 without doing anything.
 - Exceptions are caught, recorded (`errors`, exit 2) and never hidden.
+
+## Local check of the D-111 evidence (maintainer box, not the unattended turn)
+
+Keys stay in `~/.config/invest-agent/` (mode `0600`), never in the repo or in chat. The cloud agent does not have them.
+
+| File | Names read | Used for |
+|---|---|---|
+| `~/.config/invest-agent/env` (or `/home/box/.config/invest-agent/env` when that file exists) | `SEC_CONTACT_EMAIL` | SEC fetches. The wrapper loads this only |
+| `~/.config/invest-agent/alpaca_paper.env` | `ALPACA_PAPER_KEY_ID`, `ALPACA_PAPER_SECRET_KEY` | in-memory SIP cross-check, Benzinga metadata, paper positions |
+
+IEX bars are read from `$IEX_CACHE` or `/workspace/data-cache/iex` (already built; this run does not download pcaps). Calendar rows are read, not fetched, from `INVEST_AGENT_COLLECT_DIR` or `~/.local/share/invest-agent/collections` when the box env is on.
+
+```bash
+scripts/daily_routine.sh --label "d111 check"          # box env on; pins free evidence
+# or, without touching the real registry:
+scripts/daily_routine.sh --rehearsal scratch/rehearsal/d111 --label "d111"
+```
+
+In `daily/<D>/bundle.json` look for `T:price:validated:iex:`, `E:news:` and `E:portfolio:holdings`. In `debate/<D>/00_pacote.json` the `calendar` object should list meetings plus any 8-K, BLS, Fed or ECB rows that were already on disk. `price_validation.status` is `fail` when the in-memory SIP close differs from IEX by more than half a percent; the SIP series itself is not in the file. `manifest.json` → `free_evidence.gaps` lists what was missing. `--no-box-env` keeps the pre-28 Oct behaviour (those three keys absent unless a caller injects fixtures).
 
 ## Rehearsal (for maintainers, not for the routine)
 

@@ -19,10 +19,10 @@ Prohibited for every role: digits in statements (quantities only via `value_refs
 |---|---|---|---|
 | macro_analyst | MAC | `T:rates:obs:` | runs (ECB outputs excluded by licence) |
 | quant_analyst | QNT | `T:rank:` | runs |
-| technical_analyst | TEC | `T:price:validated:` | system abstention |
-| geopolitical_analyst | GEO | `E:news:` | system abstention |
-| news_verifier | NWV | `E:news:` | system abstention |
-| portfolio_analyst | PRT | `E:portfolio:holdings` | system abstention |
+| technical_analyst | TEC | `T:price:validated:` | runs when the bundle has an IEX close; otherwise system abstention |
+| geopolitical_analyst | GEO | `E:news:` | runs when the bundle has `E:news:`; otherwise system abstention |
+| news_verifier | NWV | `E:news:` | runs when the bundle has `E:news:`; otherwise system abstention |
+| portfolio_analyst | PRT | `E:portfolio:holdings` | runs when the paper book is in the bundle; otherwise system abstention |
 | challenger | CHL | after macro + quant | runs; must challenge |
 | risk_officer | RKO | after macro + quant | runs |
 | forecast_auditor | AUD (shared) | after risk_officer; per-proposal decisions | runs; may veto, not force |
