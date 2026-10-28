@@ -347,6 +347,20 @@ register(SourceContract(
               "before": {"allowed_storage": None, "allowed_ai_use": None, "allowed_redistribution": None,
                          "terms_status": "not_read"}},)))
 register(SourceContract(
+    "fed_ddp", "Federal Reserve Board Data Download Program (H.10 and H.15, allowlisted series)", ("fx", "govt_bond"),
+    "https://www.federalreserve.gov/disclaimer.htm", "read", "2026-10-21",
+    True, True, True,
+    attribution="Source: Board of Governors of the Federal Reserve System",
+    notes="D-095. Public domain unless a page says otherwise; cite the Board. Allowlist is H.10 (FX and dollar indexes) "
+          "and H.15 selected interest rates (daily .B). Not FRED. The DDP package URL may stop the week of 9 Nov 2026; "
+          "the adapter fails loudly and the day packet records a gap. Not a validated forecast-outcome source.",
+    timestamps={"observation": "TIME_PERIOD on the SDMX series",
+                "publication": "next midnight America/New_York (conservative; the package has no row timestamp)",
+                "effective": "TIME_PERIOD"},
+    changes=({"effective_from": "2026-10-21T18:00:00+01:00", "basis": "D-095 Fed Board website policy read",
+              "before": {"allowed_storage": None, "allowed_ai_use": None, "allowed_redistribution": None,
+                         "terms_status": "not_read"}},)))
+register(SourceContract(
     "alpaca_benzinga_meta", "Alpaca/Benzinga news metadata (id, URL, time, symbols) and our paraphrase", ("news",),
     "https://s3.amazonaws.com/files.alpaca.markets/disclosures/library/TermsAndConditions.pdf", "read", "2026-10-26",
     True, False, True,

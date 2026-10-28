@@ -99,7 +99,7 @@ def fetch_inputs(base: Path, as_of: str, n_universe: int = 25, fetcher=default_f
     if free_evidence is not None:
         fe = free_evidence
     elif os.environ.get("INVEST_AGENT_DAILY_BOX_ENV") == "1":
-        fe = collect_live(base, as_of, counting, provisional)
+        fe = collect_live(base, as_of, counting, provisional, universe=universe)
     else:
         fe = empty_free_evidence(as_of)
     t = now_utc()

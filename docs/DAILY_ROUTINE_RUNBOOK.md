@@ -78,6 +78,17 @@ geopolitical_analyst, news_verifier and portfolio_analyst are no longer system-a
 (no IEX bar, GDELT and Benzinga both empty, or no paper ledger). A resume rewrites `debate/<D>/00_pacote.json`
 from the pinned inputs, so attach role briefs only after the last resume.
 
+The same freeze carries `T:price:series:iex` (multi-day IEX closes), `T:rates:ust` and `T:fx:ecb:eurusd` from the Treasury and ECB snapshots already fetched at 07:30, and Fed H.10/H.15 keys when the DDP package is cached or the box-env fetch succeeds. GDELT is retried on HTTP 429 (5 second gate, metadata only).
+
+Calendar files are not collected by the morning wrapper. When the vintage store is stale, before the 09:30 freeze:
+
+```bash
+python scripts/refresh_dac_calendars.py --print
+python scripts/refresh_dac_calendars.py --cik 320193    # SEC 8-K item 2.02 for those CIKs, plus BLS, Fed RSS, ECB RSS, Eurostat
+```
+
+That writes into the collections store the packet reads. It does not add a third-party earnings calendar. Pass `--store` to override the directory (`INVEST_AGENT_COLLECT_DIR` is the other override).
+
 Validation rules enforced by `validate`/`answer` (an invalid answer is refused and nothing is written):
 - every quantity is a `value_refs` entry naming a tool output id from the packet; statements contain no digits
   except dates and identifiers (put rule names such as `R/1` in backticks);
