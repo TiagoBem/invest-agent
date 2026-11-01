@@ -58,5 +58,11 @@ CODE=${PIPESTATUS[0]}
   echo "report=$BASE/daily/$AS_OF/report.md"
   echo "log=$LOG"
   [ "$CODE" = 10 ] && echo "NEXT: answer the queue: $PY scripts/host_answer.py --base-dir $BASE list --as-of $AS_OF"
+  # D-126 fan-in runs only after ORQ marks the DAC day ready. The morning pipeline
+  # does not close the debate, and a DEGRADED day does not change this exit code.
+  if [ -f "$BASE/debate/$AS_OF/READY_TO_CLOSE" ]; then
+    echo "dac_fan_in root=$BASE/debate/$AS_OF"
+    "$PY" -m agent.debate.fan_in --root "$BASE/debate/$AS_OF" --close >> "$LOG" 2>&1 || true
+  fi
 } | tee -a "$LOG"
 exit "$CODE"

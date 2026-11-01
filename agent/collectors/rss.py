@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 
 from .base import Collector, ValidationFailed
 from .fingerprint import xml_fp
+from .news_tags import tag_rss
 
 ATOM = "{http://www.w3.org/2005/Atom}"
 
@@ -68,7 +69,7 @@ def parse_feed(body: bytes):
 
 class RSSCollector(Collector):
     FEEDS = ()
-    METADATA_FIELDS = ("title", "link", "guid", "published", "published_raw", "categories", "feed")
+    METADATA_FIELDS = ("title", "link", "guid", "published", "published_raw", "categories", "feed", "event_tags")
 
     def collect(self, feeds=None, **kw):
         out = []
@@ -80,7 +81,8 @@ class RSSCollector(Collector):
                 raise ValidationFailed(f"{url}: feed has no items (format change?)")
             for it in items:
                 pub = _iso(it["published_raw"])
-                payload = {**it, "published": pub, "feed": title}
+                payload = {**it, "published": pub, "feed": title,
+                           "event_tags": tag_rss(it.get("title") or "", it.get("categories") or ())}
                 out.append(self.record(f"{it['guid']}", payload, url, r, fp, "rss:item", published_at=pub,
                                        flags=[] if pub else ["published_unparsed"]))
         return out

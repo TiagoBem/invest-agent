@@ -124,6 +124,8 @@ class Cycle:
         self.sleep, self.basket_n = sleep, basket_n
         self.log, self.plan, self.blocked, self.results, self.recon = [], [], [], [], None
         self.protocol_meta = None
+        self.bar_pool = None
+        self.timemachine_notes = []
 
     # ---------------- helpers ----------------
     def _rec(self, rec):
@@ -182,8 +184,11 @@ class Cycle:
                 rec = {"record_type": "fill", "cid": cid, "broker_order_id": o["broker_order_id"], "symbol": o["intent"]["symbol"],
                        "side": o["intent"]["side"], "qty": dq, "price": px, "broker_filled_at": b.get("filled_at"),
                        "modelled_cost_usd": dq * px * COST_BPS.get(ac, 10.0) / 1e4}
+                if self.submit:
+                    written = self.ledger.append_fill(rec)
+                    if written is None:
+                        continue
                 records.append(rec)
-                self._rec(rec)
             if b.get("status") in TERMINAL:
                 rec = {"record_type": "order_end", "cid": cid, "status": b["status"], "broker_status_at": b.get("updated_at")}
                 records.append(rec)
@@ -450,7 +455,10 @@ class Cycle:
                        "mode": "submit" if self.submit else "dry-run", "n_planned": len(self.plan), "n_blocked": len(self.blocked),
                        "n_submitted": n_sub, "status": "complete" if not killed else "killed", "log": self.log[-20:]})
         out.update(mark=m, plan=self.plan, blocked=self.blocked, results=self.results, recon=self.recon, log=self.log, done_before=done,
-                   killed=killed, brake=brake)
+                   killed=killed, brake=brake, timemachine=self.timemachine_notes)
+        if self.phase == "close" and self.debate_dir and (self.debate_dir / "00_pacote.json").is_file():
+            from ..debate.fan_in import close_day
+            out["dac_status"] = close_day(self.debate_dir, write=bool(self.submit))
         out["summary_md"] = summary_pt(self, out)
         if self.submit:
             self.summary_dir.mkdir(parents=True, exist_ok=True)
@@ -619,10 +627,22 @@ class Cycle:
             if viol:
                 self.blocked.append({"symbol": it["symbol"], "side": it["side"], "qty": it["qty"], "reason": "; ".join(viol)})
                 continue
+            fp_body = {"symbol": it["symbol"], "side": it["side"], "qty": it["qty"], "limit_price": it["limit_price"],
+                       "type": it.get("order_type") or "limit", "tif": it.get("tif")}
+            if it.get("stop_price"):
+                fp_body["stop_price"] = it["stop_price"]
+            risk_fp = guard.order_fingerprint(fp_body)
+            if not guard.pass_valid({"verdict": "PASS", "trading_date": sess["trading_date"], "fingerprint": risk_fp},
+                                    fp_body, sess["trading_date"]):
+                self.blocked.append({"symbol": it["symbol"], "side": it["side"], "qty": it["qty"],
+                                     "reason": "risk pass does not match this order fingerprint"})
+                continue
             intent = {"record_type": "intent", "portfolio_id": PORTFOLIO_ID, "trading_date": sess["trading_date"], "phase": sess["phase"],
                       "seq": seq, **it, "modelled_cost_bps": COST_BPS[it["asset_class"]],
                       "limits_version": "D-113" if self.protocol_id == "002" else "D-101"}
             intent["cid"] = cid_for(intent)
+            intent["risk_fingerprint"] = risk_fp
+            intent["risk_pass_date"] = sess["trading_date"]
             self.plan.append(intent)
             # running context
             if it["side"] == "buy":
@@ -635,8 +655,8 @@ class Cycle:
                 if it["tier"] == "core":
                     core_now += notional / eq
                 bought_today.add(norm(it["symbol"]))
-            orders_today += 1
-            turnover += notional
+                orders_today += 1
+                turnover += notional
             if not self.submit:
                 continue
             self._rec(intent)                                   # BEFORE submission (hash-chained)
@@ -658,6 +678,33 @@ class Cycle:
                 if rejects >= 3:
                     self.kill(f">= 3 rejected orders in one run (last: {e.status} {str(e.message)[:120]})")
                     break
+        self._note_timemachine()
+
+
+    def _note_timemachine(self):
+        """Attach a tool verdict for each tactical buy. A missing pool degrades; it does not veto."""
+        from . import timemachine as TM
+        notes = []
+        for intent in self.plan:
+            if intent.get("tier") != "tactical" or intent.get("side") != "buy":
+                continue
+            loaded = TM.load_pool(sessions=self.bar_pool)
+            if not loaded.get("ok"):
+                notes.append({"symbol": intent["symbol"], "degraded": True, "reason": loaded.get("reason"),
+                              "verdict_lines": []})
+                continue
+            target = intent.get("target_price")
+            entry_time = intent.get("entry_time")
+            if not intent.get("stop_price") or not target or not entry_time:
+                notes.append({"symbol": intent["symbol"], "degraded": True, "verdict_lines": [],
+                              "reason": "intent has no stop, target and entry_time; Time Machine not run"})
+                continue
+            doc = TM.run(intent["symbol"], intent["limit_price"], float(intent["stop_price"]), float(target),
+                         entry_time, loaded["sessions"])
+            notes.append({"symbol": intent["symbol"], "degraded": bool(doc.get("degraded")),
+                          "reason": doc.get("reason"), "verdict_lines": list(doc.get("verdict_lines") or []),
+                          "seed": doc.get("seed")})
+        self.timemachine_notes = notes
 
 
 def eur(x):

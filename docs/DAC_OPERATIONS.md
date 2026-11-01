@@ -33,22 +33,22 @@ Bot ids and creation times are in `TEAM_ADVERSARIAL_DEBATE.md` ("Equipa (bots cr
 ### 2.1 Modes
 | Mode | When | Who | Rounds |
 |---|---|---|---|
-| **Completo** | Any new order or position increase; any new pre-registration; before any holdout; monthly rebalance; anomalous event; any proposal to change limits | All | ≤ 3 |
+| **Completo** | Any new order or position increase; any new pre-registration; before any holdout; monthly rebalance; anomalous event; any proposal to change limits | All | until convergence (D-126; the D-107 cap of 3 is withdrawn) |
 | **Leve** | No new information, everything "hold"; exits already defined by rule | Author + ADV + RSK | 1 |
 | **Nenhum** | Marks, data refresh, syncs, technical fixes with no decision effect | — | 0 |
 
 ### 2.2 Flow of one thesis
-1. **Round 0, blind.** QNT or MAC writes the thesis without seeing the others: asset/action, direction, **mechanism** (why the market is wrong and who is on the other side), cited evidence, scorable forecast (variable, horizon, probability), the refutation accepted in advance, and the exit. The blind probability is recorded as `pre_debate_p`.
+1. **Round 0, blind, in parallel.** QNT and MAC each write at least one directional, scorable tactical thesis without seeing the other (`agent/debate/orchestrate.py` gives them empty `depends_on`). The thesis is JSON (`debate/schema/thesis.schema.json`): asset, direction, mechanism, evidence ids, horizon, `pre_debate_p`, baseline, refutation, exit. Abstain only with `abstain_reason` `no_capital_under_brakes:<brake>` or `hold_thesis:<id>`. "No edge" is not an abstention. A probability near the baseline is allowed and is sized small.
 2. **Scorability (JUI).** Not scorable → back to the author. Nothing unmeasurable is debated.
-3. **Critique (ADV + RSK).** Material objections; size, limits and exit.
+3. **Critique (ADV + RSK).** ADV attacks from a fresh context that contains only the thesis JSON and the packet facts (`agent/debate/contracts.py` `adv_context`). QNT and MAC transcripts are not in that context (OBJ-002). The critique has three lenses, `correct`, `current` and `source_real`; JUI uses the majority. RSK size and JUI score are tool-printed lines and are quoted unchanged.
 4. **Revision.** For each objection the author must incorporate it, refute it with data, or accept it as open (which reduces size or tier). Ignoring one counts as open.
-5. **Rounds 2–3.** ADV may only bring new objections or show that a reply is insufficient. Repeated objections are marked by JUI and do not count.
+5. **Further rounds.** ADV may only bring new objections or show that a reply is insufficient. Repeated objections are marked by JUI and do not count. There is no fixed round cap (D-126).
 6. **Gate and vote.** Approved for paper only when: no material objection is unanswered; ADV declares no new material objections (or the stop rule was reached with the remainder written down); RSK OK with no veto; JUI confirms the forecast is registered **before** the order with hash, baseline and Brier/calibration metric; QNT, MAC, ADV and RSK vote `aprova` / `aprova-com-reserva` / `rejeita` with a one-line reason, passing with zero RSK `rejeita` and a majority of the rest. JUI does not vote.
 7. **Decisão do dia (ORQ)** in `debate/<date>/90_veredicto.md`, dissent recorded. Approved tactical bets go to `debate/<date>/orders_intent.json` (schema `debate/schema/orders_intent.schema.json`).
 
 ### 2.3 Stopping rules and defaults
-- ≤ 3 rounds (Completo), 1 (Leve); stop early when a round adds no new material objection.
-- **Deadline:** verdict by 12:45 Lisbon on 28–30 Oct and by 13:45 from 2 Nov (the US/EU daylight-saving mismatch week shifts US hours). No verdict in time → core sleeve and rule exits only, **no new tactical bets**.
+- Completo runs until convergence: one full round with no new material objection, no new evidence and no probability change (D-126). Leve stays at 1 round. The D-107 cap of 3 is withdrawn.
+- **Deadline:** a verdict before the EXE cycle is preferred (12:45 Lisbon on 28–30 Oct and 13:45 from 2 Nov remain the targets). If the debate is still open at the EXE cycle, no new tactical order is placed; core and rule exits still run. A later verdict the same session may feed the next eligible phase.
 - `TEAM_ADVERSARIAL_DEBATE.md` §4.4 still shows the original 14:15 deadline; the plan v2 times above supersede it.
 - Quota near its end → ORQ switches to Leve and writes a checkpoint.
 - Default outcome of an inconclusive debate: **hold / do nothing**. Turnover destroys edge (D-091: break-even ~60 bp at 3× turnover).
@@ -59,19 +59,22 @@ ORQ may break a deadlock only toward **less** risk (hold or reduce), and must re
 ### 2.5 Files (source of truth on disk, not in chat)
 ```
 debate/<YYYY-MM-DD>/
-  00_pacote.json            frozen day packet (snapshot hashes, Alpaca positions read-only, report v1/v3, calendar)
-  10_tese_<BOT>_<id>.md      round 0, blind
-  20_critica_ADV_<id>_r<n>.md
-  21_risco_RSK_<id>_r<n>.md
-  22_pontuavel_JUI_<id>.md
-  30_revisao_<BOT>_<id>_r<n>.md
-  90_veredicto.md            gate, votes, dissent, ORQ decision
-  orders_intent.json         approved tactical bets with M0 fields (absent = no tactical orders)
-  postmortem.md              clears the 5-losses gate (must contain the literal POSTMORTEM, ≥ 40 chars)
-  ledger.jsonl               hash chain of every file above, append-only
+  00_pacote.json            frozen day packet, including a drops manifest (id + status ok or explicit_gap)
+  10_tese_QNT.json          round 0 thesis (debate/schema/thesis.schema.json); markdown drafts do not close the day
+  10_tese_MAC.json          round 0 thesis, same schema, written without waiting for QNT
+  20_critica_ADV.json       fresh-context critique, three lenses
+  21_risco_RSK.json         size; printed line must match agent.debate.printed.print_rsk
+  22_pontuavel_JUI.json     score; printed line must match print_jui
+  90_veredicto.json         decision, tactical_orders, dissent
+  orders_intent.json        required when the veredicto approves tactical orders; absent otherwise means no tactical orders
+  status.json               COMPLETE or DEGRADED (D-126)
+  DEGRADED_REASON.txt       present only when status is DEGRADED
+  READY_TO_CLOSE            empty marker; the morning routine runs fan-in only if this file exists
+  postmortem.md             clears the 5-losses gate (must contain the literal POSTMORTEM, ≥ 40 chars)
+  ledger.jsonl              append-only; a second veredicto fingerprint is not written (D-129)
 debate/catalogo_objecoes.md  objections that caught real errors (ADV maintains; OBJ-001 PEAD, OBJ-002 false independence)
 debate/placar.json           per-bot Brier/calibration (JUI maintains)
-debate/schema/               m0_metacognition.schema.json, orders_intent.schema.json
+debate/schema/               thesis, critique, rsk_size, jui_score, veredicto, m0_metacognition, orders_intent
 ```
 One writer per file. Bots share the box but **not** memory or conversation; an agreement that is not in a file does not exist for the others.
 
@@ -88,7 +91,7 @@ One writer per file. Bots share the box but **not** memory or conversation; an a
 | 07:30 | 07:30 | `scripts/daily_routine.sh` (SEC contact visible via D-115) + report. With the box env on, the same run pins D-111 evidence and writes `debate/<date>/00_pacote.json` (IEX closes and multi-day series, Treasury `T:rates:ust`, ECB `T:fx:ecb:eurusd`, news metadata, paper holdings, calendar). A later resume of that date rewrites the packet from the pinned inputs | routine (ORQ) |
 | 09:30 | 09:30 | Treat `debate/<date>/00_pacote.json` as frozen after the last morning resume (IEX series, `T:rates:ust`, `T:fx:ecb:eurusd`, calendar); attach each role's `INJECT_<ROLE>.md` as a prior. Do not rebuild prices or news by hand. If the calendar store is stale, run `scripts/refresh_dac_calendars.py` before this freeze (opt-in; not part of the 07:30 routine) | ORQ |
 | 09:45–11:00 | 09:45–11:30 | Round 0 blind theses; scorability | QNT, MAC → JUI |
-| 11:00–12:15 | 11:30–13:00 | Round 1 (+2 if new material objections): ADV attack, RSK size/exit, revisions | ADV, RSK, authors |
+| 11:00–12:15 | 11:30–13:00 | Rounds until convergence (D-126): ADV attack from a fresh context, RSK size/exit, revisions. QNT and MAC do not wait on each other at round 0 | ADV, RSK, authors |
 | by 12:45 | by 13:45 | Verdict + forecast pre-registration + Decisão do dia | JUI → ORQ |
 | 14:00 | 15:00 | Execution: `--dry-run` → `--submit` → reconciliation | EXE |
 | ~14:15 | ~15:15 | Message 1 to the owner: full report + today's bets and why | ORQ |
@@ -165,7 +168,7 @@ python3 -m scripts.historical_sim.inject_role_expertise   # -> INJECT_<ROLE>.md 
 Both are read-only on the run (partial trailing JSONL lines skipped, `state.json` read with retry), safe mid-run, and never touch `advanced/` unless `--root rule` is given (then only `advanced/expertise/`). Neither sends anything.
 
 - `<ROLE>.md` sections: hard PIT rules; headline stats; Brier/hit by series (rule formula vs host-in-role); what works and failure modes (signal shapes that broke the inference, confidence bands that pay); last broken inferences and last wins; how to use. RSK adds host sizing notes; EXE covers weights, turnover and gross P&L.
-- `INJECT_<ROLE>.md` (pt-PT, second person to the bot): role identity, days lived, headline, PIT rules PIT-1..PIT-4 (never use post-as-of knowledge; remembered outcomes are leakage, not skill; score only on reveal; every number from a packet id), learned doctrine per series, recent cases, how to use.
+- `INJECT_<ROLE>.md` for QNT, MAC, ADV, JUI, RSK and EXE: the D-126 standing rules (schemas, tool-printed numbers, fresh-context attack, fan-in / DEGRADED, Time Machine seed 19, always-bet, dreaming), then lesson lines quoted from disk. A hit rate is omitted when the file does not contain one. The brief stays within 800 words. PIT rules still apply: no post-as-of knowledge, remembered outcomes are leakage, every number comes from a packet id or a tool line.
 - Stats come only from scored outcomes; no outcome picking.
 
 ### 6.3 Delivery and use
@@ -207,3 +210,23 @@ r0/r1 abstained. That was the right call on the packet they were given. The rows
 | Calendar freshness | static FOMC (28 Oct) and ECB (29 Oct) meetings; vintage files only if they were already on disk | policy titles were not refreshed | `python scripts/refresh_dac_calendars.py --cik <CIK...>` writes BLS iCal, SEC 8-K item 2.02, Fed press RSS, ECB press RSS and Eurostat iCal into the collections store (`INVEST_AGENT_COLLECT_DIR`, else `~/.local/share/invest-agent/collections`, which the packet reads when the box env is on). `--print` lists the commands and does not fetch. Not wired into `daily_routine.sh`. No third-party earnings calendar. BEA still has no adapter |
 
 Still not free, and not filled by this change: prices before December 2016, dividends, official consolidated closes, non-US single names.
+
+---
+
+## 9. Intelligence extraction (D-126..D-132)
+
+This project closed the silent-failure gap by refusing to mark a day COMPLETE when a role artifact or a declared data drop is missing. `python3 scripts/dac_close_day.py --root debate/<date> --close` writes `status.json`. Exit code 2 means DEGRADED.
+
+The same text is what every role and the lived host are given:
+
+- JSON schemas, with a retry when the text is not the schema.
+- Numbers for size, score and Time Machine odds come from the tool. Prose quotes the line.
+- ADV does not see the authors' chat. Three lenses, majority to JUI.
+- Time Machine seed is 19. A pool under 20 full 5-minute sessions is a degraded result, not a made-up probability. The verdict can support a smaller size or a hold thesis. It does not cancel the daily directional bet.
+- Dreaming (`scripts/dac_dreaming.py`, notes in `docs/proposals/DREAMING_JOB.md`) writes proposals under `docs/proposals/` or `learning/`. It does not edit prompts and it does not resume a paused hist-sim.
+- QNT and MAC start together. A Python reduction of the packet (`reduce_packet`) is the shared fact sheet.
+- 8-K item 2.02 and an earnings-shaped RSS title are tagged before MAC reads them.
+
+The lived runner is not started while `studies/historical_sim/advanced_lived/control/status.json` has `phase: paused_quota`. The guard does not change that file.
+
+Credit: day-trader-skill (MIT, Jake Schincariol 2026) for the risk-gate and session-replay methods, reimplemented here. Anthropic Managed Agents / Graph Engineering for the session-log idea only. No Yahoo and no Stooq.

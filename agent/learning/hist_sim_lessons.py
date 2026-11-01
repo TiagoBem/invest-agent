@@ -172,6 +172,23 @@ def lessons_for_paper(as_of: datetime | None = None, path: Path | None = None, *
     return kept
 
 
+def role_intelligence(role: str, as_of: datetime | None = None, *, root: str = "auto") -> dict:
+    """Standing rules plus lesson lines already on disk. Does not invent a hit rate.
+
+    Lived rows win over rule rows for the same day (root=auto), which is the
+    morning read. The rules are the same text every role receives.
+    """
+    from ..debate.role_rules import rules_for
+    rows = lessons_for_paper(as_of, root=root)
+    lines = []
+    for row in rows:
+        text = row.get("lesson")
+        if isinstance(text, str) and text.strip():
+            lines.append(text.strip())
+    return {"role": role, "rules": rules_for(role), "lessons": lines[-5:], "n_lessons": len(lines),
+            "hit_rate": None}
+
+
 def append_lesson(path: Path, rec: dict, *, supersede: bool = False) -> dict | None:
     """Append one lived lesson.
 

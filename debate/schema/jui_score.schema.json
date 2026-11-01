@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "invest-agent/debate/jui_score",
+  "title": "JUI score",
+  "description": "printed must equal the line from agent.debate.printed.print_jui. lens_majority_material is the majority of the three ADV lenses.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["role", "thesis_id", "scoreable", "pre_debate_p", "post_debate_p", "baseline", "brier_metric", "lens_majority_material", "printed"],
+  "properties": {
+    "role": {"const": "JUI"},
+    "thesis_id": {"type": "string", "minLength": 1},
+    "scoreable": {"type": "boolean"},
+    "pre_debate_p": {"type": "number", "minimum": 0, "maximum": 1},
+    "post_debate_p": {"type": "number", "minimum": 0, "maximum": 1},
+    "baseline": {"type": "number", "minimum": 0, "maximum": 1},
+    "brier_metric": {"const": "brier"},
+    "lens_majority_material": {"type": "boolean"},
+    "printed": {"type": "string", "minLength": 1}
+  }
+}

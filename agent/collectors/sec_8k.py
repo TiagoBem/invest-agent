@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 
 from .base import Collector, ValidationFailed
 from .fingerprint import html_fp, json_fp
+from .news_tags import tag_filing
 
 NY = ZoneInfo("America/New_York")
 INDEX_SELECTORS = {
@@ -171,6 +172,7 @@ class SEC8KEarnings(Collector):
             payload.update({"ex99_sha256": rx.sha256, "ex99_chars": len(text),
                             "headline": (lines[0] if lines else "")[:300], "fiscal_period": rp,
                             "guidance_sentences": g, "has_guidance_language": bool(g)})
+        payload["event_tags"] = tag_filing(payload.get("items") or "", payload.get("headline") or "")
         return self.record(acc, payload, idx_url, ri, fp, "api_json:submissions+html:filing_index+html:ex99_1",
                            published_at=acc_utc, reference_period=rp, flags=flags)
 

@@ -195,6 +195,8 @@ Price-provider evaluation (EODHD in detail, plus Sharadar, Norgate and others; d
 
 Not used: FRED, Yahoo, Stooq, Tiingo, Alpha Vantage (storage/backtest). Equity-index futures prices: no legal weekly series → not tested.
 
+**Update 1 Nov 2026 (D-130).** The session-replay Time Machine takes 5-minute sessions the caller already holds in memory. It does not call Yahoo or Stooq. It does not write Alpaca IEX bars (D-102). IEX HIST daily bars (D-095) are a legal stored price path and are not a substitute for those 5-minute sessions; a short pool returns a degraded result with no odds.
+
 FiscalData `auctions_query` (US Treasury, public domain; contract `fiscaldata`): fetched 21 Oct ~01:50 Lisbon, auction dates 2008-01..2023-12 only, 2 pages, sha256 in `/workspace/data-cache/fiscaldata/auctions/2026-10-21/SHA256SUMS` and `reports/data_vintages/fiscaldata_auctions_2026-10-21.json`.
 
 SEC EDGAR full-index `master.gz` (public SEC data; fair-access policy: declared User-Agent with contact from env, ≤ 10 req/s — used 1 req / 2 s): 2009Q1–2023Q4 fetched 21 Oct ~01:53 Lisbon, 60 files, sha256 in `/workspace/data-cache/sec/full-index/manifest.jsonl` and `reports/data_vintages/edgar_full_index_2026-10-21.json`.

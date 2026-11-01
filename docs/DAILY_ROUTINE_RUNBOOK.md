@@ -183,6 +183,10 @@ scripts/daily_routine.sh --rehearsal scratch/rehearsal/d111 --label "d111"
 
 In `daily/<D>/bundle.json` look for `T:price:validated:iex:`, `E:news:` and `E:portfolio:holdings`. In `debate/<D>/00_pacote.json` the `calendar` object should list meetings plus any 8-K, BLS, Fed or ECB rows that were already on disk. `price_validation.status` is `fail` when the in-memory SIP close differs from IEX by more than half a percent; the SIP series itself is not in the file. `manifest.json` → `free_evidence.gaps` lists what was missing. `--no-box-env` keeps the pre-28 Oct behaviour (those three keys absent unless a caller injects fixtures).
 
+## DAC close (D-126)
+
+The 07:30 pipeline does not decide that the debate finished. When `debate/<date>/READY_TO_CLOSE` exists, `scripts/daily_routine.sh` runs `python -m agent.debate.fan_in --root debate/<date> --close`. A DEGRADED result is logged and does not change the pipeline exit code. The explicit close is `python3 scripts/dac_close_day.py --root debate/<date> --close`.
+
 ## Rehearsal (for maintainers, not for the routine)
 
 `scripts/daily_routine.sh --rehearsal scratch/rehearsal/<name>` copies `config/ data/ registry/ learning/

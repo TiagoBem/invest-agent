@@ -127,7 +127,7 @@ Full detail in [`OPERATIONS_ROUTINES_AND_CONTINUITY.md`](OPERATIONS_ROUTINES_AND
 
 - Two separate meters exist in the owner's spending panel: **Grok Bot** usage (the lived pass, the DAC bots and routines draw on this one) and **Cursor Models** (cloud agents and coding). An "Other Models" bar at 100% with On-Demand off blocks heavy cloud-agent work. No tool on the box can read these meters; figures come only from screenshots the owner shares.
 - If the Grok Bot quota runs out mid-pass, `studies/historical_sim/advanced_lived/control/status.json` is set to `phase: paused_quota`. Days are **not** filled with the rule brain just to move forward.
-- A routine fires on **1 Nov 2026 at 00:15 Lisbon** ("Retomar hist-sim lived após reset quota") and resumes the runner plus the host drain from `state.json`. The simulated calendar continues exactly where it stopped; wall-clock gaps never create holes in it.
+- While that phase is `paused_quota`, the runner stays stopped. `run_advanced` refuses to start and does not rewrite the status file (D-129). A person sets `phase` to `running` before any resume. Wall-clock gaps do not create holes in the simulated calendar once the runner is allowed to continue.
 
 ---
 

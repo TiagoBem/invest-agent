@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "invest-agent/debate/thesis",
+  "title": "DAC round-0 thesis",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["role", "thesis_id", "symbol", "direction", "mechanism", "evidence_ids", "horizon", "pre_debate_p", "baseline", "refutation", "exit", "abstain"],
+  "properties": {
+    "role": {"enum": ["QNT", "MAC"]},
+    "thesis_id": {"type": "string", "minLength": 1},
+    "symbol": {"type": "string", "minLength": 1},
+    "direction": {"enum": ["long", "short", "hold"]},
+    "mechanism": {"type": "string", "minLength": 1},
+    "evidence_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "horizon": {"type": "string", "minLength": 1},
+    "pre_debate_p": {"type": "number", "minimum": 0, "maximum": 1},
+    "baseline": {"type": "number", "minimum": 0, "maximum": 1},
+    "refutation": {"type": "string", "minLength": 1},
+    "exit": {"type": "string", "minLength": 1},
+    "abstain": {"type": "boolean"},
+    "abstain_reason": {"type": "string"}
+  }
+}

@@ -145,7 +145,9 @@ def _host_debate(pk: dict, draft: dict, provider) -> dict | None:
            "prompt": ("You are the DAC team for this as-of ONLY. Use only the packet; no knowledge after as_of. "
                       "QNT/MAC propose, ADV attacks, RSK sizes, JUI judges scoreability, M0 gives p before/after. "
                       "Return JSON {targets:{S:{m0_after, weight, roles:{ROLE:{p,why}}, adv_attack}}, lesson}. "
-                      "rule_draft is a deterministic draft you may attack or overrule."),
+                      "rule_draft is a deterministic draft you may attack or overrule. "
+                      "D-126: ADV uses only the thesis and packet facts; quote tool-printed numbers unchanged; "
+                      "a missing role artifact is DEGRADED, not success."),
            "packet": slim, "rule_draft": draft, "attempt": 1, "previous_errors": []}
     try:
         out = provider.complete(req)
@@ -159,6 +161,12 @@ def _host_debate(pk: dict, draft: dict, provider) -> dict | None:
             return None
     if not isinstance(o, dict) or not isinstance(o.get("targets"), dict):
         return None
+    if isinstance(o.get("roles"), dict):
+        from agent.debate.contracts import SchemaError, validate_lived_roles
+        try:
+            validate_lived_roles(o["roles"])
+        except SchemaError:
+            return None
     res = json.loads(json.dumps(draft))
     for s, t in o["targets"].items():
         if s not in res["targets"] or not isinstance(t, dict):

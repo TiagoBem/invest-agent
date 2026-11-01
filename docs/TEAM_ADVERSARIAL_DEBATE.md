@@ -488,3 +488,15 @@ Criados pelo ORQ (Grok Bot) a **26 out 2026 01:05 (hora de Lisboa)**, brief-seme
 | EXE | Executor Paper | f36e9726-0090-461d-8076-57dd06964802 | 26 out 2026 01:05 | §3.4 EXE |
 
 **Nota:** se a quota falhar a meio de um CreateAgent, não criar de novo um bot cujo ID já esteja nesta tabela.
+
+---
+
+## D-126 intelligence (English)
+
+From 1 Nov 2026 the operative rules below sit on top of §4. The D-107 cap of three rounds is withdrawn: Completo continues until a round adds no new material objection, no new evidence and no probability change. QNT and MAC each propose at least one directional scorable thesis. Abstention is only `no_capital_under_brakes:<brake>` or `hold_thesis:<id>`.
+
+OBJ-002 (one mind, shared transcript) is narrowed by a fresh ADV context: the attack receives the thesis JSON and the packet facts, and does not receive the QNT or MAC chat. Three lenses (`correct`, `current`, `source_real`) are fields. JUI uses the majority and does not vote.
+
+A day is COMPLETE only after fan-in. Otherwise it is DEGRADED and the reason file is the record. RSK sizes, JUI scores and Time Machine odds are tool-printed and are quoted unchanged. A risk PASS matches one order fingerprint on that trading date. An exit is not blocked by a day limit. The Time Machine (seed 19) is an anchor for size, not a veto. Weekly dreaming writes proposals and does not apply them.
+
+Every role, including the lived hist-sim host, receives that text through `INJECT_<ROLE>.md` and `role_intelligence`. The lived runner stays stopped while `control/status.json` is `paused_quota`.
