@@ -109,6 +109,8 @@ Independence is the hard part: correlated bets give much less.
 ## 2. Capability gaps
 > **Update 21 Oct ~18:00 (t18u, D-095..D-099):** the price gap is partly closed for free with IEX HIST (US stocks/ETFs 2016-12+, incl. delisted names; no dividends). This unblocked PX1 and PX2: 25 trials, plus 4 more in amendment A1. Only H-EV3M (buybacks) survived development and the red team; its holdout is sealed. Momentum, reversal, revenue surprise, insiders, NT filings, net issuance and trend timing failed.
 
+> **Update 2 Nov (D-134..D-140):** daily intelligence path hardened: X drops assembled from the MCP connector, GDELT and X with labelled stale fallbacks, BEA release calendar, Polymarket snapshotted before the slow sources, DAC fan-in closing real days. Still missing for the money goal: the Time Machine pool (G-22), routine wiring of the fan-in and X drop (G-23), a GDELT egress that is not rate-limited (G-21). None of these is a return signal; the conclusions below are unchanged.
+
 Levels follow the `CURRENT_STATE.md` ladder. "IV" = expected information value for the money goal (H/M/L).
 
 | Capability | What we have (evidence) | Missing | Blocker | Fastest legal path | IV | Acceptance metric |

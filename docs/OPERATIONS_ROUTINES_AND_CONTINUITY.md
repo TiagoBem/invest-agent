@@ -13,21 +13,22 @@ Part of the onboarding set; hub: [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md). Wri
 
 ---
 
-## 2. Routine inventory (as of 27 Oct 2026 evening)
+## 2. Routine inventory (as of 27 Oct 2026 evening; 2 Nov rows marked)
 
 | Lisbon time (US trading days unless noted) | Routine | What it does | Why | Output |
 |---|---|---|---|---|
 | 07:30 | Daily report | `scripts/daily_routine.sh` (pins data, ten-role report DAG, forecast gate, host-session queue answering, `daily_summary.py`); reads hist-sim lessons with `read_lessons` — **`--root rule` until the lived pass reached ≥ 500 days**, then lived is eligible | Daily research and forecasts; experience lines for the metacognition section | Full report content to the owner's chat; `daily/<date>/` |
-| 09:30 | DAC | Freezes `debate/<date>/00_pacote.json`, runs round 0 → verdict with the six bots, attaches `INJECT_<ROLE>.md` priors, writes `90_veredicto.md` and `orders_intent.json` (or none) | The decision layer (`DAC_OPERATIONS.md`) | Debate files; summary in Message 1 |
+| 09:00 (2 Nov) | Pre-DAC | X drop (`x_narrative_drop.py --print-queries` → x connector → `--assemble` → `--check`), `gdelt_prefetch.py --window-minutes 15`, `dac_repack.py` (Fed/ECB RSS, BLS/BEA/Eurostat calendars, packet refresh) | Fresh narrative, news and calendars before the freeze (D-137, D-139) | `scratch/xraw/<date>/`, `data-cache/gdelt/<date>/`, refreshed `00_pacote.json` |
+| 09:30 | DAC | Freezes `debate/<date>/00_pacote.json`, runs round 0 → verdict with the six bots, attaches `INJECT_<ROLE>.md` priors, writes `90_veredicto.md` and `orders_intent.json` (or none) | The decision layer (`DAC_OPERATIONS.md`) | Debate files; after the verdict `dac_close_day.py --root debate/<date> --close` (D-138, `DAC_OPERATIONS.md` §10.3); summary in Message 1 |
 | 14:00 (15:00 from 2 Nov) | EXE Alpaca | `alpaca_daily_cycle.py --protocol 002 --dry-run`, read the plan, then `--submit`; reconcile | Execution of approved decisions; separation of duties | `reports/alpaca_paper/<date>.md`, ledger; Message 1 |
 | 16:45 (17:45 from 2 Nov) | Midday exits | `--protocol 002 --session-phase midday` — exit-only | Stops, targets, daily loss limit | Ledger; note to ORQ |
 | 19:30 (20:30 from 2 Nov) | Close | `--protocol 002 --session-phase close --submit` — flatten tactical, marks | Day-trading only; no overnight tactical risk | Message 2 (day close, equity vs SPY) |
-| 21:00 daily | GitHub sync | `scripts/sync_github.sh` (gated export + push) | Standing permission to keep the private repo current (D-085) | Push or a refusal reason |
+| 21:00 daily | GitHub sync | `scripts/sync_github.sh` (gated export + push); unblocked again on 2 Nov (§5.4) | Standing permission to keep the private repo current (D-085) | Push or a refusal reason |
 | 21:00–07:00 every 30 min (:00 and :30) | Hist-sim host drain | If requests are pending in `advanced_lived/host_queue/`, answer them (`host_peek` → `host_answer`) in batches; append milestones to `host_responder_status.jsonl`; update `control/status.json` | Keeps the lived pass moving overnight without a human, so the 300 s rule fallback is rarely hit | Status lines; short message only on milestones or problems |
 | 1 Nov 2026 00:15 (one-shot) | Quota check only | Read `control/status.json`. If `phase` is `paused_quota`, leave the runner stopped (D-129). Do not set `phase: running` from this job | The hold stays until a person lifts it | One message only if the phase was already `running` |
 | Saturday | Weekly review | Scoreboard, matured forecasts, loss post-mortems, objection catalogue | Learning loop | Report section |
 
-The US-hour shift (14:00 → 15:00 etc.) is because Europe left summer time on 25 Oct 2026 while the US leaves on 1 Nov 2026; the US open is 13:30 Lisbon during 26–30 Oct and 14:30 from 2 Nov.
+The US-hour shift (14:00 → 15:00 etc.) is because Europe left summer time on 25 Oct 2026 while the US leaves on 1 Nov 2026; the US open is 13:30 Lisbon during 26–30 Oct and 14:30 from 2 Nov, and the US close is 21:00 Lisbon from 2 Nov (checked 2 Nov: close at 20:30 = 30 min before the bell; midday 17:45 = 11:45 ET; both Lisbon and New York stay on standard time until 29 Mar / 8 Mar 2027, so the next shift is 8 Mar 2027, when US hours move one hour earlier in Lisbon for three weeks). The 07:30, 09:00 and 09:30 slots do not depend on US time.
 
 Routines that existed before and have ended: the 7-day pilot (20–26 Oct, `/workspace/invest-research`, never touched) and the unattended daily-report test week (21–27 Oct). Their history is in `CHANGELOG.md` and `DAILY_ROUTINE_RUNBOOK.md`.
 
@@ -92,7 +93,11 @@ Commit identity: author and committer "Tiago Bem" with the GitHub noreply addres
 | `b79705f` | chore(daily): run outputs 2026-10-27 | regular export |
 | `9657de1` | **PR #3** feat: lived daily hist-sim beside the rule_dac baseline | file-queue design from a cloud agent; not in the private tree; see `HIST_SIM_GUIDE.md` §6 |
 
-### 5.4 Current divergence and how it is resolved
-Private `main` lacks PR #3's code. Until 27 Oct ~22:55 `sync_github.sh` refused ("diverged"); after the docs-only publication `de7c979` fast-forwarded local `publish/main` to GitHub `main`, that guard no longer fires, and a normal export from the private HEAD would delete PR #3's files from GitHub. **The 21:00 sync must be held (or skipped) until the private tree integrates PR #3.** Resolution: merge the PR #3 changes (from `origin/cursor/advanced-historical-sim-81a2` or `9657de1`) into private `main`, resolving `read_lessons.py`, `advanced.py`, `cli.py`, `__init__.py`, the docs and the shared-directory conflict in `HIST_SIM_GUIDE.md` §6; run the full suite; then run the normal export. Never force-push.
+### 5.4 Divergence resolved (2 Nov 2026, D-134/D-136)
+Private `main` integrated PR #3 in `2bf6b52` (D-134). The first full export after it fast-forwarded GitHub `main` from `4a7bac6` to `1fb6de5` at 17:47 Lisbon on 2 Nov, with no file deleted relative to the remote (D-136). The 21:00 sync no longer needs to be held: it runs the normal gated export. If an export ever reports deletions relative to `origin/main` that are not intended, stop and investigate before pushing; never force-push.
 
-Documentation-only publications in the meantime are added as a fast-forward commit on top of `origin/main` containing only `docs/`/`README.md` changes, authored per D-110, passing gitleaks and the email/secret scans, and pushed as `publish/main:main`.
+| Commit on GitHub `main` | What | Notes |
+|---|---|---|
+| `1fb6de5` | export of private `main` with PR #3 integrated, D-133..D-136 | 2 Nov 17:47 Lisbon; fast-forward |
+
+Documentation-only publications, when needed between full exports, are added as a fast-forward commit on top of `origin/main` containing only `docs/`/`README.md` changes, authored per D-110, passing gitleaks and the email/secret scans, and pushed as `publish/main:main`.

@@ -1,0 +1,77 @@
+{
+ "allowed_sources": "Free/licence-cleared only: US Treasury par yields, ECB eurofxref, SEC EDGAR companyfacts/frames, Alpaca paper (IEX reference, paper account), BLS/EIA/BEA/FRED-class official APIs already registered. No paid APIs, no news feed (no licence-cleared source).",
+ "alpaca_paper_readonly": {
+  "cash_usd": 87314.87,
+  "drawdown_from_peak": -0.0013853,
+  "equity_usd": 99861.47,
+  "invested_usd": 12546.6,
+  "protocol_002_dry_run_plan": "28 planned limit orders: core SPY/QQQ build-up, buyback top-25 top-ups, sell 0.706646 ETH/USD; no tactical orders (no orders_intent.json)",
+  "reconciliation": "OK, 28 positions, 0 unsynced fills",
+  "session": "pre_open, next open 2026-10-28T09:30-04:00 (13:30 Lisbon)"
+ },
+ "calendar": {
+  "close_flatten": "19:30",
+  "debate_deadline_lisbon": "12:45 (28-30 Oct)",
+  "exe_cycle_lisbon": "14:00",
+  "exits_only_midday": "16:45",
+  "monthly_rebalance_001_basket": "Fri 30 Oct 2026",
+  "note": "No licence-cleared economic/earnings calendar feed in packet; any event claim must cite a registered official source.",
+  "us_open_lisbon": "13:30 (EU/US DST mismatch week)"
+ },
+ "files": {
+  "daily/2026-10-28/bundle.json": "01514344e7b2ed6c59002b4f42364e4448a40eb4959edb4364df22500a21aa05",
+  "daily/2026-10-28/health.json": "81a0194b5619d0c7182a01a1289b52470e1bb058e3033600b2c2896c180f1973",
+  "daily/2026-10-28/inputs.json": "badbbca1ca4dfe083d73ffa2f885d7da631ba4ec57224b11f7a8b060ac09393e",
+  "daily/2026-10-28/manifest.json": "5fa6ca4add38354299df872cc2836902f54352269954f4bdf57285003e3dee9e",
+  "daily/2026-10-28/refs.json": "67cc031f311918aac1a174f8b68841b892fe37293337d94f6aed930d4ca620eb",
+  "daily/2026-10-28/report.md": "524bcc80d352f05f275c36be06b445aed6ce7dafc86c7424600313742e5505a6",
+  "debate/2026-10-28/01_alpaca_dryrun_readonly.txt": "74b2879e4f4c405ae17cb79bcb2c1ae1b8c2f81bc0b05d1e95c90beed365fb4a",
+  "debate/catalogo_objecoes.md": "fae3d8332be2de43ea3fab8f638d235c3c13acf3ff43118c8e12b0d6e3dc2d80",
+  "debate/schema/m0_metacognition.schema.json": "51ba35d71011e73e2161a6846a9a7683e04d6ee387cdf56be5008df0a2ef84e5",
+  "debate/schema/orders_intent.schema.json": "4b810cb3c6266dd466de9a87c248eee591c9459d2468bc27b5cc7f99377c97dc",
+  "docs/protocols/ALPACA_PAPER_002_AGGRESSIVE_GROWTH.md": "511e060f5dd7204348a1db2914404f58eb187a30a0fbfc0283eb0de57bbde45b",
+  "studies/historical_sim/advanced_lived/expertise/INJECT_ADV.md": "bff7f71f2e9e6b63c9aaa26b47de689838065b7f0529e262be1e8045293cd5f5",
+  "studies/historical_sim/advanced_lived/expertise/INJECT_EXE.md": "7b93dbb0b2175d1d22e1a8e6a35e2529b2519b66e7bff764c81b8f275188244b",
+  "studies/historical_sim/advanced_lived/expertise/INJECT_JUI.md": "becde59b278e5907b476bd46e7ecb6f56b64241f12a83e38ac593852c9896d27",
+  "studies/historical_sim/advanced_lived/expertise/INJECT_MAC.md": "be703ca61f560e03966e2d7fe029a6ac9674278a80d57e46932c7d10fdacdf4c",
+  "studies/historical_sim/advanced_lived/expertise/INJECT_QNT.md": "53f47af8f2a8c2c0b5d07421f7f49dc1d77ac171f1e685f6964a1fc3bbe8c9d4",
+  "studies/historical_sim/advanced_lived/expertise/INJECT_RSK.md": "63dfb8b80dace70f27f21ea37de0126385bf891ab143a668474f70b3d8b513f9"
+ },
+ "frozen_at_lisbon": "2026-10-28T09:37:55+00:00",
+ "morning_report": {
+  "actionability": "none (report states no validated price, news, or holdings inputs)",
+  "fundamental_rank_bottom": [
+   "WBA",
+   "CNC",
+   "ELV"
+  ],
+  "fundamental_rank_top": [
+   "GM",
+   "META",
+   "GOOGL"
+  ],
+  "fx": {
+   "1m": "-2.22%",
+   "1w": "-0.58%",
+   "usd_per_eur_2026-10-27": 1.115
+  },
+  "health": "ok",
+  "rates": {
+   "10y-2y": "0.29%",
+   "10y-3m": "0.77%",
+   "10y_1m_change_bp": -18,
+   "10y_1w_change_bp": -13,
+   "ust10y_2026-10-27": "4.99%"
+  },
+  "registered_forecasts": [
+   "FC:UST10Y:above_latest:2026-10-28:v1 p=0.743 vs 0.5",
+   "FC:EURUSD:interval80:2026-10-28:v1 1.0966-1.1337"
+  ],
+  "run": "daily-2026-10-28"
+ },
+ "packet": "DAC day packet",
+ "point_in_time": "Only artifacts existing at freeze time; morning report information cutoff 2026-10-28T07:40:01+00:00; Alpaca paper read-only dry-run 09:37 Lisbon.",
+ "protocol": "ALPACA-PAPER-002 (D-113); plan v2 D-107/D-113/D-115; M0 D-114",
+ "role_priors": "INJECT_<ROLE>.md (hist-sim lived, 1478/6997 days, paper, leakage-flagged) are PRIORS, never evidence for today.",
+ "trading_date": "2026-10-28"
+}

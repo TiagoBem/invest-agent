@@ -1,0 +1,38 @@
+{
+  "role": "MAC",
+  "responds_to": "20_critica_ADV_MAC_r0b.json",
+  "thesis_id": "MAC-2026-11-02-r0c-UUP-long",
+  "fresh_context_attack_accepted": true,
+  "lens_majority_material": true,
+  "actions": [
+    {
+      "adv_point": 1,
+      "fix": "Falsifier C now hike25>=0.85 or Δ>=+2pp vs packet, hold<=0.10, plus live FXE +0.5×ATR20 and EURUSD +0.3% session path, plus ECB hike decision if RSS fills."
+    },
+    {
+      "adv_point": 2,
+      "fix": "Falsifier B primary path is RSK-pollable IEF/TLT live last vs entry_ref +0.5×ATR20; H.15/UST vintage kept secondary only."
+    },
+    {
+      "adv_point": 3,
+      "fix": "Gap risk admitted in sizing (p 0.54→0.51); entry gate requires live UUP quote age <15m (RSK)."
+    },
+    {
+      "adv_point": 4,
+      "fix": "Overlap QNT-2026-11-02-UUP-long: rsk_instruction=net_single_usd_hawk_sleeve; mac_additive_notional=false."
+    },
+    {
+      "adv_point": 5,
+      "fix": "Shrink-to-base with reason in m0.change_reason; direction unchanged; learning_meta not evidence."
+    }
+  ],
+  "p_change": {
+    "from": 0.54,
+    "to": 0.51,
+    "baseline": 0.5
+  },
+  "updated_files": [
+    "10_tese_MAC.json",
+    "15_resposta_MAC_ADV.json"
+  ]
+}

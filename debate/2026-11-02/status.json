@@ -1,0 +1,77 @@
+{
+ "coverage": {
+  "available": [
+   "bls",
+   "cftc_tff",
+   "ecb_policy",
+   "fed_policy",
+   "fx_ecb",
+   "holdings",
+   "news",
+   "nyfed",
+   "polymarket",
+   "prices_iex",
+   "rates_ust",
+   "sec_ex99"
+  ],
+  "per_thesis": {
+   "QNT": {
+    "cited": [
+     "bls",
+     "fed_policy",
+     "fx_ecb",
+     "polymarket",
+     "prices_iex",
+     "rates_ust"
+    ],
+    "uncited_available": [
+     "cftc_tff",
+     "ecb_policy",
+     "holdings",
+     "news",
+     "nyfed",
+     "sec_ex99"
+    ]
+   },
+   "MAC": {
+    "cited": [
+     "bls",
+     "cftc_tff",
+     "fed_policy",
+     "fx_ecb",
+     "holdings",
+     "news",
+     "nyfed",
+     "polymarket",
+     "prices_iex",
+     "rates_ust"
+    ],
+    "uncited_available": [
+     "ecb_policy",
+     "sec_ex99"
+    ]
+   }
+  },
+  "team_uncited": [
+   "ecb_policy",
+   "sec_ex99"
+  ],
+  "warnings": [
+   "ecb_policy: available in the packet but cited by no thesis (ADV attacks with it or JUI records why)",
+   "sec_ex99: available in the packet but cited by no thesis (ADV attacks with it or JUI records why)"
+  ]
+ },
+ "schema": "dac_day_status/1",
+ "status": "COMPLETE",
+ "reasons": [],
+ "trading_date": "2026-11-02",
+ "decision": "D-126",
+ "theses": {
+  "QNT": true,
+  "MAC": true
+ },
+ "session_log": {
+  "status": "noop",
+  "sha256": "491b6f566576215257ff5e143d2f6affb6be4c2d1c17107424d97105cb30bcf9"
+ }
+}

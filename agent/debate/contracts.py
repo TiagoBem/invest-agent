@@ -191,7 +191,8 @@ def orders_required(veredicto: dict) -> bool:
 
 def validate_orders_intent(doc: dict) -> dict:
     errors: list[str] = []
-    if doc.get("protocol") != "ALPACA-PAPER-002":
+    # D-138: ALPACA-PAPER-002 is the only protocol that reads orders_intent (D-113); an absent field means 002.
+    if doc.get("protocol", "ALPACA-PAPER-002") != "ALPACA-PAPER-002":
         errors.append("protocol must be ALPACA-PAPER-002")
     if doc.get("verdict") not in ("approved", "aprova"):
         errors.append("verdict is not approved")

@@ -1,0 +1,1318 @@
+{
+ "schema": "qnt_extract/1",
+ "packet": "00_pacote.json",
+ "packet_sha256": "4444f83ff67dc61d38fcfc6f2f594f8174a418e3df42182602613d6477732047",
+ "sha_ok": true,
+ "bundle_sha256": "bdf78de503c8be843da5e409d62671eb64f6b2808f298d0a04ea60ee04cc96de",
+ "bundle_ok": true,
+ "information_cutoff": "2026-11-02T07:41:17+00:00",
+ "as_of": "2026-11-02",
+ "note": "Facts only; computed values derived by script from packet series (tool-printed). learning_meta not read as evidence. MAC thesis not opened.",
+ "vehicles": {
+  "TLT": {
+   "last_close": 81.64,
+   "last_session": "2026-10-27",
+   "n_sessions": 60,
+   "logret_5d": 0.018794,
+   "logret_20d": 0.042538,
+   "logret_60d_window": -0.014411,
+   "last_daily_logret": -0.000551,
+   "mom_z_last_vs_prior20": -0.364,
+   "z_5d_ret_vs_rvol": 1.276,
+   "rvol20_computed_stdev_day": 0.006586,
+   "rvol20_computed_ann": 0.1045,
+   "close_vs_20d_high": -0.0011,
+   "close_vs_20d_low": 0.05875,
+   "last5_closes": [
+    {
+     "close": 80.24,
+     "session": "2026-10-21"
+    },
+    {
+     "close": 81.73,
+     "session": "2026-10-22"
+    },
+    {
+     "close": 81.335,
+     "session": "2026-10-23"
+    },
+    {
+     "close": 81.685,
+     "session": "2026-10-26"
+    },
+    {
+     "close": 81.64,
+     "session": "2026-10-27"
+    }
+   ],
+   "evidence": {
+    "series": "T:price:series:iex:TLT",
+    "validated": "T:price:validated:iex:TLT:2026-10-27",
+    "rvol20_packet": "T:price:rvol20:iex:TLT",
+    "atr20_packet": "T:price:atr20:iex:TLT"
+   },
+   "validated_close": 81.64,
+   "validation": "pass",
+   "rvol20_packet": {
+    "value": 0.006586,
+    "unit": "stdev/day",
+    "meta": {
+     "annualised": 0.104542,
+     "basis": "stdev of 20 daily log returns of IEX closes",
+     "from": "2026-09-29",
+     "to": "2026-10-27",
+     "window": 20
+    }
+   },
+   "atr20_packet": {
+    "value": 0.8075,
+    "unit": "USD/share",
+    "meta": {
+     "caveat": "IEX venue high/low only; understates the consolidated range on thin names",
+     "pct_of_close": 0.009891,
+     "to": "2026-10-27",
+     "window": 20
+    }
+   }
+  },
+  "IEF": {
+   "last_close": 91.09,
+   "last_session": "2026-10-27",
+   "n_sessions": 60,
+   "logret_5d": 0.009375,
+   "logret_20d": 0.018168,
+   "logret_60d_window": -0.023436,
+   "last_daily_logret": -0.000329,
+   "mom_z_last_vs_prior20": -0.364,
+   "z_5d_ret_vs_rvol": 1.266,
+   "rvol20_computed_stdev_day": 0.003313,
+   "rvol20_computed_ann": 0.0526,
+   "close_vs_20d_high": -0.00126,
+   "close_vs_20d_low": 0.02452,
+   "last5_closes": [
+    {
+     "close": 90.23,
+     "session": "2026-10-21"
+    },
+    {
+     "close": 91.205,
+     "session": "2026-10-22"
+    },
+    {
+     "close": 91.045,
+     "session": "2026-10-23"
+    },
+    {
+     "close": 91.12,
+     "session": "2026-10-26"
+    },
+    {
+     "close": 91.09,
+     "session": "2026-10-27"
+    }
+   ],
+   "evidence": {
+    "series": "T:price:series:iex:IEF",
+    "validated": "T:price:validated:iex:IEF:2026-10-27",
+    "rvol20_packet": "T:price:rvol20:iex:IEF",
+    "atr20_packet": "T:price:atr20:iex:IEF"
+   },
+   "validated_close": 91.09,
+   "validation": "pass",
+   "rvol20_packet": {
+    "value": 0.003313,
+    "unit": "stdev/day",
+    "meta": {
+     "annualised": 0.052585,
+     "basis": "stdev of 20 daily log returns of IEX closes",
+     "from": "2026-09-29",
+     "to": "2026-10-27",
+     "window": 20
+    }
+   },
+   "atr20_packet": {
+    "value": 0.47875,
+    "unit": "USD/share",
+    "meta": {
+     "caveat": "IEX venue high/low only; understates the consolidated range on thin names",
+     "pct_of_close": 0.005256,
+     "to": "2026-10-27",
+     "window": 20
+    }
+   }
+  },
+  "UUP": {
+   "last_close": 29.11,
+   "last_session": "2026-10-27",
+   "n_sessions": 60,
+   "logret_5d": 0.006721,
+   "logret_20d": 0.01227,
+   "logret_60d_window": 0.033179,
+   "last_daily_logret": 0.003097,
+   "mom_z_last_vs_prior20": 0.855,
+   "z_5d_ret_vs_rvol": 0.997,
+   "rvol20_computed_stdev_day": 0.003014,
+   "rvol20_computed_ann": 0.0479,
+   "close_vs_20d_high": -0.00069,
+   "close_vs_20d_low": 0.01147,
+   "last5_closes": [
+    {
+     "close": 28.91,
+     "session": "2026-10-21"
+    },
+    {
+     "close": 28.89,
+     "session": "2026-10-22"
+    },
+    {
+     "close": 28.955,
+     "session": "2026-10-23"
+    },
+    {
+     "close": 29.02,
+     "session": "2026-10-26"
+    },
+    {
+     "close": 29.11,
+     "session": "2026-10-27"
+    }
+   ],
+   "evidence": {
+    "series": "T:price:series:iex:UUP",
+    "validated": "T:price:validated:iex:UUP:2026-10-27",
+    "rvol20_packet": "T:price:rvol20:iex:UUP",
+    "atr20_packet": "T:price:atr20:iex:UUP"
+   },
+   "validated_close": 29.11,
+   "validation": "pass",
+   "rvol20_packet": {
+    "value": 0.003014,
+    "unit": "stdev/day",
+    "meta": {
+     "annualised": 0.047851,
+     "basis": "stdev of 20 daily log returns of IEX closes",
+     "from": "2026-09-29",
+     "to": "2026-10-27",
+     "window": 20
+    }
+   },
+   "atr20_packet": {
+    "value": 0.10875,
+    "unit": "USD/share",
+    "meta": {
+     "caveat": "IEX venue high/low only; understates the consolidated range on thin names",
+     "pct_of_close": 0.003736,
+     "to": "2026-10-27",
+     "window": 20
+    }
+   }
+  },
+  "FXE": {
+   "last_close": 102.9,
+   "last_session": "2026-10-27",
+   "n_sessions": 58,
+   "logret_5d": -0.005814,
+   "logret_20d": -0.02182,
+   "logret_60d_window": -0.033072,
+   "last_daily_logret": -0.003396,
+   "mom_z_last_vs_prior20": -0.675,
+   "z_5d_ret_vs_rvol": -0.687,
+   "rvol20_computed_stdev_day": 0.003783,
+   "rvol20_computed_ann": 0.06,
+   "close_vs_20d_high": -0.02019,
+   "close_vs_20d_low": 0.00229,
+   "last5_closes": [
+    {
+     "close": 103.76,
+     "session": "2026-10-20"
+    },
+    {
+     "close": 103.56,
+     "session": "2026-10-22"
+    },
+    {
+     "close": 103.36,
+     "session": "2026-10-23"
+    },
+    {
+     "close": 103.25,
+     "session": "2026-10-26"
+    },
+    {
+     "close": 102.9,
+     "session": "2026-10-27"
+    }
+   ],
+   "evidence": {
+    "series": "T:price:series:iex:FXE",
+    "validated": "T:price:validated:iex:FXE:2026-10-27",
+    "rvol20_packet": "T:price:rvol20:iex:FXE",
+    "atr20_packet": "T:price:atr20:iex:FXE"
+   },
+   "validated_close": 102.9,
+   "validation": "pass",
+   "rvol20_packet": {
+    "value": 0.003783,
+    "unit": "stdev/day",
+    "meta": {
+     "annualised": 0.060046,
+     "basis": "stdev of 20 daily log returns of IEX closes",
+     "from": "2026-09-25",
+     "to": "2026-10-27",
+     "window": 20
+    }
+   },
+   "atr20_packet": {
+    "value": 0.42375,
+    "unit": "USD/share",
+    "meta": {
+     "caveat": "IEX venue high/low only; understates the consolidated range on thin names",
+     "pct_of_close": 0.004118,
+     "to": "2026-10-27",
+     "window": 20
+    }
+   }
+  },
+  "SPY": {
+   "last_close": 769.7,
+   "last_session": "2026-10-27",
+   "n_sessions": 60,
+   "logret_5d": 0.000793,
+   "logret_20d": 0.006936,
+   "logret_60d_window": -0.00183,
+   "last_daily_logret": 0.005831,
+   "mom_z_last_vs_prior20": 0.947,
+   "z_5d_ret_vs_rvol": 0.056,
+   "rvol20_computed_stdev_day": 0.006302,
+   "rvol20_computed_ann": 0.1,
+   "close_vs_20d_high": -0.01207,
+   "close_vs_20d_low": 0.01299,
+   "last5_closes": [
+    {
+     "close": 773.13,
+     "session": "2026-10-21"
+    },
+    {
+     "close": 764.03,
+     "session": "2026-10-22"
+    },
+    {
+     "close": 759.83,
+     "session": "2026-10-23"
+    },
+    {
+     "close": 765.225,
+     "session": "2026-10-26"
+    },
+    {
+     "close": 769.7,
+     "session": "2026-10-27"
+    }
+   ],
+   "evidence": {
+    "series": "T:price:series:iex:SPY",
+    "validated": "T:price:validated:iex:SPY:2026-10-27"
+   },
+   "validated_close": 769.7,
+   "validation": "pass",
+   "atr20_packet": null,
+   "atr_note": "packet vehicle_stats has no rvol/ATR for SPY/QQQ; rvol computed from closes; ATR unavailable (no H/L)"
+  },
+  "QQQ": {
+   "last_close": 721.22,
+   "last_session": "2026-10-27",
+   "n_sessions": 60,
+   "logret_5d": 0.005576,
+   "logret_20d": -0.022945,
+   "logret_60d_window": -0.003419,
+   "last_daily_logret": 0.012712,
+   "mom_z_last_vs_prior20": 1.204,
+   "z_5d_ret_vs_rvol": 0.202,
+   "rvol20_computed_stdev_day": 0.012368,
+   "rvol20_computed_ann": 0.1963,
+   "close_vs_20d_high": -0.05055,
+   "close_vs_20d_low": 0.02415,
+   "last5_closes": [
+    {
+     "close": 725.25,
+     "session": "2026-10-21"
+    },
+    {
+     "close": 704.56,
+     "session": "2026-10-22"
+    },
+    {
+     "close": 704.21,
+     "session": "2026-10-23"
+    },
+    {
+     "close": 712.11,
+     "session": "2026-10-26"
+    },
+    {
+     "close": 721.22,
+     "session": "2026-10-27"
+    }
+   ],
+   "evidence": {
+    "series": "T:price:series:iex:QQQ",
+    "validated": "T:price:validated:iex:QQQ:2026-10-27"
+   },
+   "validated_close": 721.22,
+   "validation": "pass",
+   "atr20_packet": null,
+   "atr_note": "packet vehicle_stats has no rvol/ATR for SPY/QQQ; rvol computed from closes; ATR unavailable (no H/L)"
+  }
+ },
+ "vehicles_note": "All IEX series end 2026-10-27 (stale vs cutoff 2026-11-02; sessions 10-28..10-30 missing incl. FOMC 10-28). FXE 58/60 sessions (gap 10-16,10-21).",
+ "ust_par": {
+  "2Yr": {
+   "yield": 0.045599999999999995,
+   "chg_1w_bp": -13.0,
+   "chg_1m_bp": -32.0,
+   "evidence": [
+    "T:rates:ust:2Yr:2026-10-30",
+    "T:rates:ust:chg:2Yr:1w",
+    "T:rates:ust:chg:2Yr:1m"
+   ]
+  },
+  "5Yr": {
+   "yield": 0.0471,
+   "chg_1w_bp": -11.0,
+   "chg_1m_bp": -38.0,
+   "evidence": [
+    "T:rates:ust:5Yr:2026-10-30",
+    "T:rates:ust:chg:5Yr:1w",
+    "T:rates:ust:chg:5Yr:1m"
+   ]
+  },
+  "10Yr": {
+   "yield": 0.049400000000000006,
+   "chg_1w_bp": -6.0,
+   "chg_1m_bp": -35.0,
+   "evidence": [
+    "T:rates:ust:10Yr:2026-10-30",
+    "T:rates:ust:chg:10Yr:1w",
+    "T:rates:ust:chg:10Yr:1m"
+   ]
+  },
+  "30Yr": {
+   "yield": 0.053099999999999994,
+   "chg_1w_bp": -2.0,
+   "chg_1m_bp": -33.0,
+   "evidence": [
+    "T:rates:ust:30Yr:2026-10-30",
+    "T:rates:ust:chg:30Yr:1w",
+    "T:rates:ust:chg:30Yr:1m"
+   ]
+  },
+  "1Mo": {
+   "yield": 0.0406,
+   "chg_1w_bp": -5.0,
+   "chg_1m_bp": 4.0,
+   "evidence": [
+    "T:rates:ust:1Mo:2026-10-30",
+    "T:rates:ust:chg:1Mo:1w",
+    "T:rates:ust:chg:1Mo:1m"
+   ]
+  },
+  "3Mo": {
+   "yield": 0.0416,
+   "chg_1w_bp": -6.0,
+   "chg_1m_bp": -4.0,
+   "evidence": [
+    "T:rates:ust:3Mo:2026-10-30",
+    "T:rates:ust:chg:3Mo:1w",
+    "T:rates:ust:chg:3Mo:1m"
+   ]
+  },
+  "6Mo": {
+   "yield": 0.0425,
+   "chg_1w_bp": -5.0,
+   "chg_1m_bp": -8.0,
+   "evidence": [
+    "T:rates:ust:6Mo:2026-10-30",
+    "T:rates:ust:chg:6Mo:1w",
+    "T:rates:ust:chg:6Mo:1m"
+   ]
+  },
+  "1Yr": {
+   "yield": 0.0436,
+   "chg_1w_bp": -8.0,
+   "chg_1m_bp": -18.0,
+   "evidence": [
+    "T:rates:ust:1Yr:2026-10-30",
+    "T:rates:ust:chg:1Yr:1w",
+    "T:rates:ust:chg:1Yr:1m"
+   ]
+  },
+  "spread_10y2y": {
+   "value": 0.003800000000000008,
+   "unit": "decimal_pa",
+   "evidence": "T:rates:ust:spread:10y2y:2026-10-30"
+  },
+  "spread_10y3m": {
+   "value": 0.007800000000000002,
+   "unit": "decimal_pa",
+   "evidence": "T:rates:ust:spread:10y3m:2026-10-30"
+  },
+  "spread_10y2y_series_tail": [
+   [
+    "2026-10-23",
+    31.0
+   ],
+   [
+    "2026-10-26",
+    32.0
+   ],
+   [
+    "2026-10-27",
+    29.0
+   ],
+   [
+    "2026-10-28",
+    38.0
+   ],
+   [
+    "2026-10-29",
+    37.0
+   ],
+   [
+    "2026-10-30",
+    38.0
+   ]
+  ],
+  "spread_10y2y_chg_bp": {
+   "5obs": 7.0,
+   "21obs": -3.0,
+   "derived_from": [
+    "T:rates:ust:series:10Yr",
+    "T:rates:ust:series:2Yr"
+   ]
+  },
+  "session": "2026-10-30",
+  "unit": "decimal_pa (yield); bp (chg)"
+ },
+ "fed_h15": {
+  "EFFR": {
+   "value": 3.88,
+   "evidence": "T:rates:fed_h15:RIFSPFF:2026-10-29"
+  },
+  "1m": {
+   "value": 4.06,
+   "evidence": "T:rates:fed_h15:RIFLGFCM01:2026-10-29"
+  },
+  "3m": {
+   "value": 4.18,
+   "evidence": "T:rates:fed_h15:RIFLGFCM03:2026-10-29"
+  },
+  "6m": {
+   "value": 4.28,
+   "evidence": "T:rates:fed_h15:RIFLGFCM06:2026-10-29"
+  },
+  "1y": {
+   "value": 4.42,
+   "evidence": "T:rates:fed_h15:RIFLGFCY01:2026-10-29"
+  },
+  "2y": {
+   "value": 4.61,
+   "evidence": "T:rates:fed_h15:RIFLGFCY02:2026-10-29"
+  },
+  "5y": {
+   "value": 4.78,
+   "evidence": "T:rates:fed_h15:RIFLGFCY05:2026-10-29"
+  },
+  "10y": {
+   "value": 4.98,
+   "evidence": "T:rates:fed_h15:RIFLGFCY10:2026-10-29"
+  },
+  "30y": {
+   "value": 5.32,
+   "evidence": "T:rates:fed_h15:RIFLGFCY30:2026-10-29"
+  },
+  "policy_path_proxy": {
+   "T:fed:implied:h15:spread:1m_effr:2026-10-29": 18.0,
+   "T:fed:implied:h15:spread:3m_effr:2026-10-29": 30.0,
+   "T:fed:implied:h15:spread:6m_effr:2026-10-29": 40.0,
+   "T:fed:implied:h15:spread:1y_effr:2026-10-29": 54.0,
+   "T:fed:implied:h15:spread:2y_effr:2026-10-29": 73.0,
+   "T:fed:implied:h15:fwd:3m6m:2026-10-29": 4.38,
+   "T:fed:implied:h15:fwd:6m12m:2026-10-29": 4.56,
+   "T:fed:implied:h15:fwd:1y2y:2026-10-29": 4.8,
+   "T:fed:implied:h15:chg1d:3m_effr:2026-10-29": 0.0,
+   "T:fed:implied:h15:chg1d:1y_effr:2026-10-29": -5.0,
+   "T:fed:implied:h15:chg1d:2y_effr:2026-10-29": -6.0,
+   "T:fed:implied:h15:chg5d:3m_effr:2026-10-29": -4.0,
+   "T:fed:implied:h15:chg5d:1y_effr:2026-10-29": 1.0,
+   "T:fed:implied:h15:chg5d:2y_effr:2026-10-29": -4.0,
+   "T:fed:implied:h15:chg1d:2s10s:2026-10-29": -1.0,
+   "T:fed:implied:nyfed_h15:spread:1m_sofr:2026-10-29": 12.0,
+   "T:fed:implied:nyfed_h15:spread:3m_sofr:2026-10-29": 24.0,
+   "T:fed:implied:nyfed_h15:spread:6m_sofr:2026-10-29": 34.0,
+   "T:fed:implied:nyfed_h15:spread:1y_sofr:2026-10-29": 48.0,
+   "T:fed:implied:nyfed_h15:spread:2y_sofr:2026-10-29": 67.0,
+   "T:fed:implied:nyfed_h15:fwd_minus_mid:3m6m:2026-10-29": 50.5,
+   "T:fed:implied:nyfed_h15:fwd_minus_mid:6m12m:2026-10-29": 68.5,
+   "T:fed:implied:nyfed_h15:fwd_minus_mid:1y2y:2026-10-29": 92.5,
+   "T:fed:implied:nyfed_h15:spread:3m_mid:2026-10-29": 30.5
+  },
+  "fwd": {
+   "1y2y": 4.8,
+   "3m6m": 4.38,
+   "6m12m": 4.56
+  },
+  "fwd_minus_effr_bp": {
+   "1y2y": 92.0,
+   "3m6m": 50.0,
+   "6m12m": 68.0
+  },
+  "spread_bp": {
+   "1m": 18.0,
+   "1y": 54.0,
+   "2y": 73.0,
+   "3m": 30.0,
+   "6m": 40.0
+  },
+  "session": "2026-10-29",
+  "status": "ok",
+  "flags": [
+   "proxy=True, is_probability=False",
+   "gap: latest H.15 session 2026-10-29 is stale vs the cutoff"
+  ],
+  "target_range": {
+   "basis": "FOMC target range as carried on the NY Fed EFFR row (realised, not expected)",
+   "effective_date": "2026-10-29",
+   "from": 3.75,
+   "last_change_in_window": {
+    "change_bp": 25.0,
+    "effective_date": "2026-09-17",
+    "from": [
+     3.5,
+     3.75
+    ],
+    "to": [
+     3.75,
+     4.0
+    ]
+   },
+   "mid": 3.875,
+   "to": 4.0
+  },
+  "latest_fomc_press": [
+   {
+    "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+    "published": "2026-10-28T18:00:00+00:00",
+    "title": "Federal Reserve issues FOMC statement"
+   }
+  ],
+  "nyfed": {
+   "sofr": {
+    "effective_date": "2026-10-29",
+    "p1": 3.89,
+    "p25": 3.92,
+    "p75": 3.99,
+    "p99": 4.02,
+    "rate": 3.94
+   },
+   "bills_vs_anchors": {
+    "fwd_minus_mid_bp": {
+     "1y2y": 92.5,
+     "3m6m": 50.5,
+     "6m12m": 68.5
+    },
+    "h15_session": "2026-10-29",
+    "range_mid": 3.875,
+    "vs_sofr_bp": {
+     "1m": 12.0,
+     "1y": 48.0,
+     "2y": 67.0,
+     "3m": 24.0,
+     "6m": 34.0
+    }
+   },
+   "outputs_scalar": {
+    "T:rates:nyfed:sofr:2026-10-29": 3.94,
+    "T:rates:nyfed:effr:2026-10-29": 3.88,
+    "T:rates:nyfed:obfr:2026-10-29": 3.88,
+    "T:rates:nyfed:tgcr:2026-10-29": 3.92,
+    "T:rates:nyfed:bgcr:2026-10-29": 3.92,
+    "T:rates:nyfed:sofr_avg30:2026-10-30": 3.89857,
+    "T:rates:nyfed:sofr_avg90:2026-10-30": 3.77532,
+    "T:rates:nyfed:sofr_avg180:2026-10-30": 3.71759,
+    "T:rates:nyfed:sofr_index:2026-10-30": 1.2649531,
+    "T:rates:nyfed:spread:sofr_effr:2026-10-29": 6.0,
+    "T:rates:nyfed:dispersion:sofr:2026-10-29": 13.0,
+    "T:rates:nyfed:chg1d:sofr:2026-10-29": 0.0,
+    "T:rates:nyfed:chg5d:sofr:2026-10-29": 4.0,
+    "T:rates:nyfed:dispersion:effr:2026-10-29": 11.0,
+    "T:rates:nyfed:chg1d:effr:2026-10-29": 0.0,
+    "T:rates:nyfed:chg5d:effr:2026-10-29": 0.0,
+    "T:rates:nyfed:target_range:2026-10-29": 3.875,
+    "T:rates:nyfed:effr_minus_floor:2026-10-29": 13.0,
+    "T:rates:nyfed:sofr_minus_avg30:2026-10-29": 4.1
+   }
+  }
+ },
+ "ecb_eurusd": {
+  "latest": 1.1172,
+  "session": "2026-10-30",
+  "chg_1w_rel": -0.00188,
+  "chg_1m_rel": -0.01612,
+  "tail": [
+   {
+    "session": "2026-10-23",
+    "value": 1.1193
+   },
+   {
+    "session": "2026-10-26",
+    "value": 1.1188
+   },
+   {
+    "session": "2026-10-27",
+    "value": 1.115
+   },
+   {
+    "session": "2026-10-28",
+    "value": 1.1133
+   },
+   {
+    "session": "2026-10-29",
+    "value": 1.113
+   },
+   {
+    "session": "2026-10-30",
+    "value": 1.1172
+   }
+  ],
+  "evidence": [
+   "T:fx:ecb:eurusd:2026-10-30",
+   "T:fx:ecb:eurusd:chg:1w",
+   "T:fx:ecb:eurusd:chg:1m",
+   "T:fx:ecb:eurusd:series"
+  ],
+  "fed_h10_broad_usd": {
+   "value": 121.3202,
+   "session": "2026-10-23",
+   "evidence": "T:fx:fed_h10:JRXWTFB:2026-10-23"
+  }
+ },
+ "polymarket": {
+  "meetings": [
+   {
+    "bank": "ecb",
+    "meeting": "2026-12",
+    "p_cut50p": 0.003577,
+    "p_cut25": 0.002555,
+    "p_hold": 0.137966,
+    "p_hike25": 0.843127,
+    "p_hike50p": 0.012775,
+    "expected_change_bp": 21.474,
+    "mode": "hike25",
+    "sum_of_mids": 0.9785,
+    "event_volume_usd": 52238,
+    "any_thin": true,
+    "max_spread": 0.03,
+    "evidence_prefix": "T:odds:polymarket:ecb:2026-12:"
+   },
+   {
+    "bank": "ecb",
+    "meeting": "2027-02",
+    "p_cut50p": 0.020844,
+    "p_cut25": 0.021861,
+    "p_hold": 0.737163,
+    "p_hike25": 0.208439,
+    "p_hike50p": 0.011693,
+    "expected_change_bp": 4.207,
+    "mode": "hold",
+    "sum_of_mids": 0.9835,
+    "event_volume_usd": 7323,
+    "any_thin": true,
+    "max_spread": 0.021,
+    "evidence_prefix": "T:odds:polymarket:ecb:2027-02:"
+   },
+   {
+    "bank": "ecb",
+    "meeting": "2027-03",
+    "p_cut50p": 0.018325,
+    "p_cut25": 0.011518,
+    "p_hold": 0.471204,
+    "p_hike25": 0.465969,
+    "p_hike50p": 0.032984,
+    "expected_change_bp": 12.094,
+    "mode": "hold",
+    "sum_of_mids": 0.955,
+    "event_volume_usd": 4979,
+    "any_thin": true,
+    "max_spread": 0.056999999999999995,
+    "evidence_prefix": "T:odds:polymarket:ecb:2027-03:"
+   },
+   {
+    "bank": "fed",
+    "meeting": "2026-12",
+    "p_cut50p": 0.003488,
+    "p_cut25": 0.005481,
+    "p_hold": 0.274041,
+    "p_hike25": 0.702541,
+    "p_hike50p": 0.014449,
+    "expected_change_bp": 17.975,
+    "mode": "hike25",
+    "sum_of_mids": 1.0035,
+    "event_volume_usd": 10272604,
+    "any_thin": false,
+    "max_spread": 0.010000000000000009,
+    "evidence_prefix": "T:odds:polymarket:fed:2026-12:"
+   },
+   {
+    "bank": "fed",
+    "meeting": "2027-01",
+    "p_cut50p": 0.005679,
+    "p_cut25": 0.016004,
+    "p_hold": 0.717605,
+    "p_hike25": 0.252969,
+    "p_hike50p": 0.007744,
+    "expected_change_bp": 6.027,
+    "mode": "hold",
+    "sum_of_mids": 0.9685,
+    "event_volume_usd": 1111412,
+    "any_thin": false,
+    "max_spread": 0.010000000000000009,
+    "evidence_prefix": "T:odds:polymarket:fed:2027-01:"
+   },
+   {
+    "bank": "fed",
+    "meeting": "2027-03",
+    "p_cut50p": 0.014091,
+    "p_cut25": 0.047619,
+    "p_hold": 0.442177,
+    "p_hike25": 0.48105,
+    "p_hike50p": 0.015063,
+    "expected_change_bp": 10.884,
+    "mode": "hike25",
+    "sum_of_mids": 1.029,
+    "event_volume_usd": 61628,
+    "any_thin": false,
+    "max_spread": 0.019999999999999997,
+    "evidence_prefix": "T:odds:polymarket:fed:2027-03:"
+   },
+   {
+    "bank": "fed",
+    "meeting": "2027-04",
+    "p_cut50p": 0.066635,
+    "p_cut25": 0.104712,
+    "p_hold": 0.537839,
+    "p_hike25": 0.26178,
+    "p_hike50p": 0.029034,
+    "expected_change_bp": 2.047,
+    "mode": "hold",
+    "sum_of_mids": 1.0505,
+    "event_volume_usd": 27728,
+    "any_thin": false,
+    "max_spread": 0.020000000000000004,
+    "evidence_prefix": "T:odds:polymarket:fed:2027-04:"
+   }
+  ],
+  "retrieved_at": "2026-11-02T07:41:15+00:00",
+  "status": "ok",
+  "flags": [
+   "polymarket snapshot retrieved 65 s after cutoff (flagged on every key)",
+   "Polymarket mid normalised, not CME/OIS, not calibrated (D-120)"
+  ]
+ },
+ "cot_tff": {
+  "report_date": "2026-10-27",
+  "contracts": {
+   "ust_10y": {
+    "lev_net": -2227275,
+    "lev_net_pct_oi": -37.869,
+    "lev_net_z52w": -0.937,
+    "lev_net_chg1w": -120051,
+    "am_net": 3000164,
+    "am_net_z52w": 2.514,
+    "am_net_chg1w": 74748,
+    "dealer_net_z52w": -1.359,
+    "evidence_prefix": "T:positioning:cftc_tff:ust_10y:"
+   },
+   "ust_bond": {
+    "lev_net": -150393,
+    "lev_net_pct_oi": -7.955,
+    "lev_net_z52w": 2.125,
+    "lev_net_chg1w": 12364,
+    "am_net": 383981,
+    "am_net_z52w": -1.566,
+    "am_net_chg1w": -4026,
+    "dealer_net_z52w": 0.45,
+    "evidence_prefix": "T:positioning:cftc_tff:ust_bond:"
+   },
+   "ust_ultra_bond": {
+    "lev_net": -805828,
+    "lev_net_pct_oi": -34.328,
+    "lev_net_z52w": -0.08,
+    "lev_net_chg1w": -1020,
+    "am_net": 858168,
+    "am_net_z52w": -1.399,
+    "am_net_chg1w": 8785,
+    "dealer_net_z52w": 1.985,
+    "evidence_prefix": "T:positioning:cftc_tff:ust_ultra_bond:"
+   },
+   "ust_2y": {
+    "lev_net": -1357658,
+    "lev_net_pct_oi": -30.007,
+    "lev_net_z52w": 1.329,
+    "lev_net_chg1w": -72110,
+    "am_net": 1837491,
+    "am_net_z52w": -0.769,
+    "am_net_chg1w": 113911,
+    "dealer_net_z52w": -1.2,
+    "evidence_prefix": "T:positioning:cftc_tff:ust_2y:"
+   },
+   "ust_5y": {
+    "lev_net": -2077860,
+    "lev_net_pct_oi": -31.551,
+    "lev_net_z52w": 1.011,
+    "lev_net_chg1w": 39684,
+    "am_net": 2938901,
+    "am_net_z52w": -0.54,
+    "am_net_chg1w": 10849,
+    "dealer_net_z52w": -1.074,
+    "evidence_prefix": "T:positioning:cftc_tff:ust_5y:"
+   },
+   "euro_fx": {
+    "lev_net": -71574,
+    "lev_net_pct_oi": -8.244,
+    "lev_net_z52w": -1.795,
+    "lev_net_chg1w": -2734,
+    "am_net": 173249,
+    "am_net_z52w": -1.792,
+    "am_net_chg1w": -17172,
+    "dealer_net_z52w": 1.771,
+    "evidence_prefix": "T:positioning:cftc_tff:euro_fx:"
+   },
+   "usd_index": {
+    "lev_net": 3158,
+    "lev_net_pct_oi": 6.543,
+    "lev_net_z52w": 0.94,
+    "lev_net_chg1w": -25,
+    "am_net": 16713,
+    "am_net_z52w": 0.796,
+    "am_net_chg1w": -307,
+    "dealer_net_z52w": -0.847,
+    "evidence_prefix": "T:positioning:cftc_tff:usd_index:"
+   },
+   "es": {
+    "lev_net": -400604,
+    "lev_net_pct_oi": -20.484,
+    "lev_net_z52w": -0.259,
+    "lev_net_chg1w": -29359,
+    "am_net": 923449,
+    "am_net_z52w": -0.596,
+    "am_net_chg1w": 22072,
+    "dealer_net_z52w": 1.042,
+    "evidence_prefix": "T:positioning:cftc_tff:es:"
+   },
+   "nq": {
+    "lev_net": 2301,
+    "lev_net_pct_oi": 0.857,
+    "lev_net_z52w": 1.345,
+    "lev_net_chg1w": 1351,
+    "am_net": 65381,
+    "am_net_z52w": -1.03,
+    "am_net_chg1w": -12409,
+    "dealer_net_z52w": -0.959,
+    "evidence_prefix": "T:positioning:cftc_tff:nq:"
+   },
+   "sofr_3m": {
+    "lev_net": -2535985,
+    "lev_net_pct_oi": -19.39,
+    "lev_net_z52w": -1.073,
+    "lev_net_chg1w": -162945,
+    "am_net": -105182,
+    "am_net_z52w": 0.162,
+    "am_net_chg1w": 126428,
+    "dealer_net_z52w": 0.771,
+    "evidence_prefix": "T:positioning:cftc_tff:sofr_3m:"
+   },
+   "fed_funds": {
+    "lev_net": 513581,
+    "lev_net_pct_oi": 17.817,
+    "lev_net_z52w": 2.463,
+    "lev_net_chg1w": 137412,
+    "am_net": -152987,
+    "am_net_z52w": -1.996,
+    "am_net_chg1w": -55185,
+    "dealer_net_z52w": -1.921,
+    "evidence_prefix": "T:positioning:cftc_tff:fed_funds:"
+   }
+  },
+  "flags": [
+   "descriptive_only=True",
+   "COT signals rejected in repo (D-051, D-058)"
+  ]
+ },
+ "bls": {
+  "month": "2026-09",
+  "prints": {
+   "payrolls": {
+    "level": 159044.0,
+    "meta": {
+     "mom_change": 29.0,
+     "preliminary": true
+    },
+    "surp_z": -0.142,
+    "latest_change": 29.0,
+    "trailing_mean": 45.25,
+    "evidence": [
+     "T:macro:bls:CES0000000001:2026-09",
+     "T:macro:bls:surp:CES0000000001:2026-09"
+    ]
+   },
+   "ahe": {
+    "level": 37.81,
+    "meta": {
+     "mom_pct": 0.1324,
+     "preliminary": true,
+     "yoy_pct": 3.0245
+    },
+    "surp_z": -1.12,
+    "latest_change": 0.1324,
+    "trailing_mean": 0.2558,
+    "evidence": [
+     "T:macro:bls:CES0500000003:2026-09",
+     "T:macro:bls:surp:CES0500000003:2026-09"
+    ]
+   },
+   "unemployment": {
+    "level": 4.2,
+    "meta": {
+     "mom_change": 0.1,
+     "preliminary": false
+    },
+    "surp_z": 1.397,
+    "latest_change": 0.1,
+    "trailing_mean": -0.0167,
+    "evidence": [
+     "T:macro:bls:LNS14000000:2026-09",
+     "T:macro:bls:surp:LNS14000000:2026-09"
+    ]
+   },
+   "cpi": {
+    "level": 336.298,
+    "meta": {
+     "mom_pct": 0.6485,
+     "preliminary": false,
+     "yoy_pct": 3.7173
+    },
+    "surp_z": 1.103,
+    "latest_change": 0.6485,
+    "trailing_mean": 0.3047,
+    "evidence": [
+     "T:macro:bls:CUSR0000SA0:2026-09",
+     "T:macro:bls:surp:CUSR0000SA0:2026-09"
+    ]
+   },
+   "core_cpi": {
+    "level": 338.896,
+    "meta": {
+     "mom_pct": 0.3348,
+     "preliminary": false,
+     "yoy_pct": 2.5658
+    },
+    "surp_z": 1.125,
+    "latest_change": 0.3348,
+    "trailing_mean": 0.2275,
+    "evidence": [
+     "T:macro:bls:CUSR0000SA0L1E:2026-09",
+     "T:macro:bls:surp:CUSR0000SA0L1E:2026-09"
+    ]
+   }
+  },
+  "revisions": [],
+  "flags": [
+   "is_estimate=True; z vs trailing-12m mean, NOT street consensus"
+  ]
+ },
+ "holdings": {
+  "cash": 64048.74,
+  "portfolio_id": "ALPACA-PAPER-001",
+  "evidence": "E:portfolio:holdings",
+  "held_macro": {
+   "TLT": null,
+   "IEF": null,
+   "UUP": null,
+   "FXE": null,
+   "SPY": {
+    "avg_cost": 769.562318,
+    "qty": 16.774122,
+    "symbol": "SPY"
+   },
+   "QQQ": {
+    "avg_cost": 719.430013,
+    "qty": 17.905665,
+    "symbol": "QQQ"
+   },
+   "IBTA": {
+    "avg_cost": 48.799089,
+    "qty": 8.182316,
+    "symbol": "IBTA"
+   }
+  },
+  "n_positions": 28,
+  "note": "Paper account records. Live marks are not stored.",
+  "cost_basis_spy": 12908.73,
+  "cost_basis_qqq": 12881.87,
+  "cost_basis_total_positions": 35824.02,
+  "capital_note": "No brake/cap fields in packet holdings; live marks not stored. TLT/IEF/UUP/FXE not held."
+ },
+ "session": {
+  "holiday_check": "not modelled (weekday clock only)",
+  "minutes_to_regular_close": 800,
+  "minutes_to_regular_open": 410,
+  "ny_time": "2026-11-02T02:40:10-05:00",
+  "phase": "closed_overnight",
+  "regular_close_utc": "2026-11-02T21:00:00+00:00",
+  "regular_open_utc": "2026-11-02T14:30:00+00:00",
+  "next_events": [
+   {
+    "event": "BLS Job Openings and Labor Turnover Survey",
+    "minutes_to": 1880,
+    "source_id": "bls_release_calendar",
+    "start": "2026-11-03T15:00:00+00:00"
+   },
+   {
+    "event": "BLS Employment Situation",
+    "minutes_to": 6110,
+    "source_id": "bls_release_calendar",
+    "start": "2026-11-06T13:30:00+00:00"
+   },
+   {
+    "event": "BLS Real Earnings",
+    "minutes_to": 11870,
+    "source_id": "bls_release_calendar",
+    "start": "2026-11-10T13:30:00+00:00"
+   },
+   {
+    "event": "BLS Consumer Price Index",
+    "minutes_to": 11870,
+    "source_id": "bls_release_calendar",
+    "start": "2026-11-10T13:30:00+00:00"
+   }
+  ],
+  "fed_statement_hook": {
+   "fetch_after_utc": "2026-10-28T18:00:00+00:00",
+   "meeting_start_utc": "2026-10-28T18:00:00+00:00",
+   "statement": {
+    "cite_id": "E:fed:fomc_statement:2026-10-28",
+    "facts": {
+     "decision": "hold",
+     "dissent_direction": "hawkish",
+     "dissent_text": "Voting against the monetary policy action were Lisa D. Cook and Beth M. Hammack, who preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting.",
+     "target_range_text": "3-3/4 to 4 percent"
+    },
+    "note": "Federal Reserve press release (US government work, public domain). Packet block only; not a bundle evidence item (no source contract yet).",
+    "sentences": [
+     "The Committee decided to maintain the target range for the federal funds rate at 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate.",
+     "The Committee is continuing its policy of maintaining ample reserves in the banking system.",
+     "Economic activity is expanding at a strong pace.",
+     "While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient.",
+     "Productivity growth is strong, and capital investment is robust.",
+     "Job gains have kept pace with the workforce, and the unemployment rate has changed little.",
+     "Inflation remains elevated.",
+     "The accumulation of more information will help the Committee determine the policy stance appropriate to ensure a timely return of inflation to the Committee's 2 percent goal.",
+     "The Committee will deliver price stability.",
+     "Voting against the monetary policy action were Lisa D. Cook and Beth M. Hammack, who preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting."
+    ],
+    "sha256": null,
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+   },
+   "statement_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+   "status": "fetched"
+  },
+  "ecb_next_meeting": {
+   "attribution": "ECB public schedule, as recorded in the 28 Oct daily plan (13:15 Europe/Lisbon).",
+   "source_id": "ecb_public_schedule",
+   "start": "2026-10-29T13:15:00+00:00",
+   "summary": "ECB monetary policy decision"
+  },
+  "ecb_statement_hook": {
+   "fetch_after_utc": "2026-10-29T13:15:00+00:00",
+   "note": "ECB press URLs carry a hash, so the decision is picked up from the RSS after release.",
+   "source": "ecb_press_rss refresh (opt-in CLI: run ecb_press_rss)"
+  }
+ },
+ "gaps": [
+  "prices: universe CIKs unresolved after the SEC ticker map and the 10-Q/10-K cover-page fallback: 1618921 (no current ticker; e.g. no 10-Q/10-K within 400 d = delisted or private); series covers the names that resolved",
+  "news: GDELT HTTP 429 after retries",
+  "vehicles: FXE has 58 of 60 IEX sessions (no IEX trade in FXE on the missing days: 2026-10-16,2026-10-21; SIP bars are in-memory only under D-102, so not back-filled; rvol/ATR use the 58 IEX sessions)",
+  "fed: CME/futures-implied odds unavailable (licence); Polymarket prediction-market odds present (D-120)",
+  "fed_path: latest H.15 session 2026-10-29 is stale vs the cutoff",
+  "ecb: no monetary-policy decision item in the press RSS window (refresh after the scheduled decision)",
+  "polymarket: snapshot retrieved 65 s after the cutoff (flagged on every key)",
+  "x_narrative: no drop file for the day at or before the cutoff (an agent writes it with scripts/x_narrative_drop.py after the x connector reads)"
+ ],
+ "ex99": {
+  "rows": [
+   {
+    "id": "T:sec:8k:ex99:0000019584-26-000022:revenue:yoy_stated",
+    "ticker": "CHE",
+    "value": 10.6
+   },
+   {
+    "id": "T:sec:8k:ex99:0000019584-26-000022:revenue:surprise:srw",
+    "ticker": "CHE",
+    "value": 0.105617
+   },
+   {
+    "id": "T:sec:8k:ex99:0000019584-26-000022:revenue:sue:srw_drift",
+    "ticker": "CHE",
+    "value": 1.4951
+   },
+   {
+    "id": "T:sec:8k:ex99:0000019584-26-000022:diluted_eps:yoy_stated",
+    "ticker": "CHE",
+    "value": 22.2
+   },
+   {
+    "id": "T:sec:8k:ex99:0000019584-26-000022:diluted_eps:surprise:srw",
+    "ticker": "CHE",
+    "value": 0.221973
+   },
+   {
+    "id": "T:sec:8k:ex99:0000019584-26-000022:diluted_eps:sue:srw_drift",
+    "ticker": "CHE",
+    "value": 1.1995
+   },
+   {
+    "id": "T:sec:8k:ex99:0001071739-26-000194:diluted_eps:surprise:srw",
+    "ticker": "CNC",
+    "value": 0.98963
+   },
+   {
+    "id": "T:sec:8k:ex99:0001071739-26-000194:diluted_eps:sue:srw_drift",
+    "ticker": "CNC",
+    "value": 2.7751
+   },
+   {
+    "id": "T:sec:8k:ex99:0001071739-26-000194:revenue:surprise:srw",
+    "ticker": "CNC",
+    "value": 0.019259
+   },
+   {
+    "id": "T:sec:8k:ex99:0001071739-26-000194:revenue:sue:srw_drift",
+    "ticker": "CNC",
+    "value": -1.7041
+   },
+   {
+    "id": "T:sec:8k:ex99:0001565687-26-000125:revenue:surprise:srw",
+    "ticker": "INTA",
+    "value": 0.160206
+   },
+   {
+    "id": "T:sec:8k:ex99:0001565687-26-000125:revenue:sue:srw_drift",
+    "ticker": "INTA",
+    "value": 2.7028
+   },
+   {
+    "id": "T:sec:8k:ex99:0001565687-26-000125:diluted_eps:surprise:srw",
+    "ticker": "INTA",
+    "value": 0.888889
+   },
+   {
+    "id": "T:sec:8k:ex99:0001565687-26-000125:diluted_eps:sue:srw_drift",
+    "ticker": "INTA",
+    "value": 1.6186
+   }
+  ],
+  "next_window": [
+   {
+    "available_at": "2026-10-27T20:30:19+00:00",
+    "label": "CHE next 8-K 2.02 window (cadence estimate)",
+    "meta": {
+     "basis": "median gap 91 d over 3 gaps (issuer's own 8-K 2.02 cadence)",
+     "is_estimate": true,
+     "last_release": "2026-10-27",
+     "status": "upcoming",
+     "ticker": "CHE",
+     "window_end": "2027-02-05",
+     "window_start": "2027-01-16"
+    },
+    "output_id": "T:sec:8k:next_window:19584",
+    "sources": [
+     "sec_edgar"
+    ],
+    "unit": "date",
+    "value": "2027-01-16"
+   },
+   {
+    "available_at": "2026-10-26T23:05:38+00:00",
+    "label": "CNC next 8-K 2.02 window (cadence estimate)",
+    "meta": {
+     "basis": "median gap 90 d over 3 gaps (issuer's own 8-K 2.02 cadence)",
+     "is_estimate": true,
+     "last_release": "2026-10-26",
+     "status": "upcoming",
+     "ticker": "CNC",
+     "window_end": "2027-02-03",
+     "window_start": "2027-01-14"
+    },
+    "output_id": "T:sec:8k:next_window:1071739",
+    "sources": [
+     "sec_edgar"
+    ],
+    "unit": "date",
+    "value": "2027-01-14"
+   },
+   {
+    "available_at": "2026-10-27T20:17:26+00:00",
+    "label": "INTA next 8-K 2.02 window (cadence estimate)",
+    "meta": {
+     "basis": "median gap 91 d over 3 gaps (issuer's own 8-K 2.02 cadence)",
+     "is_estimate": true,
+     "last_release": "2026-10-27",
+     "status": "upcoming",
+     "ticker": "INTA",
+     "window_end": "2027-02-05",
+     "window_start": "2027-01-16"
+    },
+    "output_id": "T:sec:8k:next_window:1565687",
+    "sources": [
+     "sec_edgar"
+    ],
+    "unit": "date",
+    "value": "2027-01-16"
+   }
+  ],
+  "flags": [
+   "is_estimate=True; SRW proxy, weaker than analyst surprise"
+  ]
+ },
+ "fomc_2026_10_28": {
+  "cite_id": "E:fed:fomc_statement:2026-10-28",
+  "facts": {
+   "decision": "hold",
+   "dissent_direction": "hawkish",
+   "dissent_text": "Voting against the monetary policy action were Lisa D. Cook and Beth M. Hammack, who preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting.",
+   "target_range_text": "3-3/4 to 4 percent"
+  },
+  "note": "packet block only; not a bundle evidence item"
+ },
+ "schema_notes": {
+  "thesis_required": [
+   "role",
+   "thesis_id",
+   "symbol",
+   "direction(long|short|hold)",
+   "mechanism",
+   "evidence_ids",
+   "horizon",
+   "pre_debate_p",
+   "baseline",
+   "refutation",
+   "exit",
+   "abstain"
+  ],
+  "orders_intent": "side + weight + stop_price>0 + exit const 'stop_limit' + thesis_id, day_trade, pre/post_debate_p (see debate/schema/orders_intent.schema.json)",
+  "qnt_md_cautions": [
+   "20-print momentum z failure mode on ust10y (245x) and eurusd (278x): demand 2nd-channel confirmation",
+   "hist-sim skill vs base ~0 (eurusd +0.0001, ust10y +0.0016); us_mkt +0.0138 n=67"
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+--- a/agent/broker/cycle.py	2026-11-02 09:00:37.014454639 +0000
++++ b/agent/broker/cycle.py	2026-11-02 14:21:44.607135667 +0000
+@@ -249,9 +249,11 @@
+             if not aid or aid in st["fee_activity_ids"] or abs(amt) < 1e-9 or a.get("status", "executed") != "executed":
+                 continue
+             settles = []
+-            if a.get("activity_type") == "CFEE" and a.get("symbol"):
+-                s, d = norm(a["symbol"]), a.get("date") or "9999-12-31"
+-                settles = sorted(c for c, e in open_est.items() if e["symbol"] == s and (e.get("fill_date") or "") <= d)
++            if a.get("activity_type") == "CFEE" and amt < 0:
++                # Alpaca paper posts the USD-side CFEE with symbol=null ("Coin Pair Transaction Fee (USD)", 2 Nov
++                # incident): settle every open USD estimate filled on/before its date; with a symbol, match it.
++                s, d = norm(a.get("symbol") or ""), a.get("date") or "9999-12-31"
++                settles = sorted(c for c, e in open_est.items() if (not s or e["symbol"] == s) and (e.get("fill_date") or "") <= d)
+                 for c in settles:
+                     open_est.pop(c)
+             rec = {"record_type": "cash_fee", "kind": "activity", "activity_id": aid, "activity_type": a.get("activity_type"),
+--- a/tests/test_broker_alpaca.py	2026-10-28 19:42:42.357005708 +0000
++++ b/tests/test_broker_alpaca.py	2026-11-02 14:21:44.607135667 +0000
+@@ -442,6 +442,19 @@
+         self.assertFalse(rec["ok"])
+         self.assertAlmostEqual(rec["diffs"][0]["cash_ledger"] - rec["diffs"][0]["cash_broker"], self.notional * 0.0025, delta=0.01)
+ 
++    def test_symbolless_usd_cfee_settles_estimate(self):
++        """2 Nov incident: the paper CFEE for the 28 Oct ETH/USD sell posted with symbol=null (-4.11) and was booked
++        on top of the open estimate (-4.103318), so ledger cash fell ~4.12 below broker cash."""
++        self.broker_fill(0.0025)
++        c, rec = self.sync_and_recon()
++        self.assertTrue(rec["ok"], rec)
++        self.post_cfee(0.0025)
++        self.fa.activities[-1]["symbol"] = None
++        c, rec = self.sync_and_recon()
++        self.assertTrue(rec["ok"], rec)
++        self.assertEqual(rec["open_fee_estimates"], 0)
++        self.assertLess(abs(self.led.state()["cash"] - self.fa.cash), 0.05)
++
+     def test_maker_fee_then_posted_cfee_settles_estimate(self):
+         self.broker_fill(0.0015)                                          # maker rate: estimate overstates until CFEE posts
+         c, rec = self.sync_and_recon()

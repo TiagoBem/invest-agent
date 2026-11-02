@@ -1,0 +1,20 @@
+{
+  "role": "ADV",
+  "thesis_id": "QNT-2026-11-02-r0c-UUP-long",
+  "objection": "RE-ATTACK QNT r0c (fresh: 10_tese_QNT.json sha 40fe613da815c3e2e6ce5db06a7400720dd8ce5be3abc52c868916117ef08356 + 15_resposta_QNT_ADV.json sha 10cc395f4924931cd808b188f4a3088f30640234f73e4a831991203f5e481805). CLOSED vs r0b — no longer decision-changing: ECB limiar aligned MAC r0c (hike25≥0.85 or Δ≥+2pp / hold≤0.10 / live FXE +0.5×ATR / EURUSD +0.3%); live UUP <15m + Fri→Mon gap skip ≥1×ATR20; overlap → net_single_usd_hawk_sleeve; mom admitted non-independent; shrink-to-base p 0.53→0.50 (=baseline). MAJORITY MATERIAL = false for further decision change. OPEN residual (monitor only): (R1) Mechanism still leans on Polymarket fed hike25=0.702541 with retrieved_after_cutoff_s=65 as residual sleeve colour after mom was abandoned. (R2) H.15 2y-EFFR session 2026-10-29 remains in rates falsifier stack (stale vintage). (R3) ATR numbers still from IEX 2026-10-27 until live recompute. (R4) Always-bet at p=0.50 is a protocol bet, not evidence of edge — RSK should size as pure exploratory / baseline, not as confirmed hawk skill. No new evidence_ids; process + shrink only.",
+  "fresh_context": true,
+  "lenses": {
+    "correct": {
+      "material": false,
+      "note": "r0c closes the r0b decision-changers: mom demoted, p=0.50, ECB/FX live paths, net sleeve, gap gate. Residual always-bet at baseline is protocol, not a new logic hole."
+    },
+    "current": {
+      "material": false,
+      "note": "Stale Polymarket/H.15/IEX pins remain as packet colour but entry/falsify paths are live-gated. Residual OPEN R1–R3 are monitors, not majority material for another rewrite."
+    },
+    "source_real": {
+      "material": false,
+      "note": "Live FXE/UUP quote rules are source-real relative to Friday-pin falsifiers. Post-cutoff Polymarket citation as sleeve colour is residual source hygiene only."
+    }
+  }
+}

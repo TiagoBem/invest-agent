@@ -1,0 +1,1141 @@
+{
+  "as_of": "2026-10-28",
+  "bundle_sha256": "ed165bd620bed02a6309b0caa21fcf598b7e39a53bd251f3ad53d3ecea71899c",
+  "calendar": {
+    "bea_ics": {
+      "events": [],
+      "reason": "no BEA calendar adapter in this repo; not fetched",
+      "status": "unavailable"
+    },
+    "bls": {
+      "events": [
+        {
+          "start": "2026-10-21T14:00:00+00:00",
+          "summary": "Usual Weekly Earnings of Wage and Salary Workers",
+          "uid": "32d7b73b-23e5-4f66-88c6-1801309b165b"
+        },
+        {
+          "start": "2026-10-28T14:00:00+00:00",
+          "summary": "Quarterly Data Series on Business Employment Dynamics",
+          "uid": "b10e9078-4c03-4c55-80e0-a11ed46ecbdb"
+        },
+        {
+          "start": "2026-10-28T14:00:00+00:00",
+          "summary": "Metropolitan Area Employment and Unemployment (Monthly)",
+          "uid": "6f3199a5-3b5e-4aff-bf22-73e6fe23dd20"
+        },
+        {
+          "start": "2026-10-29T14:00:00+00:00",
+          "summary": "Consumer Expenditures",
+          "uid": "8a9336de-43f9-4e66-a814-92c3360c72ac"
+        },
+        {
+          "start": "2026-10-30T12:30:00+00:00",
+          "summary": "Employment Cost Index",
+          "uid": "0b6c7128-4824-43cf-aa71-862132725251"
+        },
+        {
+          "start": "2026-11-03T15:00:00+00:00",
+          "summary": "Job Openings and Labor Turnover Survey",
+          "uid": "f4af33e1-19ca-4d0e-ab83-ec1f71d7c1f5"
+        },
+        {
+          "start": "2026-11-05T13:30:00+00:00",
+          "summary": "Productivity and Costs",
+          "uid": "3c8e7e23-2319-4c35-90e7-e658fcabd269"
+        },
+        {
+          "start": "2026-11-06T13:30:00+00:00",
+          "summary": "Employment Situation",
+          "uid": "92fcedab-204a-46b6-904a-70cb46bafdb2"
+        },
+        {
+          "start": "2026-11-10T13:30:00+00:00",
+          "summary": "Real Earnings",
+          "uid": "118fb226-8ada-402f-9c0f-41b3b5baa2a3"
+        },
+        {
+          "start": "2026-11-10T13:30:00+00:00",
+          "summary": "Consumer Price Index",
+          "uid": "c26d524f-228b-46e9-b00e-fdbec26d68af"
+        },
+        {
+          "start": "2026-11-13T13:30:00+00:00",
+          "summary": "Producer Price Index",
+          "uid": "0e068cb5-2188-4bfd-861e-97aac53dadff"
+        },
+        {
+          "start": "2026-11-17T13:30:00+00:00",
+          "summary": "U.S. Import and Export Price Indexes",
+          "uid": "9668ee2f-1e39-4c4e-9371-d41595d24784"
+        },
+        {
+          "start": "2026-11-18T15:00:00+00:00",
+          "summary": "Employer-Reported Workplace Injuries and Illnesses (Annual)",
+          "uid": "82c79207-ba3d-46fc-8c9e-5bb52546a89f"
+        }
+      ],
+      "status": "ok"
+    },
+    "earnings_8k": {
+      "events": [],
+      "status": "ok"
+    },
+    "ecb_press": {
+      "events": [],
+      "status": "ok"
+    },
+    "eurostat": {
+      "events": [],
+      "status": "unavailable"
+    },
+    "fed_press": {
+      "events": [],
+      "status": "ok"
+    },
+    "meetings": [
+      {
+        "attribution": "Board of Governors public schedule, as recorded in the 28 Oct daily plan (18:00 Europe/Lisbon).",
+        "source_id": "fomc_public_schedule",
+        "start": "2026-10-28T18:00:00+00:00",
+        "summary": "FOMC policy decision"
+      },
+      {
+        "attribution": "ECB public schedule, as recorded in the 28 Oct daily plan (13:15 Europe/Lisbon).",
+        "source_id": "ecb_public_schedule",
+        "start": "2026-10-29T13:15:00+00:00",
+        "summary": "ECB monetary policy decision"
+      }
+    ],
+    "vintage_store": {
+      "collected": "2026-10-21",
+      "note": "latest vintage on disk; no newer collector run",
+      "path": "/workspace/research-notes/collector_realrun_2026-10-21/store"
+    },
+    "window": {
+      "from": "2026-10-21",
+      "to": "2026-11-18"
+    }
+  },
+  "evidence_keys": {
+    "holdings": [
+      "E:portfolio:holdings"
+    ],
+    "news": [
+      "E:news:benzinga:batch"
+    ],
+    "prices": [
+      "T:price:validated:iex:ADBE:2026-10-27",
+      "T:price:validated:iex:APP:2026-10-27",
+      "T:price:validated:iex:CARG:2026-10-27",
+      "T:price:validated:iex:CART:2026-10-27",
+      "T:price:validated:iex:CHE:2026-10-27",
+      "T:price:validated:iex:COKE:2026-10-27",
+      "T:price:validated:iex:DBX:2026-10-27",
+      "T:price:validated:iex:DECK:2026-10-27",
+      "T:price:validated:iex:DOCS:2026-10-27",
+      "T:price:validated:iex:EXEL:2026-10-27",
+      "T:price:validated:iex:FICO:2026-10-27",
+      "T:price:validated:iex:GRND:2026-10-27",
+      "T:price:validated:iex:IBTA:2026-10-27",
+      "T:price:validated:iex:IDXX:2026-10-27",
+      "T:price:validated:iex:INTA:2026-10-27",
+      "T:price:validated:iex:KROS:2026-10-27",
+      "T:price:validated:iex:MANH:2026-10-27",
+      "T:price:validated:iex:MEDP:2026-10-27",
+      "T:price:validated:iex:MSCI:2026-10-27",
+      "T:price:validated:iex:NVR:2026-10-27",
+      "T:price:validated:iex:PEGA:2026-10-27",
+      "T:price:validated:iex:QQQ:2026-10-27",
+      "T:price:validated:iex:RUM:2026-10-27",
+      "T:price:validated:iex:SPY:2026-10-27",
+      "T:price:validated:iex:TEAM:2026-10-27",
+      "T:price:validated:iex:WING:2026-10-27",
+      "T:price:validated:iex:YELP:2026-10-27"
+    ]
+  },
+  "gaps": [
+    "news: GDELT fetch failed"
+  ],
+  "holdings": {
+    "available_at": null,
+    "content": {
+      "cash": 87314.87,
+      "note": "Paper account records. Live marks are not stored.",
+      "portfolio_id": "ALPACA-PAPER-001",
+      "positions": [
+        {
+          "avg_cost": 267.832,
+          "qty": 0.744988,
+          "symbol": "ADBE"
+        },
+        {
+          "avg_cost": 265.732,
+          "qty": 0.746463,
+          "symbol": "APP"
+        },
+        {
+          "avg_cost": 32.61,
+          "qty": 6.148851,
+          "symbol": "CARG"
+        },
+        {
+          "avg_cost": 51.54,
+          "qty": 3.88141,
+          "symbol": "CART"
+        },
+        {
+          "avg_cost": 510.786,
+          "qty": 0.39119,
+          "symbol": "CHE"
+        },
+        {
+          "avg_cost": 210.57,
+          "qty": 0.953925,
+          "symbol": "COKE"
+        },
+        {
+          "avg_cost": 36.76183,
+          "qty": 5.465974,
+          "symbol": "DBX"
+        },
+        {
+          "avg_cost": 85.2,
+          "qty": 2.338634,
+          "symbol": "DECK"
+        },
+        {
+          "avg_cost": 33.74,
+          "qty": 5.956813,
+          "symbol": "DOCS"
+        },
+        {
+          "avg_cost": 2490.685,
+          "qty": 0.706646157,
+          "symbol": "ETHUSD"
+        },
+        {
+          "avg_cost": 64.77,
+          "qty": 3.096694,
+          "symbol": "EXEL"
+        },
+        {
+          "avg_cost": 816.416,
+          "qty": 0.244476,
+          "symbol": "FICO"
+        },
+        {
+          "avg_cost": 13.761448,
+          "qty": 14.55604,
+          "symbol": "GRND"
+        },
+        {
+          "avg_cost": 49.11,
+          "qty": 4.079135,
+          "symbol": "IBTA"
+        },
+        {
+          "avg_cost": 565.156,
+          "qty": 0.353629,
+          "symbol": "IDXX"
+        },
+        {
+          "avg_cost": 47.23,
+          "qty": 4.250557,
+          "symbol": "INTA"
+        },
+        {
+          "avg_cost": 11.06,
+          "qty": 18.144975,
+          "symbol": "KROS"
+        },
+        {
+          "avg_cost": 236.24,
+          "qty": 0.847493,
+          "symbol": "MANH"
+        },
+        {
+          "avg_cost": 663.0,
+          "qty": 0.302739,
+          "symbol": "MEDP"
+        },
+        {
+          "avg_cost": 606.89,
+          "qty": 0.330851,
+          "symbol": "MSCI"
+        },
+        {
+          "avg_cost": 5851.864,
+          "qty": 0.033914,
+          "symbol": "NVR"
+        },
+        {
+          "avg_cost": 36.29,
+          "qty": 5.498931,
+          "symbol": "PEGA"
+        },
+        {
+          "avg_cost": 712.8,
+          "qty": 4.136504,
+          "symbol": "QQQ"
+        },
+        {
+          "avg_cost": 5.659471,
+          "qty": 34.393809,
+          "symbol": "RUM"
+        },
+        {
+          "avg_cost": 766.413304,
+          "qty": 3.88033,
+          "symbol": "SPY"
+        },
+        {
+          "avg_cost": 226.4,
+          "qty": 0.887075,
+          "symbol": "TEAM"
+        },
+        {
+          "avg_cost": 120.0,
+          "qty": 1.667917,
+          "symbol": "WING"
+        },
+        {
+          "avg_cost": 20.23,
+          "qty": 9.909532,
+          "symbol": "YELP"
+        }
+      ],
+      "source": "alpaca_paper_positions"
+    },
+    "evidence_id": "E:portfolio:holdings",
+    "kind": "portfolio",
+    "sources": [
+      "internal"
+    ]
+  },
+  "information_cutoff": "2026-10-28T10:25:38+00:00",
+  "news": [
+    {
+      "available_at": "2026-10-28T09:53:13+00:00",
+      "content": {
+        "items": [
+          {
+            "id": "62645486",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about SPY.",
+            "symbols": [
+              "SPY"
+            ],
+            "time": "2026-10-28T09:53:13+00:00",
+            "url": "https://www.benzinga.com/trading-ideas/long-ideas/26/10/62645486/oct-28-today-is-the-best-trading-day-of-the-year-but-2026-has-a-catch"
+          },
+          {
+            "id": "62645441",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about BTCUSD, DIA, GOOG, GOOGL, QQQ, SKHY, SPY, STX, UBS, V.",
+            "symbols": [
+              "BTCUSD",
+              "DIA",
+              "GOOG",
+              "GOOGL",
+              "QQQ",
+              "SKHY",
+              "SPY",
+              "STX",
+              "UBS",
+              "V"
+            ],
+            "time": "2026-10-28T09:47:15+00:00",
+            "url": "https://www.benzinga.com/markets/equities/26/10/62645441/stock-market-today-sp-500-dow-jones-futures-trade-mixed-ahead-of-federal-reserve-interest-rate-decision-skhy-stx-v-googl-in-focus"
+          },
+          {
+            "id": "62644872",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about AXG, BOOM, BRAI, CDT, DAVI, ELPW, ENPH, ENS, GSBD, HOOD, INTA, LOGI, MEGL, NANO, NEXR, NWGL, RAPP, SCKT, SKHY, UCTT, ULBI.",
+            "symbols": [
+              "AXG",
+              "BOOM",
+              "BRAI",
+              "CDT",
+              "DAVI",
+              "ELPW",
+              "ENPH",
+              "ENS",
+              "GSBD",
+              "HOOD",
+              "INTA",
+              "LOGI",
+              "MEGL",
+              "NANO",
+              "NEXR",
+              "NWGL",
+              "RAPP",
+              "SCKT",
+              "SKHY",
+              "UCTT",
+              "ULBI"
+            ],
+            "time": "2026-10-28T08:48:16+00:00",
+            "url": "https://www.benzinga.com/trading-ideas/movers/26/10/62644872/why-ultra-clean-shares-are-trading-higher-by-around-15-here-are-20-stocks-moving-premarket"
+          },
+          {
+            "id": "62643298",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about DIA, GEV, GOOG, GOOGL, MSFT, NOW, POLUSD, QQQ, SKHY, SPY, TMUS.",
+            "symbols": [
+              "DIA",
+              "GEV",
+              "GOOG",
+              "GOOGL",
+              "MSFT",
+              "NOW",
+              "POLUSD",
+              "QQQ",
+              "SKHY",
+              "SPY",
+              "TMUS"
+            ],
+            "time": "2026-10-28T05:36:20+00:00",
+            "url": "https://www.benzinga.com/markets/prediction-markets/26/10/62643298/stock-market-will-sp-500-open-up-or-down-today-67"
+          },
+          {
+            "id": "62642840",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about SPY.",
+            "symbols": [
+              "SPY"
+            ],
+            "time": "2026-10-28T03:03:05+00:00",
+            "url": "https://www.benzinga.com/markets/economic-data/26/10/62642840/scaramucci-says-trump-self-harm-economy-biden-good-stock-market"
+          },
+          {
+            "id": "62641422",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about INTA.",
+            "symbols": [
+              "INTA"
+            ],
+            "time": "2026-10-27T22:06:24+00:00",
+            "url": "https://www.benzinga.com/news/26/10/62641422/intapp-q1-2027-earnings-call-transcript"
+          },
+          {
+            "id": "105535426",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about MANH.",
+            "symbols": [
+              "MANH"
+            ],
+            "time": "2026-10-27T22:02:32+00:00",
+            "url": "https://natlawreview.com/press-releases/manhattan-associates-reports-third-quarter-results"
+          },
+          {
+            "id": "105535425",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about INTA.",
+            "symbols": [
+              "INTA"
+            ],
+            "time": "2026-10-27T22:02:32+00:00",
+            "url": "https://www.marketscreener.com/news/earnings-flash-inta-intapp-inc-reports-q1-revenue-161-3m-vs-factset-est-of-159-6m-ce785cddd18bf525"
+          },
+          {
+            "id": "105535357",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about CHE.",
+            "symbols": [
+              "CHE"
+            ],
+            "time": "2026-10-27T22:01:55+00:00",
+            "url": "https://www.globenewswire.com/news-release/2026/10/27/3389637/0/en/chemed-reports-third-quarter-2026-results.html"
+          },
+          {
+            "id": "62640518",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about MANH.",
+            "symbols": [
+              "MANH"
+            ],
+            "time": "2026-10-27T21:24:08+00:00",
+            "url": "https://www.benzinga.com/news/26/10/62640518/manhattan-associates-q3-2026-earnings-call-transcript"
+          },
+          {
+            "id": "62639909",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about BGDE, BRAI, ENPH, GAUZ, IFBD, INTA, LOGI, MANH, NXPI, SEDG, UCTT, VISN.",
+            "symbols": [
+              "BGDE",
+              "BRAI",
+              "ENPH",
+              "GAUZ",
+              "IFBD",
+              "INTA",
+              "LOGI",
+              "MANH",
+              "NXPI",
+              "SEDG",
+              "UCTT",
+              "VISN"
+            ],
+            "time": "2026-10-27T21:05:48+00:00",
+            "url": "https://www.benzinga.com/trading-ideas/movers/26/10/62639909/12-information-technology-stocks-moving-tuesday-s-after-market-session"
+          },
+          {
+            "id": "62636823",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about IVV, SPY, VOO.",
+            "symbols": [
+              "IVV",
+              "SPY",
+              "VOO"
+            ],
+            "time": "2026-10-27T20:12:04+00:00",
+            "url": "https://www.benzinga.com/opinion/26/10/62636823/sp500-rose-14-percent-in-a-year-and-got-cheaper"
+          },
+          {
+            "id": "62632804",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about AAPL, AMZN, GOOG, META, MSFT, NVDA, QQQ, SOXL, SPY, TSLA.",
+            "symbols": [
+              "AAPL",
+              "AMZN",
+              "GOOG",
+              "META",
+              "MSFT",
+              "NVDA",
+              "QQQ",
+              "SOXL",
+              "SPY",
+              "TSLA"
+            ],
+            "time": "2026-10-27T18:42:47+00:00",
+            "url": "https://www.benzinga.com/opinion/26/10/62632804/ai-biggest-constraint-could-be-capital-availability-anthropic-meta-and-spacex-put-markets-to-the-test"
+          },
+          {
+            "id": "62634697",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about CRAK, MPC, PSX, SPY, VLO.",
+            "symbols": [
+              "CRAK",
+              "MPC",
+              "PSX",
+              "SPY",
+              "VLO"
+            ],
+            "time": "2026-10-27T19:38:46+00:00",
+            "url": "https://www.benzinga.com/markets/equities/26/10/62634697/refiner-stocks-valero-marathon-worst-day-since-april-2025-iran-russian-diesel"
+          },
+          {
+            "id": "105164590",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about ADBE.",
+            "symbols": [
+              "ADBE"
+            ],
+            "time": "2026-10-27T18:02:01+00:00",
+            "url": "https://www.einpresswire.com/article/952617474/omnicom-adobe-practice-outlines-how-marketers-can-divide-work-between-ai-agents-and-people"
+          },
+          {
+            "id": "62631223",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about BUL, CAMX, CART, DASH, TOGA, UBER.",
+            "symbols": [
+              "BUL",
+              "CAMX",
+              "CART",
+              "DASH",
+              "TOGA",
+              "UBER"
+            ],
+            "time": "2026-10-27T17:52:32+00:00",
+            "url": "https://www.benzinga.com/markets/tech/26/10/62631223/what-is-going-on-with-uber-stock-on-tuesday"
+          },
+          {
+            "id": "62629300",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about DIA, GOOG, GOOGL, QQQ, SPY.",
+            "symbols": [
+              "DIA",
+              "GOOG",
+              "GOOGL",
+              "QQQ",
+              "SPY"
+            ],
+            "time": "2026-10-27T17:03:18+00:00",
+            "url": "https://www.benzinga.com/markets/earnings/26/10/62629300/alphabet-q3-earnings-preview-bears-have-technical-advantage-heres-what-could-help-bulls"
+          },
+          {
+            "id": "62629254",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about AMD, AMZN, APLD, AWI, BA, BTCUSD, CRAK, CRDO, CSGP, DIA, EEFT, FFIV, FRVO, GOOGL, IWM, KO, META, MPC, NVDA, PNR, PSX, QQQ, SMH, SOFI, TSLA, V, VLO, VOO, WM, XLE, XLK, XYL.",
+            "symbols": [
+              "AMD",
+              "AMZN",
+              "APLD",
+              "AWI",
+              "BA",
+              "BTCUSD",
+              "CRAK",
+              "CRDO",
+              "CSGP",
+              "DIA",
+              "EEFT",
+              "FFIV",
+              "FRVO",
+              "GOOGL",
+              "IWM",
+              "KO",
+              "META",
+              "MPC",
+              "NVDA",
+              "PNR",
+              "PSX",
+              "QQQ",
+              "SMH",
+              "SOFI",
+              "TSLA",
+              "V",
+              "VLO",
+              "VOO",
+              "WM",
+              "XLE",
+              "XLK",
+              "XYL"
+            ],
+            "time": "2026-10-27T17:01:35+00:00",
+            "url": "https://www.benzinga.com/markets/equities/26/10/62629254/stock-market-today-nasdaq-100-chip-rally-meta-boeing-737-delay"
+          },
+          {
+            "id": "62624589",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about DIA, MSFT, QQQ, SPY.",
+            "symbols": [
+              "DIA",
+              "MSFT",
+              "QQQ",
+              "SPY"
+            ],
+            "time": "2026-10-27T15:13:26+00:00",
+            "url": "https://www.benzinga.com/trading-ideas/previews/26/10/62624589/microsoft-q1-preview-ai-cloud-key-as-company-eyes-15th-straight-double-beat"
+          },
+          {
+            "id": "62623952",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about AAPL, AMT, AMZN, APD, AVGO, COP, COST, CVX, DIA, ECL, EOG, HD, IWM, NEM, ORCL, PEP, PLD, QQQ, SPG, SPY, TSLA, WMT, XLB, XLC, XLE, XLF, XLI, XLK, XLP, XLRE, XLU, XLV, XLY.",
+            "symbols": [
+              "AAPL",
+              "AMT",
+              "AMZN",
+              "APD",
+              "AVGO",
+              "COP",
+              "COST",
+              "CVX",
+              "DIA",
+              "ECL",
+              "EOG",
+              "HD",
+              "IWM",
+              "NEM",
+              "ORCL",
+              "PEP",
+              "PLD",
+              "QQQ",
+              "SPG",
+              "SPY",
+              "TSLA",
+              "WMT",
+              "XLB",
+              "XLC",
+              "XLE",
+              "XLF",
+              "XLI",
+              "XLK",
+              "XLP",
+              "XLRE",
+              "XLU",
+              "XLV",
+              "XLY"
+            ],
+            "time": "2026-10-27T15:00:23+00:00",
+            "url": "https://www.benzinga.com/etfs/sector-etfs/26/10/62623952/growth-leads-sectors-in-tuesday-trading-as-defensives-trail"
+          },
+          {
+            "id": "62619405",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about ADBE, LULU, PYPL, QQQ, SMH, SPY.",
+            "symbols": [
+              "ADBE",
+              "LULU",
+              "PYPL",
+              "QQQ",
+              "SMH",
+              "SPY"
+            ],
+            "time": "2026-10-27T13:32:21+00:00",
+            "url": "https://www.benzinga.com/markets/equities/26/10/62619405/michael-burry-todays-market-mirrors-the-eve-of-the-dot-com-crash"
+          },
+          {
+            "id": "104836707",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about IDXX.",
+            "symbols": [
+              "IDXX"
+            ],
+            "time": "2026-10-27T13:32:16+00:00",
+            "url": "https://www.marketscreener.com/news/ubs-adjusts-idexx-laboratories-price-target-to-627-from-670-maintains-neutral-rating-ce785cdddd8cf627"
+          },
+          {
+            "id": "62617346",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about ANET, CSCO, DIA, GRNY, INTC, KLAC, MU, QQQ, SPY, VRT.",
+            "symbols": [
+              "ANET",
+              "CSCO",
+              "DIA",
+              "GRNY",
+              "INTC",
+              "KLAC",
+              "MU",
+              "QQQ",
+              "SPY",
+              "VRT"
+            ],
+            "time": "2026-10-27T12:46:40+00:00",
+            "url": "https://www.benzinga.com/markets/equities/26/10/62617346/tom-lees-top-6-reasons-for-conviction-about-the-ai-trade-im-buying-this-ai-dip"
+          },
+          {
+            "id": "62610784",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about BTCUSD, CDNS, DIA, HSBC, NVS, QQQ, SPY, V, WELL.",
+            "symbols": [
+              "BTCUSD",
+              "CDNS",
+              "DIA",
+              "HSBC",
+              "NVS",
+              "QQQ",
+              "SPY",
+              "V",
+              "WELL"
+            ],
+            "time": "2026-10-27T12:45:13+00:00",
+            "url": "https://www.benzinga.com/markets/equities/26/10/62610784/stock-market-today-dow-jones-sp-500-futures-trade-mixed-as-fed-begins-its-two-day-meet-nvs-hsbc-well-in-focus"
+          },
+          {
+            "id": "62617245",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about SPY.",
+            "symbols": [
+              "SPY"
+            ],
+            "time": "2026-10-27T12:44:14+00:00",
+            "url": "https://www.benzinga.com/markets/equities/26/10/62617245/sp-500-midterm-stock-market-pattern-since-1950"
+          },
+          {
+            "id": "62616690",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about CART, DASH, UBER.",
+            "symbols": [
+              "CART",
+              "DASH",
+              "UBER"
+            ],
+            "time": "2026-10-27T12:33:02+00:00",
+            "url": "https://www.benzinga.com/trading-ideas/movers/26/10/62616690/doordash-adds-instacart-to-its-cart-reported-17-billion-deal-talks-ahead-of-nov-4-earnings"
+          },
+          {
+            "id": "104760319",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about FICO.",
+            "symbols": [
+              "FICO"
+            ],
+            "time": "2026-10-27T11:32:09+00:00",
+            "url": "https://www.baystreet.ca/articles/stockstowatch.aspx?articleid=124865"
+          },
+          {
+            "id": "62610448",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about ARTY, CHAT, CRWV, FTEC, IGM, IYW, META, QQQ, SOXX, SPY.",
+            "symbols": [
+              "ARTY",
+              "CHAT",
+              "CRWV",
+              "FTEC",
+              "IGM",
+              "IYW",
+              "META",
+              "QQQ",
+              "SOXX",
+              "SPY"
+            ],
+            "time": "2026-10-27T08:57:52+00:00",
+            "url": "https://www.benzinga.com/markets/tech/26/10/62610448/china-ai-crash-raises-bubble-fears-us-stocks-warning-signs"
+          },
+          {
+            "id": "62609196",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about BA, DIA, KO, NVS, POLUSD, QQQ, SPGI, SPY, V.",
+            "symbols": [
+              "BA",
+              "DIA",
+              "KO",
+              "NVS",
+              "POLUSD",
+              "QQQ",
+              "SPGI",
+              "SPY",
+              "V"
+            ],
+            "time": "2026-10-27T06:04:37+00:00",
+            "url": "https://www.benzinga.com/markets/prediction-markets/26/10/62609196/stock-market-will-sp-500-open-up-or-down-today-66"
+          },
+          {
+            "id": "62607697",
+            "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+            "paraphrase": "Benzinga published an item about SPY.",
+            "symbols": [
+              "SPY"
+            ],
+            "time": "2026-10-26T22:42:28+00:00",
+            "url": "https://www.benzinga.com/news/politics/26/10/62607697/trump-approval-hits-record-lows-75-say-economy-not-so-good-or-poor"
+          }
+        ],
+        "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored."
+      },
+      "evidence_id": "E:news:benzinga:batch",
+      "kind": "news",
+      "sources": [
+        "alpaca_benzinga_meta"
+      ]
+    }
+  ],
+  "note": "IEX HIST closes may be stored (D-095). Alpaca SIP bars are not stored; only the cross-check flag is. Benzinga titles are not stored. Blocked vendors are not used.",
+  "prices": [
+    {
+      "close": 248.36,
+      "output_id": "T:price:validated:iex:ADBE:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.0,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "ADBE"
+    },
+    {
+      "close": 262.86,
+      "output_id": "T:price:validated:iex:APP:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.00015217225899726266,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "APP"
+    },
+    {
+      "close": 30.945,
+      "output_id": "T:price:validated:iex:CARG:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.0004847309743092767,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "CARG"
+    },
+    {
+      "close": 60.06,
+      "output_id": "T:price:validated:iex:CART:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.00033300033300026676,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "CART"
+    },
+    {
+      "close": 508.7,
+      "output_id": "T:price:validated:iex:CHE:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.0007666601140160927,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "CHE"
+    },
+    {
+      "close": 206.71,
+      "output_id": "T:price:validated:iex:COKE:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.00048376953219483486,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "COKE"
+    },
+    {
+      "close": 36.93,
+      "output_id": "T:price:validated:iex:DBX:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.0,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "DBX"
+    },
+    {
+      "close": 80.55,
+      "output_id": "T:price:validated:iex:DECK:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.00012414649286146375,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "DECK"
+    },
+    {
+      "close": 33.23,
+      "output_id": "T:price:validated:iex:DOCS:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.00030093289196524576,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "DOCS"
+    },
+    {
+      "close": 65.36,
+      "output_id": "T:price:validated:iex:EXEL:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.0001529987760098702,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "EXEL"
+    },
+    {
+      "close": 692.26,
+      "output_id": "T:price:validated:iex:FICO:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.0007511628578857392,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "FICO"
+    },
+    {
+      "close": 12.93,
+      "output_id": "T:price:validated:iex:GRND:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.0007733952049497129,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "GRND"
+    },
+    {
+      "close": 48.83,
+      "output_id": "T:price:validated:iex:IBTA:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.00040958427196402064,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "IBTA"
+    },
+    {
+      "close": 560.92,
+      "output_id": "T:price:validated:iex:IDXX:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.0005883191899023764,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "IDXX"
+    },
+    {
+      "close": 42.97,
+      "output_id": "T:price:validated:iex:INTA:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.00046544100535247896,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "INTA"
+    },
+    {
+      "close": 11.4,
+      "output_id": "T:price:validated:iex:KROS:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.002192982456140382,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "KROS"
+    },
+    {
+      "close": 233.81,
+      "output_id": "T:price:validated:iex:MANH:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.0007270860955476134,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "MANH"
+    },
+    {
+      "close": 674.2,
+      "output_id": "T:price:validated:iex:MEDP:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.0006081281518838354,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "MEDP"
+    },
+    {
+      "close": 602.49,
+      "output_id": "T:price:validated:iex:MSCI:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.0012282361532971653,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "MSCI"
+    },
+    {
+      "close": 5812.43,
+      "output_id": "T:price:validated:iex:NVR:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.0011028089800651111,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "NVR"
+    },
+    {
+      "close": 35.32,
+      "output_id": "T:price:validated:iex:PEGA:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.0,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "PEGA"
+    },
+    {
+      "close": 721.22,
+      "output_id": "T:price:validated:iex:QQQ:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 4.159618424332758e-05,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "QQQ"
+    },
+    {
+      "close": 5.71,
+      "output_id": "T:price:validated:iex:RUM:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.000875656742556899,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "RUM"
+    },
+    {
+      "close": 769.7,
+      "output_id": "T:price:validated:iex:SPY:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 5.196829933750462e-05,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "SPY"
+    },
+    {
+      "close": 219.36,
+      "output_id": "T:price:validated:iex:TEAM:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.000227935813274904,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "TEAM"
+    },
+    {
+      "close": 123.85,
+      "output_id": "T:price:validated:iex:WING:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.0026645135244246936,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "WING"
+    },
+    {
+      "close": 18.74,
+      "output_id": "T:price:validated:iex:YELP:2026-10-27",
+      "price_validation": {
+        "feed": "sip",
+        "rel_diff": 0.0005336179295625167,
+        "status": "pass",
+        "threshold": 0.005
+      },
+      "session": "2026-10-27",
+      "symbol": "YELP"
+    }
+  ],
+  "schema": "dac_packet/1"
+}

@@ -33,6 +33,9 @@ FOMC_TITLE_RX = re.compile(r"FOMC statement|Federal Open Market Committee|Minute
 ECB_POLICY_RX = re.compile(r"monetary policy decision|monetary policy statement|press conference", re.I)
 MAJOR_BLS_RX = re.compile(r"^(Consumer Price Index|Employment Situation|Employment Cost Index|Producer Price Index|"
                           r"Job Openings and Labor Turnover Survey|Real Earnings)$", re.I)
+# D-139: BEA releases that move rates/FX the way the BLS majors do (GDP incl. advance/second/third, PCE / personal
+# income and outlays, international trade).
+MAJOR_BEA_RX = re.compile(r"^(GDP|Gross Domestic Product|Personal Income and Outlays|U\.S\. International Trade)", re.I)
 BLS_V2 = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
 BLS_V1 = "https://api.bls.gov/publicAPI/v1/timeseries/data/"
 BLS_PRINT_SERIES = {
@@ -119,6 +122,9 @@ def upcoming_events(calendar: dict, cutoff: str, horizon_days: int = 10) -> list
     for e in ((calendar or {}).get("bls") or {}).get("events") or []:
         if MAJOR_BLS_RX.match(str(e.get("summary") or "").strip()):
             ev.append({"event": "BLS " + e["summary"], "source_id": "bls_release_calendar", "start": e.get("start")})
+    for e in ((calendar or {}).get("bea") or {}).get("events") or []:
+        if MAJOR_BEA_RX.match(str(e.get("summary") or "").strip()):
+            ev.append({"event": "BEA " + e["summary"], "source_id": "bea_release_calendar", "start": e.get("start")})
     out = []
     for e in ev:
         try:

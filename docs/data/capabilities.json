@@ -1757,13 +1757,13 @@
   "tests": [
    "test_gdelt"
   ],
-  "evidence": "Real fetch 20 Oct (2 snapshots ok, one 429)",
+  "evidence": "Real fetch 20 Oct (2 snapshots ok, one 429); in the daily packet since 28 Oct; 2 Nov box egress: HTTP 429 after retries (D-137)",
   "dependencies": [
    "D8"
   ],
-  "limitations": "Not in the daily run yet; titles unverified by design",
-  "activation": "\u2014",
-  "next": "Daily wiring after the test week",
+  "limitations": "Box egress is rate-limited by GDELT most mornings; same-day prefetch and a labelled stale cache (<= 3 days, never after the cutoff) are the fallback; titles unverified by design",
+  "activation": "python3 scripts/gdelt_prefetch.py --window-minutes 15 (before the packet freeze)",
+  "next": "Find a GDELT egress that is not rate-limited, or accept Benzinga metadata as the primary news block",
   "levels": {
    "implemented": "yes",
    "tested_synthetic": "yes",
@@ -2286,6 +2286,100 @@
    "licence"
   ],
   "alternative": "SEC 8-K EX-99.1 (WC2)",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "WC7",
+  "area": "Data",
+  "milestone": "M7",
+  "capability": "BEA news-release calendar (ICS): GDP, Personal Income and Outlays, trade release dates in the DAC packet and upcoming events",
+  "status": "verified",
+  "tests": [
+   "test_d137_daily_intelligence"
+  ],
+  "evidence": "Real collect 2 Nov 17:56 Lisbon: 168 events, 0 rejected, robots parsed; packet calendar.bea ok (D-139)",
+  "dependencies": [],
+  "limitations": "Dates and titles only, no release values",
+  "activation": "python -m agent.collectors run bea_release_calendar (also run by scripts/dac_repack.py)",
+  "next": "\u2014",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "WC8",
+  "area": "Data",
+  "milestone": "M7",
+  "capability": "X narrative drop from the MCP x connector (assemble, check, labelled stale fallback)",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_d137_daily_intelligence"
+  ],
+  "evidence": "Offline assembly and check tests; no drop written by a morning routine yet (D-137)",
+  "dependencies": [
+   "MCP x connector in the routine host"
+  ],
+  "limitations": "Counts and post metadata from the connector; narrative signal, not evidence of facts",
+  "activation": "python3 scripts/x_narrative_drop.py --print-queries; save replies; --assemble DIR; --check",
+  "next": "Add the steps to the Pre-DAC routine prompt",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "O11",
+  "area": "Operations",
+  "milestone": "M7",
+  "capability": "DAC fan-in day close (COMPLETE/DEGRADED, derived drops, coverage, session log)",
+  "status": "verified",
+  "tests": [
+   "test_d126_intelligence",
+   "test_d137_daily_intelligence"
+  ],
+  "evidence": "Real close of debate/2026-11-02: COMPLETE with coverage warnings ecb_policy and sec_ex99 (D-138)",
+  "dependencies": [],
+  "limitations": "Not yet called by a routine; READY_TO_CLOSE is not written by the hosts",
+  "activation": "python3 scripts/dac_close_day.py --root debate/<YYYY-MM-DD> --close",
+  "next": "Add to the DAC routine after the verdict",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "yes",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
+ },
+ {
+  "id": "O12",
+  "area": "Operations",
+  "milestone": "M7",
+  "capability": "Time Machine session replay (seed 19) on an in-memory 5-minute pool",
+  "status": "partial",
+  "tests": [
+   "test_d126_intelligence"
+  ],
+  "evidence": "Synthetic determinism and degrade tests only; every live note degrades (no pool, no target/entry time)",
+  "dependencies": [
+   "Alpaca IEX 5-minute bars in memory (D-102)",
+   "target_price/entry_time in orders_intent"
+  ],
+  "limitations": "Always 'pool short' in the live EXE path",
+  "activation": "\u2014",
+  "next": "Fetch a per-run in-memory pool and extend the EXE intent schema",
   "levels": {
    "implemented": "yes",
    "tested_synthetic": "yes",

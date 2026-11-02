@@ -10,6 +10,7 @@ import json
 import sys
 from pathlib import Path
 
+from .coverage import coverage as packet_coverage, derive_drops
 from .contracts import (
     SchemaError,
     orders_required,
@@ -36,7 +37,10 @@ def _load(path: Path):
 def _drop_reasons(packet: dict) -> list[str]:
     drops = packet.get("drops")
     if not isinstance(drops, list) or not drops:
-        return ["packet has no drops manifest"]
+        # D-138: packets built by day_packet/dac_repack carry blocks + gaps, not a manifest; derive it.
+        drops = derive_drops(packet)
+        if not drops:
+            return ["packet has no drops manifest and no recognised source block"]
     reasons = []
     for drop in drops:
         if not isinstance(drop, dict) or not drop.get("id"):
@@ -65,6 +69,24 @@ def _check(path: Path, validator, label: str, reasons: list[str]):
         return None
 
 
+def _check_family(debate_dir: Path, stem: str, validator, label: str, reasons: list[str], *, role: str | None = None):
+    """Validate `<stem>.json` if present, else every `<stem>_*.json` (filtered by role when given). At least one."""
+    single = debate_dir / f"{stem}.json"
+    if single.exists() and role is None:
+        return _check(single, validator, label, reasons)
+    pattern = f"{stem}_{role}*.json" if role else f"{stem}_*.json"
+    files = sorted(debate_dir.glob(pattern))
+    if role and single.exists():
+        files = [single] + files
+    if not files:
+        reasons.append(f"missing {label}: {stem}.json or {pattern}")
+        return None
+    last = None
+    for path in files:
+        last = _check(path, validator, f"{label} ({path.name})", reasons)
+    return last
+
+
 def assess(debate_dir: Path) -> dict:
     """Read the day folder. Do not write."""
     debate_dir = Path(debate_dir)
@@ -86,15 +108,27 @@ def assess(debate_dir: Path) -> dict:
     qnt = _check(qnt_path, validate_thesis, "QNT thesis", reasons)
     mac = _check(mac_path, validate_thesis, "MAC thesis", reasons)
     theses_exist = qnt_path.exists() or mac_path.exists()
-    _check(debate_dir / "22_pontuavel_JUI.json", validate_jui, "JUI check", reasons)
+    # D-138: the live DAC writes one file per thesis / revision (20_critica_ADV_<ROLE>[_r0b].json,
+    # 22_pontuavel_JUI_<thesis_id>.json, 21_risco_RSK[_<stamp>].json). Accept the single canonical file or the family.
+    _check_family(debate_dir, "22_pontuavel_JUI", validate_jui, "JUI check", reasons)
     if theses_exist:
-        _check(debate_dir / "20_critica_ADV.json", validate_critique, "ADV critique", reasons)
-        _check(debate_dir / "21_risco_RSK.json", validate_rsk, "RSK size", reasons)
+        for role, path in (("QNT", qnt_path), ("MAC", mac_path)):
+            if path.exists():
+                _check_family(debate_dir, "20_critica_ADV", validate_critique, f"ADV critique of {role}", reasons,
+                              role=role)
+        _check_family(debate_dir, "21_risco_RSK", validate_rsk, "RSK size", reasons)
     ver = _check(debate_dir / "90_veredicto.json", validate_veredicto, "veredicto", reasons)
     if ver is not None and orders_required(ver):
         _check(debate_dir / "orders_intent.json", validate_orders_intent, "orders_intent", reasons)
     status = "COMPLETE" if not reasons else "DEGRADED"
+    cov = None
+    if isinstance(packet, dict):
+        try:
+            cov = packet_coverage(packet, {"QNT": qnt, "MAC": mac})
+        except Exception as exc:  # coverage is advisory; never turns a day DEGRADED
+            cov = {"error": f"{type(exc).__name__}: {exc}"}
     return {
+        "coverage": cov,
         "schema": SCHEMA,
         "status": status,
         "reasons": reasons,
@@ -111,6 +145,12 @@ def close_day(debate_dir: Path, *, write: bool = True) -> dict:
     if not write:
         return result
     debate_dir.mkdir(parents=True, exist_ok=True)
+    ver_path = debate_dir / "90_veredicto.json"
+    if ver_path.exists() and not any(r.startswith("veredicto") for r in result["reasons"]):
+        # D-129 wired at close (D-138): the veredicto fingerprint is appended once to debate/<date>/ledger.jsonl.
+        # Same body = noop; a different body later = conflict, reported here and not written.
+        from .session_log import append_veredicto
+        result["session_log"] = append_veredicto(debate_dir, ver_path.read_text(encoding="utf-8"), writer="fan_in")
     (debate_dir / "status.json").write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
     reason = debate_dir / "DEGRADED_REASON.txt"
     if result["status"] == "DEGRADED":

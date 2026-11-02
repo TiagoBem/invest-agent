@@ -1,0 +1,117 @@
+{
+  "role": "MAC",
+  "thesis_id": "MAC-2026-11-02-r0c-UUP-long",
+  "symbol": "UUP",
+  "direction": "long",
+  "mechanism": "Post-FOMC (28 Oct hold with hawkish dissent preferring +25bp) the front-end policy path and FX still price USD firmness into the next session, not a cut-led USD fade. Channel 1 (policy odds + path): Polymarket Dec Fed hike25=0.7025 / hold=0.2740 / expected_change_bp=+17.975 (T:odds:polymarket:fed:2026-12:*; D-120 proxy, retrieved_after_cutoff_s=65); H.15 session 2026-10-29 T:fed:implied:h15:spread:2y_effr=73 bp (fed_policy_path; NOT CME probabilities; STALE vs cutoff — entry only if RSK has live UUP quote <15m). Statement E:fed:fomc_statement:2026-10-28 decision=hold, dissent_direction=hawkish. Channel 2 (FX): ECB EURUSD 1.1172 with chg:1m=-0.0161 (T:fx:ecb:eurusd:*); FXE last IEX 102.9 vs UUP 29.11 session 2026-10-27 (STALE pin — ATR/stop recompute from live quote). COT TFF euro_fx/usd_index z-scores are weekly context only (typical Friday refresh); not a same-day channel. Channel 3 (inflation vs labour): BLS Sep CPI-U mom z=+1.103 and core z=+1.125 vs soft payrolls (T:macro:bls:surp:*:2026-09) — hot prices keep Dec hike odds from collapsing. ADV material accepted on operational falsifiers and gap risk → shrink p toward baseline; direction unchanged. Overlap: QNT-2026-11-02-UUP-long is the same USD-hawk bet — RSK nets to one UUP sleeve (MAC does not claim additive notional). learning_meta / inject hit-rates are NOT evidence.",
+  "evidence_ids": [
+    "E:fed:fomc_statement:2026-10-28",
+    "T:odds:polymarket:fed:2026-12:hike25",
+    "T:odds:polymarket:fed:2026-12:hold",
+    "T:odds:polymarket:fed:2026-12:expected_change_bp",
+    "T:odds:polymarket:ecb:2026-12:hike25",
+    "T:odds:polymarket:ecb:2026-12:hold",
+    "T:rates:nyfed:effr:2026-10-29",
+    "T:fed:implied:h15:spread:2y_effr:2026-10-29",
+    "T:rates:ust:2Yr:2026-10-30",
+    "T:rates:ust:10Yr:2026-10-30",
+    "T:rates:ust:chg:10Yr:1m",
+    "T:fx:ecb:eurusd:2026-10-30",
+    "T:fx:ecb:eurusd:chg:1m",
+    "T:price:validated:iex:UUP:2026-10-27",
+    "T:price:validated:iex:FXE:2026-10-27",
+    "T:price:validated:iex:IEF:2026-10-27",
+    "T:price:validated:iex:TLT:2026-10-27",
+    "T:price:atr20:iex:UUP",
+    "T:price:atr20:iex:FXE",
+    "T:price:atr20:iex:IEF",
+    "T:price:atr20:iex:TLT",
+    "T:positioning:cftc_tff:euro_fx:lev_net_z52w:2026-10-27",
+    "T:positioning:cftc_tff:usd_index:lev_net_z52w:2026-10-27",
+    "T:macro:bls:surp:CUSR0000SA0:2026-09",
+    "T:macro:bls:surp:CUSR0000SA0L1E:2026-09",
+    "T:macro:bls:surp:CES0000000001:2026-09",
+    "T:macro:bls:surp:LNS14000000:2026-09",
+    "E:portfolio:holdings",
+    "E:news:benzinga:batch"
+  ],
+  "horizon": "ALPACA-PAPER-002 day-trade: enter pre_open/open 2026-11-02 only after RSK live UUP quote age <15m; flatten by regular close (stop-limit after fill).",
+  "pre_debate_p": 0.51,
+  "baseline": 0.5,
+  "refutation": "RESOLUTION (002): miss if UUP regular-session close <= entry_fill; hit if close > entry_fill. No pin to stale IEX 29.11. FALSIFIER C — ECB/EUR intradía (accionável): ANY of (i) T:odds:polymarket:ecb:2026-12:hike25 >= 0.85 (packet 0.843127) OR Δ vs packet >= +0.02 absolute; (ii) T:odds:polymarket:ecb:2026-12:hold <= 0.10 (packet 0.137966); (iii) live FXE last >= fxe_session_open_or_entry_ref + 0.5×ATR20_FXE (ATR20 FXE=0.42375 from T:price:atr20:iex:FXE) on a quote RSK can poll; (iv) ECB EURUSD print (ECB ref or live EURUSD proxy) >= 1.1172 × 1.003 (≥+0.3% vs T:fx:ecb:eurusd:2026-10-30); (v) ECB decision item appears as hike. If any of (i)–(v) fires before flatten → flatten/miss path (EUR-support). FALSIFIER B — rates/duration LIVE path (RSK-pollable): IEF last >= ief_entry_ref + 0.5×ATR20_IEF (ATR20=0.47875) OR TLT last >= tlt_entry_ref + 0.5×ATR20_TLT (ATR20=0.8075) on Alpaca/IEX live quotes during the session — duration rally proxy for soft-labour path killing USD-hawk. Secondary (next vintage, not required intradía): UST 2y <= 0.0441 OR 10y <= 0.0479 OR T:fed:implied:h15:spread:2y_effr <= 50. ENTRY GATE: no buy if live UUP quote age >= 15m or missing (RSK rule). Fed Dec hike25 < 0.50 before entry voids entry. COT weekly only (Friday) — not an intradía falsifier.",
+  "exit": "Protective stop-limit after fill per 002; hard flatten in close. Stop distance from LIVE entry_fill using live ATR if available, else T:price:atr20:iex:UUP=0.10875 (gap risk admitted). Immediate flatten if falsifier B or C trips. Cancel if -3% day / -8% week brake before buy. RSK nets notional with QNT-2026-11-02-UUP-long (single USD-hawk sleeve).",
+  "abstain": false,
+  "packet_as_of": "2026-11-02",
+  "information_cutoff": "2026-11-02T07:41:17+00:00",
+  "packet_sha256": "4444f83ff67dc61d38fcfc6f2f594f8174a418e3df42182602613d6477732047",
+  "bundle_sha256": "bdf78de503c8be843da5e409d62671eb64f6b2808f298d0a04ea60ee04cc96de",
+  "revision_of": "MAC-2026-11-02-r0b-UUP-long",
+  "adv_response_to": "20_critica_ADV_MAC_r0b.json",
+  "overlap": {
+    "peer_thesis_id": "QNT-2026-11-02-UUP-long",
+    "same_symbol_direction": true,
+    "rsk_instruction": "net_single_usd_hawk_sleeve",
+    "mac_additive_notional": false
+  },
+  "gap_risk": {
+    "iex_session_pin": "2026-10-27",
+    "h15_session": "2026-10-29",
+    "polymarket_retrieved_after_cutoff_s": 65,
+    "entry_requires_live_uup_quote_max_age_min": 15,
+    "sizing_effect": "shrink_toward_baseline"
+  },
+  "jui_flags_addressed": [
+    "resolution_close_vs_entry_fill",
+    "falsifier_ecb_actionable_band_and_fxe_eurusd",
+    "falsifier_duration_etf_live_ief_tlt",
+    "gap_risk_live_quote_gate",
+    "overlap_qnt_net_one_sleeve",
+    "cot_weekly_friday_only"
+  ],
+  "contradictions": [
+    {
+      "id": "A_hawk_usd",
+      "claim": "Hawkish path + hot CPI keep Dec hike odds elevated → USD/UUP firm into session.",
+      "supports": [
+        "T:odds:polymarket:fed:2026-12:hike25",
+        "T:macro:bls:surp:CUSR0000SA0:2026-09",
+        "E:fed:fomc_statement:2026-10-28"
+      ]
+    },
+    {
+      "id": "B_soft_labour_duration",
+      "claim": "Soft payrolls + duration rally → USD fade.",
+      "supports": [
+        "T:macro:bls:surp:CES0000000001:2026-09",
+        "T:rates:ust:chg:10Yr:1m"
+      ],
+      "falsifier_live": "IEF or TLT +0.5×ATR20 from session entry_ref on live quotes",
+      "falsifier_secondary": "2y<=0.0441 OR 10y<=0.0479 OR 2y-EFFR<=50"
+    },
+    {
+      "id": "C_ecb_also_hawk",
+      "claim": "Hawkish ECB / EUR rebound caps UUP.",
+      "supports": [
+        "T:odds:polymarket:ecb:2026-12:hike25",
+        "T:odds:polymarket:ecb:2026-12:hold"
+      ],
+      "falsifier_live": "ecb hike25>=0.85 OR Δ>=+2pp OR hold<=0.10 OR FXE +0.5ATR OR EURUSD +0.3% OR ECB hike decision"
+    }
+  ],
+  "chosen_contradiction": "A_hawk_usd",
+  "m0": {
+    "pre_debate_p": 0.54,
+    "post_debate_p": 0.51,
+    "change_reason": "ADV majority material on r0b: intradía falsifiers non-operational, stale IEX/H.15/Polymarket+65s gap risk, QNT overlap. Evidence direction still holds (Fed hike odds + CPI surp + EUR soft) but confidence shrunk toward baseline; not a theatrical cut. Operable B/C falsifiers and live-quote gate added.",
+    "new_evidence": []
+  },
+  "notes": [
+    "H.15 path proxy; session 2026-10-29 stale — not used as live kill alone.",
+    "Polymarket retrieved_after_cutoff_s=65 on every key.",
+    "IEX pins 2026-10-27; ATR from packet is fallback until live quote.",
+    "GDELT 429; x_narrative null; ECB latest_policy_press empty.",
+    "Cash 64048.74; UUP not held.",
+    "COT weekly Friday only.",
+    "learning_meta / inject_prior hit-rates NOT evidence."
+  ]
+}

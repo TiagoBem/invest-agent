@@ -1,0 +1,29 @@
+## Conta demo Alpaca (dinheiro fictício) — 28/10/2026 09:37 (Lisboa) · modo dry-run · protocolo 002 · fase pre_open
+
+- **Património:** 99 861.47 USD · liquidez 87 314.87 USD · investido 12 546.60 USD · queda desde o máximo -0.1% · património 'sombra' após custos estimados 99 847.90 USD.
+- **Sessão:** mercado fechado; ordens de ações ficam para a abertura de 2026-10-28.
+- **Ordens (28):** sell 0.706646 ETH/USD lim 2353.08 (planeada (dry-run)); buy 12.9097 SPY lim 773.54 (planeada (dry-run)); buy 13.7774 QQQ lim 724.82 (planeada (dry-run)); buy 16.8941 KROS lim 11.45 (planeada (dry-run)); buy 35.5617 RUM lim 5.73 (planeada (dry-run)); buy 16.3369 GRND lim 12.99 (planeada (dry-run)); buy 0.332541 FICO lim 695.72 (planeada (dry-run)); buy 0.978472 COKE lim 207.74 (planeada (dry-run)); buy 5.35032 DBX lim 37.11 (planeada (dry-run)); buy 6.7594 CARG lim 31.09 (planeada (dry-run)); buy 0.289734 MEDP lim 677.57 (planeada (dry-run)); buy 4.1012 IBTA lim 49.07 (planeada (dry-run)); buy 0.33214 MSCI lim 605.5 (planeada (dry-run)); buy 6.06383 DOCS lim 33.39 (planeada (dry-run)); buy 0.863346 ADBE lim 249.6 (planeada (dry-run)); buy 2.76937 CART lim 60.36 (planeada (dry-run)); buy 0.860927 MANH lim 234.97 (planeada (dry-run)); buy 5.04537 INTA lim 43.18 (planeada (dry-run)); buy 0.358497 IDXX lim 563.72 (planeada (dry-run)); buy 3.01478 EXEL lim 65.68 (planeada (dry-run)); buy 1.55732 WING lim 124.46 (planeada (dry-run)); buy 0.034808 NVR lim 5841.49 (planeada (dry-run)); buy 5.81041 PEGA lim 35.49 (planeada (dry-run)); buy 11.4056 YELP lim 18.83 (planeada (dry-run)); buy 0.773151 APP lim 264.17 (planeada (dry-run)); buy 0.933885 TEAM lim 220.45 (planeada (dry-run)); buy 2.62035 DECK lim 80.95 (planeada (dry-run)); buy 0.394038 CHE lim 511.24 (planeada (dry-run))
+- **Reconciliação:** OK (28 posições).
+- Lembrete: a conta demo não simula derrapagem nem dividendos; o resultado real seria pior. Não é prova de vantagem.
+{
+ "session": {
+  "is_open": false,
+  "phase": "pre_open",
+  "trading_date": "2026-10-28",
+  "next_open": "2026-10-28T09:30:00-04:00"
+ },
+ "mode": "dry-run",
+ "equity": 99861.47,
+ "cash": 87314.87,
+ "dd": -0.0013853000000000337,
+ "results": [],
+ "blocked": [],
+ "recon": {
+  "ok": true,
+  "diffs": [],
+  "n_positions": 28,
+  "unsynced_fills": 0
+ },
+ "log": [],
+ "killed": null
+}

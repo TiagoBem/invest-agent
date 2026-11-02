@@ -1,0 +1,20 @@
+{
+  "role": "ADV",
+  "thesis_id": "MAC-2026-11-02-r0c-UUP-long",
+  "objection": "RE-ATTACK r0c (fresh: 10_tese_MAC.json sha dec3a07f… + 15_resposta_MAC_ADV.json). CLOSED vs r0b — no longer decision-changing: (B) IEF/TLT live +0.5×ATR20 RSK-pollable; (C) ECB hike25≥0.85 or Δ≥+2pp / hold≤0.10 / FXE live +0.5×ATR / EURUSD +0.3% / ECB hike decision; live UUP quote age <15m entry gate; QNT overlap → net_single_usd_hawk_sleeve; p 0.54→0.51 toward baseline. MAJORITY MATERIAL = false for changing the decision further. OPEN residual (non-blocking / monitor only): (R1) Channel-1 still cites Polymarket fed hike25=0.702541 with retrieved_after_cutoff_s=65 — confirmatory narrative remains post-cutoff even if entry is live-gated. (R2) H.15 2y-EFFR session 2026-10-29 stays in mechanism as path colour (secondary falsifier only) — stale colour, not a live edge. (R3) ATR/stop fallback still packet IEX 2026-10-27 until live quote recomputes — gap between gate and first fill. (R4) p=0.51 is residual lean above 0.50 without a new packet surprise; ADV preferred shrink remains ≤0.50 if RSK sizes exploratório. No new evidence_ids since r0b; process fixes only. Default: do not escalate size on residual OPEN.",
+  "fresh_context": true,
+  "lenses": {
+    "correct": {
+      "material": false,
+      "note": "Operable B/C + live-quote gate + net sleeve + shrink to 0.51 address the r0b logic holes that changed the decision. Residual p=0.51 lean is preference, not a falsifiable break of the revised thesis text."
+    },
+    "current": {
+      "material": false,
+      "note": "Stale Polymarket/H.15/IEX pins remain in the packet but are demoted: entry requires live UUP <15m; B/C use live IEF/TLT/FXE paths. Residual OPEN R1–R3 are monitors, not majority material for another rewrite round."
+    },
+    "source_real": {
+      "material": false,
+      "note": "Live-quote and ETF ATR falsifiers are source-real relative to r0b's vintage-only kills. Polymarket post-cutoff citation is still imperfect source use for Channel-1 colour — residual only."
+    }
+  }
+}

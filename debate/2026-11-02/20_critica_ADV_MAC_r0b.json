@@ -1,0 +1,20 @@
+{
+  "role": "ADV",
+  "thesis_id": "MAC-2026-11-02-r0b-UUP-long",
+  "objection": "CLOSED (do not re-litigate): r0b remediated resolution→entry_fill; added falsifier text for ECB odds/decision and UST 2y/10y / 2y-EFFR; C now has a rule. OPEN MATERIAL vs MAC-2026-11-02-r0b-UUP-long (tese sha d6b1f45e22b4aa3bea7a0dc4d1baa49b309d68722b4c43b4409905e5d40bde27). (1) POLYMARKET +65s: packet gaps flag retrieved_after_cutoff_s=65 on every key; fed hike25=0.702541 / hold=0.274041 / expected_change_bp=17.975 and ecb hike25=0.843127 available_at 2026-11-02T07:40:10+00:00 vs information_cutoff 2026-11-02T07:41:17+00:00 — post-cutoff mids are not a clean PIT print for entry. (2) H.15 STALE: T:fed:implied:h15:spread:2y_effr:2026-10-29=73 bp and fwd path session 2026-10-29 flagged stale vs cutoff; is_probability=false proxy with term premium, not a live odds feed. (3) IEX PIN 27 Oct: UUP 29.11 / FXE 102.9 / ATR20=0.10875 (T:price:validated:iex:*:2026-10-27, T:price:atr20:iex:UUP) — Friday pin into Mon 02 Nov gap; stop ~1×ATR below entry_fill still inherits gap risk from stale vol. (4) NEW THRESHOLDS NOT INTRADAY-OPERABLE: falsifier C needs ecb hike25≥0.90 (+5.7pp from 0.843127) or hold≤0.05 or an ECB decision in latest_policy_press (still []); falsifier B needs 2y≤0.0441 (−15bp from T:rates:ust:2Yr:2026-10-30=0.0456) or 10y≤0.0479 or 2y-EFFR≤50 — UST par / H.15 do not refresh continuously before flatten in this packet, so B/C rarely bind inside a 002 session. (5) SHRINK-TO-BASE: pre_debate_p=0.54 with coin-flip FX prior and stale multi-day channels — no demonstrated session edge; p→0.50. Overlap with QNT UUP long remains one USD-hawk risk unit for RSK. Tool-printed (quote): JUI scoreable=true pre=0.5400 post=0.5400 baseline=0.5000.",
+  "fresh_context": true,
+  "lenses": {
+    "correct": {
+      "material": true,
+      "note": "Remediations on resolution/falsifier *text* accepted. Remaining logic hole: kill-switches that cannot fire inside the claimed horizon do not discipline a day-trade; p=0.54 still overstates edge → shrink-to-base. Do not credit ECB/rates falsifiers as operational until a mid-session refresh path exists."
+    },
+    "current": {
+      "material": true,
+      "note": "Still not current for 2026-11-02 open: Polymarket +65s after cutoff; H.15 session 2026-10-29 stale; IEX UUP/FXE/ATR pinned 2026-10-27 into Monday gap. These three alone keep the evidence base dated regardless of r0b text fixes."
+    },
+    "source_real": {
+      "material": true,
+      "note": "Sources are real keys but mistimed: Polymarket D-120 mids post-cutoff; H.15 proxy≠probability; IEX venue pin≠open auction. Falsifier B/C cite real ids yet depend on packet refreshes this box does not stream intradía — source-real gap between rule and operable print."
+    }
+  }
+}

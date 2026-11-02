@@ -3,7 +3,7 @@
     .venv/bin/python scripts/dac_repack.py --as-of 2026-10-29            # dry run: writes scratch/repack/<date>/
     .venv/bin/python scripts/dac_repack.py --as-of 2026-10-29 --write    # keeps the old packet as 00_pacote.prev_*.json
 
-Steps: refresh the Fed and ECB press RSS stores; re-collect free evidence at cutoff = now; keep the earlier cutoff as
+Steps: refresh the Fed and ECB press RSS stores and the BLS/BEA/Eurostat release calendars; re-collect free evidence at cutoff = now; keep the earlier cutoff as
 information_cutoff_r<N> in inputs.json; rebuild the bundle and the packet. Box env only. Prints the packet sha256,
 the cutoff and the gaps. If the RSS has no decision item yet, the ecb gap stays (no decision is ever written by hand)."""
 from __future__ import annotations
@@ -34,7 +34,9 @@ def main(argv=None) -> int:
     base = REPO
     rss = {}
     if not a.no_rss:
-        for name in ("fed_press_rss", "ecb_press_rss"):
+        # D-139: the release calendars (BLS, BEA, Eurostat) are refreshed in the same pass; each is one polite request.
+        for name in ("fed_press_rss", "ecb_press_rss", "bls_release_calendar", "bea_release_calendar",
+                     "eurostat_release_calendar"):
             try:
                 rss[name] = collectors_main(["run", name])
             except SystemExit as e:

@@ -36,6 +36,7 @@ _SOURCES = (
     ("fed_press_rss", "fed_press"),
     ("ecb_press_rss", "ecb_press"),
     ("eurostat_release_calendar", "eurostat"),
+    ("bea_release_calendar", "bea"),
 )
 
 # Opt-in collectors that fill the store this module reads. Not called by the morning pipeline.
@@ -44,13 +45,14 @@ CALENDAR_REFRESH_ADAPTERS = (
     "fed_press_rss",
     "ecb_press_rss",
     "eurostat_release_calendar",
+    "bea_release_calendar",
 )
 
 
 def calendar_refresh_commands(ciks: list[int] | None = None, store: str | None = None) -> list[list[str]]:
     """Argv lists for `python -m agent.collectors run`. SEC 8-K item 2.02 is included only when CIKs are given.
 
-    BEA has no adapter here. This is not a third-party earnings calendar.
+    BEA is `bea_release_calendar` (D-139). This is not a third-party earnings calendar.
     """
     base = ["python", "-m", "agent.collectors", "run"]
     store_args = ["--store", store] if store else []
@@ -161,6 +163,7 @@ def calendar_block(as_of: str, records: dict | None = None, *, past_days: int = 
         "sec_edgar": _earnings_events,
         "bls_release_calendar": _ics_events,
         "eurostat_release_calendar": _ics_events,
+        "bea_release_calendar": _ics_events,
         "fed_press_rss": _rss_events,
         "ecb_press_rss": _rss_events,
     }
@@ -172,8 +175,12 @@ def calendar_block(as_of: str, records: dict | None = None, *, past_days: int = 
     meetings = [dict(m) for m in STATIC_MEETINGS if _in_window(m["start"], lo, hi)]
     block["meetings"] = meetings
     block["window"] = {"from": lo, "to": hi}
-    block["bea_ics"] = {"status": "unavailable", "events": [],
-                        "reason": "no BEA calendar adapter in this repo; not fetched"}
+    # Legacy key kept for packets and prompts that read `bea_ics` (D-139: the adapter now exists).
+    if "bea_release_calendar" in records:
+        block["bea_ics"] = {"status": "see calendar.bea", "events": block["bea"].get("events") or []}
+    else:
+        block["bea_ics"] = {"status": "unavailable", "events": [],
+                            "reason": "bea_release_calendar not collected yet (python -m agent.collectors run bea_release_calendar)"}
     return block
 
 

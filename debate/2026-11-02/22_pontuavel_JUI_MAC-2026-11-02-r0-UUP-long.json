@@ -1,0 +1,38 @@
+{
+  "role": "JUI",
+  "thesis_id": "MAC-2026-11-02-r0-UUP-long",
+  "source_file": "10_tese_MAC.json",
+  "source_sha256": "2fb6defd4da5cc44f5ecb321552bf3d49b5c3a7037a26971c854d03829c5a7b8",
+  "packet_sha256": "4444f83ff67dc61d38fcfc6f2f594f8174a418e3df42182602613d6477732047",
+  "packet_sha256_match": true,
+  "bundle_sha256": "bdf78de503c8be843da5e409d62671eb64f6b2808f298d0a04ea60ee04cc96de",
+  "scoreable": true,
+  "thesis_schema_valid": true,
+  "abstain": false,
+  "always_bet_ok": true,
+  "pre_debate_p": 0.54,
+  "post_debate_p": 0.54,
+  "baseline": 0.5,
+  "brier_metric": "brier",
+  "lens_majority_material": false,
+  "lens_status": "pending (sem 20_critica_ADV no dia)",
+  "resolution_rule": "YES se fecho regular UUP 2026-11-02 > 29.11 (T:price:validated:iex:UUP:2026-10-27); NO se <= 29.11. Fonte de pontuação: barra IEX validada pela ferramenta, não texto de modelo.",
+  "evidence_check": {
+    "evidence_ids_in_packet": 20,
+    "evidence_ids_total": 20,
+    "not_in_evidence_keys_index": [
+      "E:fed:fomc_statement:2026-10-28 (presente no pacote como fomc_statement, mas fora de evidence_keys)"
+    ],
+    "numbers_traced_to_packet": true
+  },
+  "flags": [
+    "Referência de resolução é o fecho validado de 2026-10-27 (29.11), não o preço de entrada; um day-trade pode lucrar/perder com resultado oposto ao da resolução. ORQ deve fixar a regra acima ou trocar para close>entry_fill antes do registo final.",
+    "Falsifier em falta (canal wired ecb/policy_odds_market): contradição C cita T:odds:polymarket:ecb:2026-12:hike25 mas a refutação não inclui movimento das odds ECB nem decisão ECB.",
+    "Falsifier em falta (canal wired rates/fed_policy_path): sem limiar de UST 2y/10y nem spread 2y-EFFR que refute; contradição B (duração) fica sem gatilho mensurável.",
+    "Falsifier em falta (canal wired cot_tff): posicionamento citado como suporte sem condição de refutação (aceitável: actualiza só semanalmente).",
+    "inject_prior 0.632 (us_mkt_host_hit) não rastreável no pacote; learning_meta.cards vazio e marcado NOT evidence — não conta para p.",
+    "Dados com lacunas do pacote: preços IEX de 2026-10-27, H.15 de 2026-10-29 stale, Polymarket +65 s após cutoff, GDELT 429, x_narrative vazio."
+  ],
+  "ledger_append": "não exigido — sem ledger.jsonl em debate/2026-11-02/",
+  "printed": "JUI scoreable=true pre=0.5400 post=0.5400 baseline=0.5000"
+}

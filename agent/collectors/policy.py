@@ -108,6 +108,15 @@ POLICIES = {p.source_id: p for p in [
         ("https://www.bls.gov/opub/copyright-information.htm", "https://www.bls.gov/bls/pss.htm"), "2026-10-21",
         ("ics",), ("www.bls.gov",), "full", "permitted", min_interval_s=5.0, contact_user_agent=True,
         attribution="Source: U.S. Bureau of Labor Statistics", evidence=EV + "bls_copyright.txt"),
+    SourcePolicy(
+        "bea_release_calendar", "BEA news release schedule (iCalendar)", "permitted",
+        "Works of the U.S. Government are not subject to copyright (17 U.S.C. 105); BEA's 'Guidelines for Citing BEA' "
+        "ask for a citation and that no endorsement be implied. robots.txt (checked 2026-11-02) does not disallow "
+        "/news/schedule/ics/.",
+        ("https://www.bea.gov/help/guidelines-for-citing-bea", "https://www.bea.gov/news/schedule"), "2026-11-02",
+        ("ics",), ("www.bea.gov",), "full", "permitted", min_interval_s=5.0,
+        attribution="Source: U.S. Bureau of Economic Analysis", evidence="/workspace/research-notes/_evidence_2026-11-02/bea_citing.html",
+        notes="Release dates and titles only (no data values). D-139."),
     # ---- gated (not permitted): kept as explicit records so the refusal is visible and testable
     SourcePolicy(
         "ir_rss_generic", "Company investor-relations RSS feeds (Q4/Notified-hosted IR sites)", "unclear",

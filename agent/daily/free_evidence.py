@@ -176,7 +176,9 @@ def unresolved_universe(universe: list | None, ticker_by_cik: dict | None) -> li
 
 def parse_ticker_map(body: bytes) -> dict[int, str]:
     """SEC company_tickers.json -> {cik: ticker}. Titles are dropped."""
-    # Known gap (2026-10-28): SEC omits CIK 34088 (XOM) from company_tickers; CIK 1618921 (WBA) is delisted/private. Left unmapped on purpose, no guessed override.
+    # Known gap: SEC omits CIK 34088 (XOM) from company_tickers; the 10-Q/10-K cover-page fallback resolves it (2026-11-02:
+    # XOM priced). CIK 1618921 (WBA) went private in 2025 (no filing within COVER_MAX_AGE_D) and stays unmapped on
+    # purpose: no guessed override, the gap line names it.
     data = json.loads(body)
     rows = data.values() if isinstance(data, dict) else data
     out = {}
@@ -506,19 +508,32 @@ def save_gdelt_cache(base: Path, as_of: str, url: str, body: bytes, retrieved_at
     return out
 
 
-def latest_gdelt_cache(base: Path, as_of: str, cutoff: str) -> dict | None:
-    """Newest same-day cache whose retrieval is at or before the cutoff and whose query matches GDELT_QUERY."""
-    d = gdelt_cache_root(base) / as_of
-    if not d.exists():
-        return None
-    for p in sorted(d.glob("artlist_*.json"), reverse=True):
-        try:
-            j = json.loads(p.read_text())
-        except ValueError:
+# D-137: when no same-day cache exists, the freeze may cite the newest cache of the previous N calendar days (weekend,
+# holiday or a fully 429 morning). Rows stay point-in-time (seendate <= cutoff) and the gap names the stale age.
+GDELT_STALE_DAYS = 3
+
+
+def latest_gdelt_cache(base: Path, as_of: str, cutoff: str, lookback_days: int = 0) -> dict | None:
+    """Newest cache retrieved at or before the cutoff for GDELT_QUERY: same day first, then up to `lookback_days`
+    earlier calendar days. The returned dict carries `file`, `cache_day` and `stale_days` (0 = same day)."""
+    from datetime import date as _date, timedelta as _td
+    day0 = _date.fromisoformat(as_of)
+    for back in range(0, max(0, int(lookback_days)) + 1):
+        day = (day0 - _td(days=back)).isoformat()
+        d = gdelt_cache_root(base) / day
+        if not d.exists():
             continue
-        if j.get("schema") == "gdelt_artlist_cache/1" and j.get("query") == GDELT_QUERY and _le(j.get("retrieved_at_utc"), cutoff):
-            j["file"] = p.name
-            return j
+        for p in sorted(d.glob("artlist_*.json"), reverse=True):
+            try:
+                j = json.loads(p.read_text())
+            except ValueError:
+                continue
+            if (j.get("schema") == "gdelt_artlist_cache/1" and j.get("query") == GDELT_QUERY
+                    and _le(j.get("retrieved_at_utc"), cutoff)):
+                j["file"] = p.name
+                j["cache_day"] = day
+                j["stale_days"] = back
+                return j
     return None
 
 
@@ -667,6 +682,15 @@ def collect_live(base: Path, as_of: str, fetcher, cutoff: str, *,
                  macro_vehicles=MACRO_VEHICLE_SYMBOLS, extras=True, bls_fetch=None, store_rows=None) -> dict:
     """Best-effort. A missing source becomes a gap, never an exception for the morning run."""
     gaps: list[str] = []
+    # D-139: the Polymarket snapshot is taken first, before GDELT retries and the SEC/IEX pulls, so its observation
+    # time sits seconds (not minutes) after the cutoff. A failure here falls back to the later in-block fetch.
+    pm_early = None
+    if extras and os.environ.get("INVEST_AGENT_DAILY_BOX_ENV") == "1":
+        try:
+            from ..adapters import polymarket as PM
+            pm_early = PM.fetch()
+        except Exception:
+            pm_early = None
     if holdings is None:
         path = ledger_path(base)
         holdings = holdings_from_ledger(path) if path else None
@@ -756,12 +780,17 @@ def collect_live(base: Path, as_of: str, fetcher, cutoff: str, *,
                 save_gdelt_cache(base, as_of, url, got.body, cutoff)
             except Exception:
                 pass
-        cached = None if live_ok else latest_gdelt_cache(base, as_of, cutoff)
+        cached = None if live_ok else latest_gdelt_cache(base, as_of, cutoff, lookback_days=GDELT_STALE_DAYS)
         cached_ev = gdelt_evidence_from_cache(cached, cutoff) if cached else None
         if cached_ev:
+            stale = int(cached.get("stale_days") or 0)
+            cached_ev["content"]["stale_days"] = stale
+            cached_ev["content"]["cache_day"] = cached.get("cache_day")
             news.append(cached_ev)
             why = "HTTP 429 after retries" if getattr(got, "http_status", None) == 429 else "fetch failed"
-            _gap(gaps, f"news: GDELT live {why}; cited the same-day prefetch {cached['file']} "
+            which = ("the same-day prefetch" if stale == 0
+                     else f"a STALE prefetch from {cached.get('cache_day')} ({stale} day(s) old; weigh as background)")
+            _gap(gaps, f"news: GDELT live {why}; cited {which} {cached['file']} "
                        f"(retrieved {cached['retrieved_at_utc']}, before the cutoff)")
         elif live_ok:
             ev = gdelt_evidence(got.body, cutoff, cutoff)
@@ -827,12 +856,12 @@ def collect_live(base: Path, as_of: str, fetcher, cutoff: str, *,
            "gaps": gaps}
     if extras:
         out.update(_extras(base, as_of, cutoff, fetcher, calendar, fed_outputs, by, list(macro_vehicles or ()), creds,
-                           gaps, bls_fetch, store_rows, nyfed_outputs, series_window))
+                           gaps, bls_fetch, store_rows, nyfed_outputs, series_window, pm_early))
     return out
 
 
 def _extras(base, as_of, cutoff, fetcher, calendar, fed_outputs, by, vehicles, creds, gaps, bls_fetch, store_rows,
-            nyfed_outputs=None, series_window=None):
+            nyfed_outputs=None, series_window=None, pm_early=None):
     """r3 depth blocks (agent/daily/macro_extras.py). Each failure is a gap."""
     from . import macro_extras as X
     from ..debate.day_packet import read_source, store_dirs
@@ -953,7 +982,8 @@ def _extras(base, as_of, cutoff, fetcher, calendar, fed_outputs, by, vehicles, c
     live = os.environ.get("INVEST_AGENT_DAILY_BOX_ENV") == "1"
     # D-120: Polymarket prediction-market odds (Fed/ECB meetings); labelled, never presented as CME FedWatch
     try:
-        ob, oouts, og = policy_odds_market(cutoff, fetch_live=live)
+        ob, oouts, og = policy_odds_market(cutoff, fetch_live=live,
+                                           fetch=(lambda: pm_early) if pm_early is not None else None)
         res["policy_odds_market"] = ob
         res["extra_outputs"] += oouts
         for x in og:
@@ -988,13 +1018,17 @@ def _extras(base, as_of, cutoff, fetcher, calendar, fed_outputs, by, vehicles, c
     # D-122: X narrative attention from an agent-written drop file (the x connector is MCP-only)
     try:
         from ..adapters import x_narrative as XN
-        drop, path = XN.latest_drop(as_of, cutoff)
+        drop, path = XN.latest_drop(as_of, cutoff, lookback_days=XN.STALE_DAYS)
         if drop is None:
-            _gap(gaps, "x_narrative: no drop file for the day at or before the cutoff (an agent writes it with "
+            _gap(gaps, "x_narrative: no drop file for the day or the previous "
+                       f"{XN.STALE_DAYS} days at or before the cutoff (the Pre-DAC routine writes it with "
                        "scripts/x_narrative_drop.py after the x connector reads)")
         else:
             xouts, xb = XN.outputs(drop, cutoff)
             xb["file"] = path.name
+            if xb.get("stale_days"):
+                _gap(gaps, f"x_narrative: STALE drop from {xb.get('drop_day')} ({xb['stale_days']} day(s) old); "
+                           "counts are point-in-time, weigh as background attention")
             res["x_narrative"] = xb
             res["extra_outputs"] += xouts
     except Exception:

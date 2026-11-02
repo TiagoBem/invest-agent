@@ -1,0 +1,54 @@
+{
+  "trading_date": "2026-11-02",
+  "decision": "hold",
+  "tactical_orders": false,
+  "dissent": "RSK veto=true qty=0 on GATE D-128 (live UUP quote age ≫15m; US session closed until 14:30 UTC). Not a thesis/no-edge veto. ADV majority_material=false on both MAC r0c and QNT r0c. Authors keep UUP long sleeve; re-size after open with quote <15m.",
+  "mode": "completo",
+  "sleeve": {
+    "thesis_id": "SLEEVE-2026-11-02-UUP-long",
+    "rsk_instruction": "net_single_usd_hawk_sleeve",
+    "covers": [
+      "MAC-2026-11-02-r0c-UUP-long",
+      "QNT-2026-11-02-r0c-UUP-long"
+    ],
+    "post_p": {
+      "MAC": 0.51,
+      "QNT": 0.5
+    },
+    "direction": "long",
+    "symbol": "UUP"
+  },
+  "rsk": {
+    "path": "debate/2026-11-02/21_risco_RSK.json",
+    "sha256": "ecdf0d7410ca3980b903c06efbd4bfa0c022db9572e40bf7e11f5b5877348d71",
+    "printed": "RSK qty 0 stop 29.0 max_loss_usd 0.00 daily_loss_used_usd 0.00",
+    "veto": true,
+    "qty": 0,
+    "veto_class": "quote_gate_D-128"
+  },
+  "jui": {
+    "MAC": {
+      "path": "debate/2026-11-02/22_pontuavel_JUI_MAC-2026-11-02-r0c-UUP-long.json",
+      "sha256": "c79a800d62f000a2cb704c0c33503855782adc9d8f69e91d1019d5df6f00bf0e",
+      "printed": "JUI scoreable=true pre=0.5400 post=0.5100 baseline=0.5000",
+      "scoreable": true
+    },
+    "QNT": {
+      "path": "debate/2026-11-02/22_pontuavel_JUI_QNT-2026-11-02-r0c-UUP-long.json",
+      "sha256": "4497d1b6250b242531130c66176d9515aa87cb11bcb9395a4cf1878aed4bc6fc",
+      "printed": "JUI scoreable=true pre=0.5300 post=0.5000 baseline=0.5000",
+      "scoreable": true
+    }
+  },
+  "adv": {
+    "MAC_r0c_sha256": "7c3886b740bcf16e3542849ea19d032711a096d137a017d8d2a783b225c6f7c7",
+    "QNT_r0c_sha256": "359653a30f11136090fd0782e1eb66a22a224e60f58b3430a7f6af424b3690f3",
+    "lens_majority_material": false
+  },
+  "next": {
+    "action": "RSK re-size after US open with live UUP quote age <15m; then EXE dry-run then --submit if qty>0 and no veto",
+    "earliest_utc": "2026-11-02T14:30:00Z",
+    "conditional_plan_note": "|w|<=0.2% exploratory if gate passes (~6 sh @29.11, max_loss≈0.66); gap skip if open gap ≥1×ATR20"
+  },
+  "decisao_do_dia": "Hold tático até abertura US: sleeve UUP long (MAC+QNT net_single) aprovado em debate (ADV majority=false, JUI scoreable) mas RSK bloqueou entrada por quote stale (D-128). Re-size pós-14:30 UTC."
+}

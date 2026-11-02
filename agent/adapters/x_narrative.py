@@ -54,15 +54,78 @@ def validate_drop(d: dict) -> list[str]:
     return errs
 
 
-def latest_drop(as_of: str, cutoff: str, root: Path | None = None) -> tuple[dict | None, Path | None]:
-    d = (Path(root) if root is not None else ROOT) / as_of
-    if not d.exists():
-        return None, None
-    for p in sorted(d.glob("drop_*.json"), reverse=True):
-        j = json.loads(p.read_text())
-        if not validate_drop(j) and _aware(j["retrieved_at_utc"]) <= _aware(cutoff):
-            return j, p
+# D-137: a Monday, holiday or missed Pre-DAC slot falls back to the newest valid drop of the previous N calendar days.
+# Count rows are windowed by `end <= cutoff`, so an older drop is still point-in-time; the block names its age.
+STALE_DAYS = 3
+
+
+def latest_drop(as_of: str, cutoff: str, root: Path | None = None,
+                lookback_days: int = 0) -> tuple[dict | None, Path | None]:
+    """Newest valid drop retrieved at or before the cutoff: same day first, then up to `lookback_days` earlier days.
+    The returned drop carries `_stale_days` (0 = same day) and `_drop_day`."""
+    from datetime import date as _date, timedelta as _td
+    base = Path(root) if root is not None else ROOT
+    day0 = _date.fromisoformat(as_of)
+    for back in range(0, max(0, int(lookback_days)) + 1):
+        day = (day0 - _td(days=back)).isoformat()
+        d = base / day
+        if not d.exists():
+            continue
+        for p in sorted(d.glob("drop_*.json"), reverse=True):
+            try:
+                j = json.loads(p.read_text())
+            except ValueError:
+                continue
+            if not validate_drop(j) and _aware(j["retrieved_at_utc"]) <= _aware(cutoff):
+                j["_stale_days"] = back
+                j["_drop_day"] = day
+                return j, p
     return None, None
+
+
+def _rows(raw) -> list[dict]:
+    """Accept the connector's JSON as returned (an object with `data`, or the list itself)."""
+    if isinstance(raw, dict):
+        raw = raw.get("data") if "data" in raw else raw.get("counts")
+    return [r for r in (raw or []) if isinstance(r, dict) and {"start", "end", "tweet_count"} <= set(r)]
+
+
+def assemble_drop(counts_by_topic: dict, news_payloads: list, retrieved_at_utc: str) -> dict:
+    """Build a x_narrative_drop/1 from raw connector replies. counts_by_topic: {topic: reply of
+    get_posts_counts_recent(granularity=day)}; news_payloads: [(query, reply of search_news)]. Unknown topics are
+    refused; summaries, hooks and any post text are dropped."""
+    topics = {}
+    for topic, raw in sorted(counts_by_topic.items()):
+        if topic not in TOPICS:
+            raise ValueError(f"unknown topic {topic!r}; expected one of {sorted(TOPICS)}")
+        topics[topic] = {"query": TOPICS[topic], "counts": _rows(raw)}
+    news, seen = [], set()
+    for query, raw in news_payloads:
+        items = raw.get("data") if isinstance(raw, dict) else raw
+        for n in items or []:
+            if not isinstance(n, dict) or not n.get("id") or n["id"] in seen:
+                continue
+            url = n.get("url") or f"https://x.com/i/trending/{n['id']}"
+            seen.add(n["id"])
+            news.append({"id": str(n["id"]), "name": n.get("name") or n.get("title"), "url": url,
+                         "updated_at": n.get("updated_at") or n.get("last_updated_at_ms"), "query": query})
+    for n in news:
+        u = n.get("updated_at")
+        if isinstance(u, (int, float)):
+            n["updated_at"] = datetime.fromtimestamp(u / 1000, tz=timezone.utc).isoformat()
+    return {"schema": "x_narrative_drop/1", "retrieved_at_utc": retrieved_at_utc, "topics": topics, "news": news}
+
+
+def drop_status(as_of: str, cutoff: str, root: Path | None = None) -> dict:
+    """Readiness check for the Pre-DAC routine: is there a usable drop, how old, and how many topics have a full day."""
+    drop, path = latest_drop(as_of, cutoff, root, lookback_days=STALE_DAYS)
+    if drop is None:
+        return {"status": "missing", "as_of": as_of, "cutoff": cutoff}
+    outs, _ = outputs(drop, cutoff)
+    full = sorted({o["output_id"].split(":")[3] for o in outs if ":posts_1d:" in o["output_id"]})
+    return {"status": "ok" if drop.get("_stale_days") == 0 and len(full) == len(TOPICS) else "degraded",
+            "file": str(path), "stale_days": drop.get("_stale_days"), "topics_with_full_day": full,
+            "topics_expected": sorted(TOPICS), "stories": len(drop.get("news") or [])}
 
 
 def outputs(drop: dict, cutoff: str) -> tuple[list[dict], dict]:
@@ -95,5 +158,6 @@ def outputs(drop: dict, cutoff: str) -> tuple[list[dict], dict]:
     news = [{"id": n["id"], "title": n.get("name") or n.get("title"), "url": n["url"], "updated_at": n.get("updated_at"),
              "query": n.get("query")} for n in drop.get("news") or []
             if not n.get("updated_at") or _aware(n["updated_at"]) <= _aware(cutoff)]
-    block = {"schema": "x_narrative/1", "retrieved_at_utc": at, "note": NOTE, "keys": keys, "stories": news[:20]}
+    block = {"schema": "x_narrative/1", "retrieved_at_utc": at, "note": NOTE, "keys": keys, "stories": news[:20],
+             "stale_days": int(drop.get("_stale_days") or 0), "drop_day": drop.get("_drop_day")}
     return outs, block

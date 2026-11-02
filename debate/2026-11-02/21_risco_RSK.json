@@ -1,0 +1,72 @@
+{
+  "role": "RSK",
+  "thesis_id": "SLEEVE-2026-11-02-UUP-long",
+  "covers": [
+    "MAC-2026-11-02-r0c-UUP-long",
+    "QNT-2026-11-02-r0c-UUP-long"
+  ],
+  "rsk_instruction": "net_single_usd_hawk_sleeve",
+  "mac_additive_notional": false,
+  "qnt_additive_notional": false,
+  "veto": false,
+  "qty": 6,
+  "stop_price": 28.82,
+  "max_loss_usd": 1.74,
+  "daily_loss_used_usd": 1.74,
+  "printed": "RSK qty 6 stop 28.82 max_loss_usd 1.74 daily_loss_used_usd 1.74",
+  "veto_reason": null,
+  "live_quote": {
+    "source": "alpaca_paper_data_api /v2/stocks/snapshots feed=iex",
+    "polled_at": "2026-11-02T14:50:21.672818Z",
+    "latestQuote": {
+      "bp": 28.91,
+      "ap": 28.92,
+      "t": "2026-11-02T14:50:18.424728545Z",
+      "age_s": 3.2
+    },
+    "latestTrade": {
+      "p": 28.915,
+      "t": "2026-11-02T14:35:29.192782974Z"
+    },
+    "fresh": true
+  },
+  "gap_check": {
+    "prev_close_2026-10-30": 29.01,
+    "open_2026-11-02_iex": 28.915,
+    "atr20_live_iex": 0.1015,
+    "atr20_packet": 0.10875,
+    "gap_atr_live": -0.936,
+    "gap_atr_packet": -0.874,
+    "threshold": 1.0,
+    "pass": true,
+    "note": "Fri->Mon open gap is against the long (USD weaker) but below 1xATR20 skip."
+  },
+  "stop_rule": "stop = fresh ask 28.92 - 1.0xATR20 live 0.1015 = 28.82; max loss measured from higher of plan entry 29.11 and fresh quote (entry_for_risk). Flatten by session close (15 min buffer); exits not blocked by day limits (D-128).",
+  "conditional_resize_plan": {
+    "status": "EXECUTED - this document is the post-open re-size"
+  },
+  "evidence_ids": [
+    "T:price:validated:iex:UUP:2026-10-27",
+    "T:price:atr20:iex:UUP",
+    "T:price:rvol20:iex:UUP"
+  ],
+  "inputs": {
+    "10_tese_MAC.json": "dec3a07f8c0410c4…",
+    "10_tese_QNT.json": "40fe613da815c3e2…",
+    "20_critica_ADV_MAC_r0c.json": "7c3886b740bcf16e…",
+    "20_critica_ADV_QNT_r0c.json": "359653a30f111360…",
+    "22_pontuavel_JUI_MAC r0c": "c79a800d62f000a2cb704c0c33503855782adc9d8f69e91d1019d5df6f00bf0e",
+    "22_pontuavel_JUI_QNT r0c": "4497d1b6250b242531130c66176d9515aa87cb11bcb9395a4cf1878aed4bc6fc",
+    "00_pacote.json": "4444f83ff67dc61d…"
+  },
+  "parametric_leakage_risk": false,
+  "paper_only": true,
+  "limits_changed": false,
+  "resized_at": "2026-11-02T14:50:21.672818Z",
+  "weight": 0.002,
+  "notional_usd": 173.52,
+  "risk_entry": 29.11,
+  "risk_entry_note": "higher of plan entry and fresh price",
+  "equity": 99346.94,
+  "sizing_note": "p MAC 0.51 / QNT 0.50 in [0.49,0.51] -> exploratory |w|<=0.2% of equity; one sleeve notional (additive false); whole shares for stop-limit exit."
+}

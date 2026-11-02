@@ -6,18 +6,18 @@ Column rules (enforced by the script): **validated real data** = yes only with s
 
 | Status | Count |
 |---|---|
-| verified | 19 |
-| implemented_unvalidated | 56 |
-| partial | 10 |
+| verified | 21 |
+| implemented_unvalidated | 57 |
+| partial | 11 |
 | not_implemented | 0 |
 | blocked | 9 |
-| **total** | 94 |
+| **total** | 98 |
 
 | Level | Capabilities at 'yes' |
 |---|---|
-| implemented | 77 |
-| tested_synthetic | 86 |
-| validated_real_data | 19 |
+| implemented | 81 |
+| tested_synthetic | 90 |
+| validated_real_data | 21 |
 | validated_unattended | 0 |
 | validated_oos | 0 |
 
@@ -146,7 +146,7 @@ Column rules (enforced by the script): **validated real data** = yes only with s
 | L5 | External paid LLM API | blocked | no | no | no | no | n/a | owner_decision, resource: key + spend cap → Host-session provider (no extra cost) | — | Refusal path tested | — |
 | A4 | Scenarios | partial | partial | yes | no | no | no | — | test_rates_scenarios, test_valuation | Bear/base/bull DCF; rate scenarios on the real Treasury curve 20 Oct (reports/rates_scenarios_2026-10-20.md: exact repricing, carry breakeven, slope shocks, labelled model mandates) | Wire scenario section into the daily report (after the test week); equity scenarios need validated prices |
 | A6 | Non-equity analysis (rates curve, FX) | partial | partial | yes | no | no | no | — | test_daily | Real rates/FX levels, spreads and changes in the daily report | Curve factor decomposition |
-| D12 | GDELT metadata adapter (rate gate, coverage indicators, labelled evidence) | implemented_unvalidated | yes | yes | partial (fetch/parse) | no | n/a | — | test_gdelt | Real fetch 20 Oct (2 snapshots ok, one 429) | Daily wiring after the test week |
+| D12 | GDELT metadata adapter (rate gate, coverage indicators, labelled evidence) | implemented_unvalidated | yes | yes | partial (fetch/parse) | no | n/a | — | test_gdelt | Real fetch 20 Oct (2 snapshots ok, one 429); in the daily packet since 28 Oct; 2 Nov box egress: HTTP 429 after retries (D-137) | Find a GDELT egress that is not rate-limited, or accept Benzinga metadata as the primary news block |
 | A7 | Standalone opportunities research note (rates scenarios, FX, macro, SEC screen; evaluable / missing / possible conclusions; recommendation-language guard) | implemented_unvalidated | yes | yes | partial (one real-data note) | no | no | — | test_opportunities | Generated 20 Oct from real pinned snapshots: reports/opportunities_note_2026-10-20.md | Owner review; optional weekly cadence after the test week |
 | WC1 | Web collection framework (agent/collectors): policy/ToS gate, RFC 9309 robots gate, keep-alive sessions, per-host rate limit, retries with backoff + Retry-After, storage-gated conditional-GET cache, fingerprints, provenance, append-only vintage store | verified | yes | yes | yes | no | n/a | — | test_collectors, test_collectors_live | Synthetic: 29 tests. Real: live runs 21 Oct ~01:20 Lisbon through the full pipeline (robots parsed/404 handled, gate refusals, duplicates skipped on 2nd run, ETag cached for BLS); logs in /workspace/research-notes/collector_realrun_2026-10-21/ (local, outside repo) | Schedule outside the test week; add alerting on format_change events |
 | WC2 | SEC 8-K Item 2.02 earnings releases (EX-99.1): exact acceptance timestamps, headline, fiscal period, guidance sentences; realised earnings calendar + labelled next-window estimate | verified | yes | yes | yes | no | n/a | — | test_collectors, test_collectors_live | Real: AAPL, MSFT, TSLA 8-K 2.02 (6 filings, 0 rejected); acceptance time from the EDGAR index page (America/New_York) verified against the SGML ACCEPTANCE-DATETIME; submissions-JSON acceptanceDateTime found to be off by the NY UTC offset (+4.0 h in EDT) | Wire into event studies (EV1-EV5) as the timestamp source |
@@ -154,25 +154,10 @@ Column rules (enforced by the script): **validated real data** = yes only with s
 | WC4 | BLS economic news release schedule (iCalendar) with reschedule/cancel detection | verified | yes | yes | yes | no | n/a | — | test_collectors, test_collectors_live | Real: 313 events (2025-2026) parsed, TZID US-Eastern -> UTC, 0 rejected; 2nd run 313 duplicates skipped | Use as the PIT availability calendar for BLS series (replace the month+2 assumption) |
 | WC5 | Eurostat euro-indicator release calendar (iCalendar) | blocked | yes | yes | no | no | n/a | data_source: ec.europa.eu robots.txt availability → Eurostat data API (already integrated) for values; calendar dates manually | test_collectors | Parser tested on a real 3-event sample (fixture); live collection refused by the robots gate: ec.europa.eu/robots.txt answered 307 -> sorry.ec.europa.eu (HTML) on 21 Oct | Re-try later; owner may decide whether a redirect to an outage page counts as 'unavailable' (RFC 9309 allows) or keep fail-closed |
 | WC6 | Company IR RSS feeds | blocked | yes | yes | no | no | n/a | licence: per-issuer terms review → SEC 8-K EX-99.1 (WC2) | test_collectors, test_collectors_live | Adapter implemented; policy 'unclear' (IR RSS pages state no usage terms) -> refused before any network access (tested live) | Use SEC 8-K EX-99.1 (same press releases, permitted) |
-
-## M8 — Research workstream t13u (21 Oct 2026; ids RS* to avoid clashing with the agent-role ids R1–R13)
-
-| ID | Capability | Status | Implemented | Tested (synthetic) | Validated real data | Validated unattended | Validated predictively OOS | Blocked (dependency → alternative) | Tests | Evidence | Next |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| RS1 | CFTC COT collection (Legacy fut/combined, Disaggregated, TFF; full history 1986/1995/2006→2026-10-13) with sha256 manifest | verified | yes | yes | yes | no | n/a | — | test_cot | 66 official zips fetched 21 Oct ~01:04 Lisbon; `reports/data_vintages/cftc_cot_2026-10-21.json` | Weekly incremental fetch after the test week (opt-in) |
-| RS2 | COT point-in-time calendar (Fri 15:30 ET, holidays, 2013/2018-19/2025 shutdowns, 2023 ION incident, first-publication dates of TFF/Disaggregated history) | verified | yes | yes | yes (2026 schedule matched) | no | n/a | — | test_cot | 1,323,437 look-ahead checks in COT1, 0 violations; red team found and fixed the TFF backcast leak (COT6→COT6R) | Track revision vintages (only one vintage stored) |
-| RS3 | COT store + validation (append-only parsed vintages, duplicates, weekly gaps, OI identity, negatives) | verified | yes | yes | yes | no | n/a | — | test_cot | `validation__2026-10-21_r2.json`: 0 duplicates; OI-identity fails only in combined reports (239, cause not verified) | Investigate combined-report OI mismatches |
-| RS4 | COT indicators (net/gross, net/OI, Δ, trend, 3y/5y percentiles + z, COT index, extremes, category spreads) | verified | yes | yes | yes | no | n/a | — | test_cot | Used in COT1/COT6R and in the report-v2 snapshot | — |
-| RS5 | COT research batch (COT1–COT8, 21 hyp / 68 trials + COT6R) | verified (negative) | yes | yes | yes | no | **no** (0 eligible) | equity-index futures: no legal weekly price series | test_cot | `reports/cot_batch_2026-10-21.md`, `reports/cot_redteam_2026-10-21.md` | Equity-index COT with JKP monthly market returns (new pre-registration) |
-| RS6 | F2 quarterly revenue forecasting vs seasonal RW (SEC XBRL as filed, derived Q4) | verified | yes | yes | yes | no | yes for accuracy (MASE 0.62, 12/12 yrs) — not returns | — | test_f2_sur | `reports/study_F2_SUR_2026-10-21.md`, addendum | Vault evaluation (origins ≥ 2024) only after owner decision |
-| RS7 | Event-study engine (CAR/BHAR, date-clustered t, strict PIT entry) | implemented | yes | yes | no | no | n/a | licensed daily stock prices → none | test_event_study | synthetic only | Run H-EV1..5 when prices exist |
-| RS8 | Daily report v2 (evidence grades A–X, facts vs estimates, F2 forecasts, COT snapshot, retrospective) | implemented (opt-in) | yes | yes | yes (sample from real 2026-10-20 run) | no | n/a | — | test_daily_report_v2 | `reports/daily_v2_sample_2026-10-21.md` | Wire into the routine only after 27 Oct with a rehearsal |
-| RS9 | COT equity-index research (S&P 500 big+E-mini, Nikkei, MSCI EM vs JKP monthly market) | verified (negative) | yes | yes | yes | no | **no** (0/17) | — | test_cot_equity | `reports/cot_eq_batch_2026-10-21.md`, red team | — |
-| RS10 | Treasury auction events (FiscalData auctions_query, dev range only) + 10-K/A restatement proxy | verified | yes | yes | yes | no | AUC no; RST accuracy flag only | when-issued yields for tails → not available | test_auc_rst | `reports/study_AUC_RST_2026-10-21.md`, `reports/rst_redteam_2026-10-21.md` | Use the 10-K/A flag to widen F1/F2 intervals (new pre-registration) |
-| RS11 | EDGAR full-index (master.gz 2009–2023) → NT late-filing flags; 10-K/A flag for interval calibration | verified | yes | yes | yes | no | accuracy only (H-NT2 rev, H-CAL1 F1-rev/F2) | — | test_cal_nt | `reports/study_CAL_NT_2026-10-21.md`, `reports/nt_redteam_2026-10-21.md` | F1 v2 with NT feature (new pre-registration) |
-| RS12 | F2 one-shot holdout (frozen protocol, guarded runner, independent red team) | verified | yes | yes | yes | no | **yes for accuracy** (holdout OLS/SRW 0.657, 7/7 quarters) — not returns | — | test_f2_holdout | `reports/F2_holdout_2026-10-21.md` | Score new F2 forecasts prospectively (origins ≥ 2026-10) |
-| RS13 | Retrospective calibration of the daily rules (DFCAL) using the real rule functions | verified | yes | yes | yes | no | DF-FX/1 calibrated (dev); DF-RATES/1 worse than coin | — | test_dfcal | `reports/study_DFCAL_2026-10-21.md` | Owner decision on DF-RATES/1 after 27 Oct |
-| RS14 | Opt-in SEC contact for the daily CLI (`--box-env`) | implemented (branch only) | branch | yes | no | no | n/a | applies after the test week | test_daily_sec_env (branch) | `patches/D-072_sec_daily_env_after_2026-10-27.patch` | Rehearsal, then enable with Tiago's approval |
+| WC7 | BEA news-release calendar (ICS): GDP, Personal Income and Outlays, trade release dates in the DAC packet and upcoming events | verified | yes | yes | yes | no | n/a | — | test_d137_daily_intelligence | Real collect 2 Nov 17:56 Lisbon: 168 events, 0 rejected, robots parsed; packet calendar.bea ok (D-139) | — |
+| WC8 | X narrative drop from the MCP x connector (assemble, check, labelled stale fallback) | implemented_unvalidated | yes | yes | no | no | n/a | — | test_d137_daily_intelligence | Offline assembly and check tests; no drop written by a morning routine yet (D-137) | Add the steps to the Pre-DAC routine prompt |
+| O11 | DAC fan-in day close (COMPLETE/DEGRADED, derived drops, coverage, session log) | verified | yes | yes | yes | no | n/a | — | test_d126_intelligence, test_d137_daily_intelligence | Real close of debate/2026-11-02: COMPLETE with coverage warnings ecb_policy and sec_ex99 (D-138) | Add to the DAC routine after the verdict |
+| O12 | Time Machine session replay (seed 19) on an in-memory 5-minute pool | partial | yes | yes | no | no | n/a | — | test_d126_intelligence | Synthetic determinism and degrade tests only; every live note degrades (no pool, no target/entry time) | Fetch a per-run in-memory pool and extend the EXE intent schema |
 
 ## Technical functioning vs investment performance (kept separate)
 

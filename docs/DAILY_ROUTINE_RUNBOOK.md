@@ -182,7 +182,9 @@ In `daily/<D>/bundle.json` look for `T:price:validated:iex:`, `E:news:` and `E:p
 
 ## DAC close (D-126)
 
-The 07:30 pipeline does not decide that the debate finished. When `debate/<date>/READY_TO_CLOSE` exists, `scripts/daily_routine.sh` runs `python -m agent.debate.fan_in --root debate/<date> --close`. A DEGRADED result is logged and does not change the pipeline exit code. The explicit close is `python3 scripts/dac_close_day.py --root debate/<date> --close`.
+The 07:30 pipeline does not decide that the debate finished. When `debate/<date>/READY_TO_CLOSE` exists, `scripts/daily_routine.sh` runs `python -m agent.debate.fan_in --root debate/<date> --close`. A DEGRADED result is logged and does not change the pipeline exit code. The explicit close is `python3 scripts/dac_close_day.py --root debate/<date> --close`. Since D-138 it accepts the file names the live DAC writes, derives drops from the packet and writes a `coverage` block; 2 Nov 2026 was the first real COMPLETE close. Nothing writes `READY_TO_CLOSE` yet, so the DAC routine should call the explicit close after the verdict (`DAC_OPERATIONS.md` §10.3).
+
+Free-evidence fallbacks (D-137, D-139): X and GDELT use a labelled stale file of up to 3 days when the same-day one is missing, never one retrieved after the cutoff; the packet `calendar.bea` section comes from `bea_release_calendar`; the Polymarket snapshot is taken first in the collection.
 
 ## Rehearsal (for maintainers, not for the routine)
 

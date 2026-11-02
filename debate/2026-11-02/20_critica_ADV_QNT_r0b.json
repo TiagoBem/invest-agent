@@ -1,0 +1,20 @@
+{
+  "role": "ADV",
+  "thesis_id": "QNT-2026-11-02-r0b-UUP-long",
+  "objection": "CLOSED (do not re-litigate): r0b sets RESOLUTION close vs entry_fill; adds ECB odds/decision falsifier; adds FX falsifier (EURUSD≥1.1228 / FXE close≥103.3238); keeps rates/H.15 falsifier text. OPEN MATERIAL vs QNT-2026-11-02-r0b-UUP-long (tese sha 1225076a147d9cc6766e1f1edccbf9612ab164899aa284d35c8a36fc0c0b644a). (1) OVERLAP MAC: same UUP long / same packet / same hawk stack as MAC-2026-11-02-r0b-UUP-long — one USD-hawk hypothesis; RSK must net QNT+MAC as a single risk unit. (2) MOM vs POLICY: price channel still IEX mom through 2026-10-27 (T:price:series:iex:UUP) — admitted #-print mom-z failure mode; 'second channels' remain Polymarket+H.15+BLS levels already flagged stale/lagged, not independent surprises. Mom+stale-proxy ≠ two edges. (3) ECB THRESHOLDS EXTREME: hike25≥0.90 from packet 0.843127 (+5.7pp) or hold≤0.05 — mild EUR-support that hurts UUP rarely trips; latest_policy_press still empty in packet. (4) STALE STACK: IEX UUP/FXE/ATR pin 2026-10-27; Polymarket retrieved_after_cutoff_s=65 (fed hike25=0.702541); H.15 2y-EFFR=73 bp session 2026-10-29 stale vs cutoff 2026-11-02T07:41:17+00:00. FX falsifier uses ECB EURUSD daily ref (T:fx:ecb:eurusd:2026-10-30=1.1172) — not a continuous intradía print; FXE threshold still references Friday ATR. (5) SHRINK-TO-BASE: pre_debate_p=0.53 with tiny eurusd skill — p→0.50. ",
+  "fresh_context": true,
+  "lenses": {
+    "correct": {
+      "material": true,
+      "note": "Resolution/entry_fill and FX falsifier text are improvements — accepted. Remaining: mom channel is still the failure mode dressed with stale policy levels; ECB kill needs an extreme jump; overlap with MAC doubles one bet. p=0.53 → shrink-to-base."
+    },
+    "current": {
+      "material": true,
+      "note": "Unchanged currency holes: IEX pin 2026-10-27 into Mon gap; Polymarket +65s; H.15 session 2026-10-29 stale. ECB EURUSD falsifier depends on next daily ref or FXE session path — not shown as a live wired refresh before open."
+    },
+    "source_real": {
+      "material": true,
+      "note": "Polymarket≠CME; H.15 proxy≠probability; IEX venue series≠open auction. FXE ATR-based EUR bounce rule is more source-real than ECB 0.90 odds, but still anchored on Friday pin. Demand current prints or hold_thesis."
+    }
+  }
+}

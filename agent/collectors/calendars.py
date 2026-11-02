@@ -3,6 +3,7 @@
             (URL built by the 'Copy calendar URL' generator on /eurostat/web/main/subscribe/ics.format;
              category 2 = 'Euro indicator release'). Events are DATE-only (no clock time published in the feed).
   BLS:      https://www.bls.gov/schedule/news_release/bls.ics (TZID US-Eastern -> America/New_York)
+  BEA:      https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics (DTSTART in UTC; D-139)
 Each run is a complete SNAPSHOT: rescheduled releases appear as revisions (same UID, new date) and cancelled ones as
 'disappeared' events in the vintage store."""
 import datetime as dt
@@ -67,3 +68,10 @@ class EurostatReleaseCalendar(ICSCalendar):
 class BLSReleaseCalendar(ICSCalendar):
     source_id = "bls_release_calendar"
     URL = "https://www.bls.gov/schedule/news_release/bls.ics"
+
+
+class BEAReleaseCalendar(ICSCalendar):
+    """BEA news-release schedule (GDP, Personal Income and Outlays / PCE, trade, ...). Public domain (U.S. federal
+    work); BEA asks for citation. D-139 replaces the packet's 'no BEA calendar adapter' gap."""
+    source_id = "bea_release_calendar"
+    URL = "https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics"

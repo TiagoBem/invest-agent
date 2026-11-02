@@ -1,0 +1,39 @@
+{
+  "role": "QNT",
+  "responds_to": "20_critica_ADV_QNT.json",
+  "responds_to_sha256": "7118da69d8e427f700845b6fcd3d5831bdb326386efe054e08b69dd189cbb8c5",
+  "thesis_id": "QNT-2026-11-02-r0c-UUP-long",
+  "fresh_context_attack_accepted": true,
+  "lens_majority_material": true,
+  "actions": [
+    {
+      "adv_point": 1,
+      "fix": "overlap MAC UUP long → rsk_instruction=net_single_usd_hawk_sleeve; qnt_additive_notional=false (MAC already declared same)."
+    },
+    {
+      "adv_point": 2,
+      "fix": "mom IEX 27 Oct ≠ independent edge vs stale policy stack → shrink-to-base p 0.53→0.50 (m0); direction kept always-bet."
+    },
+    {
+      "adv_point": 3,
+      "fix": "ECB limiar aligned MAC r0c: hike25>=0.85 OR Δ>=+0.02 OR hold<=0.10 (not bare 0.90)."
+    },
+    {
+      "adv_point": 4,
+      "fix": "FX falsifier LIVE path: FXE last >= session_open/entry_ref + 0.5×ATR20 (0.42375); EURUSD >= 1.1205 (+0.3%); not Friday pin alone."
+    },
+    {
+      "adv_point": 5,
+      "fix": "entry only with live UUP quote age <15m; Fri→Mon gap skip if ≥1×ATR20 against."
+    }
+  ],
+  "p_change": {
+    "from": 0.53,
+    "to": 0.5,
+    "baseline": 0.5
+  },
+  "updated_files": [
+    "10_tese_QNT.json",
+    "15_resposta_QNT_ADV.json"
+  ]
+}

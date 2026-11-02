@@ -1,0 +1,55 @@
+{
+  "role": "JUI",
+  "thesis_id": "MAC-2026-11-02-r0b-UUP-long",
+  "source_file": "10_tese_MAC.json",
+  "source_sha256": "d6b1f45e22b4aa3bea7a0dc4d1baa49b309d68722b4c43b4409905e5d40bde27",
+  "revises": "MAC-2026-11-02-r0-UUP-long",
+  "supersedes_jui": "22_pontuavel_JUI_MAC-2026-11-02-r0-UUP-long.json",
+  "packet_sha256": "4444f83ff67dc61d38fcfc6f2f594f8174a418e3df42182602613d6477732047",
+  "packet_sha256_match": true,
+  "bundle_sha256": "bdf78de503c8be843da5e409d62671eb64f6b2808f298d0a04ea60ee04cc96de",
+  "scoreable": true,
+  "thesis_schema_valid": true,
+  "abstain": false,
+  "always_bet_ok": true,
+  "pre_debate_p": 0.54,
+  "post_debate_p": 0.54,
+  "baseline": 0.5,
+  "brier_metric": "brier",
+  "lens_majority_material": true,
+  "lens_status": "ADV 20_critica_ADV_MAC_r0b.json majority material=true (correct=True, current=True, source_real=True)",
+  "resolution_rule": "YES se fecho regular UUP 2026-11-02 > entry_fill (preço Alpaca do buy); NO se close <= entry_fill. Não usar o fecho IEX 29.11 (2026-10-27) como âncora.",
+  "evidence_check": {
+    "evidence_ids_in_packet": 24,
+    "evidence_ids_total": 24,
+    "missing_from_packet": [],
+    "numbers_traced_to_packet": true,
+    "jui_flags_addressed_by_author": [
+      "resolution_close_vs_entry_fill",
+      "falsifier_ecb_odds_or_decision",
+      "falsifier_ust_2y_10y_or_2y_effr_spread",
+      "cot_weekly_friday_only"
+    ]
+  },
+  "flags": [
+    "r0b substitui r0 (MAC-2026-11-02-r0-UUP-long); resolução agora close vs entry_fill — flag de pin 29.11 encerrado para scoring.",
+    "Falsifiers C (ECB hike25>=0.90 / hold<=0.05 / decisão hike) e B (2y<=0.0441 / 10y<=0.0479 / 2y-EFFR<=50bp) presentes e mensuráveis.",
+    "IEX pin 2026-10-27 permanece como contexto de preço (gap até Mon 02 Nov), mas já não é a referência de resolução.",
+    "Polymarket retrieved_after_cutoff_s=65 em todas as chaves.",
+    "H.15 session 2026-10-29 stale vs cutoff; proxy≠odds (is_probability=False).",
+    "COT TFF weekly — MAC marca correctamente como não-falsifier same-day.",
+    "GDELT 429; x_narrative vazio; ECB latest_policy_press vazio no pacote.",
+    "entry_fill ainda não existe no pacote (pré-trade) — resolução fica scorable ex-post quando o fill Alpaca existir; até lá o forecast está bem definido condicionalmente."
+  ],
+  "ledger_append": "não exigido — sem ledger.jsonl em debate/2026-11-02/",
+  "printed": "JUI scoreable=true pre=0.5400 post=0.5400 baseline=0.5000",
+  "adv_critique_file": "20_critica_ADV_MAC_r0b.json",
+  "adv_critique_sha256": "6dcb23da8f57b836565721a2b324cd11171dc850f116944717b64c01200173a3",
+  "adv_sha_orq_claimed": "d909bc312d78ae558ebdacb4796619309d4faacccd3e5d3b91bd17b4dfd25d11",
+  "adv_sha_match_orq": false,
+  "lens_votes": {
+    "correct": true,
+    "current": true,
+    "source_real": true
+  }
+}

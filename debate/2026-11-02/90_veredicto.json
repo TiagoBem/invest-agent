@@ -1,0 +1,91 @@
+{
+  "trading_date": "2026-11-02",
+  "decision": "approved",
+  "tactical_orders": true,
+  "dissent": "Pre-open RSK veto (D-128 stale quote) superseded by post-open re-size 14:50 UTC with live IEX quote age <30s. ADV majority_material=false on MAC r0c and QNT r0c.",
+  "mode": "completo",
+  "sleeve": {
+    "thesis_id": "SLEEVE-2026-11-02-UUP-long",
+    "rsk_instruction": "net_single_usd_hawk_sleeve",
+    "covers": [
+      "MAC-2026-11-02-r0c-UUP-long",
+      "QNT-2026-11-02-r0c-UUP-long"
+    ],
+    "post_p": {
+      "MAC": 0.51,
+      "QNT": 0.5
+    },
+    "direction": "long",
+    "symbol": "UUP"
+  },
+  "rsk": {
+    "path": "debate/2026-11-02/21_risco_RSK.json",
+    "sha256": "364d14d9f8a2249243777e1aae376d49c9f042f271d76e2fa4bbf82b8959e72a",
+    "printed": "RSK qty 6 stop 28.82 max_loss_usd 1.74 daily_loss_used_usd 1.74",
+    "veto": false,
+    "qty": 6,
+    "stop_price": 28.82,
+    "preopen_doc": "debate/2026-11-02/21_risco_RSK_preopen_0916Z.json"
+  },
+  "jui": {
+    "MAC": {
+      "path": "debate/2026-11-02/22_pontuavel_JUI_MAC-2026-11-02-r0c-UUP-long.json",
+      "sha256": "c79a800d62f000a2cb704c0c33503855782adc9d8f69e91d1019d5df6f00bf0e",
+      "printed": "JUI scoreable=true pre=0.5400 post=0.5100 baseline=0.5000",
+      "scoreable": true
+    },
+    "QNT": {
+      "path": "debate/2026-11-02/22_pontuavel_JUI_QNT-2026-11-02-r0c-UUP-long.json",
+      "sha256": "4497d1b6250b242531130c66176d9515aa87cb11bcb9395a4cf1878aed4bc6fc",
+      "printed": "JUI scoreable=true pre=0.5300 post=0.5000 baseline=0.5000",
+      "scoreable": true
+    }
+  },
+  "adv": {
+    "MAC_r0c_sha256": "7c3886b740bcf16e3542849ea19d032711a096d137a017d8d2a783b225c6f7c7",
+    "QNT_r0c_sha256": "359653a30f11136090fd0782e1eb66a22a224e60f58b3430a7f6af424b3690f3",
+    "lens_majority_material": false
+  },
+  "next": {
+    "action": "16:45 midday cycle places UUP stop-limit; 20:30 close cycle flattens tactical sleeve"
+  },
+  "decisao_do_dia": "Sleeve UUP long executado pós-abertura: RSK re-size com quote IEX fresca, gap −0.94×ATR20 (<1×), ~6 ações a 28.93 (≈173 USD, 0.17% do património), stop 28.82, perda máx. 1.74 USD.",
+  "gap_check": {
+    "prev_close_2026-10-30": 29.01,
+    "open_2026-11-02_iex": 28.915,
+    "atr20_live_iex": 0.1015,
+    "atr20_packet": 0.10875,
+    "gap_atr_live": -0.936,
+    "gap_atr_packet": -0.874,
+    "threshold": 1.0,
+    "pass": true,
+    "note": "Fri->Mon open gap is against the long (USD weaker) but below 1xATR20 skip."
+  },
+  "exe": {
+    "orders_intent": "debate/2026-11-02/orders_intent.json",
+    "dry_run": "2026-11-02T14:52Z ok (after CFEE recon fix)",
+    "submit": "2026-11-02T14:53Z protocol 002 phase open",
+    "UUP": {
+      "order_id": "170ad95b-7e29-4f0a-88f2-d990830bd4fd",
+      "qty": 5.980128,
+      "limit": 29.05,
+      "status": "filled",
+      "filled_avg_price": 28.93
+    },
+    "core_rebalance_same_cycle": [
+      "sell CARG 1.105413",
+      "sell IDXX 0.104869",
+      "sell EXEL 0.511695",
+      "sell WING 0.539559",
+      "buy SPY 13.007248",
+      "buy QQQ 14.234491"
+    ],
+    "exit": "stop-limit 28.82 (limit 28.68) placed by the 16:45 Lisbon midday cycle; flatten by close-phase cycle ~20:30 Lisbon"
+  },
+  "fix": {
+    "issue": "pre-submit reconciliation mismatch (ledger cash 4.12 below broker) would have triggered BROKER_KILL and cancel_all on --submit",
+    "cause": "Alpaca CFEE 'Coin Pair Transaction Fee (USD)' activity (28 Oct, -4.11) posts without a symbol, so sync_fees booked it without settling the open backfill estimate -> fee counted twice",
+    "change": "agent/broker/cycle.py sync_fees: a symbol-less CFEE settles the closest open estimate (fill_date <= activity date, amount within 50%)",
+    "tests": "tests/test_broker_alpaca.py 35 OK, test_protocol_002 9 OK"
+  }
+}

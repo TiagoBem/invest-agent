@@ -1,0 +1,48 @@
+{
+  "role": "JUI",
+  "thesis_id": "QNT-2026-11-02-UUP-long",
+  "source_file": "10_tese_QNT.json",
+  "source_sha256": "c8f06c0f27920aa1e6850fbdf369e6e18016730e93a366bc3a9db02fada7f1d7",
+  "packet_sha256": "4444f83ff67dc61d38fcfc6f2f594f8174a418e3df42182602613d6477732047",
+  "packet_sha256_match": true,
+  "bundle_sha256": "bdf78de503c8be843da5e409d62671eb64f6b2808f298d0a04ea60ee04cc96de",
+  "scoreable": true,
+  "thesis_schema_valid": true,
+  "abstain": false,
+  "always_bet_ok": true,
+  "pre_debate_p": 0.53,
+  "post_debate_p": 0.53,
+  "baseline": 0.5,
+  "brier_metric": "brier",
+  "lens_majority_material": false,
+  "lens_status": "pending (sem 20_critica_ADV no dia)",
+  "resolution_rule": "YES se fecho regular UUP 2026-11-02 > 29.11 (T:price:validated:iex:UUP:2026-10-27); NO se <= 29.11. Fonte de pontuação: barra IEX validada pela ferramenta, não texto de modelo. Day-trade: P&L vs entry_fill pode divergir do resultado pontuado.",
+  "evidence_check": {
+    "evidence_ids_in_packet": 15,
+    "evidence_ids_total": 15,
+    "missing_from_packet": [],
+    "numbers_traced_to_packet": true,
+    "traced": {
+      "UUP_close_2026-10-27": 29.11,
+      "atr20": 0.10875,
+      "polymarket_fed_hike25": 0.702541,
+      "polymarket_fed_hold": 0.274041,
+      "polymarket_expected_change_bp": 17.975,
+      "h15_2y_effr_bp": 73.0,
+      "bls_cpi_surp_z": 1.103,
+      "bls_core_surp_z": 1.125
+    }
+  },
+  "flags": [
+    "Resolução referida ao fecho IEX validado 2026-10-27 (29.11), não ao preço de entrada; ORQ deve fixar close>29.11 vs close>entry_fill antes do registo final.",
+    "Falsifier em falta (canal wired policy_odds ECB): pacote tem T:odds:polymarket:ecb:2026-12:* mas a tese/refutação QNT não usa odds nem decisão ECB.",
+    "Falsifier FX suave: FXE/eurusd estão em evidence_ids, mas a refutação não fixa limiar FX explícito (só UUP−1×ATR20 e odds Fed/H.15).",
+    "Rates: refutação inclui colapso hike25 sem compressão H.15 2y−EFFR — canal rates/fed_policy_path coberto.",
+    "IEX pin: última sessão de preço 2026-10-27 (fim-de-semana/feriado até cutoff 2026-11-02).",
+    "Polymarket retrieved_after_cutoff_s=65 em todas as chaves Fed Dez.",
+    "H.15 session 2026-10-29 stale vs cutoff; proxy≠odds (is_probability=False).",
+    "BLS surp is_estimate (não street); GDELT 429; x_narrative vazio; COT descriptive_only (QNT não usou como confirmatório)."
+  ],
+  "ledger_append": "não exigido — sem ledger.jsonl em debate/2026-11-02/",
+  "printed": "JUI scoreable=true pre=0.5300 post=0.5300 baseline=0.5000"
+}

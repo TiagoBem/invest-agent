@@ -175,12 +175,13 @@ PIDs can change after a restart; `runner.pid` and `progress_advanced.json` (`pid
 ### 8.2 The working tree is shared with live runners
 `studies/historical_sim/advanced_lived/` is currently **untracked** in git and is written continuously. Commits made while runners are live stage explicit paths only (docs, code), never `git add -A`. `scripts/historical_sim/host_peek.py` carries a small uncommitted output-format change made by the host drain; leave it to the drain owner.
 
-### 8.3 Divergence between the private tree and GitHub (important)
-GitHub `main` is ahead of the box's sanitised `publish/main` by PR #3 (`9657de1`, "lived daily hist-sim beside the rule_dac baseline"), produced by a cloud agent on branch `cursor/advanced-historical-sim-81a2`. That PR adds a **different implementation** of a lived pass (`advanced_batch.py`, `debate_file.py`/`FileDebateProvider`, `sessions.py`, `run_advanced.sh`, `agent/learning/hist_sim_lessons.py`, `--retry-timeouts`, D-116/D-117) that is **not present in the private `main`** on the box. The run actually executing on the box is the local `advanced.py --out-dir … --host-queue …` path. Consequences:
+### 8.3 Private tree and GitHub (resolved 2 Nov 2026)
+PR #3 (`9657de1`) is integrated into private `main` (`2bf6b52`, D-134) and GitHub `main` was fast-forwarded to `1fb6de5` on 2 Nov 17:47 Lisbon (D-136). The two lived implementations now coexist:
 
-- **Hold `scripts/sync_github.sh` (including the 21:00 routine) until the private `main` integrates PR #3.** The 27 Oct docs publication (`de7c979`) fast-forwarded local `publish/main` onto GitHub `main`, so the script's ancestry check now passes; an export built from the current private HEAD would therefore add a commit that deletes PR #3's files from GitHub (no force involved, but a real regression). Before PR #3 was integrated locally the script refused with "diverged"; that guard no longer applies.
-- Both implementations target `studies/historical_sim/advanced_lived/` and both write a file called `lessons.jsonl` with **different schemas**. Do not start `run_advanced.sh` against the same directory while the host-queue runner owns it. Details: `HIST_SIM_GUIDE.md` §6.
-- `--retry-timeouts` exists only in the PR #3 path. The running host-queue runner has no such flag; days that fell back to `rule_dac_v1` stay rule.
+- **Host-queue runner** `advanced.py --out-dir studies/historical_sim/advanced_lived --host-queue …` owns `advanced_lived/` (1,478 of 6,997 days, `paused_quota`).
+- **File-queue runner** `advanced_batch.py` / `run_advanced.sh` (PR #3) must use a different `--studies-dir`; `control.assert_single_writer` refuses it on a directory the host-queue runner owns, and vice versa.
+- Both refuse to start while `control/status.json` is `paused_quota` and never rewrite that file. `read_lessons --root auto|advanced|advanced_lived` (aliases `lived`, `rule`) reads either. Resolution table: `HIST_SIM_GUIDE.md` §6.
+- The 21:00 sync is unblocked.
 
 ---
 
@@ -202,7 +203,7 @@ GitHub `main` is ahead of the box's sanitised `publish/main` by PR #3 (`9657de1`
 | 0 LLM debates on the weekly path | `blocked_no_provider` | By design without a provider |
 | Lived pass: 4 rule-fallback days (timeouts) | Those days stay rule in the host-queue runner | No retry flag in this runner |
 | Role stats inside `state.json` (shown by `host_peek` as `HIT`) track the rule role functions | Host-in-role stats are re-derived from lessons by `export_role_expertise` | Read both with that in mind |
-| Private tree vs GitHub divergence (§8.3) | Sync refused until integrated | Needs an integration commit |
+| Private tree vs GitHub divergence (§8.3) | Resolved 2 Nov (D-134, D-136) | Closed |
 | Same base model for all bots | Partial independence only | Blind round 0, H-DAC-1 |
 | Numbering drift: the pt-PT daily plan calls metacognition "D-115" and protocol 002 "D-114"; `DECISION_LOG.md` is canonical: D-113 = protocol 002, D-114 = M0, D-115 = SEC box env | Confusing references | The log wins |
 

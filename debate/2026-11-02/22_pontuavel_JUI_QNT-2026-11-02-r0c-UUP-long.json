@@ -1,0 +1,65 @@
+{
+  "role": "JUI",
+  "thesis_id": "QNT-2026-11-02-r0c-UUP-long",
+  "source_file": "10_tese_QNT.json",
+  "source_sha256": "40fe613da815c3e2e6ce5db06a7400720dd8ce5be3abc52c868916117ef08356",
+  "revises": "QNT-2026-11-02-r0b-UUP-long",
+  "supersedes_jui": "22_pontuavel_JUI_QNT-2026-11-02-r0b-UUP-long.json",
+  "packet_sha256": "4444f83ff67dc61d38fcfc6f2f594f8174a418e3df42182602613d6477732047",
+  "packet_sha256_match": true,
+  "bundle_sha256": "bdf78de503c8be843da5e409d62671eb64f6b2808f298d0a04ea60ee04cc96de",
+  "scoreable": true,
+  "thesis_schema_valid": true,
+  "abstain": false,
+  "always_bet_ok": true,
+  "pre_debate_p": 0.53,
+  "post_debate_p": 0.5,
+  "baseline": 0.5,
+  "brier_metric": "brier",
+  "lens_majority_material": false,
+  "lens_status": "ADV 20_critica_ADV_QNT_r0c.json sha 359653a30f11… majority material=false",
+  "lens_source": "20_critica_ADV_QNT_r0c.json",
+  "lens_votes": {
+    "correct": false,
+    "current": false,
+    "source_real": false
+  },
+  "adv_critique_file": "20_critica_ADV_QNT_r0c.json",
+  "adv_critique_sha256": "359653a30f11136090fd0782e1eb66a22a224e60f58b3430a7f6af424b3690f3",
+  "resolution_rule": "HIT se fecho regular UUP > entry_fill; MISS se close <= entry_fill. Sem pin a 29.11. Skip/void se gap open≥1×ATR sem live quote <15m.",
+  "evidence_check": {
+    "evidence_ids_in_packet": 22,
+    "evidence_ids_total": 22,
+    "missing_from_packet": [],
+    "numbers_traced_to_packet": true,
+    "jui_flags_addressed_by_author": [
+      "resolution_close_vs_entry_fill",
+      "falsifier_ecb_aligned_mac_r0c_0.85_d2pp_hold_0.10",
+      "falsifier_fx_live_fxe_0.5atr_eurusd_0.3pct",
+      "rates_h15_kept",
+      "gap_risk_fri_mon_live_quote_gate_15m",
+      "overlap_mac_net_single_usd_hawk_sleeve",
+      "polymarket_plus65s_h15_stale_admitted",
+      "mom_not_independent_shrink_to_base"
+    ]
+  },
+  "flags": [
+    "source_sha 40fe613d… (final por agora); p 0.53→0.50 (=baseline) shrink-to-base.",
+    "ADV r0c (359653a3…): lens_majority_material=false (3/3 false).",
+    "ECB falsifier alinhado a MAC: hike25≥0.85 ou Δ≥+2pp vs packet ou hold≤0.10 (não ≥0.90).",
+    "FX live: FXE ≥ open/entry_ref +0.5×ATR20; EURUSD ≥1.1206 path.",
+    "Overlap MAC: net_single_usd_hawk_sleeve; qnt_additive_notional=false.",
+    "IEX pin 27 out / Polymarket +65s / H.15 stale — admitidos; não bloqueiam scoreable.",
+    "GDELT 429; x_narrative vazio; entry_fill pré-trade.",
+    "15_resposta_QNT_ADV.json sha 10cc395f… aceite."
+  ],
+  "ledger_append": "não exigido — sem ledger.jsonl em debate/2026-11-02/",
+  "m0": {
+    "pre_debate_p": 0.53,
+    "post_debate_p": 0.5,
+    "change_reason": "ADV majority material on r0b (disk sha 7118da69…): mom≠independent; MAC overlap; ECB thresholds extreme; FX pin not live; gap. Shrink-to-base 0.53→0.50; direction kept; ECB/FX falsifiers aligned to MAC r0c live path; rsk_instruction=net_single_usd_hawk_sleeve; qnt_additive_notional=false; no new packet evidence.",
+    "new_evidence": []
+  },
+  "qnt_response_file": "15_resposta_QNT_ADV.json",
+  "printed": "JUI scoreable=true pre=0.5300 post=0.5000 baseline=0.5000"
+}

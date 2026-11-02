@@ -86,6 +86,14 @@ One writer per file. Bots share the box but **not** memory or conversation; an a
 ### 2.7 Every integrated source feeds the debate (D-124)
 Every source wired into `debate/<date>/00_pacote.json` must be used. Each round-0 thesis carries an **evidence ledger**: for every packet block (prices and vehicles, rates/FX, Fed and NY Fed rates, H.15 policy-path proxy, Polymarket policy odds `T:odds:polymarket:*`, CFTC TFF positioning `T:positioning:cftc_tff:*`, X narrative `T:narrative:x:*`, EX-99.1 facts and SRW/SUE baselines, BLS prints, Benzinga/GDELT news, calendar, holdings) the author states *supports / contradicts / not relevant, because …* with the cited keys. ADV must attack with the blocks the author marked as contradicting or ignored, and JUI rejects a thesis whose ledger skips a block present in the packet. Labels stay binding: Polymarket keys are prediction-market prices (not CME FedWatch), COT keys are descriptive (COT signals were rejected in D-051/D-058), X keys are attention only and never odds.
 
+**Coverage is measured, not assumed (D-138).** `agent/debate/coverage.py` maps evidence-id prefixes to source families
+(`T:odds:polymarket:` → polymarket, `T:positioning:cftc_tff:` → cftc_tff, `T:rates:nyfed:` / `T:fed:implied:nyfed` → nyfed,
+`T:narrative:x:` → x_narrative, `E:news:` → news, `T:macro:bls:` → bls, `E:fed:`/`T:fed:` → fed_policy, `E:ecb:` → ecb_policy,
+`T:rates:ust` → rates_ust, `T:fx:` → fx_ecb, `T:price:` → prices_iex, `T:sec:`/`E:sec:` → sec_ex99, `E:portfolio:` → holdings).
+The fan-in prints, per thesis, the families it cites and the families that were `ok` in the packet but not cited, plus a
+team-level list. ADV opens its attack with the team-uncited families; JUI records why each was not relevant. On 2 Nov 2026
+MAC cited Polymarket, CFTC TFF and NY Fed; QNT cited Polymarket only; neither cited the ECB block or the EX-99 baselines.
+
 ### 2.8 Daily directional bet (D-125, owner t166u, 28 Oct 2026)
 - QNT and MAC each propose **at least one directional, scorable tactical thesis every DAC day**: asset, direction, mechanism, cited packet keys, horizon, `pre_debate_p`, baseline and exit. "No edge" is **not** an accepted reason to abstain.
 - The thesis must still be honest: the probability reflects the evidence (a `pre_debate_p` near the baseline is allowed and is sized small by RSK), nothing is invented, and the M0 gate (D-114) and every protocol brake still apply. RSK may cut size to the minimum tranche; it may not turn the daily bet into "no bet" except under the two cases below.
@@ -98,7 +106,7 @@ Every source wired into `debate/<date>/00_pacote.json` must be used. Each round-
 |---|---|---|---|
 | 07:15–09:30 | same | Quiet window: daily pipeline 07:30, report; no debate, no sync | routine |
 | 07:30 | 07:30 | `scripts/daily_routine.sh` (SEC contact visible via D-115) + report. With the box env on, the same run pins D-111 evidence and writes `debate/<date>/00_pacote.json` (IEX closes, news metadata, paper holdings, calendar). A later resume of that date rewrites the packet from the pinned inputs | routine (ORQ) |
-| 09:00–09:25 | 09:00–09:25 | X narrative drop (D-122): ORQ reads the x connector (`get_posts_counts_recent` per topic, `search_news`; queries from `scripts/x_narrative_drop.py --print-queries`) and writes the drop with `scripts/x_narrative_drop.py --as-of <date>`; runs `scripts/gdelt_prefetch.py --as-of <date>` (same-day GDELT metadata cache, cited by the freeze when the live call is still HTTP 429; exit 3 = still unavailable, the gap stays); then `scripts/dac_repack.py --as-of <date> --write` re-freezes the packet with the drop, a fresh Polymarket snapshot and the RSS stores | ORQ |
+| 09:00–09:25 | 09:00–09:25 | Pre-DAC intelligence slot (D-122, hardened D-137; exact steps in §10.1): ORQ saves each x connector reply verbatim (`get_posts_counts_recent` granularity=day for the five topics of `scripts/x_narrative_drop.py --print-queries`, `search_news` for the four news queries) under a scratch folder and runs `scripts/x_narrative_drop.py --as-of <date> --assemble <folder>`, then `--check`; runs `scripts/gdelt_prefetch.py --window-minutes 15` (same-day GDELT metadata cache; exit 3 = still HTTP 429, the freeze may cite a STALE cache of up to 3 days, labelled); then `scripts/dac_repack.py --as-of <date> --write` re-freezes the packet with the drop, a fresh Polymarket snapshot, CFTC TFF, NY Fed and the RSS stores | ORQ |
 | 09:30 | 09:30 | Treat `debate/<date>/00_pacote.json` as frozen after the last morning resume or repack; after a scheduled decision inside the session (e.g. ECB 13:15 Lisbon) `scripts/dac_repack.py` re-freezes it (dry run first, then `--write`; the previous packet is kept as `00_pacote.prev_<stamp>.json`) and a micro-round follows; attach each role's `INJECT_<ROLE>.md` as a prior. Do not rebuild prices or news by hand | ORQ |
 | 09:45–11:00 | 09:45–11:30 | Round 0 blind theses; scorability | QNT, MAC → JUI |
 | 11:00–12:15 | 11:30–13:00 | Rounds 1…n until convergence (D-124): ADV attack from a fresh context (D-127), RSK size/exit, revisions. QNT and MAC do not wait on each other at round 0 (D-131) | ADV, RSK, authors |
@@ -108,6 +116,7 @@ Every source wired into `debate/<date>/00_pacote.json` must be used. Each round-
 | 16:45 | 17:45 | Midday cycle: **exits only** (stops, targets, daily loss limit) | EXE |
 | 19:30 | 20:30 | Close cycle: flatten intraday bets, time exits, marks | EXE |
 | ~19:50 | ~20:50 | Message 2: day close (each bet's result, equity vs SPY) | ORQ |
+| after the verdict | after the verdict | Fan-in close (D-126, D-138): `python3 -m agent.debate.fan_in --root debate/<date> --close` writes `status.json` (COMPLETE / DEGRADED + reasons + source coverage). A DEGRADED day is reported as such in Message 1 | ORQ |
 | 21:00 | 21:00 | GitHub sync (fast-forward, never force) | ORQ |
 | Saturday | Saturday | Per-bot scoreboard, matured forecasts, loss post-mortems, objection catalogue review | JUI, ADV → ORQ |
 
@@ -217,7 +226,7 @@ r0/r1 abstained. That was the right call on the packet they were given. The rows
 | QNT momentum | 27 single-session IEX closes (`T:price:validated:iex`) | one print is not a path | `T:price:series:iex:<SYM>`: last 60 cached IEX sessions for holdings and for universe names that have a ticker. Fewer than 20 sessions stays a gap. The SIP cross-check is still the latest session only; the SIP series is not stored |
 | MAC transmission into the FOMC | holdings, Benzinga metadata, the FOMC clock | no yield, no EURUSD, no press title inside the freeze | `T:rates:ust:*` and `T:fx:ecb:eurusd` (level, change, and a recent path) from the morning Treasury and ECB snapshots. Fed H.10/H.15 keys when `fed_ddp` returns a package. Fed/ECB press RSS titles in the calendar block after a refresh; statement bodies are not stored |
 | GDELT | one attempt (`attempts=1`) | HTTP 429 or an empty list left the news gap without a retry | 5 second gate, backoff on 429, metadata only. Empty after retries stays an explicit gap |
-| Calendar freshness | static FOMC (28 Oct) and ECB (29 Oct) meetings; vintage files only if they were already on disk | policy titles were not refreshed | `python scripts/refresh_dac_calendars.py --cik <CIK...>` writes BLS iCal, SEC 8-K item 2.02, Fed press RSS, ECB press RSS and Eurostat iCal into the collections store (`INVEST_AGENT_COLLECT_DIR`, else `~/.local/share/invest-agent/collections`, which the packet reads when the box env is on). `--print` lists the commands and does not fetch. Not wired into `daily_routine.sh`. No third-party earnings calendar. BEA still has no adapter |
+| Calendar freshness | static FOMC (28 Oct) and ECB (29 Oct) meetings; vintage files only if they were already on disk | policy titles were not refreshed | `python scripts/refresh_dac_calendars.py --cik <CIK...>` writes BLS iCal, BEA iCal (D-139), SEC 8-K item 2.02, Fed press RSS, ECB press RSS and Eurostat iCal into the collections store (`INVEST_AGENT_COLLECT_DIR`, else `~/.local/share/invest-agent/collections`, which the packet reads when the box env is on). `--print` lists the commands and does not fetch. Not wired into `daily_routine.sh`. No third-party earnings calendar. `scripts/dac_repack.py` refreshes the Fed/ECB RSS and the BLS/BEA/Eurostat calendars before a repack (D-139) |
 
 Still not free, and not filled by this change: prices before December 2016, dividends, official consolidated closes, non-US single names.
 
@@ -242,3 +251,42 @@ The lived runner is not started while `studies/historical_sim/advanced_lived/con
 Credit: day-trader-skill (MIT, Jake Schincariol 2026) for the risk-gate and session-replay methods, reimplemented here. Anthropic Managed Agents / Graph Engineering for the session-log idea only. No Yahoo and no Stooq.
 
 The 2 Nov report (D-133) showed why a day can look complete in the packet and still fail health. Series paths are summarised in the report. Digits in a label such as H.15 carry the tool reference. Horizon words 5d, 3m and 1w do not. Polymarket weights and CFTC TFF nets are packet blocks `policy_odds` and `positioning` when the box env collected them. They are context, not a veto and not a price source.
+
+---
+
+## 10. Daily intelligence path, hardened (D-137, D-138, D-139)
+
+### 10.1 Pre-DAC slot, step by step (09:00–09:25 Lisbon, US trading days)
+1. `D=$(TZ=Europe/Lisbon date +%F); X=scratch/xraw/$D; mkdir -p $X`
+2. For each topic in `scripts/x_narrative_drop.py --print-queries` (`fed`, `ecb`, `treasuries`, `us_equities`, `dollar`):
+   call the x connector `get_posts_counts_recent(query=<printed query>, granularity="day")` and save the reply verbatim as
+   `$X/counts_<topic>.json`. For each news query: `search_news(query=<q>, max_age_hours=48)` saved as
+   `$X/news_<n>.json` = `{"query": "<q>", "reply": <reply>}`.
+3. `.venv/bin/python scripts/x_narrative_drop.py --as-of $D --assemble $X` (drops summaries, hooks and post text; refuses
+   unknown topics) then `--check --as-of $D`: exit 0 ok, 4 degraded (stale or a topic without a full UTC day), 5 missing.
+4. `.venv/bin/python scripts/gdelt_prefetch.py --window-minutes 15` (one backoff cycle, 90 s pause, until a cache is
+   written or the window closes; exit 3 = GDELT still HTTP 429 from the box egress).
+5. `.venv/bin/python scripts/dac_repack.py --as-of $D --write` and read the printed `gaps`.
+
+### 10.2 What the freeze does when a source is late
+| Source | Same day | Fallback | Gap line |
+|---|---|---|---|
+| X narrative | newest drop retrieved ≤ cutoff | newest valid drop of the previous 3 calendar days (`STALE_DAYS`); counts stay windowed by `end ≤ cutoff` | `x_narrative: STALE drop from <day> (N day(s) old) …` |
+| GDELT ArtList | live call (10 s gate, 15/30/60/120 s backoff) | same-day prefetch, then a prefetch of the previous 3 days (`GDELT_STALE_DAYS`) | `news: GDELT live HTTP 429 …; cited a STALE prefetch from <day> …` |
+| Polymarket | snapshot taken first in the collection, before GDELT retries (D-139) | cached snapshot at or before the cutoff (a snapshot up to 15 min after the cutoff is used and flagged) | `polymarket: snapshot retrieved N s after the cutoff` |
+| BEA / BLS / Eurostat calendars | collections store refreshed by `dac_repack.py` | last stored vintage | `calendar.<src>.status` = `unavailable` when never collected |
+| CFTC TFF | weekly release visible by the release instant | previous weekly report | per-contract `as_of` in the block |
+| NY Fed | latest published SOFR/EFFR ≤ cutoff | none | `nyfed: …` |
+
+A stale source is still evidence with its age printed; a thesis may cite it and ADV may attack its age. Nothing is
+back-filled by hand and no source is invented.
+
+### 10.3 Day close
+`python3 -m agent.debate.fan_in --root debate/<date> --close` accepts the layout the live DAC writes (one ADV critique per
+thesis and revision: `20_critica_ADV_<ROLE>[_r0b].json`; JUI per thesis: `22_pontuavel_JUI_<thesis_id>.json`; RSK
+re-sizes `21_risco_RSK_<stamp>.json`) as well as the single canonical files. When the packet has no `drops` manifest
+(packets from `day_packet` carry blocks and gaps), the manifest is derived: `ok` when the block is present,
+`explicit_gap` when a gap line names it, `missing` otherwise (DEGRADED). `orders_intent.json` without `protocol` is read
+as ALPACA-PAPER-002 (the only protocol that reads it); another protocol value is refused. 2 Nov 2026 closed COMPLETE
+with two coverage warnings (ECB block and EX-99 baselines cited by no thesis). 28 Oct predates the JSON schemas
+(markdown rounds under `archive_r*`) and is left unclosed.

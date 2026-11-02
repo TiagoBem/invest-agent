@@ -1,0 +1,61 @@
+{
+  "role": "JUI",
+  "thesis_id": "MAC-2026-11-02-r0c-UUP-long",
+  "source_file": "10_tese_MAC.json",
+  "source_sha256": "dec3a07f8c0410c42c3b2cba59e1cdf05cf686363adea2b4351d2bf925f4984c",
+  "revises": "MAC-2026-11-02-r0b-UUP-long",
+  "supersedes_jui": "22_pontuavel_JUI_MAC-2026-11-02-r0b-UUP-long.json",
+  "packet_sha256": "4444f83ff67dc61d38fcfc6f2f594f8174a418e3df42182602613d6477732047",
+  "packet_sha256_match": true,
+  "bundle_sha256": "bdf78de503c8be843da5e409d62671eb64f6b2808f298d0a04ea60ee04cc96de",
+  "scoreable": true,
+  "thesis_schema_valid": true,
+  "abstain": false,
+  "always_bet_ok": true,
+  "pre_debate_p": 0.54,
+  "post_debate_p": 0.51,
+  "baseline": 0.5,
+  "brier_metric": "brier",
+  "lens_majority_material": false,
+  "lens_status": "ADV 20_critica_ADV_MAC_r0c.json sha 7c3886b740bc… majority material=false",
+  "lens_source": "20_critica_ADV_MAC_r0c.json",
+  "lens_votes": {
+    "correct": false,
+    "current": false,
+    "source_real": false
+  },
+  "adv_critique_file": "20_critica_ADV_MAC_r0c.json",
+  "adv_critique_sha256": "7c3886b740bcf16e3542849ea19d032711a096d137a017d8d2a783b225c6f7c7",
+  "resolution_rule": "HIT se fecho regular UUP > entry_fill; MISS se close <= entry_fill. Sem pin a 29.11.",
+  "evidence_check": {
+    "evidence_ids_in_packet": 29,
+    "evidence_ids_total": 29,
+    "missing_from_packet": [],
+    "numbers_traced_to_packet": true,
+    "jui_flags_addressed_by_author": [
+      "resolution_close_vs_entry_fill",
+      "falsifier_ecb_actionable_band_and_fxe_eurusd",
+      "falsifier_duration_etf_live_ief_tlt",
+      "gap_risk_live_quote_gate",
+      "overlap_qnt_net_one_sleeve",
+      "cot_weekly_friday_only"
+    ]
+  },
+  "flags": [
+    "ADV r0c no disco (7c3886b7…): lens_majority_material=false (correct/current/source_real todas false).",
+    "p 0.54→0.51 (shrink após ADV r0b); direction long UUP mantida.",
+    "Resolução close vs entry_fill; falsifiers C/B accionáveis (ECB 0.85/Δ+2pp/hold≤0.10 + FXE/EURUSD live; IEF/TLT live).",
+    "Gap risk + live UUP quote <15m; overlap QNT = net_single_usd_hawk_sleeve.",
+    "IEX pin 27 out / Polymarket +65s / H.15 stale — admitidos; não bloqueiam scoreable.",
+    "GDELT 429; x_narrative vazio; entry_fill pré-trade (scorable ex-post)."
+  ],
+  "ledger_append": "não exigido — sem ledger.jsonl em debate/2026-11-02/",
+  "m0": {
+    "pre_debate_p": 0.54,
+    "post_debate_p": 0.51,
+    "change_reason": "ADV majority material on r0b: intradía falsifiers non-operational, stale IEX/H.15/Polymarket+65s gap risk, QNT overlap. Evidence direction still holds (Fed hike odds + CPI surp + EUR soft) but confidence shrunk toward baseline; not a theatrical cut. Operable B/C falsifiers and live-quote gate added.",
+    "new_evidence": []
+  },
+  "mac_response_file": "15_resposta_MAC_ADV.json",
+  "printed": "JUI scoreable=true pre=0.5400 post=0.5100 baseline=0.5000"
+}

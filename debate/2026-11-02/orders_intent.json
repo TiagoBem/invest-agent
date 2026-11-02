@@ -1,0 +1,24 @@
+{
+  "trading_date": "2026-11-02",
+  "verdict": "approved",
+  "rsk_ok": true,
+  "source": "debate/2026-11-02/21_risco_RSK.json (post-open re-size)",
+  "orders": [
+    {
+      "symbol": "UUP",
+      "side": "buy",
+      "day_trade": true,
+      "exit": "stop_limit",
+      "tier": "tactical",
+      "weight": 0.00174,
+      "stop_price": 28.82,
+      "thesis_id": "SLEEVE-2026-11-02-UUP-long",
+      "pre_debate_p": 0.535,
+      "post_debate_p": 0.505,
+      "change_reason": "ADV r0c critiques lowered MAC 0.54->0.51 and QNT 0.53->0.50; sleeve uses the mean.",
+      "new_evidence": [],
+      "rsk_qty": 6,
+      "rsk_printed": "RSK qty 6 stop 28.82 max_loss_usd 1.74 daily_loss_used_usd 1.74"
+    }
+  ]
+}
