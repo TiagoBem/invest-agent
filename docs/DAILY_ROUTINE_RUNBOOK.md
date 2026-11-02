@@ -173,7 +173,7 @@ Keys stay in `~/.config/invest-agent/` (mode `0600`), never in the repo or in ch
 | `~/.config/invest-agent/env` (or `/home/box/.config/invest-agent/env` when that file exists) | `SEC_CONTACT_EMAIL` | SEC fetches. The wrapper loads this only |
 | `~/.config/invest-agent/alpaca_paper.env` | `ALPACA_PAPER_KEY_ID`, `ALPACA_PAPER_SECRET_KEY` | in-memory SIP cross-check, Benzinga metadata, paper positions |
 
-IEX bars are read from `$IEX_CACHE` or `/workspace/data-cache/iex` (already built; this run does not download pcaps). Calendar rows are read, not fetched, from `INVEST_AGENT_COLLECT_DIR` or `~/.local/share/invest-agent/collections` when the box env is on.
+IEX bars are read from `$IEX_CACHE` or `/workspace/data-cache/iex`. On a box-env run the wrapper fills weekdays after the last cached session, up to the last completed US session before the as-of (D-133). It does not download a history when the cache is empty, and it does not keep the pcap. A day that was already pinned stays on that pin until `--refresh`. Calendar rows are read, not fetched, from `INVEST_AGENT_COLLECT_DIR` or `~/.local/share/invest-agent/collections` when the box env is on.
 
 ```bash
 scripts/daily_routine.sh --label "d111 check"          # box env on; pins free evidence
@@ -182,6 +182,10 @@ scripts/daily_routine.sh --rehearsal scratch/rehearsal/d111 --label "d111"
 ```
 
 In `daily/<D>/bundle.json` look for `T:price:validated:iex:`, `E:news:` and `E:portfolio:holdings`. In `debate/<D>/00_pacote.json` the `calendar` object should list meetings plus any 8-K, BLS, Fed or ECB rows that were already on disk. `price_validation.status` is `fail` when the in-memory SIP close differs from IEX by more than half a percent; the SIP series itself is not in the file. `manifest.json` → `free_evidence.gaps` lists what was missing. `--no-box-env` keeps the pre-28 Oct behaviour (those three keys absent unless a caller injects fixtures).
+
+## DAC close (D-126)
+
+The 07:30 pipeline does not decide that the debate finished. When `debate/<date>/READY_TO_CLOSE` exists, `scripts/daily_routine.sh` runs `python -m agent.debate.fan_in --root debate/<date> --close`. A DEGRADED result is logged and does not change the pipeline exit code. The explicit close is `python3 scripts/dac_close_day.py --root debate/<date> --close`.
 
 ## Rehearsal (for maintainers, not for the routine)
 

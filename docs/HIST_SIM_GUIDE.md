@@ -188,11 +188,13 @@ The authoritative operational file is `studies/historical_sim/advanced_lived/con
 2. Leave the Python runner as is if still alive, or stop it cleanly. Do **not** answer with `rule_dac_v1` just to keep moving during a known quota pause: waiting is better than poisoning host coverage.
 3. Disk state is the source of truth; nothing is lost.
 
-**On renewal** (routine "Retomar hist-sim lived após reset quota", 1 Nov 2026 00:15 Lisbon):
+**While `phase` is `paused_quota` (hold, including 1 Nov 2026):** do not start the runner and do not drain the host queue. `run_advanced` raises and leaves `control/status.json` unchanged (D-129). Expertise injects can still be regenerated from disk; they do not resume the clock.
+
+**On renewal, only after a person has set `phase` to `running`:**
 1. Read `control/status.json` and `state.json`.
-2. If `phase` is `paused_quota`, or the last host response is older than 30 min while `days_done` < 6,997: ensure the runner (same command as §5.4; it resumes from state), then drain the host queue (`host_peek` → `host_answer`).
-3. Set `phase: running`, clear the pause fields, append a line to `control/resume_log.jsonl`.
-4. Send one message to the owner with `days_done`, `last_day` and "retomado após quota".
+2. Start the runner with the same command as §5.4 so it resumes from disk, then drain the host queue.
+3. Append a line to `control/resume_log.jsonl`.
+4. Send one message to the owner with `days_done`, `last_day` and the fact of the resume.
 
 **Continuity semantics.** The as-of clock is historical and force-advanced, so wall-clock gaps never create holes in the simulated timeline. Answered days stay answered; resume never rewrites them. The only residual gap risk is days that fell to the rule brain during 300 s timeouts while no host was answering (4 so far).
 
@@ -202,7 +204,7 @@ The authoritative operational file is `studies/historical_sim/advanced_lived/con
 
 ## 8. From simulation to the live team: expertise distillation and injection
 
-Covered in depth in [`DAC_OPERATIONS.md`](DAC_OPERATIONS.md) §6. In short: `export_role_expertise` turns the lived ledger into `expertise/<ROLE>.md/.json` per role; `inject_role_expertise` condenses each into a ≤ 800-word `INJECT_<ROLE>.md` plus `EXPERTISE_INDEX.md`; ORQ delivers the briefs to each bot, replacing the previous version. Both scripts are read-only on the run and safe mid-run.
+Covered in depth in [`DAC_OPERATIONS.md`](DAC_OPERATIONS.md) §6. In short: `export_role_expertise` and `inject_role_expertise` write `expertise/<ROLE>.md/.json` and a ≤ 800-word `INJECT_<ROLE>.md` for QNT, MAC, ADV, JUI, RSK and EXE, plus `EXPERTISE_INDEX.md`. From D-132 each brief carries the same standing rules (schemas, tool-printed numbers, fresh-context ADV, DEGRADED fan-in, Time Machine seed 19). Lesson lines are quoted from disk. A hit rate is not invented when the file has none. ORQ delivers the briefs; the scripts do not send them and do not start the runner.
 
 ---
 

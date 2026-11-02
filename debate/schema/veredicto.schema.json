@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "invest-agent/debate/veredicto",
+  "title": "DAC veredicto",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["trading_date", "decision", "tactical_orders", "dissent"],
+  "properties": {
+    "trading_date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "decision": {"enum": ["approved", "aprova", "hold", "rejected"]},
+    "tactical_orders": {"type": "boolean"},
+    "dissent": {"type": "string"}
+  }
+}

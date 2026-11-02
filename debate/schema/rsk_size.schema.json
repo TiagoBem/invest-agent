@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "invest-agent/debate/rsk_size",
+  "title": "RSK size",
+  "description": "printed must equal the line from agent.debate.printed.print_rsk. The model quotes it unchanged.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["role", "thesis_id", "veto", "qty", "stop_price", "max_loss_usd", "daily_loss_used_usd", "printed"],
+  "properties": {
+    "role": {"const": "RSK"},
+    "thesis_id": {"type": "string", "minLength": 1},
+    "veto": {"type": "boolean"},
+    "qty": {"type": "number", "minimum": 0},
+    "stop_price": {"type": "number", "exclusiveMinimum": 0},
+    "max_loss_usd": {"type": "number", "minimum": 0},
+    "daily_loss_used_usd": {"type": "number", "minimum": 0},
+    "printed": {"type": "string", "minLength": 1}
+  }
+}

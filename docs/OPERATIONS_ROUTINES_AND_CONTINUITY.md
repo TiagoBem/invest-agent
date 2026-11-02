@@ -24,7 +24,7 @@ Part of the onboarding set; hub: [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md). Wri
 | 19:30 (20:30 from 2 Nov) | Close | `--protocol 002 --session-phase close --submit` — flatten tactical, marks | Day-trading only; no overnight tactical risk | Message 2 (day close, equity vs SPY) |
 | 21:00 daily | GitHub sync | `scripts/sync_github.sh` (gated export + push) | Standing permission to keep the private repo current (D-085) | Push or a refusal reason |
 | 21:00–07:00 every 30 min (:00 and :30) | Hist-sim host drain | If requests are pending in `advanced_lived/host_queue/`, answer them (`host_peek` → `host_answer`) in batches; append milestones to `host_responder_status.jsonl`; update `control/status.json` | Keeps the lived pass moving overnight without a human, so the 300 s rule fallback is rarely hit | Status lines; short message only on milestones or problems |
-| 1 Nov 2026 00:15 (one-shot) | "Retomar hist-sim lived após reset quota" | Resume protocol of §3.3 | The Grok Bot weekly quota renews around then | One message: days done, last day, "retomado após quota" |
+| 1 Nov 2026 00:15 (one-shot) | Quota check only | Read `control/status.json`. If `phase` is `paused_quota`, leave the runner stopped (D-129). Do not set `phase: running` from this job | The hold stays until a person lifts it | One message only if the phase was already `running` |
 | Saturday | Weekly review | Scoreboard, matured forecasts, loss post-mortems, objection catalogue | Learning loop | Report section |
 
 The US-hour shift (14:00 → 15:00 etc.) is because Europe left summer time on 25 Oct 2026 while the US leaves on 1 Nov 2026; the US open is 13:30 Lisbon during 26–30 Oct and 14:30 from 2 Nov.
@@ -52,8 +52,8 @@ Every long job writes its state to disk after each unit of work and can be resta
 ### 3.3 Lived-pass pause/resume protocol
 (Authoritative copy: `studies/historical_sim/advanced_lived/control/PAUSE_RESUME.md`; full text also in `HIST_SIM_GUIDE.md` §7.)
 - **On exhaustion:** set `control/status.json` → `phase: paused_quota`, `paused_at_lisbon`, `last_day`, `days_done`, `reason: grok_bot_weekly_limit`. Leave the runner alone or stop it cleanly. Never answer with the rule brain just to keep moving.
-- **On renewal (1 Nov 00:15 routine):** read `status.json` and `state.json`; if paused, or if the last host response is older than 30 min while days remain, ensure the runner is up (`python3 -m scripts.historical_sim.advanced --out-dir studies/historical_sim/advanced_lived --host-queue studies/historical_sim/advanced_lived/host_queue --host-wait 300 --target 2026-10-27`), resume the drain, set `phase: running`, append to `control/resume_log.jsonl`, send one message.
-- The overnight host drain also knows how to mark and clear `paused_quota`.
+- **On renewal:** read `status.json` and `state.json`. While `phase` is `paused_quota`, do not start the runner and do not clear the file. `run_advanced` refuses that phase and does not write the status (D-129). After a person sets `phase` to `running`, the same runner command resumes from disk.
+- The overnight host drain does not clear `paused_quota`.
 
 ---
 

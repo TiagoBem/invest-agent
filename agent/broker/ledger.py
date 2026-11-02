@@ -10,6 +10,7 @@ Record types (D-100 §4.6):
   reject     {cid, http_status, message}
   fill       {cid, broker_order_id, symbol, side, qty, price, modelled_cost_usd}   (incremental, from filled_qty deltas)
   fee_adjust {symbol, qty<0}                           (crypto fee deducted in the coin, booked at reconciliation)
+  cash_fee   {kind, amount_usd<0, ...}                 (USD-side fee; private-tree ledger shape, replayed here so a merge does not drop it)
   order_end  {cid, status}                              (canceled / expired / done)
   mark       {equity, cash, long_market_value, peak_equity, drawdown, shadow_equity, cum_modelled_cost}
   reconcile  {ok, diffs}
@@ -32,6 +33,13 @@ DEFAULT = Path(__file__).resolve().parents[2] / "studies/paper/broker_ALPACA-PAP
 
 def norm(sym: str) -> str:
     return sym.replace("/", "").upper()
+
+
+def fill_fingerprint(rec: dict) -> str:
+    """Identity of one fill delta. A second append with this hash does not move cash or quantity."""
+    body = {"cid": rec.get("cid"), "symbol": rec.get("symbol"), "side": rec.get("side"),
+            "qty": rec.get("qty"), "price": rec.get("price")}
+    return hashlib.sha256(hashchain.canonical_json(body)).hexdigest()
 
 
 def cid_for(intent: dict) -> str:
@@ -59,7 +67,8 @@ class BrokerLedger:
         op = next((e for e in es if e["record_type"] == "open"), None)
         st = {"open": op, "cash": float(op["start_cash"]) if op else 0.0, "positions": {}, "orders": {}, "peak_equity": float(op["start_cash"]) if op else 0.0,
               "cum_modelled_cost": 0.0, "killed": None, "cycles": [], "marks": [], "loss_streak": 0,
-              "protocol_rec": None, "postmortem": None}
+              "protocol_rec": None, "postmortem": None, "fee_estimates": {}, "fee_estimate_cids": set(),
+              "fee_activity_ids": set(), "fill_fingerprints": set()}
         for e in es:
             t = e["record_type"]
             if t == "intent":
@@ -72,6 +81,11 @@ class BrokerLedger:
             elif t == "reject":
                 st["orders"][e["cid"]].update(status="rejected", ended=True)
             elif t == "fill":
+                fp = e.get("fill_fingerprint")
+                if fp:
+                    if fp in st["fill_fingerprints"]:
+                        continue
+                    st["fill_fingerprints"].add(fp)
                 o = st["orders"][e["cid"]]
                 o["filled_qty"] += e["qty"]
                 o["filled_value"] += e["qty"] * e["price"]
@@ -97,6 +111,23 @@ class BrokerLedger:
                 p["qty"] += e["qty"]
                 if abs(p["qty"]) < 1e-9:
                     st["positions"].pop(norm(e["symbol"]))
+            elif t == "cash_fee":                        # USD-side fee (private-tree D-117); amount_usd < 0 is a debit
+                if e.get("kind") == "estimate":
+                    if e["cid"] in st["fee_estimate_cids"]:
+                        continue
+                    st["fee_estimate_cids"].add(e["cid"])
+                    st["fee_estimates"][e["cid"]] = {"symbol": norm(e.get("symbol", "")), "fill_date": e.get("fill_date"),
+                                                     "amount_usd": float(e["amount_usd"])}
+                    st["cash"] += float(e["amount_usd"])
+                elif e.get("kind") == "activity":
+                    if e["activity_id"] in st["fee_activity_ids"]:
+                        continue
+                    st["fee_activity_ids"].add(e["activity_id"])
+                    for c in e.get("settles") or ():
+                        est = st["fee_estimates"].pop(c, None)
+                        if est:
+                            st["cash"] -= est["amount_usd"]
+                    st["cash"] += float(e["amount_usd"])
             elif t == "order_end":
                 st["orders"][e["cid"]].update(status=e["status"], ended=True)
             elif t == "mark":
@@ -115,11 +146,31 @@ class BrokerLedger:
                 st["postmortem"] = e
         return st
 
+    def append_fill(self, rec: dict):
+        """Append a fill once. The same fingerprint is a no-op so a replay cannot double-book it."""
+        rec = dict(rec)
+        rec["record_type"] = "fill"
+        rec["fill_fingerprint"] = fill_fingerprint(rec)
+        for e in self.entries():
+            if e.get("record_type") != "fill":
+                continue
+            if e.get("fill_fingerprint") == rec["fill_fingerprint"]:
+                return None
+            if (e.get("cid") == rec.get("cid") and e.get("qty") == rec.get("qty")
+                    and e.get("price") == rec.get("price") and e.get("side") == rec.get("side")):
+                return None
+        return self.append(rec)
+
     def submits_on(self, trading_date: str) -> int:
+        """Entry orders already sent today. Exits do not consume the daily order cap (D-128)."""
         st = self.state()
-        return sum(1 for o in st["orders"].values() if o["intent"]["trading_date"] == trading_date and o["status"] != "intent")
+        return sum(1 for o in st["orders"].values()
+                   if o["intent"]["trading_date"] == trading_date and o["status"] != "intent"
+                   and o["intent"].get("side") == "buy")
 
     def notional_on(self, trading_date: str) -> float:
+        """Entry notional already sent today. Exits do not consume the daily turnover cap (D-128)."""
         st = self.state()
         return sum(o["intent"]["qty"] * o["intent"]["limit_price"] for o in st["orders"].values()
-                   if o["intent"]["trading_date"] == trading_date and o["status"] not in ("intent", "rejected"))
+                   if o["intent"]["trading_date"] == trading_date and o["status"] not in ("intent", "rejected")
+                   and o["intent"].get("side") == "buy")

@@ -4,8 +4,9 @@ Rule: every number in the report body must be followed (within the same table
 cell / line segment, before any other number) by a reference token like [F12],
 and every reference token must exist in the report's reference index.
 Exempt from the rule: content in `code spans` / fenced blocks, URLs, ISO dates
-and timestamps, fiscal-year labels (FY2025), horizon labels (3y, 10y), and
-heading numbers. These exemptions are deliberately narrow."""
+and timestamps, fiscal-year labels (FY2025), horizon labels (3y, 10y, 5d, 3m, 1w), and
+heading numbers. These exemptions are deliberately narrow. A series name such as
+H.15 is not a horizon label; the renderer cites it."""
 import re
 
 REF_RE = re.compile(r"\[([A-Z])(\d+)\]")
@@ -19,6 +20,7 @@ EXEMPT = [
     re.compile(r"\bItem \d+[A-Z]?\b"),
     re.compile(r"\bsections? \d+(?:\s*(?:and|to|-)\s*\d+)?\b"),
     re.compile(r"\b\d+y\b"),
+    re.compile(r"\b\d+[dDwWmM]\b"),
     re.compile(r"^#+\s+(?:[A-Z]|\d+)\.?", re.M),
 ]
 TOKEN_RE = re.compile(r"(\[[A-Z]\d+\])|((?<![A-Za-z0-9_])[-\u2212]?\d[\d,]*(?:\.\d+)?%?)")
@@ -28,6 +30,22 @@ def strip_exempt(text: str) -> str:
     for rx in EXEMPT:
         text = rx.sub(lambda m: " " * len(m.group(0)) if "\n" not in m.group(0) else re.sub(r"[^\n]", " ", m.group(0)), text)
     return text
+
+
+def cite_numbers(text: str, ref: str) -> str:
+    """Place `ref` after every number that is not a horizon token (5d, 3m, 1w, 10y).
+
+    Horizon tokens stay in the text and are removed by the lint exemption.
+    A series name such as H.15 keeps the digits and receives `ref`.
+    """
+    def repl(m):
+        if m.group(1):
+            return m.group(1)
+        end = m.end()
+        if end < len(text) and text[end] in "dDwWmMyY":
+            return m.group(2)
+        return m.group(2) + " " + ref
+    return TOKEN_RE.sub(repl, text)
 
 
 def lint(report: str, ref_index: dict) -> list[str]:

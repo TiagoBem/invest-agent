@@ -16,7 +16,7 @@ kept in /workspace/data-cache/iex/daily/ (outside git) with a manifest line per 
 from __future__ import annotations
 
 import csv, gzip, hashlib, io, json, os, shutil, subprocess, urllib.request
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -138,3 +138,69 @@ def month_end_days(idx: dict | None = None) -> list[str]:
 def cached_days() -> list[str]:
     p = CACHE / "daily"
     return sorted(x.name[:10] for x in p.glob("*.csv.gz")) if p.exists() else []
+
+
+def last_completed_session(day: str) -> str:
+    """Last weekday before `day`. The 07:30 Lisbon run is before that day's US close, so today's pcap is not due."""
+    y, m, d = map(int, day.split("-"))
+    cur = date(y, m, d) - timedelta(days=1)
+    while cur.weekday() >= 5:
+        cur -= timedelta(days=1)
+    return cur.isoformat()
+
+
+def forward_gap(through: str, have: list[str] | None = None, *, max_new: int = 6) -> list[str]:
+    """Weekdays after the last cached session, up to `through`, at most `max_new`.
+
+    An empty cache returns nothing. The morning run must not start a multi-year download.
+    """
+    have = list(have if have is not None else cached_days())
+    if not have:
+        return []
+    last = have[-1]
+    end = last_completed_session(through)
+    if end <= last:
+        return []
+    y, m, d = map(int, last.split("-"))
+    cur = date(y, m, d) + timedelta(days=1)
+    stop = date.fromisoformat(end)
+    out = []
+    while cur <= stop and len(out) < max_new:
+        if cur.weekday() < 5:
+            out.append(cur.isoformat())
+        cur += timedelta(days=1)
+    return out
+
+
+def ensure_recent(through: str, *, fetch: bool = False, max_new: int = 6) -> dict:
+    """Build missing IEX HIST daily bars after the last cached session.
+
+    `fetch=False` only reports the gap. The pcap is streamed and not stored (D-095).
+    Alpaca bars are not involved (D-102).
+    """
+    missing = forward_gap(through, max_new=max_new)
+    doc = {"through": last_completed_session(through), "missing": missing, "built": [], "errors": [],
+           "cached_last": (cached_days() or [None])[-1]}
+    if not missing:
+        if not cached_days():
+            doc["errors"].append("no IEX HIST cache; the morning run does not start a history download")
+        return doc
+    if not fetch:
+        return doc
+    try:
+        idx = index(refresh=True)
+    except Exception as exc:
+        doc["errors"].append(f"index: {type(exc).__name__}: {exc}"[:200])
+        return doc
+    published = set(available_days(idx))
+    for day in missing:
+        if day not in published:
+            doc["errors"].append(f"{day}: not in the IEX HIST index yet")
+            continue
+        try:
+            build_day(day, idx)
+            doc["built"].append(day)
+        except Exception as exc:
+            doc["errors"].append(f"{day}: {type(exc).__name__}: {exc}"[:200])
+    doc["cached_last"] = (cached_days() or [None])[-1]
+    return doc

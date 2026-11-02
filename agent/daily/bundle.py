@@ -20,6 +20,8 @@ TOOL_CATALOG = {
     "news": "Licence-cleared news/events: NO source configured (no outputs)",
     "portfolio": "Owner holdings: none supplied (no outputs)",
     "data_quality": "Run coverage and data-quality counts (internal)",
+    "policy_odds": "Polymarket public prices as a policy-odds proxy. Derived bucket weights only. Not CME FedWatch.",
+    "positioning": "CFTC TFF positioning, descriptive. Earlier COT tests were not supported.",
 }
 
 MISSING = {
@@ -65,10 +67,11 @@ def _apply_free(fe: dict, cutoff: str):
                          [{"session": c["session"], "close": c["close"]} for c in closes], "series", [],
                          ["iex_hist"], closes[-1]["available_at"],
                          {"sessions": len(closes), "basis": "IEX HIST venue closes only. Alpaca series are not stored."}))
-    for o in fe.get("fed_outputs") or []:
-        if o.get("available_at") and not _avail_ok(o.get("available_at"), cutoff):
-            continue
-        outs.append(o)
+    for key in ("fed_outputs", "odds_outputs", "positioning_outputs"):
+        for o in fe.get(key) or []:
+            if o.get("available_at") and not _avail_ok(o.get("available_at"), cutoff):
+                continue
+            outs.append(o)
     if any(o.get("tool") == "market_price" for o in outs):
         cat["market_price"] = ("IEX HIST session close and multi-day close series (D-095). "
                                "Alpaca SIP is an in-memory flag on the latest session only")
@@ -242,6 +245,10 @@ def build(base, inputs: dict) -> tuple[dict, dict]:
         sids.append("alpaca_benzinga_meta")
     if any(str(o.get("output_id", "")).startswith(("T:rates:fed_h15:", "T:fx:fed_h10:")) for o in free_outs):
         sids.append("fed_ddp")
+    if any(str(o.get("output_id", "")).startswith("T:odds:polymarket:") for o in free_outs):
+        sids.append("polymarket")
+    if any(str(o.get("output_id", "")).startswith("T:positioning:cftc_tff:") for o in free_outs):
+        sids.append("cftc_cot")
     for sid in sids:
         c = C.view(sid, inputs["information_cutoff"])
         ev.append({"evidence_id": f"E:source_status:{sid}", "kind": "source_status", "sources": ["internal"], "available_at": None,

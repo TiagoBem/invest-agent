@@ -72,7 +72,9 @@ def render(inputs, bundle, aux, run, forecasts, evaluation, health_status, manif
             L.append(line)
         series_ids = sorted(k for k in O if k.startswith("T:price:series:iex:"))
         if series_ids:
-            L.append("Multi-day IEX series (venue closes, not a signal): " + ", ".join(f"`{k}`" for k in series_ids) + ".")
+            L.append("Multi-day IEX series (venue closes, not a signal). Each line is the session count and the last close, not the path:")
+            for oid in series_ids:
+                L.append(f"- `{oid}`: {AR.cited(O[oid], st)}.")
         L.append("")
     if news_ids:
         L.append("- News evidence ids: " + ", ".join(f"`{i}`" for i in news_ids) + ". Titles from the Benzinga wire are not stored.")
@@ -92,7 +94,29 @@ def render(inputs, bundle, aux, run, forecasts, evaluation, health_status, manif
             continue
         L.append(f"| {word} | {cite(ob[-1])} | {cite(f'T:rates:chg:{t}:1w')} | {cite(f'T:rates:chg:{t}:1m')} |")
     sp = find("T:rates:spread:")
-    L += [""] + [f"- {O[k].label}: {cite(k)}" for k in sp]
+    L += [""] + [f"- {AR.cited(O[k], st)}" for k in sp]
+    fed_points = [k for k in find("T:rates:fed_h15:") if ":series:" not in k]
+    fed_paths = [k for k in find("T:rates:fed_h15:") if ":series:" in k]
+    if fed_points or fed_paths:
+        L += ["", "### Fed selected interest rates", "",
+              "Labels that contain a series number are cited. A path is the session count and the last print, not every print."]
+        for k in fed_points:
+            L.append(f"- {AR.cited(O[k], st)}")
+        for k in fed_paths:
+            L.append(f"- {AR.cited(O[k], st)}")
+    odds = find("T:odds:polymarket:")
+    if odds:
+        L += ["", "### Policy-odds proxy", "",
+              "Normalised prices from a public prediction market. Not a central-bank probability and not CME FedWatch."]
+        for k in odds:
+            L.append(f"- {AR.cited(O[k], st)}")
+    positioning = find("T:positioning:cftc_tff:")
+    if positioning:
+        L += ["", "### Positioning", "",
+              "CFTC Traders in Financial Futures. Descriptive context for the risk section. "
+              "Earlier COT tests were not supported, so these rows are not a signal."]
+        for k in positioning:
+            L.append(f"- {AR.cited(O[k], st)}")
     L += ["", "### ECB euro reference rates", "", "| Currency | Latest | Change, one week | Change, one month |", "|---|---|---|---|"]
     for cur in MAC.FX:
         ob = find(f"T:fx:obs:{cur}:")

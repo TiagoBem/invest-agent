@@ -122,3 +122,35 @@ def trigger_kill(reason: str, kill_file: Path | None = None):
     if not kf.exists():
         kf.write_text(reason + "\n")
     return kf
+
+
+# Fields that define an order for the risk pass. An edit to any of them is a new order.
+_FINGERPRINT_KEYS = (
+    "symbol", "side", "qty", "notional", "type", "order_type", "tif", "time_in_force",
+    "limit_price", "stop_price", "take_profit_price", "client_order_id",
+)
+
+
+def order_fingerprint(order: dict) -> str:
+    """SHA-256 of the exact order fields. A PASS is valid only for this fingerprint.
+
+    Adapted from the day-trader-skill risk gate (MIT, Jake Schincariol 2026): the
+    broker may show an order only when the verdict matches this hash and this date.
+    """
+    from ..common.hashchain import canonical_json, sha256_hex
+    body = {}
+    for key in _FINGERPRINT_KEYS:
+        if key in order and order[key] is not None:
+            body[key] = order[key]
+    return sha256_hex(canonical_json(body))
+
+
+def pass_valid(record: dict, order: dict, trading_date: str) -> bool:
+    """A PASS counts only on its trading date and only for the same fingerprint."""
+    if not isinstance(record, dict):
+        return False
+    if record.get("verdict") != "PASS":
+        return False
+    if record.get("trading_date") != trading_date:
+        return False
+    return record.get("fingerprint") == order_fingerprint(order)

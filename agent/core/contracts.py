@@ -285,7 +285,24 @@ register(SourceContract("fiscaldata", "US Treasury FiscalData API", ("govt_bond"
                         notes="'offered free, without restriction, and available to copy, adapt, redistribute, or otherwise use for non-commercial or commercial purposes'"))
 register(SourceContract("cftc_cot", "CFTC Commitments of Traders", ("futures_positioning",),
                         "https://www.cftc.gov/data", "partially_read", "2026-10-20", True, True, True,
-                        attribution="Source: U.S. CFTC", notes="US federal work (17 U.S.C. 105); no specific licence text found"))
+                        attribution="Source: U.S. CFTC",
+                        notes="US federal work (17 U.S.C. 105); no specific licence text found. "
+                              "The daily packet reads Traders in Financial Futures from the public SODA dataset gpe5-46if "
+                              "(agent/adapters/cftc_tff.py): derived nets only, visible from the Friday 15:30 New York release. "
+                              "Descriptive. Not a signal."))
+register(SourceContract(
+    "polymarket", "Polymarket public Gamma search (derived policy-odds proxy)", ("macro",),
+    "https://polymarket.com", "partially_read", "2026-11-02",
+    True, False, True,
+    attribution="Derived from Polymarket public market prices. Not CME FedWatch.",
+    notes="Private-tree authorisation, wired on this branch on 2 Nov 2026. The adapter stores normalised bucket "
+          "weights and an expected change in basis points. The raw search payload is not written and is not redistributed. "
+          "is_probability is false: these are market prices, not a central-bank probability. "
+          "A bucket with a bid-ask spread above 0.10 is left out. Liquidity under 5000 USD is marked thin.",
+    changes=({"effective_from": "2026-11-02T00:00:00+00:00",
+              "basis": "packet wiring of the authorised public-market proxy; raw payload not stored",
+              "before": {"allowed_storage": None, "allowed_ai_use": None, "allowed_redistribution": None,
+                         "terms_status": "not_read"}},)))
 register(SourceContract("gleif", "GLEIF LEI reference data", ("reference",), "https://www.gleif.org/en/meta/lei-data-terms-of-use/",
                         "read", "2026-10-20", True, True, True, attribution="Source: GLEIF", notes="'provided under the CC0 licence'"))
 register(SourceContract("openfigi", "OpenFIGI identifiers", ("reference",), "https://www.openfigi.com/docs/terms-of-service",

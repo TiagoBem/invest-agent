@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "invest-agent/debate/critique",
+  "title": "ADV critique from a fresh context",
+  "description": "ADV receives only the thesis JSON and packet facts. Three lenses are structured fields. JUI uses the majority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["role", "thesis_id", "objection", "fresh_context", "lenses"],
+  "properties": {
+    "role": {"const": "ADV"},
+    "thesis_id": {"type": "string", "minLength": 1},
+    "objection": {"type": "string", "minLength": 1},
+    "fresh_context": {"const": true},
+    "lenses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["correct", "current", "source_real"],
+      "properties": {
+        "correct": {"$ref": "#/$defs/lens"},
+        "current": {"$ref": "#/$defs/lens"},
+        "source_real": {"$ref": "#/$defs/lens"}
+      }
+    }
+  },
+  "$defs": {
+    "lens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["material", "note"],
+      "properties": {
+        "material": {"type": "boolean"},
+        "note": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

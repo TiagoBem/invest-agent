@@ -7,6 +7,8 @@ Benzinga headlines are dropped by agent.broker.news.metadata_only before anythin
 The IEX path also keeps a multi-day close series (last 60 cached sessions when they exist, at least 20 expected)
 for holdings symbols and for universe symbols that already carry a ticker or resolve through the SEC ticker map.
 That series is IEX only. The SIP cross-check stays on the latest session.
+On a box-env run the cache is filled forward from its last session (`iex_hist.ensure_recent`) before it is read.
+The morning run does not download a history when the cache is empty, and it does not store the pcap.
 
 SEC fails-to-deliver remains the offline check of IEX (D-095). This module does not download it.
 Fed H.10/H.15 are read from the DDP adapter cache, and fetched on a box-env run only when the cache is empty.
@@ -454,6 +456,10 @@ def collect_live(base: Path, as_of: str, fetcher, cutoff: str, *,
     else:
         try:
             from ..prices import iex_hist
+            if iex_days is None and os.environ.get("INVEST_AGENT_DAILY_BOX_ENV") == "1":
+                refresh = iex_hist.ensure_recent(as_of, fetch=True)
+                for err in refresh.get("errors") or []:
+                    _gap(gaps, "prices: IEX HIST " + err)
             days = list(iex_days() if iex_days else iex_hist.cached_days())
             load = iex_load or iex_hist.load_day
             sessions = available_sessions(days, as_of, cutoff)
@@ -529,6 +535,23 @@ def collect_live(base: Path, as_of: str, fetcher, cutoff: str, *,
             _gap(gaps, g)
     except Exception:
         _gap(gaps, "fed_h10_h15: unavailable")
+    odds_outputs: list[dict] = []
+    positioning_outputs: list[dict] = []
+    if os.environ.get("INVEST_AGENT_DAILY_BOX_ENV") == "1":
+        try:
+            from ..adapters import polymarket as PM
+            odds_outputs, odds_gaps = PM.collect(cutoff)
+            for g in odds_gaps:
+                _gap(gaps, g)
+        except Exception:
+            _gap(gaps, "polymarket: unavailable")
+        try:
+            from ..adapters import cftc_tff as TFF
+            positioning_outputs, pos_gaps = TFF.collect(cutoff)
+            for g in pos_gaps:
+                _gap(gaps, g)
+        except Exception:
+            _gap(gaps, "cftc_tff: unavailable")
     try:
         calendar = calendar_for(base, as_of)
     except Exception:
@@ -540,4 +563,5 @@ def collect_live(base: Path, as_of: str, fetcher, cutoff: str, *,
             if block.get("status") != "ok":
                 _gap(gaps, f"calendar: {name} vintage not on disk")
     return {"schema": "free_evidence/1", "prices": prices, "price_series": price_series, "news": news,
-            "holdings": holdings, "fed_outputs": fed_outputs, "calendar": calendar, "gaps": gaps}
+            "holdings": holdings, "fed_outputs": fed_outputs, "odds_outputs": odds_outputs,
+            "positioning_outputs": positioning_outputs, "calendar": calendar, "gaps": gaps}

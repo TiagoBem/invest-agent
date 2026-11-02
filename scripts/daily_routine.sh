@@ -50,6 +50,13 @@ AV="unset"; test -n "${ALPHAVANTAGE_API_KEY:-}" && AV="set"
   echo "env: SEC_CONTACT_EMAIL=$SEC ALPHAVANTAGE_API_KEY=$AV (values never printed) box_env=${INVEST_AGENT_DAILY_BOX_ENV:-0} free_evidence=$([ "$BOX_ENV" = 1 ] && echo on || echo off)"
 } | tee "$LOG"
 START=$(date +%s)
+# The morning pipeline used to read only IEX days already on disk, so a cache that stopped
+# on 2026-10-27 stayed there. Fill weekdays after the last cached session. An empty cache
+# is not backfilled. The pcap is not stored.
+if [ "$BOX_ENV" = 1 ]; then
+  echo "iex_hist_forward_fill through=$AS_OF" | tee -a "$LOG"
+  "$PY" -m agent.prices.iex_recent --through "$AS_OF" --fetch >> "$LOG" 2>&1 || echo "iex_hist_forward_fill failed; the pipeline keeps the cache" | tee -a "$LOG"
+fi
 INVEST_AGENT_INVOCATION_LABEL="$LABEL" "$PY" -m agent --base-dir "$BASE" daily --as-of "$AS_OF" --provider host_session 2>&1 | tee -a "$LOG"
 CODE=${PIPESTATUS[0]}
 {
@@ -58,5 +65,11 @@ CODE=${PIPESTATUS[0]}
   echo "report=$BASE/daily/$AS_OF/report.md"
   echo "log=$LOG"
   [ "$CODE" = 10 ] && echo "NEXT: answer the queue: $PY scripts/host_answer.py --base-dir $BASE list --as-of $AS_OF"
+  # D-126 fan-in runs only after ORQ marks the DAC day ready. The morning pipeline
+  # does not close the debate, and a DEGRADED day does not change this exit code.
+  if [ -f "$BASE/debate/$AS_OF/READY_TO_CLOSE" ]; then
+    echo "dac_fan_in root=$BASE/debate/$AS_OF"
+    "$PY" -m agent.debate.fan_in --root "$BASE/debate/$AS_OF" --close >> "$LOG" 2>&1 || true
+  fi
 } | tee -a "$LOG"
 exit "$CODE"

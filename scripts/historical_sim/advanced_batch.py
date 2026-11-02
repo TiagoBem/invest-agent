@@ -284,6 +284,8 @@ def run_advanced(corpus, ledger_path: Path, progress_path: Path, lessons_path: P
                  target: date | None = None, queue_dir: Path | None = None,
                  wait_seconds: float = 180.0, retry_timeouts: bool = False) -> dict:
     ledger_path = Path(ledger_path)
+    from .control import assert_resume_allowed
+    assert_resume_allowed(ledger_path.parent / "control" / "status.json")
     progress_path = Path(progress_path)
     lessons_path = Path(lessons_path)
     queue_dir = Path(queue_dir or (ledger_path.parent / ADVANCED_QUEUE_NAME))

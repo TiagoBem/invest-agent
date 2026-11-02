@@ -222,6 +222,8 @@ def build_day_packet(inputs: dict, bundle: dict, bundle_sha256: str | None = Non
     rates = _select(bundle, lambda i: i.startswith("T:rates:ust:"))
     fx = _select(bundle, lambda i: i.startswith("T:fx:ecb:"))
     fed = _select(bundle, lambda i: i.startswith("T:rates:fed_h15:") or i.startswith("T:fx:fed_h10:"))
+    odds = _select(bundle, lambda i: i.startswith("T:odds:polymarket:"))
+    positioning = _select(bundle, lambda i: i.startswith("T:positioning:cftc_tff:"))
     return {"schema": "dac_packet/1", "as_of": inputs["as_of"], "information_cutoff": inputs.get("information_cutoff"),
             "bundle_sha256": bundle_sha256,
             "evidence_keys": {"prices": [r["output_id"] for r in prices],
@@ -230,12 +232,16 @@ def build_day_packet(inputs: dict, bundle: dict, bundle_sha256: str | None = Non
                               "holdings": _evidence_ids(bundle, "E:portfolio:holdings"),
                               "rates": [r["output_id"] for r in rates],
                               "fx": [r["output_id"] for r in fx],
-                              "fed": [r["output_id"] for r in fed]},
+                              "fed": [r["output_id"] for r in fed],
+                              "policy_odds": [r["output_id"] for r in odds],
+                              "positioning": [r["output_id"] for r in positioning]},
             "prices": prices,
             "price_series": series,
             "rates": rates,
             "fx": fx,
             "fed": fed,
+            "policy_odds": odds,
+            "positioning": positioning,
             "news": [e for e in bundle.get("evidence") or [] if str(e.get("evidence_id", "")).startswith("E:news:")],
             "holdings": next((e for e in bundle.get("evidence") or [] if e.get("evidence_id") == "E:portfolio:holdings"), None),
             "calendar": cal,
@@ -244,6 +250,8 @@ def build_day_packet(inputs: dict, bundle: dict, bundle_sha256: str | None = Non
                     "of the latest session only; Alpaca series are not stored. Benzinga titles are not stored. "
                     "Cite T:rates:ust and T:fx:ecb:eurusd for the morning Treasury and ECB snapshots. "
                     "Fed H.10/H.15 keys are present only when the DDP adapter returned them. "
+                    "Polymarket keys are normalised public-market prices, not CME FedWatch. "
+                    "CFTC TFF keys are descriptive positioning. "
                     "Fed and ECB press RSS titles sit in the calendar block when that store has been refreshed; "
                     "statement bodies are not stored. Still not free: pre-2016 history, dividends, non-US single stocks. "
                     "Blocked vendors are not used."}

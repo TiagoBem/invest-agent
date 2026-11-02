@@ -16,12 +16,15 @@ from pathlib import Path
 from agent.agents.providers import ProviderError, ProviderTimeout
 from agent.core.pit import LeakageError
 
+from agent.debate.role_rules import HOST_PROMPT_LINE
+
 PROMPT = (
     "Use ONLY the JSON packet and the labeled M0 proposal. Do not use events after as_of. "
     "Do not invent prices, news, or GDELT/IEX rows. If a channel is listed in gaps, it is missing. "
     "Return response.json with blind_p (before the challenger), challenger (one material objection), "
     "judge_p, m0_pre, m0_post, change_reason (required if the two M0 probabilities differ), "
-    "new_evidence (ids that appear in this packet; empty if none), and lesson (one operational sentence)."
+    "new_evidence (ids that appear in this packet; empty if none), and lesson (one operational sentence). "
+    + HOST_PROMPT_LINE
 )
 
 RESPONSE_SCHEMA = {
@@ -126,6 +129,13 @@ def validate_response(raw: dict, packet: dict, m0_proposal: dict | None, as_of: 
         if ident not in haystack:
             raise DebateMalformed(f"new_evidence {ident!r} is not in the packet")
         evidence.append(ident)
+    roles = None
+    if "roles" in raw and raw.get("roles") is not None:
+        from agent.debate.contracts import SchemaError, validate_lived_roles
+        try:
+            roles = validate_lived_roles(raw.get("roles"))
+        except SchemaError as exc:
+            raise DebateMalformed(f"roles failed schema: {exc}") from exc
     model = raw.get("model") if isinstance(raw.get("model"), str) else "unreported"
     lowered = model.lower()
     if "key" in lowered or "secret" in lowered or "sk-" in lowered or "token" in lowered:
@@ -141,6 +151,7 @@ def validate_response(raw: dict, packet: dict, m0_proposal: dict | None, as_of: 
         "new_evidence": evidence,
         "lesson": lesson,
         "model": model[:120],
+        **({"roles": roles} if roles is not None else {}),
     }
 
 
@@ -171,6 +182,7 @@ class FileDebateProvider:
             "packet": packet,
             "m0_proposal": req.get("m0_proposal"),
             "rules": "Use only this file. Do not invent prices or news. Missing channels are the gaps list.",
+            "intelligence": HOST_PROMPT_LINE,
         }
         target = folder / "packet.json"
         tmp = folder / "packet.json.tmp"
