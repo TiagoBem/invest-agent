@@ -121,7 +121,7 @@ def source_id_for_key(source_key: str) -> str:
             "fred": "fred", "yahoo_chart": "yahoo_chart", "stooq": "stooq", "nasdaq": "nasdaq",
             "us_treasury_par_yield": "us_treasury", "ecb_eurofxref": "ecb_eurofxref",
             "filings_xbrl_org": "filings_xbrl_org", "sec_efts": "sec_edgar", "gdelt_doc": "gdelt",
-            "alpha_vantage": "alpha_vantage"}.get(prefix, prefix)
+            "alpha_vantage": "alpha_vantage", "nyfed_markets": "nyfed_markets"}.get(prefix, prefix)
 
 
 # ------------------------------------------------------------------ registry
@@ -290,19 +290,6 @@ register(SourceContract("cftc_cot", "CFTC Commitments of Traders", ("futures_pos
                               "The daily packet reads Traders in Financial Futures from the public SODA dataset gpe5-46if "
                               "(agent/adapters/cftc_tff.py): derived nets only, visible from the Friday 15:30 New York release. "
                               "Descriptive. Not a signal."))
-register(SourceContract(
-    "polymarket", "Polymarket public Gamma search (derived policy-odds proxy)", ("macro",),
-    "https://polymarket.com", "partially_read", "2026-11-02",
-    True, False, True,
-    attribution="Derived from Polymarket public market prices. Not CME FedWatch.",
-    notes="Private-tree authorisation, wired on this branch on 2 Nov 2026. The adapter stores normalised bucket "
-          "weights and an expected change in basis points. The raw search payload is not written and is not redistributed. "
-          "is_probability is false: these are market prices, not a central-bank probability. "
-          "A bucket with a bid-ask spread above 0.10 is left out. Liquidity under 5000 USD is marked thin.",
-    changes=({"effective_from": "2026-11-02T00:00:00+00:00",
-              "basis": "packet wiring of the authorised public-market proxy; raw payload not stored",
-              "before": {"allowed_storage": None, "allowed_ai_use": None, "allowed_redistribution": None,
-                         "terms_status": "not_read"}},)))
 register(SourceContract("gleif", "GLEIF LEI reference data", ("reference",), "https://www.gleif.org/en/meta/lei-data-terms-of-use/",
                         "read", "2026-10-20", True, True, True, attribution="Source: GLEIF", notes="'provided under the CC0 licence'"))
 register(SourceContract("openfigi", "OpenFIGI identifiers", ("reference",), "https://www.openfigi.com/docs/terms-of-service",
@@ -378,6 +365,49 @@ register(SourceContract(
               "before": {"allowed_storage": None, "allowed_ai_use": None, "allowed_redistribution": None,
                          "terms_status": "not_read"}},)))
 register(SourceContract(
+    "nyfed_markets", "Federal Reserve Bank of New York Markets Data API (reference rates: SOFR, EFFR, OBFR, TGCR, BGCR, "
+    "SOFR Averages and Index)", ("cash", "rates"),
+    "https://www.newyorkfed.org/privacy/termsofuse", "read", "2026-10-28",
+    True, True, True,
+    attribution=("The SOFR, EFFR, OBFR, TGCR, BGCR and SOFR Averages and Index data are subject to the Terms of Use "
+                 "posted at newyorkfed.org. The New York Fed is not responsible for publication of these data by "
+                 "invest-agent, does not sanction or endorse any particular republication, and has no liability for "
+                 "your use."),
+    notes="D-118. Public keyless JSON API (markets.newyorkfed.org/api/rates). Terms of Use, Reference Rates section: "
+          "use and distribution permitted with the prescribed notice and disclaimer; no endorsement may be implied; "
+          "modified or derived values must be labelled and not attributed to the New York Fed. The terms do not "
+          "address AI use; Tiago authorised AI use in invest-agent in chat on 28 Oct 2026 ~14:30 Lisbon. Realised "
+          "overnight rates only: no futures, no options, so no policy probabilities. Not FRED. Adapter: "
+          "agent/adapters/nyfed_markets.py. Not a validated forecast-outcome source.",
+    fields={"overnight_rate": {"unit": "percent per annum", "currency": "USD", "frequency": "daily (US business days)"},
+            "percentiles": {"unit": "percent per annum (1st/25th/75th/99th volume-weighted)", "currency": "USD",
+                            "frequency": "daily"},
+            "volume": {"unit": "USD billions", "currency": "USD", "frequency": "daily"},
+            "target_range": {"unit": "percent per annum (FOMC range, on EFFR rows)", "currency": "USD", "frequency": "daily"},
+            "sofr_averages_index": {"unit": "percent (compounded averages) / index level", "currency": "USD",
+                                    "frequency": "daily"}},
+    timestamps={"observation": "effectiveDate (business day of the transactions)",
+                "publication": "next weekday 09:30 New York for overnight rates (published ~08:00-09:00 ET); "
+                               "SOFR Averages/Index: effectiveDate 08:30 New York",
+                "effective": "effectiveDate"},
+    terms_detail={
+        "licence": "Federal Reserve Bank of New York Terms of Use, Reference Rates section",
+        "attribution": "reference-rate notice and disclaimer (see attribution); plus non-affiliation statement",
+        "origin": "markets.newyorkfed.org/api/rates/all/search.json",
+        "publication_date": "next business day ~08:00 ET (SOFR, TGCR, BGCR) / ~09:00 ET (EFFR, OBFR)",
+        "observation_date": "effectiveDate",
+        "revisions_vintages": "same-day revisions possible (revisionIndicator); each fetch pinned with sha256 in "
+                              "data-cache/nyfed/manifest.jsonl",
+        "permitted_use": "storage, private research, derived spreads/changes (labelled), AI-model inference",
+        "ai_use_basis": "terms silent on AI; owner authorisation 2026-10-28 (D-118): 'Sim, autorizo a NY Fed Markets "
+                        "API para uso por AI no invest-agent; regista o contrato e liga ao pacote'",
+        "storage_policy": "daily JSON cache kept; figures not modified; derived values labelled",
+        "series_scope": "SOFR, EFFR, OBFR, TGCR, BGCR, SOFRAI only (no repo/RRP operations, no SOMA, no primary dealer)",
+        "decision": "REGISTERED (D-118)"},
+    changes=({"effective_from": "2026-10-28T14:30:00+00:00", "basis": "D-118 owner authorisation of AI use",
+              "before": {"allowed_storage": None, "allowed_ai_use": None, "allowed_redistribution": None,
+                         "terms_status": "partially_read"}},)))
+register(SourceContract(
     "alpaca_benzinga_meta", "Alpaca/Benzinga news metadata (id, URL, time, symbols) and our paraphrase", ("news",),
     "https://s3.amazonaws.com/files.alpaca.markets/disclosures/library/TermsAndConditions.pdf", "read", "2026-10-26",
     True, False, True,
@@ -421,3 +451,23 @@ register(SourceContract("internal", "Internal derived objects (assumption sets, 
 register(SourceContract("synthetic", "Synthetic data generated in tests", ("equity", "etf", "index", "govt_bond", "corp_bond", "fx",
                                                                           "commodity", "crypto", "cash"),
                         None, "read", None, True, True, True, notes="Generated locally; no third-party rights."))
+
+
+# ------------------------------------------------------------------ 28 Oct 2026 night (D-120, D-122)
+register(SourceContract(
+    "polymarket", "Polymarket Gamma public API (prediction-market prices for Fed/ECB meeting outcomes)",
+    ("prediction_market",), "https://polymarket.com/tos", "read", "2026-10-28", True, False, True,
+    attribution="Source: Polymarket (public Gamma API). Prediction-market prices; not CME FedWatch.",
+    notes="D-120. Terms of Use effective 11 Aug 2026 (read 28 Oct 2026) restrict access to market data, raw or derived, "
+          "by a Capital Market Client or a market data distributor without a written agreement, forbid resale to them "
+          "and forbid scraping robots. invest-agent is the owner's personal paper-trading research, read as outside "
+          "that category; the risk is recorded in docs/DATA_SOURCES_AND_LICENSES.md. AI use authorised by Tiago in "
+          "chat on 28 Oct 2026 ~23:11 Lisbon (t162u); terms silent on AI use. Official API only, two requests per run; "
+          "derived values and market ids stored, raw responses only as sha256. Adapter: agent/adapters/polymarket.py.",
+    timestamps={"observation": "retrieval time", "publication": "retrieval time", "effective": "retrieval time"}))
+register(SourceContract(
+    "x_public_read", "X public reads via the Grok Bot x connector (post counts, story headlines)", ("narrative",),
+    "https://developer.x.com/en/developer-terms/agreement-and-policy", "partially_read", "2026-10-28", True, False, True,
+    notes="D-122. Aggregate post counts and story id/title/url/updated_at only; no post text, user data or story "
+          "summaries. Attention only, never odds or prices. Owner authorisation t162u. Adapter: agent/adapters/x_narrative.py.",
+    timestamps={"observation": "count bucket end", "publication": "retrieval time", "effective": "retrieval time"}))

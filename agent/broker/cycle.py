@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 
 from ..common import hashchain
 from ..common.timeutil import LISBON
-from . import guard, risk, signals
+from . import benchmark, guard, risk, signals
 from .alpaca_paper import AlpacaPaper, round_limit
 from .http import HTTPError
 from .ledger import BrokerLedger, PORTFOLIO_ID, cid_for, norm
@@ -32,6 +32,12 @@ SUMMARY_DIR = REPO / "reports/alpaca_paper"
 TERMINAL = {"filled", "canceled", "expired", "rejected", "done_for_day", "replaced", "stopped", "suspended"}
 COST_BPS = {"us_equity": 10.0, "crypto": 15.0}     # shadow cost model: 5 bp fee/impact + half-spread (D-100 §1)
 CRYPTO_QTY_TOL = 0.005                              # crypto fees may be taken in the received coin
+# D-117: a USD-quoted crypto SELL pays the Alpaca fee in USD at the fill; the CFEE activity posts end of day.
+# The ledger books an estimate at the tier-1 taker rate and settles it with the posted activity. Until then the
+# cash check allows the maker/taker spread on the open estimate only (tier 1: 0.15% maker vs 0.25% taker).
+CRYPTO_USD_FEE_EST = 0.0025
+CRYPTO_USD_FEE_MIN = 0.0015
+FEE_ACTIVITY_TYPES = "CFEE,FEE"
 
 
 def _f(x, d=0.0):
@@ -46,6 +52,15 @@ def _parse(ts: str) -> datetime:
     import re
     ts = re.sub(r"(\.\d+)", "", ts.strip()).replace("Z", "+00:00")
     return datetime.fromisoformat(ts)
+
+
+def fee_estimate_record(cid: str, symbol: str, notional: float, filled_at: str | None, source: str = "fill",
+                        rate: float = CRYPTO_USD_FEE_EST) -> dict:
+    """Ledger `cash_fee` estimate for a USD-side crypto fee (D-117). `fill_date` is the New York date of the fill,
+    used to match the CFEE activity Alpaca posts end of day."""
+    fd = _parse(filled_at).astimezone(NY).date().isoformat() if filled_at else None
+    return {"record_type": "cash_fee", "kind": "estimate", "cid": cid, "symbol": symbol, "fill_date": fd,
+            "notional_usd": round(notional, 6), "rate": rate, "amount_usd": -round(abs(notional) * rate, 6), "source": source}
 
 
 def session_info(clock: dict, now: datetime):
@@ -123,6 +138,7 @@ class Cycle:
         self.phase = "pre_open"
         self.sleep, self.basket_n = sleep, basket_n
         self.log, self.plan, self.blocked, self.results, self.recon = [], [], [], [], None
+        self.benchmark = None
         self.protocol_meta = None
         self.bar_pool = None
         self.timemachine_notes = []
@@ -189,6 +205,10 @@ class Cycle:
                     if written is None:
                         continue
                 records.append(rec)
+                fee = self._fill_fee_estimate(rec, b)
+                if fee:
+                    records.append(fee)
+                    self._rec(fee)
             if b.get("status") in TERMINAL:
                 rec = {"record_type": "order_end", "cid": cid, "status": b["status"], "broker_status_at": b.get("updated_at")}
                 records.append(rec)
@@ -197,6 +217,59 @@ class Cycle:
                 rec = {"record_type": "ack", "cid": cid, "broker_order_id": o["broker_order_id"], "status": b.get("status")}
                 records.append(rec)
                 self._rec(rec)
+        return records + self.sync_fees(records)
+
+    def _fill_fee_estimate(self, rec, b):
+        """cash_fee estimate for a USD-quoted crypto sell fill (fee taken in USD), else None."""
+        sym = rec["symbol"]
+        if rec["side"] != "sell" or "/" not in sym or not sym.upper().endswith("/USD"):
+            return None
+        return fee_estimate_record(rec["cid"], sym, rec["qty"] * rec["price"], rec.get("broker_filled_at") or b.get("filled_at"),
+                                   source="fill")
+
+    def sync_fees(self, pending=()):
+        """Book posted USD fee activities (CFEE/FEE with non-zero net_amount) once each, settling open estimates of the
+        same symbol filled on or before the activity date. Read-only on the broker; returns the records (dry-run: not
+        written; the caller passes them to `reconcile(extra=)`). A broker error is logged, never a kill."""
+        st = self.ledger.state(() if self.submit else pending)     # submit: pending already written
+        if not st["open"]:
+            return []
+        after = (st["open"].get("created_at_utc") or "")[:10]
+        if after:
+            after = (datetime.fromisoformat(after) - timedelta(days=1)).date().isoformat()
+        try:
+            acts = self.broker.activities(FEE_ACTIVITY_TYPES, after=after or None)
+        except (HTTPError, AttributeError) as e:
+            self.log.append(f"fee activities unavailable: {guard.redact(str(e))[:160]}")
+            return []
+        records = []
+        open_est = dict(st["fee_estimates"])
+        for a in sorted(acts or (), key=lambda x: (x.get("date") or "", x.get("id") or "")):
+            aid, amt = a.get("id"), _f(a.get("net_amount"))
+            if not aid or aid in st["fee_activity_ids"] or abs(amt) < 1e-9 or a.get("status", "executed") != "executed":
+                continue
+            settles = []
+            if a.get("activity_type") == "CFEE" and a.get("symbol"):
+                s, d = norm(a["symbol"]), a.get("date") or "9999-12-31"
+                settles = sorted(c for c, e in open_est.items() if e["symbol"] == s and (e.get("fill_date") or "") <= d)
+                for c in settles:
+                    open_est.pop(c)
+            elif a.get("activity_type") == "CFEE" and open_est:
+                # Alpaca posts the USD-side "Coin Pair Transaction Fee" CFEE without a symbol: settle the one open
+                # estimate filled on or before the activity date whose amount is closest (within 50%), so the fee is
+                # not counted twice (estimate + activity).
+                d = a.get("date") or "9999-12-31"
+                cands = [(abs(abs(e["amount_usd"]) - abs(amt)), c) for c, e in open_est.items()
+                         if (e.get("fill_date") or "") <= d and abs(abs(e["amount_usd"]) - abs(amt)) <= 0.5 * abs(amt)]
+                if cands:
+                    c = min(cands)[1]
+                    settles = [c]
+                    open_est.pop(c)
+            rec = {"record_type": "cash_fee", "kind": "activity", "activity_id": aid, "activity_type": a.get("activity_type"),
+                   "activity_sub_type": a.get("activity_sub_type"), "activity_date": a.get("date"), "symbol": a.get("symbol"),
+                   "amount_usd": amt, "settles": settles, "description": (a.get("description") or "")[:120]}
+            records.append(rec)
+            self._rec(rec)
         return records
 
     def reconcile(self, acct=None, extra=None):
@@ -216,9 +289,12 @@ class Cycle:
                 diffs.append({"symbol": s, "broker_qty": bq, "ledger_qty": lq})
         bc = _f(acct["cash"])
         cash_tol = 0.05 + 0.003 * sum(_f(p.get("cost_basis")) for p in bpos.values() if p.get("asset_class") == "crypto")
+        # open USD fee estimates: the real fee may be the maker rate (lower) until the CFEE activity posts
+        cash_tol += sum(abs(e["amount_usd"]) * (1 - CRYPTO_USD_FEE_MIN / CRYPTO_USD_FEE_EST) for e in st["fee_estimates"].values())
         if st["open"] and abs(bc - st["cash"]) > cash_tol:
             diffs.append({"cash_broker": round(bc, 4), "cash_ledger": round(st["cash"], 4)})
-        self.recon = {"ok": not diffs, "diffs": diffs, "n_positions": len(bpos),
+        self.recon = {"ok": not diffs, "diffs": diffs, "n_positions": len(bpos), "cash_tol": round(cash_tol, 4),
+                      "open_fee_estimates": len(st["fee_estimates"]),
                       "unsynced_fills": sum(1 for r in (extra or ()) if r.get("record_type") == "fill")}
         return self.recon
 
@@ -230,6 +306,9 @@ class Cycle:
         m = {"record_type": "mark", "trading_date": sess["trading_date"], "equity": eq, "cash": _f(acct["cash"]),
              "long_market_value": _f(acct.get("long_market_value")), "peak_equity": peak, "drawdown": dd,
              "cum_modelled_cost": st["cum_modelled_cost"], "shadow_equity": eq - st["cum_modelled_cost"]}
+        self.benchmark = benchmark.fetch_and_compute(self.data, st, eq, sess, self.now(),
+                                                         last_equity=_f(acct.get("last_equity")) or None)    # D-119: in-memory SPY, returns only
+        m["benchmark"] = benchmark.ledger_view(self.benchmark)
         self._rec(m)
         return m
 
@@ -454,7 +533,7 @@ class Cycle:
             self._rec({"record_type": "cycle", "trading_date": sess["trading_date"], "phase": sess["phase"],
                        "mode": "submit" if self.submit else "dry-run", "n_planned": len(self.plan), "n_blocked": len(self.blocked),
                        "n_submitted": n_sub, "status": "complete" if not killed else "killed", "log": self.log[-20:]})
-        out.update(mark=m, plan=self.plan, blocked=self.blocked, results=self.results, recon=self.recon, log=self.log, done_before=done,
+        out.update(mark=m, benchmark=self.benchmark, plan=self.plan, blocked=self.blocked, results=self.results, recon=self.recon, log=self.log, done_before=done,
                    killed=killed, brake=brake, timemachine=self.timemachine_notes)
         if self.phase == "close" and self.debate_dir and (self.debate_dir / "00_pacote.json").is_file():
             from ..debate.fan_in import close_day
@@ -711,6 +790,26 @@ def eur(x):
     return f"{x:,.2f}".replace(",", " ")
 
 
+def _pct(x):
+    return f"{x * 100:+.2f}%".replace("-", "−")
+
+
+def benchmark_lines_pt(b: dict | None) -> list[str]:
+    """D-119 report line: account vs SPY over the windows documented in agent/broker/benchmark.py."""
+    if not b:
+        return ["- **vs SPY:** indisponível (sem cálculo nesta execução)."]
+    parts = []
+    for key, label in (("since_start", "desde o início"), ("since_prior_close", "desde o fecho anterior")):
+        w = b.get(key)
+        if w:
+            d = datetime.fromisoformat(w["base_date"])
+            parts.append(f"{label} (base {d:%d/%m}): conta {_pct(w['account_return'])} · SPY {_pct(w['spy_return'])} · "
+                         f"diferença {w['excess_pp']:+.2f} pp".replace("-", "−"))
+    if not parts:
+        return [f"- **vs SPY:** indisponível ({'; '.join(b.get('gaps') or ['sem dados'])[:200]})."]
+    return [f"- **vs SPY:** " + "; ".join(parts) + f". Fonte: Alpaca IEX, retorno de preço sem dividendos ({b.get('spy_asof') or 'n/d'})."]
+
+
 def summary_pt(c: Cycle, out: dict) -> str:
     now = datetime.now(timezone.utc).astimezone(LISBON)
     m = out["mark"]
@@ -718,6 +817,7 @@ def summary_pt(c: Cycle, out: dict) -> str:
     L = [f"## Conta demo Alpaca (dinheiro fictício) — {now:%d/%m/%Y %H:%M} (Lisboa) · modo {out['mode']} · protocolo {c.protocol_id} · fase {s.get('phase')}", ""]
     L.append(f"- **Património:** {eur(m['equity'])} USD · liquidez {eur(m['cash'])} USD · investido {eur(m['long_market_value'])} USD · "
              f"queda desde o máximo {m['drawdown']:.1%} · património 'sombra' após custos estimados {eur(m['shadow_equity'])} USD.")
+    L.extend(benchmark_lines_pt(out.get("benchmark")))
     L.append(f"- **Sessão:** {'mercado aberto' if s['is_open'] else 'mercado fechado; ordens de ações ficam para a abertura de ' + s['trading_date']}.")
     if out.get("killed"):
         L.append(f"- 🛑 **Travão de emergência ativo:** {out['killed']}. Nenhuma ordem nova até reveres.")

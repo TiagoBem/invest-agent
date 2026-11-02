@@ -1,0 +1,90 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "AUD-1",
+        "claim_type": "observed_fact",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:gate:forecast"
+        ],
+        "statement": "The deterministic gate marks both proposals, the ten-year rate threshold and the euro-dollar interval, as registrable: question, outcome definition, horizon, evaluation date, baseline, benchmark, scoring method and a validated official outcome source are all defined before the outcome is known.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "AUD-2",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "MAC-4"
+        ],
+        "source_refs": [
+          "E:gate:forecast"
+        ],
+        "statement": "The ten-year proposal extrapolates a longer-run frequency while the macro analyst reports declines over both the week and the month, so the recent path runs against it; it is acceptable only as a learning-loop exercise scored against the random-walk baseline.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "AUD-3",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "MAC-7",
+          "RKO-1"
+        ],
+        "source_refs": [
+          "E:gate:forecast"
+        ],
+        "statement": "The euro proposal is a zero-drift interval on the latest reference rate after a monthly decline; the risk officer's date-misalignment warning does not affect it because outcome and input come from the same ECB series, but its baseline band may not be centred on the current rate, which should be noted at evaluation.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "AUD-4",
+        "claim_type": "interpretation",
+        "confidence": "high",
+        "derived_from": [
+          "AUD-1"
+        ],
+        "source_refs": [
+          "E:gate:forecast"
+        ],
+        "statement": "Neither proposal is a market view or evidence of skill; assessment needs many matured cases scored against their baselines with calibration, not hit rate alone.",
+        "value_refs": []
+      }
+    ],
+    "forecast_decision": {
+      "decision": "register",
+      "items": [
+        {
+          "decision": "register",
+          "key": "rates_10y_above",
+          "reasons": [
+            "measurable from the Treasury CSV; heuristic likely poorly calibrated, compared against the random-walk baseline"
+          ]
+        },
+        {
+          "decision": "register",
+          "key": "fx_eurusd_interval80",
+          "reasons": [
+            "measurable from ECB reference rates; baseline band centring noted for evaluation"
+          ]
+        }
+      ],
+      "reasons": [
+        "both designs are measurable from validated official outcome sources; registered as learning-loop exercises with no skill claim"
+      ]
+    },
+    "role": "forecast_auditor",
+    "spec_version": "1.1.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-02T07:45:09+00:00",
+    "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+    "provider": "grok-bot-host-session",
+    "request_id": "c3bc800374c6b55311fea299"
+  }
+}

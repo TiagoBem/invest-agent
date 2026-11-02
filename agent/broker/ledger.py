@@ -10,7 +10,11 @@ Record types (D-100 §4.6):
   reject     {cid, http_status, message}
   fill       {cid, broker_order_id, symbol, side, qty, price, modelled_cost_usd}   (incremental, from filled_qty deltas)
   fee_adjust {symbol, qty<0}                           (crypto fee deducted in the coin, booked at reconciliation)
-  cash_fee   {kind, amount_usd<0, ...}                 (USD-side fee; private-tree ledger shape, replayed here so a merge does not drop it)
+  cash_fee   {kind, amount_usd<0, symbol, ...}          (USD-side fee; D-117)
+               kind=estimate: {cid, fill_date, rate, source}  USD-quoted crypto sell (fee taken in USD at fill;
+                              Alpaca posts the CFEE activity end of day). Open until a posted activity settles it.
+               kind=activity: {activity_id, activity_type, activity_date, settles:[cid]}  posted CFEE/FEE with a
+                              non-zero net_amount; reverses the estimates it settles and books the broker amount.
   order_end  {cid, status}                              (canceled / expired / done)
   mark       {equity, cash, long_market_value, peak_equity, drawdown, shadow_equity, cum_modelled_cost}
   reconcile  {ok, diffs}
@@ -111,9 +115,9 @@ class BrokerLedger:
                 p["qty"] += e["qty"]
                 if abs(p["qty"]) < 1e-9:
                     st["positions"].pop(norm(e["symbol"]))
-            elif t == "cash_fee":                        # USD-side fee (private-tree D-117); amount_usd < 0 is a debit
+            elif t == "cash_fee":                        # USD-side fee (D-117); amount_usd < 0 is a debit
                 if e.get("kind") == "estimate":
-                    if e["cid"] in st["fee_estimate_cids"]:
+                    if e["cid"] in st["fee_estimate_cids"]:  # never double-book one fill's estimate
                         continue
                     st["fee_estimate_cids"].add(e["cid"])
                     st["fee_estimates"][e["cid"]] = {"symbol": norm(e.get("symbol", "")), "fill_date": e.get("fill_date"),

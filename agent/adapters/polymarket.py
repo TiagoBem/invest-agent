@@ -1,181 +1,169 @@
-"""Polymarket public search as a policy-odds proxy.
+"""Polymarket public Gamma API: prediction-market implied probabilities for Fed and ECB meeting outcomes (D-120).
 
-Derived bucket weights only. The raw search payload is not stored and is not
-redistributed. This is not CME FedWatch and not a central-bank probability.
-The private tree authorised the source; this module is the packet adapter.
-"""
+Authorised by Tiago in chat on 28 Oct 2026 ~23:11 Lisbon (t162u, relayed): read-only use of the official public API as
+a policy-odds proxy, AI use allowed, personal paper research only.
+
+What this is: the mid of the best bid/ask on binary "Yes" contracts of one Polymarket event per meeting (e.g. "Fed
+Decision in December?" with buckets 50+ bp cut / 25 bp cut / no change / 25 bp hike / 50+ bp hike), normalised so the
+buckets sum to 1. What it is NOT: CME FedWatch, a futures- or OIS-implied path, or a calibrated forecast. Prediction
+markets carry fees, thin books, wide spreads on tail buckets and crypto-collateral participants; the raw sum of mids
+is reported so the overround is visible.
+
+Terms: only the official public endpoint (gamma-api.polymarket.com) is called, two requests per run, no scraping of the
+web app. The Polymarket Terms of Use restrict use of market data by "Capital Market Clients" (e.g. proprietary trading
+firms) without a written agreement; invest-agent is a personal paper-trading research project, which is outside that
+category on the owner's reading, but the risk is recorded in docs/DATA_SOURCES_AND_LICENSES.md. Storage: derived
+values plus market and condition ids only (no raw response dump); the sha256 of each raw response is kept."""
 from __future__ import annotations
 
-import json
-import re
-import urllib.parse
-import urllib.request
+import hashlib, json, os, re, urllib.parse, urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
 
-SEARCH = "https://gamma-api.polymarket.com/public-search"
-MAX_SPREAD = 0.10
-THIN_USD = 5000.0
-_MONTHS = {"january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6,
-           "july": 7, "august": 8, "september": 9, "october": 10, "november": 11, "december": 12}
-_BP = re.compile(r"(\d+)\s*\+?\s*(?:bps|bp)\b", re.I)
-_YEAR = re.compile(r"\b(20\d{2})\b")
+GAMMA = "https://gamma-api.polymarket.com"
+SEARCH_URL = GAMMA + "/public-search?q={q}&limit_per_type=10&events_status=active"
+CACHE = Path(os.environ.get("POLYMARKET_CACHE", "/workspace/data-cache/polymarket"))
+SEARCHES = ("Fed decision", "ECB interest rates")
+EVENT_RX = {"fed": re.compile(r"^Fed Decision in (\w+)\?$", re.I),
+            "ecb": re.compile(r"^ECB Interest Rates: (\w+) (\d{4})$", re.I)}
+MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june", "july", "august",
+                                      "september", "october", "november", "december"), 1)}
+BUCKETS = (("cut50p", -50, re.compile(r"50\+? ?bps? (decrease|cut)|decrease .*50\+", re.I)),
+           ("cut25", -25, re.compile(r"25 ?bps? (decrease|cut)|decrease .*25 bps", re.I)),
+           ("hold", 0, re.compile(r"no change", re.I)),
+           ("hike25", 25, re.compile(r"25 ?bps? (increase|hike)|increase .*25 bps", re.I)),
+           ("hike50p", 50, re.compile(r"50\+? ?bps? (increase|hike)|increase .*50\+", re.I)))
+MAX_SPREAD = 0.10          # a bucket whose book is wider than this is reported but not used in the normalised set
+THIN_LIQUIDITY_USD = 5000.0
+PREFIX = "T:odds:polymarket:"
+LABEL = ("Polymarket prediction-market implied probability (mid of best bid/ask, normalised over buckets). NOT CME "
+         "FedWatch, NOT futures/OIS-implied, not calibrated; personal paper research use (D-120).")
+LICENCE = {"source": "Polymarket Gamma public API", "terms_url": "https://polymarket.com/tos", "storage": "derived only",
+           "ai_use": True, "redistribution": False, "decision": "D-120",
+           "risk": "Terms restrict Capital Market Clients without a written agreement; personal paper research only"}
 
 
-def _f(raw):
-    if raw is None or raw == "":
-        return None
+def _get(url: str, timeout: float = 30.0) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": "invest-agent personal research (read-only public API)",
+                                               "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read(5_000_000)
+
+
+def _f(x):
     try:
-        return float(raw)
+        return None if x in (None, "") else float(x)
     except (TypeError, ValueError):
         return None
 
 
-def yes_mid(market: dict) -> float | None:
-    """Mid of the Yes side. A wide spread is dropped. An empty bid on a tiny ask is 0."""
-    bid, ask = _f(market.get("bestBid")), _f(market.get("bestAsk"))
-    if bid is None and ask is not None and ask <= 0.01:
-        bid = 0.0
-    if bid is not None and ask is not None:
-        if ask - bid > MAX_SPREAD:
-            return None
-        return (bid + ask) / 2.0
-    prices = market.get("outcomePrices")
-    if isinstance(prices, str):
-        try:
-            prices = json.loads(prices)
-        except json.JSONDecodeError:
-            prices = None
-    if isinstance(prices, list) and prices:
-        return _f(prices[0])
+def bucket_of(market: dict) -> tuple[str, int] | None:
+    text = f"{market.get('groupItemTitle') or ''} | {market.get('question') or ''}"
+    for name, bp, rx in BUCKETS:
+        if rx.search(market.get("groupItemTitle") or "") or (not market.get("groupItemTitle") and rx.search(text)):
+            return name, bp
     return None
 
 
-def _bucket(question: str) -> tuple[str, float]:
-    text = question or ""
-    low = text.lower()
-    found = _BP.search(text)
-    bps = float(found.group(1)) if found else 0.0
-    if "no change" in low or "unchanged" in low or "hold" in low:
-        bps = 0.0
-    sign = -1.0 if "decrease" in low or "cut" in low or "lower" in low else 1.0
-    if bps == 0.0:
-        sign = 1.0
-    name = ("down_" if sign < 0 else "up_" if bps else "unchanged_") + (str(int(bps)) if bps else "0")
-    if bps == 0.0:
-        name = "unchanged_0"
-    return name, sign * bps
+def meeting_of(bank: str, title: str) -> str | None:
+    m = EVENT_RX[bank].match(title.strip())
+    if not m:
+        return None
+    mon = MONTHS.get(m.group(1).lower())
+    if not mon:
+        return None
+    if bank == "ecb":
+        return f"{int(m.group(2)):04d}-{mon:02d}"
+    return f"?-{mon:02d}"            # Fed titles omit the year; resolved from the event endDate
 
 
-def _month_key(title: str, question: str, end: str | None) -> str | None:
-    low = (title or "").lower()
-    month = next((n for name, n in _MONTHS.items() if name in low), None)
-    year = None
-    found = _YEAR.search(question or "") or _YEAR.search(title or "") or _YEAR.search(end or "")
-    if found:
-        year = int(found.group(1))
-    if month and year:
-        return f"{year:04d}-{month:02d}"
-    if end and len(end) >= 7 and end[4] == "-":
-        return end[:7]
+def parse_events(bodies: list[bytes], retrieved_at: str) -> list[dict]:
+    """Search responses -> derived meeting rows (no raw text kept beyond the event title and bucket labels)."""
+    seen, out = set(), []
+    for body in bodies:
+        for ev in (json.loads(body).get("events") or []):
+            if ev.get("closed") or ev.get("id") in seen:
+                continue
+            for bank in EVENT_RX:
+                meeting = meeting_of(bank, ev.get("title") or "")
+                if not meeting:
+                    continue
+                if meeting.startswith("?-"):
+                    end = str(ev.get("endDate") or "")[:7]
+                    if not re.fullmatch(r"\d{4}-\d{2}", end):
+                        break
+                    y, m = int(end[:4]), int(meeting[2:])
+                    # endDate sits just after the meeting; a December meeting can end in January (UTC rollover)
+                    meeting = f"{y:04d}-{m:02d}" if int(end[5:7]) >= m else f"{y - 1:04d}-{m:02d}"
+                seen.add(ev.get("id"))
+                buckets = []
+                for mk in ev.get("markets") or []:
+                    if mk.get("closed"):
+                        continue
+                    b = bucket_of(mk)
+                    if not b:
+                        continue
+                    bid, ask, last = _f(mk.get("bestBid")), _f(mk.get("bestAsk")), _f(mk.get("lastTradePrice"))
+                    if bid is None and ask is not None and ask <= 0.01:
+                        bid = 0.0              # empty bid side on a near-zero tail bucket: the book is [0, ask]
+                    mid = (bid + ask) / 2 if bid is not None and ask is not None else None
+                    spread = (ask - bid) if bid is not None and ask is not None else None
+                    buckets.append({"bucket": b[0], "change_bp": b[1], "market_id": mk.get("id"),
+                                    "condition_id": mk.get("conditionId"), "label": mk.get("groupItemTitle"),
+                                    "bid": bid, "ask": ask, "mid": mid, "spread": spread, "last": last,
+                                    "liquidity_usd": _f(mk.get("liquidityNum")), "volume_usd": _f(mk.get("volumeNum")),
+                                    "updated_at": mk.get("updatedAt")})
+                if buckets:
+                    out.append({"bank": bank, "meeting": meeting, "event_id": ev.get("id"), "event_slug": ev.get("slug"),
+                                "event_title": ev.get("title"), "event_end": ev.get("endDate"),
+                                "event_volume_usd": _f(ev.get("volume")), "retrieved_at": retrieved_at,
+                                "buckets": sorted(buckets, key=lambda x: x["change_bp"])})
+                break
+    return sorted(out, key=lambda r: (r["bank"], r["meeting"]))
+
+
+def normalise(row: dict) -> dict:
+    """Adds p (normalised), sum_of_mids, expected_change_bp (50+ buckets counted as 50: a lower bound in magnitude)."""
+    usable = [b for b in row["buckets"] if b["mid"] is not None and b["spread"] is not None and b["spread"] <= MAX_SPREAD]
+    total = sum(b["mid"] for b in usable)
+    for b in row["buckets"]:
+        b["p"] = round(b["mid"] / total, 6) if total > 0 and b in usable else None
+        b["thin"] = (b["liquidity_usd"] or 0) < THIN_LIQUIDITY_USD
+    row["sum_of_mids"] = round(total, 6)
+    row["n_usable"] = len(usable)
+    row["expected_change_bp"] = round(sum(b["p"] * b["change_bp"] for b in usable), 3) if total > 0 else None
+    row["mode_bucket"] = max(usable, key=lambda b: b["p"])["bucket"] if usable else None
+    return row
+
+
+def fetch(*, get=_get, now: datetime | None = None, cache: Path | None = None) -> dict:
+    """Two public-search requests. Writes derived_<UTC stamp>.json (derived rows + raw sha256). -> snapshot dict."""
+    now = now or datetime.now(timezone.utc)
+    retrieved_at = now.isoformat(timespec="seconds")
+    bodies, shas = [], []
+    for q in SEARCHES:
+        body = get(SEARCH_URL.format(q=urllib.parse.quote(q)))
+        bodies.append(body)
+        shas.append({"query": q, "sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body)})
+    rows = [normalise(r) for r in parse_events(bodies, retrieved_at)]
+    snap = {"schema": "polymarket_derived/1", "retrieved_at": retrieved_at, "raw": shas, "licence": LICENCE,
+            "label": LABEL, "meetings": rows}
+    root = Path(cache) if cache is not None else CACHE
+    root.mkdir(parents=True, exist_ok=True)
+    p = root / f"derived_{now.strftime('%Y%m%dT%H%M%SZ')}.json"
+    p.write_text(json.dumps(snap, indent=1, sort_keys=True))
+    return snap
+
+
+def latest_cached(cache: Path | None = None, *, at_or_before: str | None = None) -> dict | None:
+    root = Path(cache) if cache is not None else CACHE
+    files = sorted(root.glob("derived_*.json")) if root.exists() else []
+    for p in reversed(files):
+        snap = json.loads(p.read_text())
+        if at_or_before is None or snap["retrieved_at"] <= at_or_before:
+            return snap
     return None
 
 
-def summarise_event(event: dict, kind: str) -> dict | None:
-    """One event -> normalised Yes weights. Markets with a spread above 0.10 are left out."""
-    title = event.get("title") or ""
-    markets = []
-    for market in event.get("markets") or []:
-        if market.get("closed") is True:
-            continue
-        mid = yes_mid(market)
-        if mid is None:
-            continue
-        bucket, signed = _bucket(market.get("question") or "")
-        liq = _f(market.get("liquidity")) or 0.0
-        key = _month_key(title, market.get("question") or "", market.get("endDate") or event.get("endDate"))
-        markets.append({"bucket": bucket, "mid": mid, "signed_bp": signed, "liquidity": liq, "month": key,
-                        "question": market.get("question") or ""})
-    if not markets:
-        return None
-    month = next((m["month"] for m in markets if m["month"]), None)
-    if month is None:
-        return None
-    total = sum(m["mid"] for m in markets)
-    if total <= 0:
-        return None
-    weights = []
-    expected = 0.0
-    for m in markets:
-        w = m["mid"] / total
-        expected += w * m["signed_bp"]
-        weights.append({"bucket": m["bucket"], "weight": w, "mid": m["mid"], "liquidity": m["liquidity"],
-                        "thin": m["liquidity"] < THIN_USD})
-    return {"kind": kind, "month": month, "title": title, "sum_of_mids": total,
-            "expected_change_bp": expected, "buckets": weights,
-            "thin": all(w["thin"] for w in weights)}
-
-
-def select_events(payload: dict, kind: str) -> list[dict]:
-    """Fed Decision in <Month>, or ECB Interest Rates. Other search hits are ignored."""
-    out = []
-    for event in (payload or {}).get("events") or []:
-        title = (event.get("title") or "")
-        low = title.lower()
-        if kind == "fed" and low.startswith("fed decision in "):
-            row = summarise_event(event, kind)
-        elif kind == "ecb" and "ecb" in low and "interest" in low:
-            row = summarise_event(event, kind)
-        else:
-            row = None
-        if row:
-            out.append(row)
-    return out
-
-
-def tool_rows(summary: dict, available_at: str) -> list[dict]:
-    """Derived outputs only. `is_probability` stays false: these are market prices, renormalised."""
-    kind, month = summary["kind"], summary["month"]
-    base = f"T:odds:polymarket:{kind}:{month}"
-    rows = [_tool(f"{base}:expected_change_bp", f"Polymarket {kind} {month} expected change",
-                  summary["expected_change_bp"], "bp", available_at,
-                  {"sum_of_mids": summary["sum_of_mids"], "thin": summary["thin"], "is_probability": False})]
-    for bucket in summary["buckets"]:
-        rows.append(_tool(f"{base}:{bucket['bucket']}", f"Polymarket {kind} {month} {bucket['bucket']}",
-                          bucket["weight"], "share", available_at,
-                          {"mid": bucket["mid"], "thin": bucket["thin"], "liquidity_usd": bucket["liquidity"],
-                           "is_probability": False}))
-    return rows
-
-
-def _tool(oid, label, value, unit, available_at, meta):
-    return {"output_id": oid, "tool": "policy_odds", "label": label, "value": value, "unit": unit, "inputs": [],
-            "sources": ["polymarket"], "available_at": available_at, "null_reason": None, "meta": meta}
-
-
-def fetch_search(query: str, timeout: float = 20.0) -> dict:
-    url = SEARCH + "?" + urllib.parse.urlencode({"q": query})
-    req = urllib.request.Request(url, headers={"User-Agent": "invest-agent research"})
-    with urllib.request.urlopen(req, timeout=timeout) as response:
-        return json.loads(response.read().decode())
-
-
-def collect(cutoff: str) -> tuple[list[dict], list[str]]:
-    """Two public searches. Failures are gaps. Nothing is written.
-
-    `available_at` is the run cutoff so a fetch a few seconds later still belongs to this pin.
-    """
-    outs, gaps = [], []
-    stamp = cutoff
-    for kind, query in (("fed", "Fed decision"), ("ecb", "ECB interest rates")):
-        try:
-            payload = fetch_search(query)
-        except Exception as exc:
-            gaps.append(f"polymarket: {kind} search failed ({type(exc).__name__})")
-            continue
-        chosen = select_events(payload, kind)
-        if not chosen:
-            gaps.append(f"polymarket: no open {kind} event")
-            continue
-        # The nearest month title in the search result. Later months stay out of this one row set.
-        summary = chosen[0]
-        outs.extend(tool_rows(summary, stamp))
-    return outs, gaps
+# PR #6 (D-133) packet-row helpers, kept in a sibling module so the D-120/D-121 adapter above stays the production path.
+from .polymarket_search import select_events, summarise_event, tool_rows, yes_mid, fetch_search, collect as collect_search  # noqa: E402,F401

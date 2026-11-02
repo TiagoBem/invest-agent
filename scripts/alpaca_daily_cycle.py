@@ -43,7 +43,7 @@ def main(argv=None):
         return 3
     print(out["summary_md"])
     if x.json:
-        print(json.dumps({k: out[k] for k in ("session", "mode", "equity", "cash", "dd", "results", "blocked", "recon", "log", "killed")},
+        print(json.dumps({k: out[k] for k in ("session", "mode", "equity", "cash", "dd", "benchmark", "results", "blocked", "recon", "log", "killed")},
                          default=str, indent=1))
     return 2 if out.get("killed") else 0
 

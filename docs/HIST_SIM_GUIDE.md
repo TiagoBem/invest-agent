@@ -148,30 +148,63 @@ Early lesson recorded by the host (n still small): on the 10y, QNT momentum ran 
 
 ### 5.5 Reading lessons from the routines
 ```bash
-python3 -m scripts.historical_sim.read_lessons --n 5                       # last 5 monthly consolidated
-python3 -m scripts.historical_sim.read_lessons --n 10 --kind day           # last 10 daily
-python3 -m scripts.historical_sim.read_lessons --n 5 --root rule|lived     # force a root
+python3 -m scripts.historical_sim.read_lessons --n 5                              # last 5 monthly consolidated (rule file)
+python3 -m scripts.historical_sim.read_lessons --n 10 --kind day                  # last 10 daily, lived wins per day
+python3 -m scripts.historical_sim.read_lessons --n 5 --root advanced_lived --kind all   # lived tree only
+python3 -m scripts.historical_sim.read_lessons --n 5 --root advanced              # rule tree only
 ```
-`--root auto` (default) prefers `advanced_lived/` when it has lessons, else `advanced/`; the first output line names the root. The morning report was set to `--root rule` until the lived pass passed 500 days (it now has). Quoted lines go into the report's metacognition section, at most three, labelled "hist-sim experience (… not evidence of live edge)", with leakage flags shown (`DAILY_ROUTINE_RUNBOOK.md` §2b).
+Since the PR #3 integration (D-134, 2 Nov 2026) the reader is the PR #3 per-day merge: `--root auto` (default) calls
+`agent.learning.hist_sim_lessons.lessons_for_paper(root="auto")`, which returns for every simulated day the latest lived
+row from `advanced_lived/` and otherwise the `rule_dac_v1` row from `advanced/`; monthly consolidated rows come from the
+rule file. Each printed row shows `root=<source_root>`, and the header prints one `# progress <tree>: …` line per tree read.
+The pre-merge names `--root lived` and `--root rule` remain accepted aliases of `advanced_lived` and `advanced`, so routine
+prompts written before 2 Nov keep working. Quoted lines go into the report's metacognition section, at most three, labelled
+"hist-sim experience (… not evidence of live edge)", with leakage flags shown (`DAILY_ROUTINE_RUNBOOK.md` §2b).
 
 ---
 
-## 6. The parallel file-queue implementation on GitHub (PR #3)
+## 6. Two lived runners in one tree: the PR #3 integration (D-134)
 
-While the host-queue pass was being built on the box, a cloud agent (branch `cursor/advanced-historical-sim-81a2`) shipped a different lived design, merged on GitHub as **PR #3, `9657de1`** (27 Oct 2026 21:40 Lisbon). It was authored directly against GitHub `main`, not exported from the private tree: its `PUBLICATION_MANIFEST.txt` is unchanged from the previous export (source `3ea7522`), so the manifest does not describe PR #3's files. It is recorded as D-116/D-117 in the **remote** `DECISION_LOG.md` and documented in the remote `docs/proposals/HISTORICAL_SIM_ADVANCED_2026-10-27.md`.
+While the host-queue pass was being built on the box, a cloud agent (branch `cursor/advanced-historical-sim-81a2`) shipped
+a different lived design, merged on GitHub as **PR #3, `9657de1`** (27 Oct 2026 21:40 Lisbon). It was authored directly
+against GitHub `main`, not exported from the private tree. Until 2 Nov 2026 the private `main` lacked its code, so the 21:00
+GitHub sync was held: a normal export would have deleted PR #3's files from GitHub.
 
-| | Box host-queue runner (running) | PR #3 file-queue runner (remote only) |
+**Integration (2 Nov 2026, D-134).** The PR #3 diff (`b79705f..9657de1`) was applied to private `main` with a three-way
+merge. Resolution, file by file:
+
+| File | Resolution | Why |
+|---|---|---|
+| `scripts/historical_sim/advanced_batch.py`, `sessions.py`, `lessons.py`, `run_advanced.sh`, `cli.py --mode advanced`, `clock.py`, `cycle.py`, `ledger.py`, `__init__.py` | PR #3 version; `run_advanced` keeps the D-129 `paused_quota` guard that PR #6 added on GitHub and gains the single-writer guard | PR #3 code had no private counterpart; the guard was lost in the local PR #6 merge because `advanced_batch.py` did not exist locally |
+| `scripts/historical_sim/debate_file.py`, `agent/learning/hist_sim_lessons.py` | private version (already a superset: PR #6 `roles` schema, `HOST_PROMPT_LINE`, `role_intelligence`) | the only PR #3-only line was the prompt sentence that PR #6 extended |
+| `scripts/historical_sim/read_lessons.py` | PR #3 per-day merge reader + legacy `lived`/`rule` aliases + `paused=` tag in the progress header | one reader for both trees; routine prompts unchanged |
+| `scripts/historical_sim/advanced.py` | private host-queue runner with `--out-dir` and the raw-hit scoring; gains the `paused_quota` guard and the single-writer guard | the running pass (1,478/6,997 days) is this runner |
+| `DECISION_LOG.md` | private D-116 (EXE standing submit) and D-117 (USD-side fees) keep their numbers; PR #3's D-116/D-117 become **D-116H** and **D-117H** | private numbers are cited in code (`agent/broker/*`, tests); the hist-sim rows are kept verbatim with a provenance note |
+| `CHANGELOG.md`, `DAILY_ROUTINE_RUNBOOK.md` §2b, `HIST_SIM_ADVANCED_DAC_M0_2026-10-27.md` | both sides kept; PR #3 text translated to English where it was Portuguese | no information dropped |
+
+| | Host-queue runner (private, the active lived pass) | File-queue runner (PR #3) |
 |---|---|---|
 | Entry point | `python3 -m scripts.historical_sim.advanced --out-dir … --host-queue …` | `HIST_SIM_DEBATE_WAIT=180 bash scripts/historical_sim/run_advanced.sh` (`advanced_batch.py`, `cli.py --mode advanced`) |
 | Grid | US weekdays, 6,997 | NYSE sessions (`sessions.py`: holidays + extraordinary closures), 6,742 |
 | Queue | `host_queue/requests|responses/<id>.json` (HostSessionProvider) | `debate_queue/<YYYY-MM-DD>/packet.json` → `response.json` (FileDebateProvider) |
-| Response fields | `m0_after, weight, roles, adv_attack, lesson` per target | `blind_p, challenger, judge_p, m0_pre, m0_post, change_reason, new_evidence, lesson` (us_mkt focus) |
+| Response fields | `m0_after, weight, roles, adv_attack, lesson` per target | `blind_p, challenger, judge_p, m0_pre, m0_post, change_reason, new_evidence, lesson` (+ optional `roles`, PR #6) |
 | M0 | host probability replaces the rule verdict | `agent/debate/m0.py` applied deterministically |
 | Ledger | `decisions.jsonl` + `lessons.jsonl` (`record_type` day/consolidated) | `ledger_advanced.jsonl` (hash chain) + `lessons.jsonl` (hash chain, `record_type: lesson`) |
 | Timeout | rule fallback, final | `debate_timeout`/`debate_malformed`; `--retry-timeouts` appends a superseding row |
-| Reader | `scripts/historical_sim/read_lessons.py` (`--root auto|lived|rule`) | `agent/learning/hist_sim_lessons.lessons_for_paper(as_of, root="auto")` |
+| Pause gate | `control/status.json` `paused_quota` → refuses (D-134) | same file → refuses (D-129) |
+| Reader | `read_lessons.py` / `lessons_for_paper(root="auto")` — one reader for both since D-134 | same |
 
-**Do not run both against `studies/historical_sim/advanced_lived/`.** Both write `lessons.jsonl` there with incompatible schemas. The integration of PR #3 into the private `main` is pending (see `PROJECT_CONTEXT.md` §8.3); when it happens, either the PR #3 runner gets its own `--studies-dir`, or the host-queue output moves, and the readers are reconciled. Until then the running pass is the box host-queue runner, and `--retry-timeouts` statements in other documents refer to the PR #3 path only.
+**One directory, one writer.** `scripts/historical_sim/control.py` decides who owns a lived directory from its files:
+`state.json` or `decisions.jsonl` → host-queue; `ledger_advanced.jsonl` → file-queue. `assert_single_writer` makes the
+other runner raise before writing anything. `studies/historical_sim/advanced_lived/` is owned by the host-queue runner, so
+the file-queue runner must be pointed elsewhere, for example
+`bash scripts/historical_sim/run_advanced.sh --studies-dir studies/historical_sim/advanced_lived_fq`. The reader merges by
+day across `advanced/` and `advanced_lived/`; a separate file-queue directory is not read by `--root auto` until a
+decision adds it. `--retry-timeouts` applies to the file-queue runner only; the host-queue runner keeps rule-fallback days
+as they are.
+
+**Which runner continues the pass.** The host-queue runner, when a person lifts `paused_quota` (§7). The file-queue runner
+stays available for a separate NYSE-calendar pass with the M0 deterministic gate; starting it is a separate decision.
 
 ---
 
@@ -188,7 +221,7 @@ The authoritative operational file is `studies/historical_sim/advanced_lived/con
 2. Leave the Python runner as is if still alive, or stop it cleanly. Do **not** answer with `rule_dac_v1` just to keep moving during a known quota pause: waiting is better than poisoning host coverage.
 3. Disk state is the source of truth; nothing is lost.
 
-**While `phase` is `paused_quota` (hold, including 1 Nov 2026):** do not start the runner and do not drain the host queue. `run_advanced` raises and leaves `control/status.json` unchanged (D-129). Expertise injects can still be regenerated from disk; they do not resume the clock.
+**While `phase` is `paused_quota` (hold, including 1 Nov 2026):** do not start the runner and do not drain the host queue. Both runners raise and leave `control/status.json` unchanged: `run_advanced` (file-queue, D-129) and `advanced.run` (host-queue, D-134). Expertise injects can still be regenerated from disk; they do not resume the clock.
 
 **On renewal, only after a person has set `phase` to `running`:**
 1. Read `control/status.json` and `state.json`.
@@ -226,7 +259,7 @@ cat studies/historical_sim/advanced_lived/progress_advanced.json
 cat studies/historical_sim/advanced_lived/control/status.json
 tail -5 studies/historical_sim/advanced_lived/host_responder_status.jsonl
 python3 scripts/historical_sim/host_peek.py
-python3 -m scripts.historical_sim.read_lessons --n 5 --root lived
+python3 -m scripts.historical_sim.read_lessons --n 5 --root advanced_lived --kind all
 python3 -m scripts.historical_sim.inject_role_expertise          # refresh dossiers + briefs (read-only on the run)
 cat studies/historical_sim/advanced/progress_advanced.json       # baseline, read only
 python3 -m unittest tests.test_historical_sim

@@ -24,6 +24,9 @@ TOOL_CATALOG = {
     "positioning": "CFTC TFF positioning, descriptive. Earlier COT tests were not supported.",
 }
 
+# Catalog entries added after the v1 bundle profile (D-120 Polymarket odds proxy, D-121 CFTC TFF positioning).
+POST_V1_CATALOG = ("policy_odds", "positioning")
+
 MISSING = {
     "prices": ("No validated, licence-cleared market price source is configured. Yahoo chart data are unvalidated and excluded "
                "from agents; Stooq timed out for an honest User-Agent; FRED terms do not permit storage or AI use here. "
@@ -67,11 +70,48 @@ def _apply_free(fe: dict, cutoff: str):
                          [{"session": c["session"], "close": c["close"]} for c in closes], "series", [],
                          ["iex_hist"], closes[-1]["available_at"],
                          {"sessions": len(closes), "basis": "IEX HIST venue closes only. Alpaca series are not stored."}))
-    for key in ("fed_outputs", "odds_outputs", "positioning_outputs"):
-        for o in fe.get(key) or []:
-            if o.get("available_at") and not _avail_ok(o.get("available_at"), cutoff):
-                continue
-            outs.append(o)
+    for o in fe.get("fed_outputs") or []:
+        if o.get("available_at") and not _avail_ok(o.get("available_at"), cutoff):
+            continue
+        outs.append(o)
+    for o in fe.get("nyfed_outputs") or []:            # D-118: NY Fed reference rates (realised; not odds)
+        if o.get("available_at") and not _avail_ok(o.get("available_at"), cutoff):
+            continue
+        outs.append(o)
+    for o in fe.get("extra_outputs") or []:            # r3: rvol20/ATR20, EX-99.1 facts, BLS prints (macro_extras)
+        if o.get("available_at") and not _avail_ok(o.get("available_at"), cutoff):
+            continue
+        outs.append(o)
+    for e in fe.get("extra_evidence") or []:
+        if e.get("available_at") and not _avail_ok(e.get("available_at"), cutoff):
+            continue
+        ev.append(e)
+    if any(str(o.get("output_id", "")).startswith("T:odds:polymarket:") for o in outs):
+        cat["odds"] = ("Polymarket prediction-market implied probabilities for Fed/ECB meeting buckets (mid of best "
+                       "bid/ask, normalised; D-120). NOT CME FedWatch or futures-implied; thin books flagged")
+    if any(str(o.get("output_id", "")).startswith("T:positioning:cftc_tff:") for o in outs):
+        cat["positioning"] = ("CFTC COT Traders in Financial Futures net positions, % of OI, 1w change, 52w z (public "
+                              "domain; D-121). Descriptive only: COT signals rejected in D-051/D-058")
+    if any(str(o.get("output_id", "")).startswith("T:narrative:x:") for o in outs):
+        cat["narrative"] = ("X public-read post counts per topic and story headlines (D-122). Attention only; never "
+                            "odds or prices")
+    if any(str(o.get("output_id", "")).startswith("T:sec:8k:ex99:") for o in outs):
+        cat["filing"] = "SEC 8-K item 2.02 EX-99.1 press-release facts (sec_edgar, public)"
+    if any(":est:srw" in str(o.get("output_id", "")) or ":yoy_stated" in str(o.get("output_id", "")) for o in outs):
+        cat["filing"] += ("; model surprise vs the issuer's own prior filings (SRW / SRW-drift SUE, is_estimate; "
+                          "no street consensus) and issuer-stated YoY")
+    if any(str(o.get("output_id", "")).startswith("T:fed:implied:") for o in outs):
+        cat["fed_policy_path"] = ("Front-end policy-path proxy from Fed Board H.15 (bills/CMT minus EFFR, simple forwards). "
+                                  "Priced channel distinct from 10y duration; NOT probabilities")
+    if any(str(o.get("output_id", "")).startswith("T:rates:nyfed:") for o in outs):
+        cat["nyfed_rates"] = ("NY Fed reference rates (SOFR/EFFR/OBFR/TGCR/BGCR levels, percentiles, volume, FOMC target "
+                              "range, SOFR averages; D-118). Realised rates, subject to the Terms of Use at newyorkfed.org; "
+                              "spreads/changes are derived. NOT probabilities")
+    if any(str(o.get("output_id", "")).startswith("T:fed:implied:nyfed_h15:") for o in outs):
+        cat["fed_policy_path"] = cat.get("fed_policy_path", "") + ("; H.15 bills minus SOFR and forwards minus the "
+                                                                   "target-range midpoint (T:fed:implied:nyfed_h15:*, proxy)")
+    if any(str(o.get("output_id", "")).startswith("T:macro:bls:") for o in outs):
+        cat["macro"] = "BLS latest prints, monthly change and revisions vs the previous stored vintage (bls, public domain)"
     if any(o.get("tool") == "market_price" for o in outs):
         cat["market_price"] = ("IEX HIST session close and multi-day close series (D-095). "
                                "Alpaca SIP is an in-memory flag on the latest session only")
@@ -196,7 +236,11 @@ def build(base, inputs: dict) -> tuple[dict, dict]:
     fx_obs = ECB.parse(st.load_bytes(ee), ee["snapshot_id"], ee["retrieved_at_utc"]) if ee else []
     r_out, r_null = MAC.rates_outputs(rates_obs, cutoff) if rates_obs else ([], [{"item": "rates", "reason": "Treasury snapshot unavailable"}])
     f_out, f_null = MAC.fx_outputs(fx_obs, cutoff) if fx_obs else ([], [{"item": "fx", "reason": "ECB snapshot unavailable"}])
-    macro_extra = cite_aliases(r_out + f_out) + macro_series(rates_obs, fx_obs, cutoff)
+    # Bundle profile (D-135): inputs pinned before D-111 have no "free_evidence" key (every run since 28 Oct writes
+    # one, empty or not). Such a day is rebuilt with the v1 profile: no cite aliases / macro series and no
+    # D-120..D-121 catalog entries, so its committed bundle and recorded host answers replay byte-identical.
+    legacy_v1 = "free_evidence" not in inputs
+    macro_extra = [] if legacy_v1 else cite_aliases(r_out + f_out) + macro_series(rates_obs, fx_obs, cutoff)
     companies = []
     for u in inputs["universe"]:
         e = entry(f"companyfacts:{u['cik']}")
@@ -211,6 +255,9 @@ def build(base, inputs: dict) -> tuple[dict, dict]:
     fe = inputs.get("free_evidence") or empty_free_evidence(as_of)
     free_outs, free_ev, cat = _apply_free(fe, cutoff)
     catalog = dict(TOOL_CATALOG)
+    if legacy_v1:
+        for k in POST_V1_CATALOG:
+            catalog.pop(k, None)
     catalog.update(cat)
     present = {"prices": any(o["output_id"].startswith("T:price:validated:") for o in free_outs),
                "news": any(str(e.get("evidence_id", "")).startswith("E:news:") for e in free_ev),
@@ -245,10 +292,12 @@ def build(base, inputs: dict) -> tuple[dict, dict]:
         sids.append("alpaca_benzinga_meta")
     if any(str(o.get("output_id", "")).startswith(("T:rates:fed_h15:", "T:fx:fed_h10:")) for o in free_outs):
         sids.append("fed_ddp")
-    if any(str(o.get("output_id", "")).startswith("T:odds:polymarket:") for o in free_outs):
-        sids.append("polymarket")
-    if any(str(o.get("output_id", "")).startswith("T:positioning:cftc_tff:") for o in free_outs):
-        sids.append("cftc_cot")
+    if any(str(o.get("output_id", "")).startswith(("T:rates:nyfed:", "T:fed:implied:nyfed_h15:")) for o in free_outs):
+        sids.append("nyfed_markets")
+    for pre, sid in (("T:odds:polymarket:", "polymarket"), ("T:positioning:cftc_tff:", "cftc_cot"),
+                     ("T:narrative:x:", "x_public_read")):          # D-120..D-122
+        if any(str(o.get("output_id", "")).startswith(pre) for o in macro_extra + free_outs):
+            sids.append(sid)
     for sid in sids:
         c = C.view(sid, inputs["information_cutoff"])
         ev.append({"evidence_id": f"E:source_status:{sid}", "kind": "source_status", "sources": ["internal"], "available_at": None,

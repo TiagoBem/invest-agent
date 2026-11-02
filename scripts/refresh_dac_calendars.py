@@ -33,8 +33,8 @@ def main(argv=None) -> int:
     from agent.collectors.__main__ import main as collectors_main
     rc = 0
     for cmd in cmds:
-        # cmd is ["python", "-m", "agent.collectors", "run", ...]
-        code = collectors_main(cmd[4:])
+        # cmd is ["python", "-m", "agent.collectors", "run", ...]; collectors main takes argv from "run"
+        code = collectors_main(cmd[3:])
         if code:
             rc = code
     return rc

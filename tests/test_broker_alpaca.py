@@ -30,6 +30,7 @@ class FakeAlpaca:
         self.orders, self.positions = {}, {}
         self.fill_crypto, self.reject = fill_crypto, set(reject)
         self.calls = []
+        self.activities = []
         self.prices = {"SPY": 773.13, "QQQ": 725.25, "AAA": 10.0, "BBB": 20.0, "CCC": 4.0, "DDD": 50.0, "EEE": 30.0}
 
     def equity(self):
@@ -78,11 +79,16 @@ class FakeAlpaca:
                 if o["status"] in ("accepted", "new"):
                     o["status"] = "canceled"
             return 207, []
+        if path.endswith("/v2/account/activities") and method == "GET":
+            return 200, list(self.activities)
         if "/v2/orders/" in path and method == "GET":
             return 200, self.orders[path.rsplit("/", 1)[1]]
         if path.endswith("/v2/stocks/snapshots"):
             syms = q["symbols"].replace("%2C", ",").split(",")
             return 200, {s: {"dailyBar": {"c": self.prices[s], "t": "2026-10-21T04:00:00Z"}} for s in syms if s in self.prices}
+        if path.endswith("/v2/stocks/bars"):
+            return 200, {"bars": {"SPY": [{"t": "2026-10-20T04:00:00Z", "c": 770.0}, {"t": "2026-10-21T04:00:00Z", "c": 773.13}]},
+                         "next_page_token": None}
         if path.endswith("/crypto/us/latest/quotes"):
             return 200, {"quotes": {"ETH/USD": {"ap": 2500.0, "bp": 2499.0, "t": "2026-10-21T22:00:00Z"}}}
         return 404, {"message": f"unhandled {method} {path}"}
@@ -368,6 +374,137 @@ class CycleTests(unittest.TestCase):
         self.assertAlmostEqual(s["mins_since_open"], 10)
 
 
+class UsdCryptoFeeRecon(unittest.TestCase):
+    """28 Oct incident (D-117): Alpaca takes the fee of a USD-quoted crypto SELL in USD; the ledger must book it."""
+    QTY, PX, START = 0.70664615, 2322.70, 100000.0
+    CID, OID = "ia-ethsell0000000000000000000000", "oid-eth-sell"
+
+    def setUp(self):
+        self.d = tempfile.TemporaryDirectory()
+        self.p = Path(self.d.name)
+        self.kill = self.p / "KILL"
+        self.led = BrokerLedger(self.p / "broker.jsonl")
+        self.led.append({"record_type": "open", "start_cash": self.START, "start_equity": self.START})
+        # pre-existing ETH lot (bought earlier), already reconciled
+        self.led.append({"record_type": "intent", "cid": "ia-ethbuy", "trading_date": "2026-10-21", "symbol": "ETH/USD", "side": "buy",
+                         "qty": self.QTY, "limit_price": 2500.0, "asset_class": "crypto"})
+        self.led.append({"record_type": "fill", "cid": "ia-ethbuy", "symbol": "ETH/USD", "side": "buy", "qty": self.QTY, "price": 2400.0})
+        self.led.append({"record_type": "order_end", "cid": "ia-ethbuy", "status": "filled"})
+        self.led.append({"record_type": "intent", "cid": self.CID, "trading_date": "2026-10-28", "symbol": "ETH/USD", "side": "sell",
+                         "qty": self.QTY, "limit_price": 2310.0, "asset_class": "crypto"})
+        self.led.append({"record_type": "submit", "cid": self.CID})
+        self.led.append({"record_type": "ack", "cid": self.CID, "broker_order_id": self.OID, "status": "accepted"})
+        self.fa = FakeAlpaca()
+        self.notional = self.QTY * self.PX
+
+    def tearDown(self):
+        self.d.cleanup()
+
+    def broker_fill(self, fee_rate):
+        self.fa.orders[self.OID] = {"id": self.OID, "symbol": "ETH/USD", "side": "sell", "qty": str(self.QTY), "status": "filled",
+                                    "filled_qty": str(self.QTY), "filled_avg_price": str(self.PX),
+                                    "filled_at": "2026-10-28T14:26:18.793083802Z"}
+        self.fa.cash = round(self.START - self.QTY * 2400.0 + self.notional - self.notional * fee_rate, 2)   # fee in USD
+        self.fa.positions.clear()
+
+    def post_cfee(self, fee_rate, aid="20261028000000000::cfee-eth"):
+        self.fa.activities.append({"id": aid, "activity_type": "CFEE", "date": "2026-10-28", "net_amount": str(-round(self.notional * fee_rate, 2)),
+                                   "description": "Coin Pair Transaction Fee (USD)", "symbol": "ETHUSD", "qty": "0", "price": str(self.PX),
+                                   "status": "executed", "currency": "USD"})
+
+    def cyc(self, submit=True):
+        return Cycle(broker=AlpacaPaper(CREDS, transport=self.fa), data=AlpacaData(CREDS, transport=self.fa), ledger=self.led,
+                     paper_ledger=None, submit=submit, kill_file=self.kill, summary_dir=self.p / "sum", sleep=lambda s: None)
+
+    def sync_and_recon(self, submit=True):
+        c = self.cyc(submit)
+        extra = c.sync_orders()
+        return c, c.reconcile(extra=[] if submit else extra)
+
+    def test_eth_sell_usd_fee_taker_recon_ok(self):
+        self.broker_fill(0.0025)
+        c, rec = self.sync_and_recon()
+        self.assertTrue(rec["ok"], rec)
+        est = [e for e in self.led.entries() if e["record_type"] == "cash_fee"]
+        self.assertEqual(len(est), 1)
+        self.assertAlmostEqual(est[0]["amount_usd"], -self.notional * 0.0025, places=4)
+        self.assertEqual(est[0]["fill_date"], "2026-10-28")
+        self.assertLess(abs(self.led.state()["cash"] - self.fa.cash), 0.05)            # exact accounting, not tolerance
+        self.assertFalse(self.kill.exists())
+
+    def test_without_fee_booking_the_old_gap_exceeds_tolerance(self):
+        """Regression guard: the 28 Oct gap (~4.10 USD on ~1641 notional) is far above the 0.05 cash tolerance."""
+        self.broker_fill(0.0025)
+        self.led.append({"record_type": "fill", "cid": self.CID, "symbol": "ETH/USD", "side": "sell", "qty": self.QTY, "price": self.PX})
+        self.led.append({"record_type": "order_end", "cid": self.CID, "status": "filled"})
+        c = self.cyc(submit=False)
+        rec = c.reconcile(extra=c.sync_orders())
+        self.assertFalse(rec["ok"])
+        self.assertAlmostEqual(rec["diffs"][0]["cash_ledger"] - rec["diffs"][0]["cash_broker"], self.notional * 0.0025, delta=0.01)
+
+    def test_symbolless_usd_cfee_settles_estimate(self):
+        """2 Nov incident: the paper CFEE for the 28 Oct ETH/USD sell posted with symbol=null (-4.11) and was booked
+        on top of the open estimate (-4.103318), so ledger cash fell ~4.12 below broker cash."""
+        self.broker_fill(0.0025)
+        c, rec = self.sync_and_recon()
+        self.assertTrue(rec["ok"], rec)
+        self.post_cfee(0.0025)
+        self.fa.activities[-1]["symbol"] = None
+        c, rec = self.sync_and_recon()
+        self.assertTrue(rec["ok"], rec)
+        self.assertEqual(rec["open_fee_estimates"], 0)
+        self.assertLess(abs(self.led.state()["cash"] - self.fa.cash), 0.05)
+
+    def test_maker_fee_then_posted_cfee_settles_estimate(self):
+        self.broker_fill(0.0015)                                          # maker rate: estimate overstates until CFEE posts
+        c, rec = self.sync_and_recon()
+        self.assertTrue(rec["ok"], rec)
+        self.assertEqual(rec["open_fee_estimates"], 1)
+        self.post_cfee(0.0015)
+        c, rec = self.sync_and_recon()
+        self.assertTrue(rec["ok"], rec)
+        self.assertEqual(rec["open_fee_estimates"], 0)
+        self.assertAlmostEqual(rec["cash_tol"], 0.05, places=6)           # tolerance back to the base after settlement
+        self.assertLess(abs(self.led.state()["cash"] - self.fa.cash), 0.05)
+        n = len(self.led.entries())
+        c, rec = self.sync_and_recon()                                    # idempotent: activity booked once
+        self.assertEqual(len(self.led.entries()), n)
+        self.assertTrue(rec["ok"], rec)
+
+    def test_one_time_backfill_for_pre_fix_fill(self):
+        """Today's case: fill booked before D-117 without the fee -> backfill estimate -> recon OK; CFEE later settles it."""
+        self.broker_fill(0.0025)
+        self.led.append({"record_type": "fill", "cid": self.CID, "symbol": "ETH/USD", "side": "sell", "qty": self.QTY, "price": self.PX,
+                         "broker_filled_at": "2026-10-28T14:26:18.793083802Z"})
+        self.led.append({"record_type": "order_end", "cid": self.CID, "status": "filled"})
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("bf", ROOT / "scripts" / "alpaca_ledger_fee_backfill.py")
+        bf = importlib.util.module_from_spec(spec); spec.loader.exec_module(bf)
+        rec0 = bf.build(self.led, self.CID)
+        self.assertAlmostEqual(rec0["amount_usd"], -self.notional * 0.0025, places=4)
+        self.led.append(rec0)
+        with self.assertRaises(SystemExit):
+            bf.build(self.led, self.CID)                                  # a second backfill is refused
+        c, rec = self.sync_and_recon()
+        self.assertTrue(rec["ok"], rec)
+        self.post_cfee(0.0025)
+        self.fa.activities.append({"id": "20261028000000000::cat", "activity_type": "FEE", "activity_sub_type": "CAT", "date": "2026-10-28",
+                                   "net_amount": "-0.01", "status": "executed"})
+        self.fa.cash = round(self.fa.cash - 0.01, 2)
+        c, rec = self.sync_and_recon()
+        self.assertTrue(rec["ok"], rec)
+        self.assertEqual(rec["open_fee_estimates"], 0)
+        self.assertLess(abs(self.led.state()["cash"] - self.fa.cash), 0.05)
+        self.assertFalse(self.kill.exists())
+
+    def test_dry_run_books_fees_in_memory_only(self):
+        self.broker_fill(0.0025)
+        n = len(self.led.entries())
+        c, rec = self.sync_and_recon(submit=False)
+        self.assertTrue(rec["ok"], rec)
+        self.assertEqual(len(self.led.entries()), n)
+
+
 class PublicationGate(unittest.TestCase):
     def test_alpaca_secret_values_scanned(self):
         import importlib.util
@@ -398,3 +535,79 @@ class PublicationGate(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BenchmarkTests(unittest.TestCase):
+    """D-119: SPY vs account, in-memory IEX prices, derived returns only."""
+    BARS = [{"t": "2026-10-21T04:00:00Z", "c": 700.0}, {"t": "2026-10-22T04:00:00Z", "c": 707.0},
+            {"t": "2026-10-23T04:00:00Z", "c": 714.0}]
+
+    def st(self, marks=()):
+        return {"open": {"start_equity": 100000.0, "created_at_utc": "2026-10-21T22:17:37Z"}, "marks": list(marks)}
+
+    def test_windows_and_excess(self):
+        from agent.broker import benchmark as B
+        st = self.st([{"trading_date": "2026-10-22", "equity": 101000.0}, {"trading_date": "2026-10-23", "equity": 100500.0}])
+        snap = {"latestTrade": {"p": 721.14, "t": "2026-10-26T15:00:00Z"}, "dailyBar": {"c": 720.0, "t": "2026-10-26T04:00:00Z"}}
+        b = B.compute(st, 102000.0, {"is_open": True, "trading_date": "2026-10-26"}, self.BARS, snap)
+        self.assertEqual(b["since_start"]["base_date"], "2026-10-21")           # opened 18:17 NY, after the 21 Oct close
+        self.assertAlmostEqual(b["since_start"]["account_return"], 0.02)
+        self.assertAlmostEqual(b["since_start"]["spy_return"], 721.14 / 700 - 1, places=6)
+        self.assertEqual(b["since_prior_close"]["base_date"], "2026-10-23")
+        self.assertIn("fallback", b["since_prior_close"]["account_base"])
+        self.assertAlmostEqual(b["since_prior_close"]["account_return"], 102000 / 100500 - 1, places=6)
+        self.assertAlmostEqual(b["since_prior_close"]["spy_return"], 721.14 / 714 - 1, places=6)
+        self.assertAlmostEqual(b["since_prior_close"]["excess_pp"], ((102000 / 100500) - (721.14 / 714)) * 100, places=3)
+        le = B.compute(st, 102000.0, {"is_open": True, "trading_date": "2026-10-26"}, self.BARS, snap, last_equity=100800.0,
+                       now=datetime(2026, 10, 26, 15, 0, tzinfo=timezone.utc))
+        self.assertEqual(le["since_prior_close"]["base_date"], "2026-10-23")
+        self.assertIn("last_equity", le["since_prior_close"]["account_base"])
+        self.assertAlmostEqual(le["since_prior_close"]["account_return"], 102000 / 100800 - 1, places=6)
+        closed = B.compute(st, 102000.0, {"is_open": False, "trading_date": "2026-10-27"}, self.BARS, snap)
+        self.assertAlmostEqual(closed["since_start"]["spy_return"], 720.0 / 700 - 1, places=6)   # closed -> daily bar close
+
+    def test_open_during_session_uses_previous_close_and_gaps(self):
+        from agent.broker import benchmark as B
+        st = {"open": {"start_equity": 100000.0, "created_at_utc": "2026-10-22T15:00:00Z"}, "marks": []}
+        b = B.compute(st, 100000.0, {"is_open": False, "trading_date": "2026-10-23"}, self.BARS, {"dailyBar": {"c": 707.0}})
+        self.assertEqual(b["since_start"]["base_date"], "2026-10-21")
+        self.assertIsNone(b["since_prior_close"])
+        self.assertTrue(any("since_prior_close" in g for g in b["gaps"]))
+        none = B.compute(st, 1.0, {"is_open": False}, self.BARS, {})
+        self.assertIsNone(none["since_start"])
+
+    def test_ledger_view_has_no_price_levels(self):
+        from agent.broker import benchmark as B
+        b = B.compute(self.st(), 100000.0, {"is_open": False, "trading_date": "2026-10-22"}, self.BARS, {"dailyBar": {"c": 707.0}})
+        v = B.ledger_view(b)
+        txt = json.dumps(v)
+        self.assertNotIn("707", txt)
+        self.assertNotIn("700", txt)
+        self.assertNotIn("asof", txt)
+
+    def test_fetch_failure_is_a_gap_not_an_error(self):
+        from agent.broker import benchmark as B
+
+        class Boom:
+            def stock_bars(self, *a, **k):
+                raise HTTPError(500, "down")
+        b = B.fetch_and_compute(Boom(), self.st(), 1.0, {"is_open": False}, datetime(2026, 10, 22, tzinfo=timezone.utc))
+        self.assertIsNone(b["since_start"])
+        self.assertIn("SPY data unavailable", b["gaps"][0])
+        from agent.broker.cycle import benchmark_lines_pt
+        self.assertIn("indisponível", benchmark_lines_pt(b)[0])
+
+    def test_cycle_report_has_vs_spy_line(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            fa = FakeAlpaca()
+            c = Cycle(broker=AlpacaPaper(CREDS, transport=fa), data=AlpacaData(CREDS, transport=fa), ledger=BrokerLedger(p / "b.jsonl"),
+                      paper_ledger=make_paper_ledger(p), submit=True, kill_file=p / "K", summary_dir=p / "sum", sleep=lambda s: None,
+                      basket_n=3, now=lambda: datetime(2026, 10, 21, 22, 30, tzinfo=timezone.utc))
+            out = c.run()
+            self.assertIn("**vs SPY:**", out["summary_md"])
+            self.assertIn("desde o início (base 21/10)", out["summary_md"])
+            self.assertIn("benchmark", out)
+            mark = [e for e in BrokerLedger(p / "b.jsonl").entries() if e["record_type"] == "mark"][-1]
+            self.assertEqual(mark["benchmark"]["since_start"]["base_date"], "2026-10-21")
+            self.assertTrue(BrokerLedger(p / "b.jsonl").verify().ok)

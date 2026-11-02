@@ -49,6 +49,19 @@ class AlpacaPaper:
     def order(self, oid: str):
         return self.http.request("GET", self._url(f"orders/{oid}"))
 
+    def activities(self, activity_types: str, after: str | None = None, page_size: int = 100, max_pages: int = 20):
+        """Non-trade activities (e.g. 'CFEE,FEE'), ascending, all pages. Read-only."""
+        out, token = [], None
+        for _ in range(max_pages):
+            page = self.http.request("GET", self._url("account/activities"),
+                                     params={"activity_types": activity_types, "after": after, "direction": "asc",
+                                             "page_size": page_size, "page_token": token}) or []
+            out += page
+            if len(page) < page_size:
+                break
+            token = page[-1].get("id")
+        return out
+
     def calendar(self, start, end):
         return self.http.request("GET", self._url("calendar"), params={"start": start, "end": end})
 

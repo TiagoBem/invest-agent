@@ -33,7 +33,13 @@ class Opportunities(unittest.TestCase):
             st = SnapshotStore(base)
             st.fetch_and_store("us_treasury_par_yield:2026", "https://treasury.example.invalid", "csv", fetcher=fake)
             st.fetch_and_store("ecb_eurofxref:hist90d", "https://ecb.example.invalid", "xml", fetcher=fake)
-            r = O.build(base, cutoff="2026-10-31T12:00:00+00:00")
+            # The BIS adapter bounds publication by the snapshot's retrieval time (no release calendar), and the
+            # fixture snapshot is retrieved "now"; a fixed 31 Oct cutoff made this test fail from 1 Nov 2026 on
+            # (same clock-dependence class as 120618b). Cutoff = the later of 31 Oct 12:00 UTC and now + 1h.
+            from datetime import datetime, timedelta, timezone
+            cutoff = max(datetime(2026, 10, 31, 12, tzinfo=timezone.utc),
+                         datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()
+            r = O.build(base, cutoff=cutoff)
             self.assertEqual(r["rates"]["date"], "2026-10-30")
             self.assertAlmostEqual(r["derived"]["ea_expost_real_policy_rate"]["value"], 2.5 - 2.2)
             u = r["fx"]["usd_bill_for_eur_investor"]

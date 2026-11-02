@@ -161,6 +161,7 @@ São as regras permanentes do Tiago (`NEXT_AGENT_HANDOFF.md`) [repo/chat]. Cada 
   - nunca dizer "certo" nem "garantido";
   - os números vêm de ferramentas citadas (D-004), não da memória do bot;
   - abster-se é melhor do que inventar.
+  - *Amendment 28 Oct 2026 (D-125):* inventing stays forbidden, but "no edge" is no longer a valid abstention for QNT/MAC. Each DAC day carries at least one honest directional, scorable thesis per author; see §4.2 and `DAC_OPERATIONS.md` §2.8.
 
 ### 3.2 Cada bot em detalhe
 
@@ -320,9 +321,13 @@ debate/placar.json           # Brier/calibração por bot (JUI mantém)
    - **(c) aceitar que fica em aberto**, o que reduz o tamanho ou o nível da tese.
 
    Ignorar uma objeção não é permitido. Fica registado como "sem resposta" e conta como em aberto.
-5. **Rondas 2–3.** O ADV só pode trazer objeções *novas* ou mostrar que a resposta anterior não chega.
+5. **Rondas 2…n.** O ADV só pode trazer objeções *novas* ou mostrar que a resposta anterior não chega. *Amendment (D-124): no fixed round cap; rounds continue until convergence.*
 6. **Gate e voto (§4.3).**
 7. **Decisão do dia (ORQ)** em `90_veredicto.md`, com dissidências registadas. Segue para o EXE. A mensagem ao Tiago usa o formato que ele pediu: "Tiago, hoje a minha atenção vai para X, Y, Z", com o porquê didático, os montantes em €, a revisão das posições e as ordens de sair ou reforçar, sem palha.
+
+*Amendment 28 Oct 2026 (D-124, D-125), English:*
+- **Every integrated source feeds the debate.** Each round-0 thesis carries an evidence ledger that marks every packet block (including Polymarket odds `T:odds:polymarket:*`, CFTC TFF positioning `T:positioning:cftc_tff:*` and X narrative `T:narrative:x:*`) as supports / contradicts / not relevant with cited keys; ADV attacks with the contradicting or skipped blocks; JUI rejects a ledger that skips a block present in the packet.
+- **Daily directional bet.** QNT and MAC each propose at least one directional, scorable tactical thesis per DAC day. Abstention is valid only for (1) no capital available under the brakes, naming the brake, or (2) a scorable hold thesis arguing that the existing open orders/positions are the best bet. Probabilities stay honest (near-baseline `pre_debate_p` is allowed and sized small); the M0 gate and all brakes still apply.
 
 ### 4.3 O que é, operacionalmente, a "melhor tese consensual"
 Uma tese só sai como **aprovada para paper** quando todas estas condições se verificam:
@@ -338,10 +343,10 @@ Uma tese só sai como **aprovada para paper** quando todas estas condições se 
 Consenso quer dizer "sobreviveu ao melhor ataque que conseguimos fazer hoje". **Não quer dizer "vai dar dinheiro".** A prova chega mais tarde, com o Brier.
 
 ### 4.4 Regras de paragem
-- **Máximo de 3 rondas** no modo Completo e de 1 ronda no Leve.
-- **Paragem antecipada** quando uma ronda não traz nenhuma objeção material nova.
+- *Amendment 28 Oct 2026 (D-124, owner t164u), supersedes the 3-round cap:* Completo has **no fixed round cap**. Rounds continue while a round produces a new material objection, new packet evidence or a probability change, and stop at convergence (one full round with none of the three). Leve stays at 1 round.
+- **Paragem** quando uma ronda não traz nenhuma objeção material nova, nenhuma evidência nova e nenhuma mudança de probabilidade.
 - **Prazo horário:** o veredicto tem de estar pronto até às **14:15 de Lisboa**, antes da abertura dos EUA às 14:30 e do ciclo da Alpaca às ~15:00.
-  - Sem veredicto a tempo, o resultado é **manter tudo e não fazer ordens novas**.
+  - Sem veredicto a tempo, o resultado é **manter tudo e não fazer ordens novas**. *Amendment (D-124): a verdict before the 14:00 EXE cycle is preferred; while the debate is open no new tactical order is placed, and a verdict reached later may feed the next eligible EXE phase (`DAC_OPERATIONS.md` §2.3).*
   - As saídas já definidas pelas regras do protocolo executam na mesma.
 - **Circularidade:** se o ADV repete uma objeção já respondida, o JUI marca-a como repetida e ela não conta.
 - **Quota:** se a quota estiver perto do fim, o ORQ passa para o modo Leve e escreve o checkpoint (§7).
@@ -349,7 +354,7 @@ Consenso quer dizer "sobreviveu ao melhor ataque que conseguimos fazer hoje". **
 ### 4.5 Quando o Orquestrador decide sozinho (overrule)
 | Situação | O ORQ pode | O ORQ não pode |
 |---|---|---|
-| Impasse depois de 3 rondas | Escolher a opção **de menor risco** (manter ou reduzir) e registar a dissidência | Escolher a opção de maior risco |
+| Impasse sem convergência à hora do EXE (D-124) | Escolher a opção **de menor risco** (tamanho mínimo, ou tese de manutenção da carteira aberta, D-125) e registar a dissidência | Escolher a opção de maior risco |
 | Veto do RSK | Aceitar o veto ou levá-lo ao Tiago | Anular o veto para aumentar o risco |
 | Regra dura em risco (licença, segredo, dinheiro real, holdout) | Parar o debate de imediato | — |
 | Bot avariado ou sem quota | Seguir sem ele, no modo Leve, e assinalar no relatório | Inventar a posição do bot em falta |

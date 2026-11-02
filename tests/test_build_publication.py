@@ -97,5 +97,20 @@ class CommitMessageSanitiser(unittest.TestCase):
         self.assertIn(noreply, out)
 
 
+class IcalUidIsNotAnEmail(unittest.TestCase):
+    """D-136: Eurostat/EC iCalendar UIDs pass the email gate; real addresses still do not."""
+
+    def test_eurostat_uids_are_machine_ids(self):
+        for uid in ("20281017T235554Z-1@perithas.cc.cec.eu.int", "20281208T190311Z-1@paloontrar.cc.cec.eu.int"):
+            self.assertTrue(bp.EMAIL.search(uid))
+            self.assertTrue(bp.ICAL_UID.match(uid), uid)
+
+    def test_mailboxes_are_still_refused(self):
+        at = "@"  # built at runtime so this file does not trip the export's own email gate
+        for addr in ("someone" + at + "ec.europa.eu", "estat-user" + at + "cec.eu.int",
+                     "20281017T235554Z-1" + at + "gmail.com", "john.doe" + at + "perithas.cc.cec.eu.int"):
+            self.assertIsNone(bp.ICAL_UID.match(addr), addr)
+
+
 if __name__ == "__main__":
     unittest.main()

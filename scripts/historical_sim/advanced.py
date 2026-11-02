@@ -227,13 +227,14 @@ def _settle(corpus, as_of: datetime, st: dict) -> list[dict]:
             key = f"{s}:{r}"
             lr = -math.log(p if up else 1.0 - p)
             st["loss"][key] = 0.995 * st["loss"].get(key, 0.0) + lr
-            if r != "BASE" and abs(p - 0.5) > 1e-9:
-                hit = (p > 0.5) == bool(up)
+            raw = pend.get("raw", {}).get(r, p)  # ADV judges the role's own call, not its shrunk version
+            if r != "BASE" and abs(raw - 0.5) > 1e-9:
+                hit = (raw > 0.5) == bool(up)
                 rec = st["stats"].setdefault(key, {"n": 0, "hits": 0, "recent": []})
                 rec["n"] += 1
                 rec["hits"] += int(hit)
                 rec["recent"] = (rec["recent"] + [int(hit)])[-50:]
-                err = abs(p - up)
+                err = abs(raw - up)
                 if not hit and err > worst_err:
                     worst, worst_err = r, err
         if b_post > b_pre + 1e-12:
@@ -318,7 +319,15 @@ def _progress(path: Path, st: dict, phase: str, total: int, t0: float, done0: in
 
 
 def run(target: date, max_days: int = 0, host_queue: str | None = None, host_wait: float = 0.0,
-        follow: bool = False) -> dict:
+        follow: bool = False, out_dir: str | Path | None = None) -> dict:
+    global OUT
+    if out_dir is not None:
+        OUT = Path(out_dir)
+    # D-129 / D-134: the local host-queue lived path honours the same pause gate as the PR #3
+    # file-queue runner (advanced_batch.run_advanced). The status file is read, never written.
+    from .control import assert_resume_allowed, assert_single_writer
+    assert_resume_allowed(OUT / "control" / "status.json")
+    assert_single_writer(OUT, "host_queue")
     OUT.mkdir(parents=True, exist_ok=True)
     sp, dp, lp, pp = OUT / "state.json", OUT / "decisions.jsonl", OUT / "lessons.jsonl", OUT / "progress_advanced.json"
     st = json.loads(sp.read_text()) if sp.exists() else fresh_state()
@@ -356,6 +365,7 @@ def run(target: date, max_days: int = 0, host_queue: str | None = None, host_wai
                 st["pending"][s] = {"day": d.isoformat(), "last_obs": ser["last_obs"], "last": ser["last"],
                                     "pre": t["m0_before"], "post": t["m0_after"], "weight": t["weight"],
                                     "roles": {r: v["p_after_adv"] for r, v in t["roles"].items() if r in ROLES},
+                                    "raw": {r: v["p"] for r, v in t["roles"].items() if r in ROLES},
                                     "why": {r: v["why"] for r, v in t["roles"].items() if r in ROLES},
                                     "brain": deb["brain"]}
             if pk["_mkt_last_obs"]:
@@ -409,8 +419,12 @@ def main(argv=None):
     ap.add_argument("--host-queue", default=None, help="HostSessionProvider dir; host answers responses/<id>.json")
     ap.add_argument("--host-wait", type=float, default=0.0)
     ap.add_argument("--follow", action="store_true", help="after history, keep advancing on live free data")
+    ap.add_argument("--out-dir", default=None,
+                    help="output dir for state/decisions/lessons/progress (default studies/historical_sim/advanced "
+                         "or $HIST_SIM_ADV_OUT)")
     a = ap.parse_args(argv)
-    print(json.dumps(run(date.fromisoformat(a.target), a.max_days, a.host_queue, a.host_wait, a.follow), indent=1))
+    print(json.dumps(run(date.fromisoformat(a.target), a.max_days, a.host_queue, a.host_wait, a.follow, a.out_dir),
+                     indent=1))
 
 
 if __name__ == "__main__":

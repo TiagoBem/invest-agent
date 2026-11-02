@@ -33,28 +33,28 @@ Bot ids and creation times are in `TEAM_ADVERSARIAL_DEBATE.md` ("Equipa (bots cr
 ### 2.1 Modes
 | Mode | When | Who | Rounds |
 |---|---|---|---|
-| **Completo** | Any new order or position increase; any new pre-registration; before any holdout; monthly rebalance; anomalous event; any proposal to change limits | All | until convergence (D-126; the D-107 cap of 3 is withdrawn) |
+| **Completo** | Any new order or position increase; any new pre-registration; before any holdout; monthly rebalance; anomalous event; any proposal to change limits | All | until convergence (D-124) |
 | **Leve** | No new information, everything "hold"; exits already defined by rule | Author + ADV + RSK | 1 |
 | **Nenhum** | Marks, data refresh, syncs, technical fixes with no decision effect | — | 0 |
 
 ### 2.2 Flow of one thesis
-1. **Round 0, blind, in parallel.** QNT and MAC each write at least one directional, scorable tactical thesis without seeing the other (`agent/debate/orchestrate.py` gives them empty `depends_on`). The thesis is JSON (`debate/schema/thesis.schema.json`): asset, direction, mechanism, evidence ids, horizon, `pre_debate_p`, baseline, refutation, exit. Abstain only with `abstain_reason` `no_capital_under_brakes:<brake>` or `hold_thesis:<id>`. "No edge" is not an abstention. A probability near the baseline is allowed and is sized small.
+1. **Round 0, blind, in parallel.** QNT and MAC each write at least one directional, scorable tactical thesis (D-125, §2.8) without seeing the other (`agent/debate/orchestrate.py` gives them empty `depends_on`). The thesis is JSON (`debate/schema/thesis.schema.json`): asset, direction, **mechanism** (why the market is wrong and who is on the other side), evidence ids, horizon, `pre_debate_p`, baseline, refutation, exit. Abstain only with `abstain_reason` `no_capital_under_brakes:<brake>` or `hold_thesis:<id>`. "No edge" is not an abstention. A probability near the baseline is allowed and is sized small.
 2. **Scorability (JUI).** Not scorable → back to the author. Nothing unmeasurable is debated.
 3. **Critique (ADV + RSK).** ADV attacks from a fresh context that contains only the thesis JSON and the packet facts (`agent/debate/contracts.py` `adv_context`). QNT and MAC transcripts are not in that context (OBJ-002). The critique has three lenses, `correct`, `current` and `source_real`; JUI uses the majority. RSK size and JUI score are tool-printed lines and are quoted unchanged.
 4. **Revision.** For each objection the author must incorporate it, refute it with data, or accept it as open (which reduces size or tier). Ignoring one counts as open.
-5. **Further rounds.** ADV may only bring new objections or show that a reply is insufficient. Repeated objections are marked by JUI and do not count. There is no fixed round cap (D-126).
+5. **Rounds 2…n.** ADV may only bring new objections or show that a reply is insufficient. Repeated objections are marked by JUI and do not count. There is no fixed round cap (D-124).
 6. **Gate and vote.** Approved for paper only when: no material objection is unanswered; ADV declares no new material objections (or the stop rule was reached with the remainder written down); RSK OK with no veto; JUI confirms the forecast is registered **before** the order with hash, baseline and Brier/calibration metric; QNT, MAC, ADV and RSK vote `aprova` / `aprova-com-reserva` / `rejeita` with a one-line reason, passing with zero RSK `rejeita` and a majority of the rest. JUI does not vote.
 7. **Decisão do dia (ORQ)** in `debate/<date>/90_veredicto.md`, dissent recorded. Approved tactical bets go to `debate/<date>/orders_intent.json` (schema `debate/schema/orders_intent.schema.json`).
 
 ### 2.3 Stopping rules and defaults
-- Completo runs until convergence: one full round with no new material objection, no new evidence and no probability change (D-126). Leve stays at 1 round. The D-107 cap of 3 is withdrawn.
-- **Deadline:** a verdict before the EXE cycle is preferred (12:45 Lisbon on 28–30 Oct and 13:45 from 2 Nov remain the targets). If the debate is still open at the EXE cycle, no new tactical order is placed; core and rule exits still run. A later verdict the same session may feed the next eligible phase.
+- **No fixed round cap (D-124, owner t164u, 28 Oct 2026).** Completo runs as many rounds as needed to reach the best feasible, near-irrefutable result: a round is followed by another while it produced a new material objection, a new piece of packet evidence, or a revised probability. The debate stops at convergence: one full round with no new material objection, no new evidence and no probability change. Leve stays at 1 round. The former ≤ 3 cap is withdrawn.
+- **Deadline:** a verdict before the 14:00 Lisbon EXE cycle is preferred (12:45 on 28–30 Oct and 13:45 from 2 Nov remain the targets). If the debate is still open at the EXE cycle, **no new tactical order is placed until the debate resolves**; the core sleeve and rule exits run as usual. A verdict reached later the same session may feed the next eligible EXE phase.
 - `TEAM_ADVERSARIAL_DEBATE.md` §4.4 still shows the original 14:15 deadline; the plan v2 times above supersede it.
 - Quota near its end → ORQ switches to Leve and writes a checkpoint.
-- Default outcome of an inconclusive debate: **hold / do nothing**. Turnover destroys edge (D-091: break-even ~60 bp at 3× turnover).
+- Default outcome of an inconclusive debate: **no new tactical order until resolution** (above); open orders and rule exits stand. Turnover destroys edge (D-091: break-even ~60 bp at 3× turnover), which RSK reflects in size, not in a licence to skip the daily bet (§2.8).
 
 ### 2.4 Asymmetric overrule
-ORQ may break a deadlock only toward **less** risk (hold or reduce), and must record dissent. An RSK veto is accepted or escalated to the owner, never overridden for more risk. Hard rules (licences, secrets, real money, holdout) stop the debate immediately. A missing bot is skipped in Leve mode and flagged; its view is never invented. Deterministic gates always win. The owner's "PARA" creates `state/BROKER_KILL` at once; re-arming needs an explicit message.
+ORQ may break a deadlock only toward **less** risk (smaller size, or hold of the existing book where §2.8 allows it), and must record dissent. An RSK veto is accepted or escalated to the owner, never overridden for more risk. Hard rules (licences, secrets, real money, holdout) stop the debate immediately. A missing bot is skipped in Leve mode and flagged; its view is never invented. Deterministic gates always win. The owner's "PARA" creates `state/BROKER_KILL` at once; re-arming needs an explicit message.
 
 ### 2.5 Files (source of truth on disk, not in chat)
 ```
@@ -83,15 +83,25 @@ One writer per file. Bots share the box but **not** memory or conversation; an a
 
 ---
 
+### 2.7 Every integrated source feeds the debate (D-124)
+Every source wired into `debate/<date>/00_pacote.json` must be used. Each round-0 thesis carries an **evidence ledger**: for every packet block (prices and vehicles, rates/FX, Fed and NY Fed rates, H.15 policy-path proxy, Polymarket policy odds `T:odds:polymarket:*`, CFTC TFF positioning `T:positioning:cftc_tff:*`, X narrative `T:narrative:x:*`, EX-99.1 facts and SRW/SUE baselines, BLS prints, Benzinga/GDELT news, calendar, holdings) the author states *supports / contradicts / not relevant, because …* with the cited keys. ADV must attack with the blocks the author marked as contradicting or ignored, and JUI rejects a thesis whose ledger skips a block present in the packet. Labels stay binding: Polymarket keys are prediction-market prices (not CME FedWatch), COT keys are descriptive (COT signals were rejected in D-051/D-058), X keys are attention only and never odds.
+
+### 2.8 Daily directional bet (D-125, owner t166u, 28 Oct 2026)
+- QNT and MAC each propose **at least one directional, scorable tactical thesis every DAC day**: asset, direction, mechanism, cited packet keys, horizon, `pre_debate_p`, baseline and exit. "No edge" is **not** an accepted reason to abstain.
+- The thesis must still be honest: the probability reflects the evidence (a `pre_debate_p` near the baseline is allowed and is sized small by RSK), nothing is invented, and the M0 gate (D-114) and every protocol brake still apply. RSK may cut size to the minimum tranche; it may not turn the daily bet into "no bet" except under the two cases below.
+- **Only two exits from the daily bet:** (1) **no capital available under the brakes** (sleeve full, −3% day / −8% week brake, 5-loss postmortem, BROKER_KILL, or a deterministic gate refusal), stated with the brake id; or (2) **the existing open orders/positions are argued as the best bet**: a scorable *hold thesis* on the open book (variable, horizon, probability, baseline) that goes through the same rounds and scoring as a new thesis.
+- `abstain=true` in the M0 metacognition block is valid only with `abstain_reason` set to `no_capital_under_brakes:<brake>` or `hold_thesis:<thesis id>`. JUI returns any other abstention to the author.
+
 ## 3. The daily calendar from 28 Oct 2026 (Lisbon time, US trading days)
 
 | 28–30 Oct | From 2 Nov | Step | Who |
 |---|---|---|---|
 | 07:15–09:30 | same | Quiet window: daily pipeline 07:30, report; no debate, no sync | routine |
-| 07:30 | 07:30 | `scripts/daily_routine.sh` (SEC contact visible via D-115) + report. With the box env on, the same run pins D-111 evidence and writes `debate/<date>/00_pacote.json` (IEX closes and multi-day series, Treasury `T:rates:ust`, ECB `T:fx:ecb:eurusd`, news metadata, paper holdings, calendar). A later resume of that date rewrites the packet from the pinned inputs | routine (ORQ) |
-| 09:30 | 09:30 | Treat `debate/<date>/00_pacote.json` as frozen after the last morning resume (IEX series, `T:rates:ust`, `T:fx:ecb:eurusd`, calendar); attach each role's `INJECT_<ROLE>.md` as a prior. Do not rebuild prices or news by hand. If the calendar store is stale, run `scripts/refresh_dac_calendars.py` before this freeze (opt-in; not part of the 07:30 routine) | ORQ |
+| 07:30 | 07:30 | `scripts/daily_routine.sh` (SEC contact visible via D-115) + report. With the box env on, the same run pins D-111 evidence and writes `debate/<date>/00_pacote.json` (IEX closes, news metadata, paper holdings, calendar). A later resume of that date rewrites the packet from the pinned inputs | routine (ORQ) |
+| 09:00–09:25 | 09:00–09:25 | X narrative drop (D-122): ORQ reads the x connector (`get_posts_counts_recent` per topic, `search_news`; queries from `scripts/x_narrative_drop.py --print-queries`) and writes the drop with `scripts/x_narrative_drop.py --as-of <date>`; runs `scripts/gdelt_prefetch.py --as-of <date>` (same-day GDELT metadata cache, cited by the freeze when the live call is still HTTP 429; exit 3 = still unavailable, the gap stays); then `scripts/dac_repack.py --as-of <date> --write` re-freezes the packet with the drop, a fresh Polymarket snapshot and the RSS stores | ORQ |
+| 09:30 | 09:30 | Treat `debate/<date>/00_pacote.json` as frozen after the last morning resume or repack; after a scheduled decision inside the session (e.g. ECB 13:15 Lisbon) `scripts/dac_repack.py` re-freezes it (dry run first, then `--write`; the previous packet is kept as `00_pacote.prev_<stamp>.json`) and a micro-round follows; attach each role's `INJECT_<ROLE>.md` as a prior. Do not rebuild prices or news by hand | ORQ |
 | 09:45–11:00 | 09:45–11:30 | Round 0 blind theses; scorability | QNT, MAC → JUI |
-| 11:00–12:15 | 11:30–13:00 | Rounds until convergence (D-126): ADV attack from a fresh context, RSK size/exit, revisions. QNT and MAC do not wait on each other at round 0 | ADV, RSK, authors |
+| 11:00–12:15 | 11:30–13:00 | Rounds 1…n until convergence (D-124): ADV attack from a fresh context (D-127), RSK size/exit, revisions. QNT and MAC do not wait on each other at round 0 (D-131) | ADV, RSK, authors |
 | by 12:45 | by 13:45 | Verdict + forecast pre-registration + Decisão do dia | JUI → ORQ |
 | 14:00 | 15:00 | Execution: `--dry-run` → `--submit` → reconciliation | EXE |
 | ~14:15 | ~15:15 | Message 1 to the owner: full report + today's bets and why | ORQ |
@@ -193,7 +203,7 @@ Host-in-role, not per-bot; leakage-flagged; `us_mkt` too small (n ≈ 32) for co
 | 0 Documentation (D-106..D-108) | done 26 Oct |
 | 1 Create bots + rehearsal (D-109) | bots created 26 Oct 01:05; rehearsal simulated by ORQ |
 | 2 Wire to the daily routine | from 28 Oct: 09:30 DAC routine, EXE cycles, H-DAC-1 pre-registration due before the first real debate |
-| 3 Post-27-Oct items | SEC env (D-115) done; DF-RATES/2, report v3 in the morning routine, Fed DDP endpoints before 9 Nov pending. H.10/H.15 enter the day packet when the adapter returns a package; the package URL itself may die that week |
+| 3 Post-27-Oct items | SEC env (D-115) done; DF-RATES/2, report v3 in the morning routine, Fed DDP endpoints before 9 Nov pending |
 | 4 Conditional expansion | second ADV, crypto or technical bot only if H-DAC-1 shows value |
 
 ---

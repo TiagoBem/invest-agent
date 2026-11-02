@@ -207,6 +207,12 @@ def maybe_load_box_env() -> str:
     candidate = settings.automation_env_path()
     if candidate is None:
         return "unset"
+    bls_file = candidate.parent / "bls.env"           # r3 BLS prints: v2 key, same 0600 rule, value never returned
+    if bls_file.exists():
+        try:
+            settings.load(("BLS_API_KEY",), bls_file)
+        except settings.InsecureSettingsFile:
+            pass
     try:
         return settings.load(("SEC_CONTACT_EMAIL",), candidate)["SEC_CONTACT_EMAIL"]
     except settings.InsecureSettingsFile:

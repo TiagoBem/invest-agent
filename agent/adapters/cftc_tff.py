@@ -1,165 +1,162 @@
-"""CFTC Traders in Financial Futures via the public SODA API (dataset gpe5-46if).
+"""CFTC Commitments of Traders, Traders in Financial Futures (futures only), via the CFTC Public Reporting
+Environment SODA API (publicreporting.cftc.gov, dataset gpe5-46if). Public domain US government data (D-121).
 
-Public-domain positioning. One request. Derived nets for a fixed contract list.
-Rows are visible only from the release instant in agent.cot.calendar. Not a signal.
-"""
+One keyless request per run for the contracts mapped to the paper vehicles (TLT/IEF: UST bond, ultra bond, 10y, 5y,
+2y; FXE/UUP: Euro FX, USD index; SPY/QQQ: E-mini S&P 500, Nasdaq mini; front end: Fed funds, SOFR-3M), about
+60 weekly reports each. Cached per day with sha256 in a manifest.
+
+Timing: positions are as of Tuesday (report_date); the CFTC releases them on Friday 15:30 America/New_York, so a row
+is available from that Friday only. COT-based signals were REJECTED in this repo's studies (D-051 FX/rates 0/21,
+D-058 equity indices 0/17); these keys are descriptive positioning context, not a validated edge."""
 from __future__ import annotations
 
-import json
-import math
-import urllib.parse
-import urllib.request
-from datetime import datetime
+import hashlib, json, os, statistics, urllib.parse, urllib.request
+from datetime import date, datetime, time as dtime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
 
-from ..cot.calendar import available_utc
-
-SODA = "https://publicreporting.cftc.gov/resource/gpe5-46if.json"
-# Codes read from the public dataset. Names are words so the report label can avoid a bare tenor digit.
-CONTRACTS = {
-    "020601": "treasury_bond",
-    "020604": "ultra_treasury_bond",
-    "042601": "two_year_note",
-    "044601": "five_year_note",
-    "043602": "ten_year_note",
-    "043607": "ultra_ten_year_note",
-    "045601": "fed_funds",
-    "134741": "sofr_three_month",
-    "098662": "usd_index",
-    "099741": "euro_fx",
-    "13874A": "emini_sp500",
-    "209742": "nasdaq_mini",
+DATASET = "https://publicreporting.cftc.gov/resource/gpe5-46if.json"
+CACHE = Path(os.environ.get("CFTC_TFF_CACHE", "/workspace/data-cache/cftc_tff"))
+NY = ZoneInfo("America/New_York")
+CONTRACTS = {   # code -> (slug, label, vehicles)
+    "020601": ("ust_bond", "UST bond (CBOT)", ("TLT",)),
+    "020604": ("ust_ultra_bond", "Ultra UST bond (CBOT)", ("TLT",)),
+    "043602": ("ust_10y", "UST 10y note (CBOT)", ("IEF", "TLT")),
+    "044601": ("ust_5y", "UST 5y note (CBOT)", ("IEF",)),
+    "042601": ("ust_2y", "UST 2y note (CBOT)", ()),
+    "045601": ("fed_funds", "30-day Fed funds (CBOT)", ()),
+    "134741": ("sofr_3m", "SOFR-3M (CME)", ()),
+    "099741": ("euro_fx", "Euro FX (CME)", ("FXE", "UUP")),
+    "098662": ("usd_index", "USD index (ICE US)", ("UUP",)),
+    "13874A": ("es", "E-mini S&P 500 (CME)", ("SPY",)),
+    "209742": ("nq", "Nasdaq mini (CME)", ("QQQ",)),
 }
+FIELDS = ("report_date_as_yyyy_mm_dd", "cftc_contract_market_code", "open_interest_all",
+          "dealer_positions_long_all", "dealer_positions_short_all",
+          "asset_mgr_positions_long", "asset_mgr_positions_short",
+          "lev_money_positions_long", "lev_money_positions_short")
+PREFIX = "T:positioning:cftc_tff:"
+Z_WINDOW = 52
+NOTE = ("CFTC COT TFF (public domain). Positions as of Tuesday, released Friday 15:30 ET. Descriptive positioning only: "
+        "COT signals were rejected in this repo (D-051, D-058).")
 
 
-def _f(raw):
-    if raw is None or raw == "":
-        return None
-    try:
-        return float(raw)
-    except (TypeError, ValueError):
-        return None
+def _get(url: str, timeout: float = 60.0) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": "invest-agent research (public-domain CFTC data)",
+                                               "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read(20_000_000)
 
 
-def _day(raw: str) -> str:
-    return str(raw or "")[:10]
+def query_url(since: date) -> str:
+    codes = ",".join(f"'{c}'" for c in CONTRACTS)
+    q = {"$select": ",".join(FIELDS),
+         "$where": f"cftc_contract_market_code in ({codes}) AND report_date_as_yyyy_mm_dd >= '{since.isoformat()}T00:00:00'",
+         "$order": "report_date_as_yyyy_mm_dd", "$limit": "5000"}
+    return DATASET + "?" + urllib.parse.urlencode(q)
 
 
-def _le(left: str, right: str) -> bool:
-    def parse(raw: str) -> datetime:
-        return datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
-    return parse(left) <= parse(right)
+def fetch(*, today: date | None = None, weeks: int = 60, get=_get, cache: Path | None = None, refresh=False) -> Path:
+    root = Path(cache) if cache is not None else CACHE
+    today = today or datetime.now(NY).date()
+    p = root / f"tff_{today.isoformat()}.json"
+    if p.exists() and not refresh:
+        return p
+    url = query_url(today - timedelta(weeks=weeks))
+    body = get(url)
+    rows = json.loads(body)
+    if not isinstance(rows, list):
+        raise ValueError("CFTC SODA: unexpected payload")
+    root.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(body)
+    with open(root / "manifest.jsonl", "a") as f:
+        f.write(json.dumps({"file": p.name, "url": url, "sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body),
+                            "rows": len(rows), "retrieved_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+                + "\n")
+    return p
 
 
-def _net(row: dict, long_key: str, short_key: str) -> float | None:
-    long_v, short_v = _f(row.get(long_key)), _f(row.get(short_key))
-    if long_v is None or short_v is None:
-        return None
-    return long_v - short_v
+def release_utc(report_date: date) -> str:
+    """Friday after the Tuesday position date, 15:30 New York time."""
+    fri = report_date + timedelta(days=(4 - report_date.weekday()) % 7 or 7) if report_date.weekday() != 4 else report_date
+    return datetime.combine(fri, dtime(15, 30), NY).astimezone(timezone.utc).isoformat()
 
 
-def _z(values: list[float]) -> float | None:
-    if len(values) < 8:
-        return None
-    mu = sum(values) / len(values)
-    var = sum((v - mu) ** 2 for v in values) / (len(values) - 1)
-    sd = math.sqrt(var)
-    if sd <= 0:
-        return None
-    return (values[-1] - mu) / sd
+def _i(x):
+    return int(float(x)) if x not in (None, "") else None
 
 
-def latest_visible(rows: list[dict], cutoff: str) -> list[dict]:
-    """Latest release at or before cutoff, per contract. History is used only for the one-week change and the z."""
-    by: dict[str, list[dict]] = {}
-    for row in rows:
-        code = str(row.get("cftc_contract_market_code") or "").strip()
+def outputs(rows: list[dict], cutoff: str) -> tuple[list[dict], dict, list[str]]:
+    """-> (tool outputs, block, gaps). Only reports released at or before the cutoff are used."""
+    cut = datetime.fromisoformat(cutoff.replace("Z", "+00:00"))
+    by: dict[str, list] = {}
+    for r in rows:
+        code = r.get("cftc_contract_market_code")
         if code not in CONTRACTS:
             continue
-        day = _day(row.get("report_date_as_yyyy_mm_dd"))
-        if len(day) != 10:
+        d = date.fromisoformat(r["report_date_as_yyyy_mm_dd"][:10])
+        rel = release_utc(d)
+        if datetime.fromisoformat(rel) > cut:
             continue
+        oi = _i(r.get("open_interest_all"))
+        lev = (_i(r.get("lev_money_positions_long")) or 0) - (_i(r.get("lev_money_positions_short")) or 0)
+        am = (_i(r.get("asset_mgr_positions_long")) or 0) - (_i(r.get("asset_mgr_positions_short")) or 0)
+        dl = (_i(r.get("dealer_positions_long_all")) or 0) - (_i(r.get("dealer_positions_short_all")) or 0)
+        by.setdefault(code, []).append({"report_date": d.isoformat(), "available_at": rel, "oi": oi,
+                                        "lev_net": lev, "am_net": am, "dealer_net": dl})
+    outs, gaps, block = [], [], {"schema": "cftc_tff/1", "note": NOTE, "contracts": {}, "keys": []}
+    for code, (slug, label, veh) in CONTRACTS.items():
+        ser = sorted(by.get(code) or [], key=lambda x: x["report_date"])
+        if not ser:
+            gaps.append(f"cftc_tff: no released report for {slug} at the cutoff")
+            continue
+        last = ser[-1]
+        prev = ser[-2] if len(ser) > 1 else None
+        base = f"{PREFIX}{slug}"
+        meta = {"contract_code": code, "contract": label, "vehicles": list(veh), "report_date": last["report_date"],
+                "is_probability": False, "descriptive_only": True, "note": NOTE}
+
+        def add(name, lab, val, unit, extra=None):
+            oid = f"{base}:{name}:{last['report_date']}"
+            outs.append({"output_id": oid, "tool": "positioning", "label": f"{label} {lab}", "value": val, "unit": unit,
+                         "inputs": [], "sources": ["cftc_cot"], "available_at": last["available_at"],
+                         "null_reason": None if val is not None else "insufficient history",
+                         "meta": {**meta, **(extra or {})}})
+            block["keys"].append(oid)
+        for k, lab in (("lev_net", "leveraged funds net (contracts)"), ("am_net", "asset managers net (contracts)"),
+                       ("dealer_net", "dealers net (contracts)")):
+            add(k, lab, last[k], "contracts")
+            if last["oi"]:
+                add(f"{k}_pct_oi", lab.replace("(contracts)", "% of OI"), round(100.0 * last[k] / last["oi"], 3), "percent")
+            add(f"{k}_chg1w", lab.replace("(contracts)", "1w change"), (last[k] - prev[k]) if prev else None, "contracts")
+            hist = [x[k] for x in ser[-Z_WINDOW:]]
+            z = None
+            if len(hist) >= 26 and statistics.pstdev(hist) > 0:
+                z = round((last[k] - statistics.mean(hist)) / statistics.pstdev(hist), 3)
+            add(f"{k}_z{Z_WINDOW}w", lab.replace("(contracts)", f"z vs trailing {len(hist)} reports"), z, "stdev",
+                {"n": len(hist)})
+        block["contracts"][slug] = {"code": code, "label": label, "vehicles": list(veh), "report_date": last["report_date"],
+                                    "available_at": last["available_at"], "n_reports": len(ser)}
+    return outs, block, gaps
+
+
+def load(cutoff: str, *, fetch_live: bool = False, cache: Path | None = None) -> tuple[list, dict | None, list]:
+    root = Path(cache) if cache is not None else CACHE
+    path = None
+    if fetch_live:
         try:
-            avail = available_utc(day)
+            path = fetch(cache=root)
         except Exception:
-            continue
-        if not _le(avail, cutoff):
-            continue
-        net = _net(row, "lev_money_positions_long", "lev_money_positions_short")
-        if net is None:
-            net = _net(row, "lev_money_positions_long_all", "lev_money_positions_short_all")
-        oi = _f(row.get("open_interest_all"))
-        by.setdefault(code, []).append({"day": day, "available_at": avail, "net": net, "oi": oi, "name": row.get("market_and_exchange_names")})
-    outs = []
-    for code, hist in by.items():
-        hist.sort(key=lambda r: r["day"])
-        cur = hist[-1]
-        if cur["net"] is None:
-            continue
-        prev = hist[-2]["net"] if len(hist) > 1 else None
-        trail = [r["net"] for r in hist[-52:] if r["net"] is not None]
-        pct = (cur["net"] / cur["oi"]) if cur["oi"] else None
-        outs.append({
-            "code": code,
-            "slug": CONTRACTS[code],
-            "as_of": cur["day"],
-            "available_at": cur["available_at"],
-            "lev_net": cur["net"],
-            "oi": cur["oi"],
-            "lev_net_pct_oi": pct,
-            "change_1w": None if prev is None else cur["net"] - prev,
-            "z_52": _z(trail),
-            "n": len(trail),
-        })
-    return outs
+            path = None
+    if path is None:
+        files = sorted(root.glob("tff_*.json")) if root.exists() else []
+        path = files[-1] if files else None
+    if path is None:
+        return [], None, ["cftc_tff: no cached report and no fetch"]
+    outs, block, gaps = outputs(json.loads(path.read_text()), cutoff)
+    block["file"] = path.name
+    return outs, block, gaps
 
 
-def tool_rows(stats: list[dict]) -> list[dict]:
-    rows = []
-    for s in stats:
-        slug = s["slug"]
-        base = f"T:positioning:cftc_tff:{slug}"
-        meta = {"code": s["code"], "as_of": s["as_of"], "n": s["n"], "descriptive_only": True, "oi": s["oi"]}
-        rows.append(_tool(f"{base}:lev_net:{s['as_of']}", f"CFTC TFF leveraged-funds net, {slug.replace('_', ' ')}",
-                          s["lev_net"], "contracts", s["available_at"], meta))
-        if s["change_1w"] is not None:
-            rows.append(_tool(f"{base}:change_1w:{s['as_of']}", f"CFTC TFF leveraged-funds net change over one week, {slug.replace('_', ' ')}",
-                              s["change_1w"], "contracts", s["available_at"], meta))
-        if s["z_52"] is not None:
-            rows.append(_tool(f"{base}:z52:{s['as_of']}", f"CFTC TFF leveraged-funds net z versus trailing reports, {slug.replace('_', ' ')}",
-                              s["z_52"], "z", s["available_at"], meta))
-    return rows
-
-
-def _tool(oid, label, value, unit, available_at, meta):
-    return {"output_id": oid, "tool": "positioning", "label": label, "value": value, "unit": unit, "inputs": [],
-            "sources": ["cftc_cot"], "available_at": available_at, "null_reason": None, "meta": meta}
-
-
-def fetch(limit: int = 8000, timeout: float = 40.0) -> list[dict]:
-    """One SODA request. The caller keeps the derived rows and drops this list."""
-    codes = ",".join(f"'{c}'" for c in CONTRACTS)
-    params = urllib.parse.urlencode({
-        "$select": ",".join([
-            "cftc_contract_market_code", "market_and_exchange_names", "report_date_as_yyyy_mm_dd",
-            "open_interest_all", "lev_money_positions_long", "lev_money_positions_short",
-            "lev_money_positions_long_all", "lev_money_positions_short_all",
-        ]),
-        "$where": f"cftc_contract_market_code in ({codes})",
-        "$order": "report_date_as_yyyy_mm_dd DESC",
-        "$limit": str(limit),
-    })
-    req = urllib.request.Request(SODA + "?" + params, headers={"User-Agent": "invest-agent research"})
-    with urllib.request.urlopen(req, timeout=timeout) as response:
-        return json.loads(response.read().decode())
-
-
-def collect(cutoff: str) -> tuple[list[dict], list[str]]:
-    try:
-        raw = fetch()
-    except Exception as exc:
-        return [], [f"cftc_tff: SODA request failed ({type(exc).__name__})"]
-    stats = latest_visible(raw, cutoff)
-    del raw
-    if not stats:
-        return [], ["cftc_tff: no visible report at the cutoff"]
-    return tool_rows(stats), []
+# PR #6 (D-133) packet-row helpers, kept in a sibling module so the D-120/D-121 adapter above stays the production path.
+from .cftc_tff_soda import latest_visible, tool_rows, collect as collect_soda  # noqa: E402,F401

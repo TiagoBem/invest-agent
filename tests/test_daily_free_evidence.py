@@ -387,7 +387,7 @@ class SeriesAndMacro(unittest.TestCase):
             fe = collect_live(base, "2026-10-28", fetcher, CUT, iex_days=lambda: sessions,
                               iex_load=lambda d: {"SPY": {"close": 5.0, "trades": 1}, "AAPL": {"close": 6.0, "trades": 1}},
                               holdings=holdings, universe=[{"cik": 320193, "name": "Apple"}], creds=creds,
-                              fed_loader=lambda c: ([], []))
+                              fed_loader=lambda c: ([], []), bls_fetch=lambda y: (None, "v1"))  # no BLS network/cache write
         self.assertEqual({r["symbol"] for r in fe["price_series"]}, {"AAPL", "SPY"})
         self.assertNotIn("SECRETNAME", json.dumps(fe))
         self.assertGreaterEqual(len(fe["price_series"][0]["closes"]), SERIES_MIN_DAYS)
@@ -457,7 +457,7 @@ class GdeltRetry(unittest.TestCase):
             return FetchResult(url, "ok", 200, GDELT_BODY, None, 1, 1)
 
         fe = self._collect(fetcher, sleep, lambda: t[0])
-        self.assertEqual(slept, [5.0])
+        self.assertEqual(slept, [15.0])
         self.assertEqual(calls, [1, 1])
         self.assertTrue(any(e["evidence_id"].startswith("E:news:gdelt:") for e in fe["news"]))
         blob = json.dumps(fe)
@@ -479,10 +479,43 @@ class GdeltRetry(unittest.TestCase):
             return FetchResult(url, "http_error", 429, secret, "HTTP 429", 1, 1)
 
         fe = self._collect(fetcher, sleep, lambda: t[0])
-        self.assertEqual(slept, [5.0, 10.0])
+        self.assertEqual(slept, [15.0, 30.0, 60.0, 120.0])
         self.assertIn("news: GDELT HTTP 429 after retries", fe["gaps"])
         self.assertFalse(any("gdelt" in e.get("evidence_id", "") for e in fe["news"]))
         self.assertNotIn("ARTICLEBODY-not-stored", json.dumps(fe))
+
+
+class GdeltPrefetchCache(unittest.TestCase):
+    """2 Nov 2026: live GDELT kept answering 429; a same-day prefetch (scripts/gdelt_prefetch.py) is cited instead."""
+
+    def _run(self, base, fetcher, cutoff=CUT):
+        holdings = {"portfolio_id": "ALPACA-PAPER-001", "source": "broker_ledger", "cash": 1.0, "positions": []}
+        with mock.patch("agent.daily.free_evidence._live_positions", side_effect=RuntimeError("off")), \
+                mock.patch("agent.daily.free_evidence._try_alpaca_creds", side_effect=RuntimeError("off")):
+            return collect_live(base, "2026-10-28", fetcher, cutoff, holdings=holdings, iex_days=lambda: [],
+                                fed_loader=lambda c: ([], []), gdelt_sleep=lambda s: None, gdelt_clock=lambda: 0.0)
+
+    def test_live_success_writes_cache_then_429_cites_it(self):
+        from agent.daily.free_evidence import latest_gdelt_cache
+        ok = lambda url, headers=None, **kw: FetchResult(url, "ok", 200, GDELT_BODY, None, 1, 1)  # noqa: E731
+        busy = lambda url, headers=None, **kw: FetchResult(url, "http_error", 429, b"slow down", "HTTP 429", 1, 1)  # noqa: E731
+        with TempBase() as base:
+            self._run(base, ok)
+            cache = latest_gdelt_cache(base, "2026-10-28", CUT)
+            self.assertIsNotNone(cache)
+            self.assertNotIn("socialimage", json.dumps(cache))
+            fe = self._run(base, busy)
+        ev = [e for e in fe["news"] if e["evidence_id"].startswith("E:news:gdelt:")]
+        self.assertEqual(len(ev), 1)
+        self.assertIn("METADATA ONLY", json.dumps(ev))
+        self.assertTrue(any("cited the same-day prefetch" in g for g in fe["gaps"]))
+        self.assertNotIn("news: GDELT HTTP 429 after retries", fe["gaps"])
+
+    def test_cache_after_cutoff_is_ignored(self):
+        from agent.daily.free_evidence import latest_gdelt_cache, save_gdelt_cache
+        with TempBase() as base:
+            save_gdelt_cache(base, "2026-10-28", "u", GDELT_BODY, "2099-01-01T00:00:00+00:00")
+            self.assertIsNone(latest_gdelt_cache(base, "2026-10-28", CUT))
 
 
 class CalendarRefresh(unittest.TestCase):

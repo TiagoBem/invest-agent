@@ -18,6 +18,9 @@
 # Max-reasoning hosts: set HIST_SIM_DEBATE_WAIT to 120-300 (default 180).
 # 6,742 sessions * 180s is about 337h if every session uses the full wait;
 # about 19h if replies arrive in ~10s; about 56h at a 30s wait.
+# Private tree (D-134): studies/historical_sim/advanced_lived/ is owned by the host-queue runner
+# (advanced.py --out-dir); this runner refuses it and refuses paused_quota. Pass e.g.
+#   --studies-dir studies/historical_sim/advanced_lived_fq
 # The clock does not sleep on weekends. Paper / experience only. No API key is read.
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"

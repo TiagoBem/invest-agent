@@ -1,0 +1,2854 @@
+{
+  "abstentions": [],
+  "as_of": "2026-11-02",
+  "conflicts": [
+    {
+      "claim": "CHL-1",
+      "contradicts": "MAC-4",
+      "role": "challenger"
+    },
+    {
+      "claim": "CHL-2",
+      "contradicts": "MAC-6",
+      "role": "challenger"
+    },
+    {
+      "claim": "CHL-3",
+      "contradicts": "MAC-8",
+      "role": "challenger"
+    },
+    {
+      "claim": "CHL-4",
+      "contradicts": "QNT-1",
+      "role": "challenger"
+    },
+    {
+      "claim": "CHL-5",
+      "contradicts": "QNT-2",
+      "role": "challenger"
+    },
+    {
+      "claim": "CHL-6",
+      "contradicts": "QNT-4",
+      "role": "challenger"
+    },
+    {
+      "claim": "CHL-7",
+      "contradicts": "MAC-5",
+      "role": "challenger"
+    }
+  ],
+  "dag": {
+    "deps": {
+      "challenger": [
+        "macro_analyst",
+        "quant_analyst"
+      ],
+      "executive_synthesis": [
+        "macro_analyst",
+        "quant_analyst",
+        "technical_analyst",
+        "geopolitical_analyst",
+        "news_verifier",
+        "portfolio_analyst",
+        "challenger",
+        "risk_officer",
+        "forecast_auditor"
+      ],
+      "forecast_auditor": [
+        "risk_officer"
+      ],
+      "geopolitical_analyst": [],
+      "macro_analyst": [],
+      "news_verifier": [],
+      "portfolio_analyst": [],
+      "quant_analyst": [],
+      "risk_officer": [
+        "macro_analyst",
+        "quant_analyst"
+      ],
+      "technical_analyst": []
+    },
+    "layers": [
+      [
+        "macro_analyst",
+        "quant_analyst",
+        "technical_analyst",
+        "geopolitical_analyst",
+        "news_verifier",
+        "portfolio_analyst"
+      ],
+      [
+        "challenger",
+        "risk_officer"
+      ],
+      [
+        "forecast_auditor"
+      ],
+      [
+        "executive_synthesis"
+      ]
+    ],
+    "parallel": true,
+    "roles": [
+      "macro_analyst",
+      "quant_analyst",
+      "technical_analyst",
+      "geopolitical_analyst",
+      "news_verifier",
+      "portfolio_analyst",
+      "challenger",
+      "risk_officer",
+      "forecast_auditor",
+      "executive_synthesis"
+    ]
+  },
+  "dependencies": {
+    "distinct_data_sources": [
+      "source:alpaca_benzinga_meta",
+      "source:ecb_eurofxref",
+      "source:fed_ddp",
+      "source:iex_hist",
+      "source:internal",
+      "source:nyfed_markets",
+      "source:sec_edgar",
+      "source:us_treasury"
+    ],
+    "edges": [
+      {
+        "from": "MAC-1",
+        "to": "MAC-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-2",
+        "to": "MAC-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-1",
+        "to": "MAC-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-5",
+        "to": "MAC-6",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-4",
+        "to": "MAC-8",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-7",
+        "to": "MAC-8",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-1",
+        "to": "QNT-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-1",
+        "to": "QNT-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-1",
+        "to": "QNT-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-1",
+        "to": "QNT-7",
+        "type": "derived_from"
+      },
+      {
+        "from": "TEC-1",
+        "to": "TEC-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "TEC-1",
+        "to": "TEC-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "TEC-1",
+        "to": "TEC-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "TEC-1",
+        "to": "TEC-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "TEC-1",
+        "to": "TEC-6",
+        "type": "derived_from"
+      },
+      {
+        "from": "GEO-1",
+        "to": "GEO-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "GEO-1",
+        "to": "GEO-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "GEO-2",
+        "to": "GEO-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "NWV-1",
+        "to": "NWV-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "NWV-2",
+        "to": "NWV-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "NWV-2",
+        "to": "NWV-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "PRT-1",
+        "to": "PRT-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "PRT-2",
+        "to": "PRT-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "PRT-1",
+        "to": "PRT-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-4",
+        "to": "CHL-1",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-1",
+        "to": "MAC-4",
+        "type": "contradicts"
+      },
+      {
+        "from": "MAC-6",
+        "to": "CHL-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-2",
+        "to": "MAC-6",
+        "type": "contradicts"
+      },
+      {
+        "from": "MAC-8",
+        "to": "CHL-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-3",
+        "to": "MAC-8",
+        "type": "contradicts"
+      },
+      {
+        "from": "QNT-1",
+        "to": "CHL-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-4",
+        "to": "QNT-1",
+        "type": "contradicts"
+      },
+      {
+        "from": "QNT-2",
+        "to": "CHL-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-5",
+        "to": "QNT-2",
+        "type": "contradicts"
+      },
+      {
+        "from": "QNT-4",
+        "to": "CHL-6",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-6",
+        "to": "QNT-4",
+        "type": "contradicts"
+      },
+      {
+        "from": "MAC-5",
+        "to": "CHL-7",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-7",
+        "to": "MAC-5",
+        "type": "contradicts"
+      },
+      {
+        "from": "MAC-8",
+        "to": "RKO-1",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-6",
+        "to": "RKO-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-5",
+        "to": "RKO-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-9",
+        "to": "RKO-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-4",
+        "to": "RKO-6",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-8",
+        "to": "RKO-6",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-1",
+        "to": "RKO-6",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-7",
+        "to": "RKO-7",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-4",
+        "to": "AUD-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-7",
+        "to": "AUD-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "RKO-1",
+        "to": "AUD-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "AUD-1",
+        "to": "AUD-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-3",
+        "to": "EXS-1",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-4",
+        "to": "EXS-1",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-1",
+        "to": "EXS-1",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-5",
+        "to": "EXS-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-6",
+        "to": "EXS-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-2",
+        "to": "EXS-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-7",
+        "to": "EXS-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "RKO-4",
+        "to": "EXS-2",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-7",
+        "to": "EXS-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "MAC-8",
+        "to": "EXS-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-3",
+        "to": "EXS-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "RKO-1",
+        "to": "EXS-3",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-1",
+        "to": "EXS-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "QNT-2",
+        "to": "EXS-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-4",
+        "to": "EXS-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "CHL-5",
+        "to": "EXS-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "RKO-2",
+        "to": "EXS-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "RKO-3",
+        "to": "EXS-4",
+        "type": "derived_from"
+      },
+      {
+        "from": "TEC-1",
+        "to": "EXS-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "TEC-2",
+        "to": "EXS-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "TEC-3",
+        "to": "EXS-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "TEC-6",
+        "to": "EXS-5",
+        "type": "derived_from"
+      },
+      {
+        "from": "GEO-2",
+        "to": "EXS-6",
+        "type": "derived_from"
+      },
+      {
+        "from": "GEO-3",
+        "to": "EXS-6",
+        "type": "derived_from"
+      },
+      {
+        "from": "NWV-2",
+        "to": "EXS-6",
+        "type": "derived_from"
+      },
+      {
+        "from": "NWV-3",
+        "to": "EXS-6",
+        "type": "derived_from"
+      },
+      {
+        "from": "PRT-2",
+        "to": "EXS-7",
+        "type": "derived_from"
+      },
+      {
+        "from": "PRT-3",
+        "to": "EXS-7",
+        "type": "derived_from"
+      },
+      {
+        "from": "PRT-5",
+        "to": "EXS-7",
+        "type": "derived_from"
+      },
+      {
+        "from": "AUD-1",
+        "to": "EXS-8",
+        "type": "derived_from"
+      },
+      {
+        "from": "AUD-4",
+        "to": "EXS-8",
+        "type": "derived_from"
+      },
+      {
+        "from": "TEC-6",
+        "to": "EXS-9",
+        "type": "derived_from"
+      },
+      {
+        "from": "RKO-4",
+        "to": "EXS-9",
+        "type": "derived_from"
+      },
+      {
+        "from": "RKO-1",
+        "to": "EXS-9",
+        "type": "derived_from"
+      },
+      {
+        "from": "NWV-4",
+        "to": "EXS-9",
+        "type": "derived_from"
+      }
+    ],
+    "evidence_base": {
+      "challenger": [
+        "E:company:1467858",
+        "E:company:789019",
+        "E:memory:MEM-00006",
+        "E:ranking:rule",
+        "E:source_status:ecb_eurofxref",
+        "E:source_status:fed_ddp",
+        "E:source_status:nyfed_markets",
+        "E:source_status:us_treasury",
+        "E:universe:rule",
+        "F:CIK1326801:revenue:2025-12-31",
+        "F:CIK1467858:capex:2025-12-31",
+        "F:CIK1467858:net_income:2025-12-31",
+        "F:CIK1467858:operating_cash_flow:2025-12-31",
+        "F:CIK1467858:operating_income:2025-12-31",
+        "F:CIK1467858:revenue:2025-12-31",
+        "F:CIK789019:capex:2026-06-30",
+        "F:CIK789019:net_income:2026-06-30",
+        "F:CIK789019:operating_cash_flow:2026-06-30",
+        "F:CIK789019:revenue:2026-06-30",
+        "FX:EURUSD@2026-09-30",
+        "FX:EURUSD@2026-10-30",
+        "T:fed:implied:h15:fwd:6m12m:2026-10-29",
+        "T:fed:implied:h15:spread:3m_effr:2026-10-29",
+        "T:fed:implied:h15:spread:6m_effr:2026-10-29",
+        "T:fed:implied:nyfed_h15:fwd_minus_mid:1y2y:2026-10-29",
+        "T:fx:chg:USD:1m",
+        "T:fx:fed_h10:JRXWTFB:2026-10-23",
+        "T:rates:chg:10Yr:1m",
+        "T:rates:chg:10Yr:1w",
+        "T:rates:chg:1Mo:1w",
+        "T:rates:chg:2Yr:1w",
+        "T:rates:chg:3Mo:1w",
+        "T:rates:fed_h15:series:RIFLGFCM03",
+        "T:rates:fed_h15:series:RIFLGFCM06",
+        "T:rates:fed_h15:series:RIFLGFCY01",
+        "T:rates:fed_h15:series:RIFSPFF",
+        "T:rates:nyfed:chg5d:sofr:2026-10-29",
+        "T:rates:nyfed:dispersion:sofr:2026-10-29",
+        "T:rates:nyfed:effr:2026-10-29",
+        "T:rates:nyfed:series:sofr",
+        "T:rates:nyfed:series:target_range",
+        "T:rates:nyfed:sofr:2026-10-29",
+        "T:rates:nyfed:spread:sofr_effr:2026-10-29",
+        "T:rates:spread:10y2y:2026-10-30",
+        "T:screen:1467858:fcf_conversion",
+        "T:screen:1467858:operating_margin",
+        "T:screen:789019:fcf_conversion",
+        "T:sec:obs:1326801:revenue:2025-12-31",
+        "T:sec:obs:789019:revenue:2026-06-30",
+        "UST:PAR:10Yr@2026-09-30",
+        "UST:PAR:10Yr@2026-10-23",
+        "UST:PAR:10Yr@2026-10-30",
+        "UST:PAR:1Mo@2026-10-23",
+        "UST:PAR:1Mo@2026-10-30",
+        "UST:PAR:2Yr@2026-10-23",
+        "UST:PAR:2Yr@2026-10-30",
+        "UST:PAR:3Mo@2026-10-23",
+        "UST:PAR:3Mo@2026-10-30",
+        "source:ecb_eurofxref",
+        "source:fed_ddp",
+        "source:nyfed_markets",
+        "source:sec_edgar",
+        "source:us_treasury"
+      ],
+      "executive_synthesis": [
+        "E:gate:forecast",
+        "E:news:benzinga:batch",
+        "E:portfolio:holdings",
+        "E:ranking:rule",
+        "E:source_status:cftc_cot",
+        "E:source_status:ecb_eurofxref",
+        "E:source_status:fed_ddp",
+        "E:source_status:iex_hist",
+        "E:source_status:nyfed_markets",
+        "E:source_status:polymarket",
+        "E:source_status:us_treasury",
+        "FX:EURCHF@2026-09-30",
+        "FX:EURCHF@2026-10-30",
+        "FX:EURUSD@2026-09-30",
+        "FX:EURUSD@2026-10-30",
+        "T:dq:rank:excluded",
+        "T:fed:implied:h15:fwd:1y2y:2026-10-29",
+        "T:fed:implied:h15:spread:3m_effr:2026-10-29",
+        "T:fx:chg:CHF:1m",
+        "T:fx:chg:USD:1m",
+        "T:fx:fed_h10:JRXWTFB:2026-10-23",
+        "T:fx:obs:USD:2026-10-30",
+        "T:news:items:benzinga",
+        "T:portfolio:cash",
+        "T:portfolio:positions:count",
+        "T:portfolio:qty:QQQ",
+        "T:portfolio:qty:SPY",
+        "T:price:series:iex:META",
+        "T:price:series:iex:QQQ",
+        "T:price:series:iex:SPY",
+        "T:price:series:iex:XOM",
+        "T:price:validated:iex:SPY:2026-10-27",
+        "T:rank:1326801:composite",
+        "T:rank:1467858:composite",
+        "T:rank:1652044:composite",
+        "T:rates:chg:10Yr:1m",
+        "T:rates:chg:2Yr:1w",
+        "T:rates:fed_h15:series:RIFLGFCM03",
+        "T:rates:fed_h15:series:RIFLGFCM06",
+        "T:rates:fed_h15:series:RIFLGFCY01",
+        "T:rates:fed_h15:series:RIFSPFF",
+        "T:rates:nyfed:effr:2026-10-29",
+        "T:rates:nyfed:target_range:2026-10-29",
+        "T:rates:obs:10Yr:2026-10-30",
+        "T:rates:spread:10y2y:2026-10-30",
+        "T:rates:spread:10y3m:2026-10-30",
+        "T:screen:1326801:fcf_cagr_3y",
+        "T:screen:1326801:fcf_conversion",
+        "T:screen:1326801:fcf_margin",
+        "T:screen:1326801:operating_margin",
+        "T:screen:1326801:revenue_cagr_3y",
+        "T:screen:1326801:roic_approx",
+        "T:screen:1326801:sbc_to_revenue",
+        "T:screen:1467858:fcf_cagr_3y",
+        "T:screen:1467858:fcf_conversion",
+        "T:screen:1467858:fcf_margin",
+        "T:screen:1467858:operating_margin",
+        "T:screen:1467858:revenue_cagr_3y",
+        "T:screen:1467858:sbc_to_revenue",
+        "T:screen:1467858:share_change_yoy",
+        "T:screen:1652044:fcf_cagr_3y",
+        "T:screen:1652044:fcf_conversion",
+        "T:screen:1652044:fcf_margin",
+        "T:screen:1652044:operating_margin",
+        "T:screen:1652044:revenue_cagr_3y",
+        "T:screen:1652044:roic_approx",
+        "T:screen:1652044:sbc_to_revenue",
+        "T:screen:1652044:share_change_yoy",
+        "UST:PAR:10Yr@2026-09-30",
+        "UST:PAR:10Yr@2026-10-30",
+        "UST:PAR:2Yr@2026-10-23",
+        "UST:PAR:2Yr@2026-10-30",
+        "UST:PAR:3Mo@2026-10-30",
+        "source:alpaca_benzinga_meta",
+        "source:ecb_eurofxref",
+        "source:fed_ddp",
+        "source:iex_hist",
+        "source:internal",
+        "source:nyfed_markets",
+        "source:sec_edgar",
+        "source:us_treasury"
+      ],
+      "forecast_auditor": [
+        "E:gate:forecast"
+      ],
+      "geopolitical_analyst": [
+        "E:news:benzinga:batch",
+        "T:news:items:benzinga",
+        "source:alpaca_benzinga_meta"
+      ],
+      "macro_analyst": [
+        "E:source_status:cftc_cot",
+        "E:source_status:ecb_eurofxref",
+        "E:source_status:fed_ddp",
+        "E:source_status:nyfed_markets",
+        "E:source_status:polymarket",
+        "E:source_status:us_treasury",
+        "FX:EURCHF@2026-09-30",
+        "FX:EURCHF@2026-10-30",
+        "FX:EURGBP@2026-09-30",
+        "FX:EURGBP@2026-10-30",
+        "FX:EURJPY@2026-09-30",
+        "FX:EURJPY@2026-10-23",
+        "FX:EURJPY@2026-10-30",
+        "FX:EURUSD@2026-09-30",
+        "FX:EURUSD@2026-10-23",
+        "FX:EURUSD@2026-10-30",
+        "T:fed:implied:h15:fwd:1y2y:2026-10-29",
+        "T:fed:implied:h15:fwd:3m6m:2026-10-29",
+        "T:fed:implied:h15:spread:1y_effr:2026-10-29",
+        "T:fed:implied:h15:spread:2y_effr:2026-10-29",
+        "T:fed:implied:h15:spread:3m_effr:2026-10-29",
+        "T:fx:chg:CHF:1m",
+        "T:fx:chg:GBP:1m",
+        "T:fx:chg:JPY:1m",
+        "T:fx:chg:JPY:1w",
+        "T:fx:chg:USD:1m",
+        "T:fx:chg:USD:1w",
+        "T:fx:fed_h10:JRXWTFB:2026-10-23",
+        "T:fx:obs:USD:2026-10-30",
+        "T:rates:chg:10Yr:1m",
+        "T:rates:chg:10Yr:1w",
+        "T:rates:chg:1Mo:1m",
+        "T:rates:chg:1Mo:1w",
+        "T:rates:chg:2Yr:1m",
+        "T:rates:chg:2Yr:1w",
+        "T:rates:chg:30Yr:1m",
+        "T:rates:chg:30Yr:1w",
+        "T:rates:chg:5Yr:1m",
+        "T:rates:chg:5Yr:1w",
+        "T:rates:fed_h15:series:RIFLGFCM03",
+        "T:rates:fed_h15:series:RIFLGFCM06",
+        "T:rates:fed_h15:series:RIFLGFCY01",
+        "T:rates:fed_h15:series:RIFSPFF",
+        "T:rates:nyfed:chg5d:effr:2026-10-29",
+        "T:rates:nyfed:chg5d:sofr:2026-10-29",
+        "T:rates:nyfed:effr:2026-10-29",
+        "T:rates:nyfed:effr_minus_floor:2026-10-29",
+        "T:rates:nyfed:series:effr",
+        "T:rates:nyfed:series:sofr",
+        "T:rates:nyfed:sofr:2026-10-29",
+        "T:rates:nyfed:spread:sofr_effr:2026-10-29",
+        "T:rates:nyfed:target_range:2026-10-29",
+        "T:rates:obs:10Yr:2026-10-30",
+        "T:rates:obs:1Mo:2026-10-30",
+        "T:rates:obs:1Yr:2026-10-30",
+        "T:rates:obs:2Yr:2026-10-30",
+        "T:rates:obs:30Yr:2026-10-30",
+        "T:rates:obs:3Mo:2026-10-30",
+        "T:rates:obs:5Yr:2026-10-30",
+        "T:rates:obs:6Mo:2026-10-30",
+        "T:rates:spread:10y2y:2026-10-30",
+        "T:rates:spread:10y3m:2026-10-30",
+        "UST:PAR:10Yr@2026-09-30",
+        "UST:PAR:10Yr@2026-10-23",
+        "UST:PAR:10Yr@2026-10-30",
+        "UST:PAR:1Mo@2026-09-30",
+        "UST:PAR:1Mo@2026-10-23",
+        "UST:PAR:1Mo@2026-10-30",
+        "UST:PAR:1Yr@2026-10-30",
+        "UST:PAR:2Yr@2026-09-30",
+        "UST:PAR:2Yr@2026-10-23",
+        "UST:PAR:2Yr@2026-10-30",
+        "UST:PAR:30Yr@2026-09-30",
+        "UST:PAR:30Yr@2026-10-23",
+        "UST:PAR:30Yr@2026-10-30",
+        "UST:PAR:3Mo@2026-10-30",
+        "UST:PAR:5Yr@2026-09-30",
+        "UST:PAR:5Yr@2026-10-23",
+        "UST:PAR:5Yr@2026-10-30",
+        "UST:PAR:6Mo@2026-10-30",
+        "source:ecb_eurofxref",
+        "source:fed_ddp",
+        "source:nyfed_markets",
+        "source:us_treasury"
+      ],
+      "news_verifier": [
+        "E:news:benzinga:batch",
+        "T:news:items:benzinga",
+        "source:alpaca_benzinga_meta"
+      ],
+      "portfolio_analyst": [
+        "E:portfolio:holdings",
+        "T:portfolio:avg_cost:QQQ",
+        "T:portfolio:avg_cost:SPY",
+        "T:portfolio:cash",
+        "T:portfolio:positions:count",
+        "T:portfolio:qty:ETHUSD",
+        "T:portfolio:qty:FICO",
+        "T:portfolio:qty:MSCI",
+        "T:portfolio:qty:NVR",
+        "T:portfolio:qty:QQQ",
+        "T:portfolio:qty:SPY",
+        "T:portfolio:qty:TEAM",
+        "source:internal"
+      ],
+      "quant_analyst": [
+        "E:company:1071739",
+        "E:company:1326801",
+        "E:company:1467858",
+        "E:company:1618921",
+        "E:company:1652044",
+        "E:company:789019",
+        "E:ranking:rule",
+        "E:universe:rule",
+        "F:CIK1071739:capex:2025-12-31",
+        "F:CIK1071739:net_income:2025-12-31",
+        "F:CIK1071739:operating_cash_flow:2025-12-31",
+        "F:CIK1071739:operating_income:2025-12-31",
+        "F:CIK1071739:revenue:2025-12-31",
+        "F:CIK1326801:cash:2024-12-31",
+        "F:CIK1326801:cash:2025-12-31",
+        "F:CIK1326801:equity:2024-12-31",
+        "F:CIK1326801:equity:2025-12-31",
+        "F:CIK1326801:income_tax:2025-12-31",
+        "F:CIK1326801:lt_debt_total:2024-12-31",
+        "F:CIK1326801:lt_debt_total:2025-12-31",
+        "F:CIK1326801:operating_income:2025-12-31",
+        "F:CIK1326801:pretax_income:2025-12-31",
+        "F:CIK1326801:revenue:2025-12-31",
+        "F:CIK1326801:sbc:2025-12-31",
+        "F:CIK1326801:securities_current:2024-12-31",
+        "F:CIK1326801:securities_current:2025-12-31",
+        "F:CIK1467858:capex:2022-12-31",
+        "F:CIK1467858:capex:2025-12-31",
+        "F:CIK1467858:net_income:2025-12-31",
+        "F:CIK1467858:operating_cash_flow:2022-12-31",
+        "F:CIK1467858:operating_cash_flow:2025-12-31",
+        "F:CIK1467858:operating_income:2025-12-31",
+        "F:CIK1467858:revenue:2025-12-31",
+        "F:CIK1467858:shares_outstanding:2024-12-31",
+        "F:CIK1467858:shares_outstanding:2025-12-31",
+        "F:CIK1618921:cash:2023-08-31",
+        "F:CIK1618921:cash:2024-08-31",
+        "F:CIK1618921:equity:2023-08-31",
+        "F:CIK1618921:equity:2024-08-31",
+        "F:CIK1618921:income_tax:2024-08-31",
+        "F:CIK1618921:lt_debt_total:2023-08-31",
+        "F:CIK1618921:lt_debt_total:2024-08-31",
+        "F:CIK1618921:operating_income:2024-08-31",
+        "F:CIK1618921:pretax_income:2024-08-31",
+        "F:CIK1618921:revenue:2024-08-31",
+        "F:CIK1618921:securities_current:2023-08-31",
+        "F:CIK1618921:securities_current:2024-08-31",
+        "F:CIK1618921:short_term_borrowings:2023-08-31",
+        "F:CIK1618921:short_term_borrowings:2024-08-31",
+        "F:CIK1652044:cash:2024-12-31",
+        "F:CIK1652044:cash:2025-12-31",
+        "F:CIK1652044:commercial_paper:2024-12-31",
+        "F:CIK1652044:commercial_paper:2025-12-31",
+        "F:CIK1652044:equity:2024-12-31",
+        "F:CIK1652044:equity:2025-12-31",
+        "F:CIK1652044:income_tax:2025-12-31",
+        "F:CIK1652044:lt_debt_total:2024-12-31",
+        "F:CIK1652044:lt_debt_total:2025-12-31",
+        "F:CIK1652044:operating_income:2025-12-31",
+        "F:CIK1652044:pretax_income:2025-12-31",
+        "F:CIK1652044:revenue:2025-12-31",
+        "F:CIK1652044:sbc:2025-12-31",
+        "F:CIK1652044:securities_current:2024-12-31",
+        "F:CIK1652044:securities_current:2025-12-31",
+        "F:CIK789019:capex:2023-06-30",
+        "F:CIK789019:capex:2026-06-30",
+        "F:CIK789019:net_income:2026-06-30",
+        "F:CIK789019:operating_cash_flow:2023-06-30",
+        "F:CIK789019:operating_cash_flow:2026-06-30",
+        "F:CIK789019:operating_income:2026-06-30",
+        "F:CIK789019:revenue:2026-06-30",
+        "T:dq:rank:excluded",
+        "T:dq:rank:ranked",
+        "T:dq:universe:size",
+        "T:rank:1326801:composite",
+        "T:rank:1467858:composite",
+        "T:rank:1618921:composite",
+        "T:rank:1618921:position",
+        "T:rank:1652044:composite",
+        "T:rank:320193:composite",
+        "T:rank:789019:composite",
+        "T:rank:789019:position",
+        "T:rank:927653:composite",
+        "T:screen:1071739:fcf_conversion",
+        "T:screen:1071739:operating_margin",
+        "T:screen:1326801:fcf_cagr_3y",
+        "T:screen:1326801:fcf_conversion",
+        "T:screen:1326801:fcf_margin",
+        "T:screen:1326801:operating_margin",
+        "T:screen:1326801:revenue_cagr_3y",
+        "T:screen:1326801:roic_approx",
+        "T:screen:1326801:sbc_to_revenue",
+        "T:screen:1467858:fcf_cagr_3y",
+        "T:screen:1467858:fcf_conversion",
+        "T:screen:1467858:fcf_margin",
+        "T:screen:1467858:operating_margin",
+        "T:screen:1467858:revenue_cagr_3y",
+        "T:screen:1467858:sbc_to_revenue",
+        "T:screen:1467858:share_change_yoy",
+        "T:screen:1618921:operating_margin",
+        "T:screen:1618921:roic_approx",
+        "T:screen:1652044:fcf_cagr_3y",
+        "T:screen:1652044:fcf_conversion",
+        "T:screen:1652044:fcf_margin",
+        "T:screen:1652044:operating_margin",
+        "T:screen:1652044:revenue_cagr_3y",
+        "T:screen:1652044:roic_approx",
+        "T:screen:1652044:sbc_to_revenue",
+        "T:screen:1652044:share_change_yoy",
+        "T:screen:320193:fcf_cagr_3y",
+        "T:screen:320193:fcf_conversion",
+        "T:screen:320193:fcf_margin",
+        "T:screen:320193:operating_margin",
+        "T:screen:320193:revenue_cagr_3y",
+        "T:screen:320193:roic_approx",
+        "T:screen:320193:sbc_to_revenue",
+        "T:screen:320193:share_change_yoy",
+        "T:screen:789019:fcf_cagr_3y",
+        "T:screen:789019:fcf_conversion",
+        "T:screen:789019:operating_margin",
+        "T:screen:927653:fcf_cagr_3y",
+        "T:screen:927653:fcf_conversion",
+        "T:screen:927653:fcf_margin",
+        "T:screen:927653:operating_margin",
+        "T:screen:927653:revenue_cagr_3y",
+        "T:screen:927653:sbc_to_revenue",
+        "source:internal",
+        "source:sec_edgar"
+      ],
+      "risk_officer": [
+        "E:company:1618921",
+        "E:company:789019",
+        "E:company:909832",
+        "E:ranking:rule",
+        "E:source_status:alpaca_benzinga_meta",
+        "E:source_status:cftc_cot",
+        "E:source_status:fed_ddp",
+        "E:source_status:iex_hist",
+        "E:source_status:nyfed_markets",
+        "E:source_status:polymarket",
+        "E:source_status:sec_edgar",
+        "E:source_status:us_treasury",
+        "E:universe:rule",
+        "F:CIK1618921:revenue:2024-08-31",
+        "F:CIK789019:revenue:2026-06-30",
+        "F:CIK909832:revenue:2026-08-30",
+        "T:dq:rank:excluded",
+        "T:dq:rank:ranked",
+        "T:dq:universe:size",
+        "T:fx:fed_h10:JRXWTFB:2026-10-23",
+        "T:rates:fed_h15:RIFLGFCY10:2026-10-29",
+        "T:rates:nyfed:sofr:2026-10-29",
+        "T:rates:obs:10Yr:2026-10-30",
+        "T:sec:obs:1618921:revenue:2024-08-31",
+        "T:sec:obs:789019:revenue:2026-06-30",
+        "T:sec:obs:909832:revenue:2026-08-30",
+        "UST:PAR:10Yr@2026-10-30",
+        "source:fed_ddp",
+        "source:internal",
+        "source:nyfed_markets",
+        "source:sec_edgar",
+        "source:us_treasury"
+      ],
+      "technical_analyst": [
+        "E:missing:nulls",
+        "T:price:rvol20:iex:IEF",
+        "T:price:rvol20:iex:TLT",
+        "T:price:series:iex:AMZN",
+        "T:price:series:iex:APP",
+        "T:price:series:iex:BRK.B",
+        "T:price:series:iex:CAH",
+        "T:price:series:iex:CART",
+        "T:price:series:iex:CVX",
+        "T:price:series:iex:DOCS",
+        "T:price:series:iex:FXE",
+        "T:price:series:iex:GOOGL",
+        "T:price:series:iex:GRND",
+        "T:price:series:iex:IBTA",
+        "T:price:series:iex:IEF",
+        "T:price:series:iex:MCK",
+        "T:price:series:iex:META",
+        "T:price:series:iex:NVR",
+        "T:price:series:iex:QQQ",
+        "T:price:series:iex:RUM",
+        "T:price:series:iex:SPY",
+        "T:price:series:iex:TEAM",
+        "T:price:series:iex:TLT",
+        "T:price:series:iex:UUP",
+        "T:price:series:iex:WMT",
+        "T:price:series:iex:XOM",
+        "T:price:validated:iex:QQQ:2026-10-27",
+        "T:price:validated:iex:SPY:2026-10-27",
+        "T:price:validated:iex:SPY:rel_diff",
+        "source:iex_hist",
+        "source:internal"
+      ]
+    },
+    "independence_note": "All agents draw on the same packet sources; agreement between agents is NOT independent confirmation. Only differing evidence bases add information.",
+    "pairwise_overlap": [
+      {
+        "a": "macro_analyst",
+        "b": "quant_analyst",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "macro_analyst",
+        "b": "technical_analyst",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "macro_analyst",
+        "b": "geopolitical_analyst",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "macro_analyst",
+        "b": "news_verifier",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "macro_analyst",
+        "b": "portfolio_analyst",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "macro_analyst",
+        "b": "challenger",
+        "jaccard": 0.312,
+        "shared": 35
+      },
+      {
+        "a": "macro_analyst",
+        "b": "risk_officer",
+        "jaccard": 0.115,
+        "shared": 12
+      },
+      {
+        "a": "macro_analyst",
+        "b": "forecast_auditor",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "macro_analyst",
+        "b": "executive_synthesis",
+        "jaccard": 0.279,
+        "shared": 36
+      },
+      {
+        "a": "quant_analyst",
+        "b": "technical_analyst",
+        "jaccard": 0.006,
+        "shared": 1
+      },
+      {
+        "a": "quant_analyst",
+        "b": "geopolitical_analyst",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "quant_analyst",
+        "b": "news_verifier",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "quant_analyst",
+        "b": "portfolio_analyst",
+        "jaccard": 0.007,
+        "shared": 1
+      },
+      {
+        "a": "quant_analyst",
+        "b": "challenger",
+        "jaccard": 0.104,
+        "shared": 18
+      },
+      {
+        "a": "quant_analyst",
+        "b": "risk_officer",
+        "jaccard": 0.074,
+        "shared": 11
+      },
+      {
+        "a": "quant_analyst",
+        "b": "forecast_auditor",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "quant_analyst",
+        "b": "executive_synthesis",
+        "jaccard": 0.161,
+        "shared": 29
+      },
+      {
+        "a": "technical_analyst",
+        "b": "geopolitical_analyst",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "technical_analyst",
+        "b": "news_verifier",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "technical_analyst",
+        "b": "portfolio_analyst",
+        "jaccard": 0.023,
+        "shared": 1
+      },
+      {
+        "a": "technical_analyst",
+        "b": "challenger",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "technical_analyst",
+        "b": "risk_officer",
+        "jaccard": 0.016,
+        "shared": 1
+      },
+      {
+        "a": "technical_analyst",
+        "b": "forecast_auditor",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "technical_analyst",
+        "b": "executive_synthesis",
+        "jaccard": 0.067,
+        "shared": 7
+      },
+      {
+        "a": "geopolitical_analyst",
+        "b": "news_verifier",
+        "jaccard": 1.0,
+        "shared": 3
+      },
+      {
+        "a": "geopolitical_analyst",
+        "b": "portfolio_analyst",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "geopolitical_analyst",
+        "b": "challenger",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "geopolitical_analyst",
+        "b": "risk_officer",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "geopolitical_analyst",
+        "b": "forecast_auditor",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "geopolitical_analyst",
+        "b": "executive_synthesis",
+        "jaccard": 0.037,
+        "shared": 3
+      },
+      {
+        "a": "news_verifier",
+        "b": "portfolio_analyst",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "news_verifier",
+        "b": "challenger",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "news_verifier",
+        "b": "risk_officer",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "news_verifier",
+        "b": "forecast_auditor",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "news_verifier",
+        "b": "executive_synthesis",
+        "jaccard": 0.037,
+        "shared": 3
+      },
+      {
+        "a": "portfolio_analyst",
+        "b": "challenger",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "portfolio_analyst",
+        "b": "risk_officer",
+        "jaccard": 0.023,
+        "shared": 1
+      },
+      {
+        "a": "portfolio_analyst",
+        "b": "forecast_auditor",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "portfolio_analyst",
+        "b": "executive_synthesis",
+        "jaccard": 0.068,
+        "shared": 6
+      },
+      {
+        "a": "challenger",
+        "b": "risk_officer",
+        "jaccard": 0.188,
+        "shared": 15
+      },
+      {
+        "a": "challenger",
+        "b": "forecast_auditor",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "challenger",
+        "b": "executive_synthesis",
+        "jaccard": 0.263,
+        "shared": 30
+      },
+      {
+        "a": "risk_officer",
+        "b": "forecast_auditor",
+        "jaccard": 0.0,
+        "shared": 0
+      },
+      {
+        "a": "risk_officer",
+        "b": "executive_synthesis",
+        "jaccard": 0.165,
+        "shared": 16
+      },
+      {
+        "a": "forecast_auditor",
+        "b": "executive_synthesis",
+        "jaccard": 0.012,
+        "shared": 1
+      }
+    ]
+  },
+  "finished_at_lisbon": "2026-11-02T07:45:49+00:00",
+  "finished_at_utc": "2026-11-02T07:45:49Z",
+  "forecast_gate": {
+    "checks": {},
+    "decision": "per_proposal",
+    "items": [
+      {
+        "checks": {
+          "baseline_defined": true,
+          "benchmark_defined": true,
+          "evaluation_date_defined": true,
+          "horizon_defined": true,
+          "outcome_definition_defined": true,
+          "outcome_source_id_defined": true,
+          "outcome_source_validated": true,
+          "question_defined": true,
+          "scoring_method_defined": true
+        },
+        "decision": "register",
+        "key": "rates_10y_above",
+        "reasons": []
+      },
+      {
+        "checks": {
+          "baseline_defined": true,
+          "benchmark_defined": true,
+          "evaluation_date_defined": true,
+          "horizon_defined": true,
+          "outcome_definition_defined": true,
+          "outcome_source_id_defined": true,
+          "outcome_source_validated": true,
+          "question_defined": true,
+          "scoring_method_defined": true
+        },
+        "decision": "register",
+        "key": "fx_eurusd_interval80",
+        "reasons": []
+      }
+    ],
+    "reasons": [
+      "rates_10y_above: register",
+      "fx_eurusd_interval80: register"
+    ]
+  },
+  "information_cutoff": "2026-11-02T07:41:17+00:00",
+  "outputs": [
+    {
+      "claims": [
+        {
+          "claim_id": "MAC-1",
+          "claim_type": "observed_fact",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:source_status:us_treasury"
+          ],
+          "statement": "US Treasury par yields on the latest published date (2026-10-30) at the two-year, five-year, ten-year and thirty-year tenors.",
+          "value_refs": [
+            "T:rates:obs:2Yr:2026-10-30",
+            "T:rates:obs:5Yr:2026-10-30",
+            "T:rates:obs:10Yr:2026-10-30",
+            "T:rates:obs:30Yr:2026-10-30"
+          ]
+        },
+        {
+          "claim_id": "MAC-2",
+          "claim_type": "observed_fact",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:source_status:us_treasury"
+          ],
+          "statement": "Bill and one-year yields on the same date at the one-month, three-month, six-month and one-year tenors.",
+          "value_refs": [
+            "T:rates:obs:1Mo:2026-10-30",
+            "T:rates:obs:3Mo:2026-10-30",
+            "T:rates:obs:6Mo:2026-10-30",
+            "T:rates:obs:1Yr:2026-10-30"
+          ]
+        },
+        {
+          "claim_id": "MAC-3",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [
+            "MAC-1",
+            "MAC-2"
+          ],
+          "source_refs": [
+            "E:source_status:us_treasury"
+          ],
+          "statement": "The par curve slopes upward on 2026-10-30 across every tenor: the ten-year is above both the two-year and the three-month yield.",
+          "value_refs": [
+            "T:rates:spread:10y2y:2026-10-30",
+            "T:rates:spread:10y3m:2026-10-30"
+          ]
+        },
+        {
+          "claim_id": "MAC-4",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [
+            "MAC-1"
+          ],
+          "source_refs": [
+            "E:source_status:us_treasury"
+          ],
+          "statement": "Over the week to 2026-10-30 every tenor fell; the decline was largest at the two-year and five-year and smallest at the thirty-year, so the curve bull-steepened mildly. Over the month every tenor except the one-month fell, with the largest declines from the two-year to the thirty-year.",
+          "value_refs": [
+            "T:rates:chg:1Mo:1w",
+            "T:rates:chg:2Yr:1w",
+            "T:rates:chg:5Yr:1w",
+            "T:rates:chg:10Yr:1w",
+            "T:rates:chg:30Yr:1w",
+            "T:rates:chg:1Mo:1m",
+            "T:rates:chg:2Yr:1m",
+            "T:rates:chg:5Yr:1m",
+            "T:rates:chg:10Yr:1m",
+            "T:rates:chg:30Yr:1m"
+          ]
+        },
+        {
+          "claim_id": "MAC-5",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:source_status:nyfed_markets"
+          ],
+          "statement": "Money-market reference rates on 2026-10-29 sit inside the federal funds target range: effective fed funds is above the floor of the range and SOFR trades above effective fed funds, with SOFR's five-day change positive while EFFR was flat, a sign of mild repo-market firmness rather than a policy change.",
+          "value_refs": [
+            "T:rates:nyfed:effr:2026-10-29",
+            "T:rates:nyfed:sofr:2026-10-29",
+            "T:rates:nyfed:target_range:2026-10-29",
+            "T:rates:nyfed:effr_minus_floor:2026-10-29",
+            "T:rates:nyfed:spread:sofr_effr:2026-10-29",
+            "T:rates:nyfed:chg5d:sofr:2026-10-29",
+            "T:rates:nyfed:chg5d:effr:2026-10-29"
+          ]
+        },
+        {
+          "claim_id": "MAC-6",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "MAC-5"
+          ],
+          "source_refs": [
+            "E:source_status:fed_ddp"
+          ],
+          "statement": "Bill yields stand above effective fed funds at every maturity and the implied forward rates rise with horizon, so the bill and two-year curve does not price a near-term cut path in the Board selected-rates data; this is a curve-based proxy, not a probability of a policy move.",
+          "value_refs": [
+            "T:fed:implied:h15:spread:3m_effr:2026-10-29",
+            "T:fed:implied:h15:spread:1y_effr:2026-10-29",
+            "T:fed:implied:h15:spread:2y_effr:2026-10-29",
+            "T:fed:implied:h15:fwd:3m6m:2026-10-29",
+            "T:fed:implied:h15:fwd:1y2y:2026-10-29"
+          ]
+        },
+        {
+          "claim_id": "MAC-7",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [],
+          "source_refs": [
+            "E:source_status:ecb_eurofxref"
+          ],
+          "statement": "Euro reference rates on 2026-10-30: over the month the euro fell against the dollar, sterling, the yen and the Swiss franc, the largest decline against the franc; over the week it fell slightly against the dollar, sterling and the franc and was nearly flat against the yen.",
+          "value_refs": [
+            "T:fx:obs:USD:2026-10-30",
+            "T:fx:chg:USD:1w",
+            "T:fx:chg:USD:1m",
+            "T:fx:chg:GBP:1m",
+            "T:fx:chg:JPY:1w",
+            "T:fx:chg:JPY:1m",
+            "T:fx:chg:CHF:1m"
+          ]
+        },
+        {
+          "claim_id": "MAC-8",
+          "claim_type": "interpretation",
+          "confidence": "low",
+          "derived_from": [
+            "MAC-4",
+            "MAC-7"
+          ],
+          "source_refs": [
+            "E:source_status:fed_ddp",
+            "E:source_status:ecb_eurofxref"
+          ],
+          "statement": "Falling long yields together with a weaker euro and a firmer broad dollar index fit a risk-off, safe-haven pattern over the month, but the packet carries no measure of normal variation and the drivers are not identified.",
+          "value_refs": [
+            "T:fx:fed_h10:JRXWTFB:2026-10-23",
+            "T:rates:chg:10Yr:1m",
+            "T:fx:chg:USD:1m"
+          ]
+        },
+        {
+          "claim_id": "MAC-9",
+          "claim_type": "unknown",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:source_status:polymarket",
+            "E:source_status:cftc_cot"
+          ],
+          "statement": "Prediction-market policy odds and futures positioning are not in this role's packet, so no policy probability or positioning statement is made.",
+          "unknown_reason": "no Polymarket or CFTC tool outputs were delivered to the macro packet in this run",
+          "value_refs": []
+        }
+      ],
+      "packet_sha256": "11b3d1928cb463291e5d412426d00ea289ec89a884abce2f8e3ae64e343704d5",
+      "produced_for_cutoff": "2026-11-02T07:41:17+00:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-11-02T07:43:55+00:00",
+        "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+        "provider": "grok-bot-host-session",
+        "request_id": "ae0a707f57d7dbf9da4c5f3e"
+      },
+      "role": "macro_analyst",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "QNT-1",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:ranking:rule"
+          ],
+          "statement": "Under rule `R/1` the five highest composite scores belong to General Motors, Meta Platforms, Alphabet, Apple and McKesson, unchanged in order from the previous run.",
+          "value_refs": [
+            "T:rank:1467858:composite",
+            "T:rank:1326801:composite",
+            "T:rank:1652044:composite",
+            "T:rank:320193:composite",
+            "T:rank:927653:composite"
+          ]
+        },
+        {
+          "claim_id": "QNT-2",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "QNT-1"
+          ],
+          "source_refs": [
+            "E:company:1467858"
+          ],
+          "statement": "General Motors' first place is fragile: it rests on an extreme ratio of free cash flow to net income, strong free-cash-flow growth and a large share-count reduction, while its operating margin is the weakest of the top three and two quality checks fail.",
+          "value_refs": [
+            "T:screen:1467858:fcf_conversion",
+            "T:screen:1467858:fcf_cagr_3y",
+            "T:screen:1467858:share_change_yoy",
+            "T:screen:1467858:operating_margin"
+          ]
+        },
+        {
+          "claim_id": "QNT-3",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [
+            "QNT-1"
+          ],
+          "source_refs": [
+            "E:company:1326801",
+            "E:company:1652044"
+          ],
+          "statement": "Meta Platforms and Alphabet combine high operating margins with high return-on-capital approximations, so their ranks do not depend on a single outlier; both carry the heaviest share-based compensation relative to revenue among ranked names, Meta clearly the highest.",
+          "value_refs": [
+            "T:screen:1326801:operating_margin",
+            "T:screen:1326801:roic_approx",
+            "T:screen:1326801:sbc_to_revenue",
+            "T:screen:1652044:operating_margin",
+            "T:screen:1652044:roic_approx",
+            "T:screen:1652044:sbc_to_revenue"
+          ]
+        },
+        {
+          "claim_id": "QNT-4",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [
+            "QNT-1"
+          ],
+          "source_refs": [
+            "E:company:789019"
+          ],
+          "statement": "Microsoft has the highest operating margin in the screen but ranks only eighth because its free-cash-flow growth and conversion are modest, which shows how the equal-weight composite rewards cash-flow growth over margin quality.",
+          "value_refs": [
+            "T:screen:789019:operating_margin",
+            "T:screen:789019:fcf_cagr_3y",
+            "T:screen:789019:fcf_conversion",
+            "T:rank:789019:position"
+          ]
+        },
+        {
+          "claim_id": "QNT-5",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [],
+          "source_refs": [
+            "E:company:1618921",
+            "E:company:1071739"
+          ],
+          "statement": "Walgreens Boots Alliance ranks last with negative operating margin and a negative return-on-capital approximation, and its latest fiscal year is older than its peers', so the comparison is not period-aligned; Centene, second to last, has negative operating margin and negative cash conversion.",
+          "value_refs": [
+            "T:rank:1618921:position",
+            "T:screen:1618921:operating_margin",
+            "T:screen:1618921:roic_approx",
+            "T:screen:1071739:operating_margin",
+            "T:screen:1071739:fcf_conversion"
+          ]
+        },
+        {
+          "claim_id": "QNT-6",
+          "claim_type": "unknown",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:ranking:rule"
+          ],
+          "statement": "About a third of the universe, including Berkshire Hathaway, Cigna, Chevron and JPMorgan Chase, is excluded because too few screen metrics can be computed, so financials, conglomerates, insurers and energy are under-represented.",
+          "unknown_reason": "industrial screen metrics are not defined or not reported for these business models in the extracted facts",
+          "value_refs": [
+            "T:dq:universe:size",
+            "T:dq:rank:ranked",
+            "T:dq:rank:excluded"
+          ]
+        },
+        {
+          "claim_id": "QNT-7",
+          "claim_type": "interpretation",
+          "confidence": "high",
+          "derived_from": [
+            "QNT-1"
+          ],
+          "source_refs": [
+            "E:ranking:rule",
+            "E:universe:rule"
+          ],
+          "statement": "The screen measures reported fundamentals only; it contains no valuation input, so a high rank says nothing about expected return, and the ranking has not changed this week because no new annual filings entered the screen.",
+          "value_refs": []
+        }
+      ],
+      "packet_sha256": "b12e9165048d807ba09a1929821740b3305e11b9f95f88070020151234796483",
+      "produced_for_cutoff": "2026-11-02T07:41:17+00:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-11-02T07:43:55+00:00",
+        "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+        "provider": "grok-bot-host-session",
+        "request_id": "2461b03a0523f31db00591f3"
+      },
+      "role": "quant_analyst",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "TEC-1",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:missing:nulls"
+          ],
+          "statement": "The latest validated IEX session close in the packet is 2026-10-27 for every symbol, passing the in-memory SIP cross-check; the price layer is therefore several sessions behind the cutoff of 2026-11-02 and misses the sessions of 2026-10-28 to 2026-10-30.",
+          "value_refs": [
+            "T:price:validated:iex:SPY:2026-10-27",
+            "T:price:validated:iex:SPY:rel_diff",
+            "T:price:validated:iex:QQQ:2026-10-27"
+          ]
+        },
+        {
+          "claim_id": "TEC-2",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [
+            "TEC-1"
+          ],
+          "source_refs": [],
+          "statement": "On the series to 2026-10-27, SPY was roughly flat over twenty sessions, sitting just under its twenty-session average but above its fifty-session average near the top of its range, while QQQ fell over twenty sessions and sat below both averages; Nasdaq-heavy growth was lagging the broad index.",
+          "value_refs": [
+            "T:price:series:iex:SPY",
+            "T:price:series:iex:QQQ"
+          ]
+        },
+        {
+          "claim_id": "TEC-3",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [
+            "TEC-1"
+          ],
+          "source_refs": [],
+          "statement": "Breadth inside the universe was positive and defensive: most names closed above both moving averages, with strength in health insurers and distributors (CAH, MCK, CNC, UNH, ELV), staples and retail (WMT, COST, KR, COKE), energy (XOM, CVX) and BRK.B near range highs, while megacap growth names META, GOOGL and AMZN closed below both averages.",
+          "value_refs": [
+            "T:price:series:iex:CAH",
+            "T:price:series:iex:MCK",
+            "T:price:series:iex:WMT",
+            "T:price:series:iex:XOM",
+            "T:price:series:iex:CVX",
+            "T:price:series:iex:BRK.B",
+            "T:price:series:iex:META",
+            "T:price:series:iex:GOOGL",
+            "T:price:series:iex:AMZN"
+          ]
+        },
+        {
+          "claim_id": "TEC-4",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [
+            "TEC-1"
+          ],
+          "source_refs": [],
+          "statement": "Among paper holdings, CART, DOCS, IBTA, TEAM, INTA and MANH showed strong twenty-session momentum near range highs, whereas APP, RUM, GRND and NVR fell over twenty sessions and closed near the bottom of their ranges below both averages.",
+          "value_refs": [
+            "T:price:series:iex:CART",
+            "T:price:series:iex:DOCS",
+            "T:price:series:iex:IBTA",
+            "T:price:series:iex:TEAM",
+            "T:price:series:iex:APP",
+            "T:price:series:iex:RUM",
+            "T:price:series:iex:GRND",
+            "T:price:series:iex:NVR"
+          ]
+        },
+        {
+          "claim_id": "TEC-5",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [
+            "TEC-1"
+          ],
+          "source_refs": [],
+          "statement": "Cross-asset proxies to 2026-10-27: TLT and IEF rose over twenty sessions with TLT the more volatile, UUP rose near its range high and FXE fell near its range low, consistent with the rate and currency moves in official data.",
+          "value_refs": [
+            "T:price:series:iex:TLT",
+            "T:price:series:iex:IEF",
+            "T:price:series:iex:UUP",
+            "T:price:series:iex:FXE",
+            "T:price:rvol20:iex:TLT",
+            "T:price:rvol20:iex:IEF"
+          ]
+        },
+        {
+          "claim_id": "TEC-6",
+          "claim_type": "unknown",
+          "confidence": "high",
+          "derived_from": [
+            "TEC-1"
+          ],
+          "source_refs": [
+            "E:missing:nulls"
+          ],
+          "statement": "Price action after 2026-10-27, including any reaction to the FOMC decision and the late-October earnings, is not observed in this packet.",
+          "unknown_reason": "the validated IEX series ends at 2026-10-27; later sessions were not delivered to the packet",
+          "value_refs": []
+        }
+      ],
+      "packet_sha256": "f40fc43d0e37195f48336d231f1e45a513235b36ca5318aafeaa08a539fffe04",
+      "produced_for_cutoff": "2026-11-02T07:41:17+00:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-11-02T07:43:55+00:00",
+        "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+        "provider": "grok-bot-host-session",
+        "request_id": "96b37307791cb51f066b1826"
+      },
+      "role": "technical_analyst",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "GEO-1",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:news:benzinga:batch"
+          ],
+          "statement": "The packet holds Benzinga metadata items (identifier, link, time and symbols only, no headline or body) published before the cutoff of 2026-11-02.",
+          "value_refs": [
+            "T:news:items:benzinga"
+          ]
+        },
+        {
+          "claim_id": "GEO-2",
+          "claim_type": "interpretation",
+          "confidence": "low",
+          "derived_from": [
+            "GEO-1"
+          ],
+          "source_refs": [
+            "E:news:benzinga:batch"
+          ],
+          "statement": "Several item links published overnight into 2026-11-02 reference a war involving Iran, elevated Brent crude, windfall-profit criticism of the oil majors XOM and CVX, and a proposed US-Canada arrangement around the Keystone oil pipeline; read together they point to an energy-supply geopolitical theme around the US midterm elections. These are link slugs only, from a single aggregator, not verified facts.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "GEO-3",
+          "claim_type": "interpretation",
+          "confidence": "low",
+          "derived_from": [
+            "GEO-1"
+          ],
+          "source_refs": [
+            "E:news:benzinga:batch"
+          ],
+          "statement": "Other items point to a crowded earnings week for large technology names, notably Apple and Palantir reporting on Monday, and to discussion of a large technology drawdown alongside elevated margin debt; this is event-calendar context, not a geopolitical driver.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "GEO-4",
+          "claim_type": "unknown",
+          "confidence": "high",
+          "derived_from": [
+            "GEO-2"
+          ],
+          "source_refs": [
+            "E:news:benzinga:batch"
+          ],
+          "statement": "The size, direction and duration of any energy or conflict shock on the universe cannot be quantified from this packet.",
+          "unknown_reason": "only headline-free metadata from one aggregator is available; no validated commodity price, no primary source and no second independent outlet are in the packet",
+          "value_refs": []
+        }
+      ],
+      "packet_sha256": "3431100e77e4b303d59c6b2aee94879c2d17045a51f80d7715ea0f0c97bb81a6",
+      "produced_for_cutoff": "2026-11-02T07:41:17+00:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-11-02T07:43:55+00:00",
+        "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+        "provider": "grok-bot-host-session",
+        "request_id": "1b3f851068ec5b960029281a"
+      },
+      "role": "geopolitical_analyst",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "NWV-1",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:news:benzinga:batch"
+          ],
+          "statement": "All Benzinga metadata items in the packet carry timestamps before the information cutoff of 2026-11-02, so none post-dates the run.",
+          "value_refs": [
+            "T:news:items:benzinga"
+          ]
+        },
+        {
+          "claim_id": "NWV-2",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "NWV-1"
+          ],
+          "source_refs": [
+            "E:news:benzinga:batch"
+          ],
+          "statement": "Corroboration is weak: every item reaches the packet through one aggregator feed, several links point to the same commentary piece republished under different symbols (CI, CVS, UNH), and a few items carry no readable link slug at all, so no story is confirmed by two independent sources.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "NWV-3",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "NWV-2"
+          ],
+          "source_refs": [
+            "E:news:benzinga:batch"
+          ],
+          "statement": "The energy and conflict theme (Iran, Brent crude, oil majors, Keystone) appears in more than one item but always from the same outlet and as political commentary or market colour; it should be treated as unverified narrative until a primary or independent source confirms it.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "NWV-4",
+          "claim_type": "unknown",
+          "confidence": "high",
+          "derived_from": [
+            "NWV-2"
+          ],
+          "source_refs": [
+            "E:news:benzinga:batch"
+          ],
+          "statement": "Whether any item reflects a primary-source event, such as an official statement or a company filing, cannot be verified.",
+          "unknown_reason": "headlines and bodies are not stored and no primary-source links or second outlet are included in the packet",
+          "value_refs": []
+        }
+      ],
+      "packet_sha256": "4797365065f068611df572677c24d80ddcfc7aa73cc5fbfa79c70f19c845481c",
+      "produced_for_cutoff": "2026-11-02T07:41:17+00:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-11-02T07:43:55+00:00",
+        "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+        "provider": "grok-bot-host-session",
+        "request_id": "1cb4052ca3d6f560a79f9fb1"
+      },
+      "role": "news_verifier",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "PRT-1",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:portfolio:holdings"
+          ],
+          "statement": "The paper account holds open positions plus a cash balance, as recorded in the packet.",
+          "value_refs": [
+            "T:portfolio:positions:count",
+            "T:portfolio:cash"
+          ]
+        },
+        {
+          "claim_id": "PRT-2",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [
+            "PRT-1"
+          ],
+          "source_refs": [
+            "E:portfolio:holdings"
+          ],
+          "statement": "At entry cost the two broad index funds SPY and QQQ are by far the largest positions, together well over half of the invested amount, so the book's behaviour is dominated by US large-cap and Nasdaq beta rather than by the single-name sleeve.",
+          "value_refs": [
+            "T:portfolio:qty:SPY",
+            "T:portfolio:avg_cost:SPY",
+            "T:portfolio:qty:QQQ",
+            "T:portfolio:avg_cost:QQQ",
+            "T:portfolio:cash"
+          ]
+        },
+        {
+          "claim_id": "PRT-3",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "PRT-2"
+          ],
+          "source_refs": [
+            "E:portfolio:holdings"
+          ],
+          "statement": "Cash is larger than the invested amount at cost, so the account is less than half deployed; the remaining single-name positions are small and spread across software, healthcare, consumer and housing names, which limits single-name concentration but adds a technology and growth tilt on top of QQQ.",
+          "value_refs": [
+            "T:portfolio:cash",
+            "T:portfolio:qty:FICO",
+            "T:portfolio:qty:TEAM",
+            "T:portfolio:qty:MSCI",
+            "T:portfolio:qty:NVR"
+          ]
+        },
+        {
+          "claim_id": "PRT-4",
+          "claim_type": "model_derived_estimate",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:portfolio:holdings"
+          ],
+          "statement": "The ETHUSD line is a residual dust quantity left after an earlier exit, not a meaningful crypto exposure.",
+          "value_refs": [
+            "T:portfolio:qty:ETHUSD"
+          ]
+        },
+        {
+          "claim_id": "PRT-5",
+          "claim_type": "unknown",
+          "confidence": "high",
+          "derived_from": [
+            "PRT-1"
+          ],
+          "source_refs": [
+            "E:portfolio:holdings"
+          ],
+          "statement": "Current profit and loss, market-value weights and any constraint breach measured at market cannot be stated.",
+          "unknown_reason": "the holdings record states that live marks are not stored; only quantities and average entry costs are in the packet",
+          "value_refs": []
+        }
+      ],
+      "packet_sha256": "f6206bf65bb59ae8297ba9882d485677d3b8f90b749a5ccae306bb12e2708312",
+      "produced_for_cutoff": "2026-11-02T07:41:17+00:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-11-02T07:43:55+00:00",
+        "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+        "provider": "grok-bot-host-session",
+        "request_id": "8cf090f0d2ce74d56f5e84a2"
+      },
+      "role": "portfolio_analyst",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "CHL-1",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "contradicts": [
+            "MAC-4"
+          ],
+          "derived_from": [
+            "MAC-4"
+          ],
+          "source_refs": [
+            "E:source_status:us_treasury"
+          ],
+          "statement": "Calling the weekly move a bull steepening overstates it: the two-to-ten-year spread barely changed in level terms relative to normal noise, the one-month and three-month moves are tiny, and the packet has no measure of normal weekly variation, so the shape change is not established.",
+          "value_refs": [
+            "T:rates:chg:2Yr:1w",
+            "T:rates:chg:10Yr:1w",
+            "T:rates:chg:1Mo:1w",
+            "T:rates:chg:3Mo:1w",
+            "T:rates:spread:10y2y:2026-10-30"
+          ]
+        },
+        {
+          "claim_id": "CHL-2",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "contradicts": [
+            "MAC-6"
+          ],
+          "derived_from": [
+            "MAC-6"
+          ],
+          "source_refs": [
+            "E:source_status:fed_ddp",
+            "E:source_status:nyfed_markets"
+          ],
+          "statement": "The macro reading that the curve merely does not price cuts is too soft: bills sit well above effective fed funds at every maturity and forwards rise with horizon, which is equally consistent with markets pricing hikes, with a term premium, or with heavy bill supply; the packet cannot separate these, so no policy-path conclusion follows in either direction.",
+          "value_refs": [
+            "T:fed:implied:h15:spread:3m_effr:2026-10-29",
+            "T:fed:implied:h15:spread:6m_effr:2026-10-29",
+            "T:fed:implied:h15:fwd:6m12m:2026-10-29",
+            "T:fed:implied:nyfed_h15:fwd_minus_mid:1y2y:2026-10-29"
+          ]
+        },
+        {
+          "claim_id": "CHL-3",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "contradicts": [
+            "MAC-8"
+          ],
+          "derived_from": [
+            "MAC-8"
+          ],
+          "source_refs": [
+            "E:source_status:fed_ddp",
+            "E:source_status:ecb_eurofxref"
+          ],
+          "statement": "The risk-off reading mixes dates: the broad dollar index is from 2026-10-23, a week older than the Treasury and euro data, and a weaker euro with lower US yields could also reflect a euro-area or energy-price shock rather than flight to safety.",
+          "value_refs": [
+            "T:fx:fed_h10:JRXWTFB:2026-10-23",
+            "T:fx:chg:USD:1m",
+            "T:rates:chg:10Yr:1m"
+          ]
+        },
+        {
+          "claim_id": "CHL-4",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "contradicts": [
+            "QNT-1"
+          ],
+          "derived_from": [
+            "QNT-1"
+          ],
+          "source_refs": [
+            "E:memory:MEM-00006",
+            "E:ranking:rule"
+          ],
+          "statement": "The statement that the top five is unchanged from the previous run is not supported by this packet: the memory items describe only past role abstentions and carry no earlier ranking, so persistence of the order cannot be verified here.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "CHL-5",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "contradicts": [
+            "QNT-2"
+          ],
+          "derived_from": [
+            "QNT-2"
+          ],
+          "source_refs": [
+            "E:company:1467858",
+            "E:universe:rule"
+          ],
+          "statement": "General Motors' extreme cash conversion is likely distorted by its captive finance arm, where operating cash flow and capital spending mix lending activity with the industrial business, so treating it as a quality signal is a business-model artefact rather than strength.",
+          "value_refs": [
+            "T:screen:1467858:fcf_conversion",
+            "T:screen:1467858:operating_margin"
+          ]
+        },
+        {
+          "claim_id": "CHL-6",
+          "claim_type": "interpretation",
+          "confidence": "low",
+          "contradicts": [
+            "QNT-4"
+          ],
+          "derived_from": [
+            "QNT-4"
+          ],
+          "source_refs": [
+            "E:company:789019",
+            "E:ranking:rule"
+          ],
+          "statement": "Microsoft's middling rank is partly a period effect: its fiscal year ends later than most peers, so heavy recent capital spending depresses its cash conversion against companies measured on older years; the rank gap with Meta and Alphabet is not purely about cash-flow growth.",
+          "value_refs": [
+            "T:screen:789019:fcf_conversion",
+            "T:sec:obs:789019:revenue:2026-06-30",
+            "T:sec:obs:1326801:revenue:2025-12-31"
+          ]
+        },
+        {
+          "claim_id": "CHL-7",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "contradicts": [
+            "MAC-5"
+          ],
+          "derived_from": [
+            "MAC-5"
+          ],
+          "source_refs": [
+            "E:source_status:nyfed_markets"
+          ],
+          "statement": "The money-market firmness reading is fragile: the gap of SOFR over effective fed funds and its five-day rise are small relative to SOFR's own intraday dispersion, and month-end funding pressure is a plausible seasonal explanation.",
+          "value_refs": [
+            "T:rates:nyfed:spread:sofr_effr:2026-10-29",
+            "T:rates:nyfed:chg5d:sofr:2026-10-29",
+            "T:rates:nyfed:dispersion:sofr:2026-10-29"
+          ]
+        }
+      ],
+      "packet_sha256": "1ed64b054a3443975f6e2a2d410a98fba51d20c025fe9b23e0c52f6d27d44e42",
+      "produced_for_cutoff": "2026-11-02T07:41:17+00:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-11-02T07:44:46+00:00",
+        "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+        "provider": "grok-bot-host-session",
+        "request_id": "5a06d56178c80d4831906497"
+      },
+      "role": "challenger",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "RKO-1",
+          "claim_type": "interpretation",
+          "confidence": "high",
+          "derived_from": [
+            "MAC-8"
+          ],
+          "source_refs": [
+            "E:source_status:us_treasury",
+            "E:source_status:fed_ddp",
+            "E:source_status:nyfed_markets"
+          ],
+          "statement": "Date misalignment: Treasury and euro data end on 2026-10-30, Board selected rates and New York Fed reference rates on 2026-10-29, and the broad dollar index on 2026-10-23; any cross-source statement mixes vintages and should be read with that lag in mind.",
+          "value_refs": [
+            "T:rates:obs:10Yr:2026-10-30",
+            "T:rates:fed_h15:RIFLGFCY10:2026-10-29",
+            "T:rates:nyfed:sofr:2026-10-29",
+            "T:fx:fed_h10:JRXWTFB:2026-10-23"
+          ]
+        },
+        {
+          "claim_id": "RKO-2",
+          "claim_type": "interpretation",
+          "confidence": "high",
+          "derived_from": [
+            "QNT-6"
+          ],
+          "source_refs": [
+            "E:ranking:rule",
+            "E:universe:rule"
+          ],
+          "statement": "Coverage risk in the screen: about a third of the universe is excluded, concentrating the ranking in healthcare distribution, retail and technology, so sector composition drives part of the ordering.",
+          "value_refs": [
+            "T:dq:universe:size",
+            "T:dq:rank:ranked",
+            "T:dq:rank:excluded"
+          ]
+        },
+        {
+          "claim_id": "RKO-3",
+          "claim_type": "interpretation",
+          "confidence": "high",
+          "derived_from": [
+            "QNT-5"
+          ],
+          "source_refs": [
+            "E:company:1618921",
+            "E:company:789019",
+            "E:company:909832"
+          ],
+          "statement": "Period-alignment risk: fiscal years range from an old Walgreens year to Microsoft's and Costco's mid-two-thousand-twenty-six years, so the ranking compares different economic periods.",
+          "value_refs": [
+            "T:sec:obs:1618921:revenue:2024-08-31",
+            "T:sec:obs:789019:revenue:2026-06-30",
+            "T:sec:obs:909832:revenue:2026-08-30"
+          ]
+        },
+        {
+          "claim_id": "RKO-4",
+          "claim_type": "unknown",
+          "confidence": "high",
+          "derived_from": [
+            "MAC-9"
+          ],
+          "source_refs": [
+            "E:source_status:polymarket",
+            "E:source_status:cftc_cot"
+          ],
+          "statement": "Policy-probability and positioning evidence is absent from the macro and risk packets even though the sources are licence-cleared, so any statement about the expected policy path rests only on curve proxies.",
+          "unknown_reason": "no Polymarket or CFTC tool outputs were delivered to these packets in this run",
+          "value_refs": []
+        },
+        {
+          "claim_id": "RKO-5",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [],
+          "source_refs": [
+            "E:source_status:fed_ddp"
+          ],
+          "statement": "Source-continuity risk: the Board data download package may stop in the week of 2026-11-09, which would remove the selected-rates and dollar-index inputs and the implied-rate proxies built on them.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "RKO-6",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "MAC-4",
+            "MAC-8",
+            "QNT-1"
+          ],
+          "source_refs": [
+            "E:source_status:us_treasury",
+            "E:source_status:fed_ddp",
+            "E:source_status:sec_edgar"
+          ],
+          "statement": "Invalidation conditions: the curve conclusions fail if the next Treasury prints reverse the weekly decline; the risk-off reading fails if the dollar index for the latest week does not confirm it; the screen conclusions fail for any company whose next annual filing changes its components materially.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "RKO-7",
+          "claim_type": "unknown",
+          "confidence": "high",
+          "derived_from": [
+            "QNT-7"
+          ],
+          "source_refs": [
+            "E:source_status:iex_hist",
+            "E:source_status:alpaca_benzinga_meta"
+          ],
+          "statement": "Valuation, timing and portfolio-level exposure cannot be cross-checked by this role, because validated prices, news items and holdings are not in the risk packet.",
+          "unknown_reason": "the risk packet carries only macro, screen and source-status evidence",
+          "value_refs": []
+        }
+      ],
+      "packet_sha256": "02adc23b22789d1664ce416eb148166d68a65278f25471f4915cc79440041d82",
+      "produced_for_cutoff": "2026-11-02T07:41:17+00:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-11-02T07:44:46+00:00",
+        "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+        "provider": "grok-bot-host-session",
+        "request_id": "4ee47152bff0a9421f902e47"
+      },
+      "role": "risk_officer",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "AUD-1",
+          "claim_type": "observed_fact",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:gate:forecast"
+          ],
+          "statement": "The deterministic gate marks both proposals, the ten-year rate threshold and the euro-dollar interval, as registrable: question, outcome definition, horizon, evaluation date, baseline, benchmark, scoring method and a validated official outcome source are all defined before the outcome is known.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "AUD-2",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "MAC-4"
+          ],
+          "source_refs": [
+            "E:gate:forecast"
+          ],
+          "statement": "The ten-year proposal extrapolates a longer-run frequency while the macro analyst reports declines over both the week and the month, so the recent path runs against it; it is acceptable only as a learning-loop exercise scored against the random-walk baseline.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "AUD-3",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "MAC-7",
+            "RKO-1"
+          ],
+          "source_refs": [
+            "E:gate:forecast"
+          ],
+          "statement": "The euro proposal is a zero-drift interval on the latest reference rate after a monthly decline; the risk officer's date-misalignment warning does not affect it because outcome and input come from the same ECB series, but its baseline band may not be centred on the current rate, which should be noted at evaluation.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "AUD-4",
+          "claim_type": "interpretation",
+          "confidence": "high",
+          "derived_from": [
+            "AUD-1"
+          ],
+          "source_refs": [
+            "E:gate:forecast"
+          ],
+          "statement": "Neither proposal is a market view or evidence of skill; assessment needs many matured cases scored against their baselines with calibration, not hit rate alone.",
+          "value_refs": []
+        }
+      ],
+      "forecast_decision": {
+        "decision": "register",
+        "items": [
+          {
+            "decision": "register",
+            "key": "rates_10y_above",
+            "reasons": [
+              "measurable from the Treasury CSV; heuristic likely poorly calibrated, compared against the random-walk baseline"
+            ]
+          },
+          {
+            "decision": "register",
+            "key": "fx_eurusd_interval80",
+            "reasons": [
+              "measurable from ECB reference rates; baseline band centring noted for evaluation"
+            ]
+          }
+        ],
+        "reasons": [
+          "both designs are measurable from validated official outcome sources; registered as learning-loop exercises with no skill claim"
+        ]
+      },
+      "packet_sha256": "ec5e9b6ba0759b772ba354db72ec36e43158d8f154979b2ba70a2ba93f5240f7",
+      "produced_for_cutoff": "2026-11-02T07:41:17+00:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-11-02T07:45:09+00:00",
+        "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+        "provider": "grok-bot-host-session",
+        "request_id": "c3bc800374c6b55311fea299"
+      },
+      "role": "forecast_auditor",
+      "spec_version": "1.1.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "EXS-1",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [
+            "MAC-3",
+            "MAC-4",
+            "CHL-1"
+          ],
+          "source_refs": [
+            "E:source_status:us_treasury"
+          ],
+          "statement": "Rates: on 2026-10-30 the Treasury par curve slopes upward at every tenor; every tenor fell over the week and all but the one-month fell over the month, the largest monthly declines from the two-year to the thirty-year. The challenger disputes reading the weekly shape change as a bull steepening because the packet has no measure of normal variation.",
+          "value_refs": [
+            "T:rates:obs:10Yr:2026-10-30",
+            "T:rates:spread:10y2y:2026-10-30",
+            "T:rates:spread:10y3m:2026-10-30",
+            "T:rates:chg:2Yr:1w",
+            "T:rates:chg:10Yr:1m"
+          ]
+        },
+        {
+          "claim_id": "EXS-2",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "MAC-5",
+            "MAC-6",
+            "CHL-2",
+            "CHL-7",
+            "RKO-4"
+          ],
+          "source_refs": [
+            "E:source_status:nyfed_markets",
+            "E:source_status:fed_ddp",
+            "E:source_status:polymarket"
+          ],
+          "statement": "Policy and funding: effective fed funds sits inside the target range and bills trade well above it with forwards rising by horizon. The macro analyst reads this as no near-term cut pricing; the challenger argues it is equally consistent with hike pricing, term premium or bill supply, and the risk officer notes that policy-probability and positioning data were not delivered, so the policy path is contested and not established.",
+          "value_refs": [
+            "T:rates:nyfed:effr:2026-10-29",
+            "T:rates:nyfed:target_range:2026-10-29",
+            "T:fed:implied:h15:spread:3m_effr:2026-10-29",
+            "T:fed:implied:h15:fwd:1y2y:2026-10-29"
+          ]
+        },
+        {
+          "claim_id": "EXS-3",
+          "claim_type": "model_derived_estimate",
+          "confidence": "low",
+          "derived_from": [
+            "MAC-7",
+            "MAC-8",
+            "CHL-3",
+            "RKO-1"
+          ],
+          "source_refs": [
+            "E:source_status:ecb_eurofxref",
+            "E:source_status:fed_ddp"
+          ],
+          "statement": "Currencies: over the month to 2026-10-30 the euro fell against the dollar, sterling, the yen and the franc. The risk-off reading is contested: the dollar index is a week older than the other data, and an energy or euro-area shock is an equally plausible driver.",
+          "value_refs": [
+            "T:fx:obs:USD:2026-10-30",
+            "T:fx:chg:USD:1m",
+            "T:fx:chg:CHF:1m",
+            "T:fx:fed_h10:JRXWTFB:2026-10-23"
+          ]
+        },
+        {
+          "claim_id": "EXS-4",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [
+            "QNT-1",
+            "QNT-2",
+            "CHL-4",
+            "CHL-5",
+            "RKO-2",
+            "RKO-3"
+          ],
+          "source_refs": [
+            "E:ranking:rule"
+          ],
+          "statement": "Screen: under rule `R/1` General Motors, Meta Platforms, Alphabet, Apple and McKesson lead; the challenger attributes General Motors' lead to captive-finance cash-flow distortion and notes that persistence versus earlier runs is not verifiable from this packet; about a third of the universe is excluded and fiscal periods are not aligned.",
+          "value_refs": [
+            "T:rank:1467858:composite",
+            "T:rank:1326801:composite",
+            "T:rank:1652044:composite",
+            "T:dq:rank:excluded"
+          ]
+        },
+        {
+          "claim_id": "EXS-5",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [
+            "TEC-1",
+            "TEC-2",
+            "TEC-3",
+            "TEC-6"
+          ],
+          "source_refs": [
+            "E:source_status:iex_hist"
+          ],
+          "statement": "Prices: validated IEX closes end on 2026-10-27, so the price picture misses the last sessions of October. On that series breadth was defensive, with healthcare distribution, staples, energy and BRK.B strong and megacap growth and QQQ lagging SPY.",
+          "value_refs": [
+            "T:price:validated:iex:SPY:2026-10-27",
+            "T:price:series:iex:SPY",
+            "T:price:series:iex:QQQ",
+            "T:price:series:iex:META",
+            "T:price:series:iex:XOM"
+          ]
+        },
+        {
+          "claim_id": "EXS-6",
+          "claim_type": "interpretation",
+          "confidence": "low",
+          "derived_from": [
+            "GEO-2",
+            "GEO-3",
+            "NWV-2",
+            "NWV-3"
+          ],
+          "source_refs": [
+            "E:news:benzinga:batch"
+          ],
+          "statement": "News: headline-free metadata from a single aggregator points to an energy and conflict theme involving Iran and crude oil plus a heavy technology earnings week; none of it is corroborated by an independent or primary source, so it is narrative context only.",
+          "value_refs": [
+            "T:news:items:benzinga"
+          ]
+        },
+        {
+          "claim_id": "EXS-7",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [
+            "PRT-2",
+            "PRT-3",
+            "PRT-5"
+          ],
+          "source_refs": [
+            "E:portfolio:holdings"
+          ],
+          "statement": "Paper portfolio: the account is less than half deployed at cost and dominated by SPY and QQQ, with a small, diversified single-name sleeve; current profit and loss is not in the packet because live marks are not stored.",
+          "value_refs": [
+            "T:portfolio:cash",
+            "T:portfolio:positions:count",
+            "T:portfolio:qty:SPY",
+            "T:portfolio:qty:QQQ"
+          ]
+        },
+        {
+          "claim_id": "EXS-8",
+          "claim_type": "observed_fact",
+          "confidence": "high",
+          "derived_from": [
+            "AUD-1",
+            "AUD-4"
+          ],
+          "source_refs": [
+            "E:gate:forecast"
+          ],
+          "statement": "Forecasts: the gate and the auditor register both proposals, the ten-year threshold and the euro-dollar interval, as learning-loop exercises with no skill claim.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "EXS-9",
+          "claim_type": "interpretation",
+          "confidence": "high",
+          "derived_from": [
+            "TEC-6",
+            "RKO-4",
+            "RKO-1",
+            "NWV-4"
+          ],
+          "source_refs": [
+            "E:source_status:iex_hist",
+            "E:source_status:polymarket",
+            "E:source_status:cftc_cot",
+            "E:news:benzinga:batch"
+          ],
+          "statement": "Not actionable for positioning from this run alone: prices are stale, policy odds and positioning are missing, and news is uncorroborated. Research next steps: refresh validated IEX closes through the latest session before the debate, deliver Polymarket and CFTC outputs into the macro and risk packets, obtain the latest weekly dollar index, and corroborate the energy and conflict theme with a primary source.",
+          "value_refs": []
+        }
+      ],
+      "conflicts_surfaced": [
+        {
+          "claim_a": "CHL-1",
+          "claim_b": "MAC-4",
+          "note": "Weekly declines are arithmetically correct, but labelling the shape change a bull steepening is not supported without a measure of normal variation.",
+          "resolution": "both_partially"
+        },
+        {
+          "claim_a": "CHL-2",
+          "claim_b": "MAC-6",
+          "note": "Bills above fed funds and rising forwards fit no-cut pricing, hike pricing, term premium or bill supply; the packet cannot separate them.",
+          "resolution": "unresolved"
+        },
+        {
+          "claim_a": "CHL-3",
+          "claim_b": "MAC-8",
+          "note": "The dollar index is a week older than the other inputs and an energy or euro-area shock is an alternative driver; the risk-off reading stays low confidence.",
+          "resolution": "a_supported"
+        },
+        {
+          "claim_a": "CHL-4",
+          "claim_b": "QNT-1",
+          "note": "The current top five is supported; the claim that it is unchanged from earlier runs is not verifiable from this packet.",
+          "resolution": "a_supported"
+        },
+        {
+          "claim_a": "CHL-5",
+          "claim_b": "QNT-2",
+          "note": "Both agree the General Motors lead is fragile; the challenger adds a plausible captive-finance distortion that needs a segment-level check.",
+          "resolution": "both_partially"
+        },
+        {
+          "claim_a": "CHL-6",
+          "claim_b": "QNT-4",
+          "note": "Microsoft's rank reflects both modest cash-flow growth and a later fiscal period with heavy capital spending; period alignment is needed to separate the two.",
+          "resolution": "unresolved"
+        },
+        {
+          "claim_a": "CHL-7",
+          "claim_b": "MAC-5",
+          "note": "The funding-firmness signal is small relative to dispersion and may be a month-end seasonal effect.",
+          "resolution": "both_partially"
+        }
+      ],
+      "packet_sha256": "9c5537db3790d0c1db88a5708b17c57e6e49eb4489710721bcaf8d155396dd6a",
+      "produced_for_cutoff": "2026-11-02T07:41:17+00:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-11-02T07:45:48+00:00",
+        "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+        "provider": "grok-bot-host-session",
+        "request_id": "83e993a453f68170ce9919a2"
+      },
+      "role": "executive_synthesis",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    }
+  ],
+  "pending_request_id": null,
+  "pending_request_ids": [],
+  "provider": "grok-bot-host-session",
+  "question": "Daily intelligence: describe today's official macro data and the SEC-based fundamental screen; state explicitly what cannot be concluded without validated prices, news and holdings.",
+  "schema": "research_run/1",
+  "status": "complete",
+  "steps": [
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-11-02T07:43:55+00:00",
+            "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+            "provider": "grok-bot-host-session",
+            "request_id": "ae0a707f57d7dbf9da4c5f3e"
+          },
+          "request_id": "ae0a707f57d7dbf9da4c5f3e",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "11b3d1928cb463291e5d412426d00ea289ec89a884abce2f8e3ae64e343704d5",
+      "prompt_version": "p1",
+      "role": "macro_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-11-02T07:43:55+00:00",
+            "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+            "provider": "grok-bot-host-session",
+            "request_id": "2461b03a0523f31db00591f3"
+          },
+          "request_id": "2461b03a0523f31db00591f3",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "b12e9165048d807ba09a1929821740b3305e11b9f95f88070020151234796483",
+      "prompt_version": "p1",
+      "role": "quant_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-11-02T07:43:55+00:00",
+            "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+            "provider": "grok-bot-host-session",
+            "request_id": "96b37307791cb51f066b1826"
+          },
+          "request_id": "96b37307791cb51f066b1826",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "f40fc43d0e37195f48336d231f1e45a513235b36ca5318aafeaa08a539fffe04",
+      "prompt_version": "p1",
+      "role": "technical_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-11-02T07:43:55+00:00",
+            "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+            "provider": "grok-bot-host-session",
+            "request_id": "1b3f851068ec5b960029281a"
+          },
+          "request_id": "1b3f851068ec5b960029281a",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "3431100e77e4b303d59c6b2aee94879c2d17045a51f80d7715ea0f0c97bb81a6",
+      "prompt_version": "p1",
+      "role": "geopolitical_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-11-02T07:43:55+00:00",
+            "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+            "provider": "grok-bot-host-session",
+            "request_id": "1cb4052ca3d6f560a79f9fb1"
+          },
+          "request_id": "1cb4052ca3d6f560a79f9fb1",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "4797365065f068611df572677c24d80ddcfc7aa73cc5fbfa79c70f19c845481c",
+      "prompt_version": "p1",
+      "role": "news_verifier",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-11-02T07:43:55+00:00",
+            "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+            "provider": "grok-bot-host-session",
+            "request_id": "8cf090f0d2ce74d56f5e84a2"
+          },
+          "request_id": "8cf090f0d2ce74d56f5e84a2",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "f6206bf65bb59ae8297ba9882d485677d3b8f90b749a5ccae306bb12e2708312",
+      "prompt_version": "p1",
+      "role": "portfolio_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-11-02T07:44:46+00:00",
+            "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+            "provider": "grok-bot-host-session",
+            "request_id": "5a06d56178c80d4831906497"
+          },
+          "request_id": "5a06d56178c80d4831906497",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "1ed64b054a3443975f6e2a2d410a98fba51d20c025fe9b23e0c52f6d27d44e42",
+      "prompt_version": "p1",
+      "role": "challenger",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-11-02T07:44:46+00:00",
+            "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+            "provider": "grok-bot-host-session",
+            "request_id": "4ee47152bff0a9421f902e47"
+          },
+          "request_id": "4ee47152bff0a9421f902e47",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "02adc23b22789d1664ce416eb148166d68a65278f25471f4915cc79440041d82",
+      "prompt_version": "p1",
+      "role": "risk_officer",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-11-02T07:45:09+00:00",
+            "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+            "provider": "grok-bot-host-session",
+            "request_id": "c3bc800374c6b55311fea299"
+          },
+          "request_id": "c3bc800374c6b55311fea299",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "ec5e9b6ba0759b772ba354db72ec36e43158d8f154979b2ba70a2ba93f5240f7",
+      "prompt_version": "p2",
+      "role": "forecast_auditor",
+      "spec_version": "1.1.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-11-02T07:45:48+00:00",
+            "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+            "provider": "grok-bot-host-session",
+            "request_id": "83e993a453f68170ce9919a2"
+          },
+          "request_id": "83e993a453f68170ce9919a2",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "9c5537db3790d0c1db88a5708b17c57e6e49eb4489710721bcaf8d155396dd6a",
+      "prompt_version": "p1",
+      "role": "executive_synthesis",
+      "spec_version": "1.0.0"
+    }
+  ],
+  "ticker": "DAILY"
+}

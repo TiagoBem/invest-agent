@@ -66,28 +66,11 @@ Then loop on the exit code (max 8 invocations in total):
 .venv/bin/python scripts/host_answer.py abstain  <request_id> --reason insufficient_evidence --detail "<why>" --by "$BY"
 ```
 
-Answer every id that `list` prints, then resume. Typical sequence when prices, news and holdings are all missing:
-layer 1 (macro_analyst, quant_analyst) → layer 2 (challenger, risk_officer) → layer 3 (forecast_auditor) →
-layer 4 (executive_synthesis): four resumes. Since 20 Oct 20:45 the macro packet also contains ECB euro reference
-rates (`T:fx:*`), which may be cited.
-
-From 28 Oct (D-111 wiring) the morning wrapper turns free evidence on with the box env (the default). When the
-pinned inputs actually contain an IEX close, `E:news:` or `E:portfolio:holdings`, technical_analyst,
-geopolitical_analyst, news_verifier and portfolio_analyst are no longer system-abstained for
-`required_evidence_missing` and they join layer 1. They still never reach the queue when that key is absent
-(no IEX bar, GDELT and Benzinga both empty, or no paper ledger). A resume rewrites `debate/<D>/00_pacote.json`
-from the pinned inputs, so attach role briefs only after the last resume.
-
-The same freeze carries `T:price:series:iex` (multi-day IEX closes), `T:rates:ust` and `T:fx:ecb:eurusd` from the Treasury and ECB snapshots already fetched at 07:30, and Fed H.10/H.15 keys when the DDP package is cached or the box-env fetch succeeds. GDELT is retried on HTTP 429 (5 second gate, metadata only).
-
-Calendar files are not collected by the morning wrapper. When the vintage store is stale, before the 09:30 freeze:
-
-```bash
-python scripts/refresh_dac_calendars.py --print
-python scripts/refresh_dac_calendars.py --cik 320193    # SEC 8-K item 2.02 for those CIKs, plus BLS, Fed RSS, ECB RSS, Eurostat
-```
-
-That writes into the collections store the packet reads. It does not add a third-party earnings calendar. Pass `--store` to override the directory (`INVEST_AGENT_COLLECT_DIR` is the other override).
+Answer every id that `list` prints, then resume. Typical sequence: layer 1 (macro_analyst, quant_analyst) →
+layer 2 (challenger, risk_officer) → layer 3 (forecast_auditor) → layer 4 (executive_synthesis): four resumes.
+Since 20 Oct 20:45 the macro packet also contains ECB euro reference rates (`T:fx:*`), which may be cited.
+technical_analyst, geopolitical_analyst, news_analyst and portfolio_analyst are abstained by the system (missing
+validated prices / news / holdings) and never reach the queue.
 
 Validation rules enforced by `validate`/`answer` (an invalid answer is refused and nothing is written):
 - every quantity is a `value_refs` entry naming a tool output id from the packet; statements contain no digits
@@ -115,7 +98,22 @@ python3 -m scripts.historical_sim.read_lessons --n 10 --kind day --root auto  # 
 python3 -m scripts.historical_sim.read_lessons --n 5 --root advanced          # rule tree only
 ```
 
+Per-day merge (from 2 Nov 2026, D-134; PR #3 reader): `read_lessons --root auto` returns, for each simulated day, the
+latest lived lesson from `studies/historical_sim/advanced_lived/` (host-lived DAC+M0 pass; Grok Bot answers the
+HostSessionProvider queue; days without an answer fall back to rule_dac_v1 after 300 s) and otherwise the rule_dac_v1
+lesson from `advanced/`. Consolidated (monthly) rows come from the rule file. Every printed row carries `root=` (its
+`source_root`). Force one tree with `--root advanced_lived|advanced`; the legacy names `--root lived|rule` remain
+accepted aliases. The header lines print `# progress <tree>: ...` for each tree read.
+
 Quote at most 3 lines into the metacognition section, labelled with `source_root` ("hist-sim experience, not evidence of live edge"). Lines with `parametric_leakage_risk: true` (host or lived-model days) must be flagged as such. The same merge is `agent.learning.hist_sim_lessons.lessons_for_paper` (`root="auto"`).
+
+
+### 2c. Role expertise hook (from 28 Oct 2026, read-only)
+
+When `studies/historical_sim/advanced_lived/expertise/EXPERTISE_INDEX.md` exists, the 09:30 DAC packet for each role may
+attach `expertise/INJECT_<ROLE>.md` (≤800 words) as "role experience (hist-sim, paper, leakage-flagged)" — a prior, never
+evidence for today's claims. Regenerate with `python3 -m scripts.historical_sim.inject_role_expertise` (read-only on the
+run; see `docs/proposals/DAC_EXPERTISE_INJECTION_2026-10-27.md`). The unattended routine does not regenerate or send it.
 
 ### 3. Summarise and message
 
@@ -138,7 +136,6 @@ The message to Tiago contains: date/time (Lisbon), status, exit code, report pat
 | Report / references | `daily/<D>/report.md`, `daily/<D>/refs.json` |
 | Health | `daily/<D>/health.json` |
 | Manifest | `daily/<D>/manifest.json` |
-| DAC day packet (rewritten on each resume from the pinned inputs) | `debate/<D>/00_pacote.json` |
 | Queue | `daily/queue/requests/<id>.json`, `daily/queue/responses/<id>.json` |
 | Registry (forecasts, `DAILY:<D>` analysis record) | `registry/registry.jsonl` (hash-chained) |
 | Learning log / memory | `learning/learning.jsonl` |

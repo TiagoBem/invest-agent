@@ -1,0 +1,119 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "TEC-1",
+        "claim_type": "model_derived_estimate",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:missing:nulls"
+        ],
+        "statement": "The latest validated IEX session close in the packet is 2026-10-27 for every symbol, passing the in-memory SIP cross-check; the price layer is therefore several sessions behind the cutoff of 2026-11-02 and misses the sessions of 2026-10-28 to 2026-10-30.",
+        "value_refs": [
+          "T:price:validated:iex:SPY:2026-10-27",
+          "T:price:validated:iex:SPY:rel_diff",
+          "T:price:validated:iex:QQQ:2026-10-27"
+        ]
+      },
+      {
+        "claim_id": "TEC-2",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [
+          "TEC-1"
+        ],
+        "source_refs": [],
+        "statement": "On the series to 2026-10-27, SPY was roughly flat over twenty sessions, sitting just under its twenty-session average but above its fifty-session average near the top of its range, while QQQ fell over twenty sessions and sat below both averages; Nasdaq-heavy growth was lagging the broad index.",
+        "value_refs": [
+          "T:price:series:iex:SPY",
+          "T:price:series:iex:QQQ"
+        ]
+      },
+      {
+        "claim_id": "TEC-3",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [
+          "TEC-1"
+        ],
+        "source_refs": [],
+        "statement": "Breadth inside the universe was positive and defensive: most names closed above both moving averages, with strength in health insurers and distributors (CAH, MCK, CNC, UNH, ELV), staples and retail (WMT, COST, KR, COKE), energy (XOM, CVX) and BRK.B near range highs, while megacap growth names META, GOOGL and AMZN closed below both averages.",
+        "value_refs": [
+          "T:price:series:iex:CAH",
+          "T:price:series:iex:MCK",
+          "T:price:series:iex:WMT",
+          "T:price:series:iex:XOM",
+          "T:price:series:iex:CVX",
+          "T:price:series:iex:BRK.B",
+          "T:price:series:iex:META",
+          "T:price:series:iex:GOOGL",
+          "T:price:series:iex:AMZN"
+        ]
+      },
+      {
+        "claim_id": "TEC-4",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [
+          "TEC-1"
+        ],
+        "source_refs": [],
+        "statement": "Among paper holdings, CART, DOCS, IBTA, TEAM, INTA and MANH showed strong twenty-session momentum near range highs, whereas APP, RUM, GRND and NVR fell over twenty sessions and closed near the bottom of their ranges below both averages.",
+        "value_refs": [
+          "T:price:series:iex:CART",
+          "T:price:series:iex:DOCS",
+          "T:price:series:iex:IBTA",
+          "T:price:series:iex:TEAM",
+          "T:price:series:iex:APP",
+          "T:price:series:iex:RUM",
+          "T:price:series:iex:GRND",
+          "T:price:series:iex:NVR"
+        ]
+      },
+      {
+        "claim_id": "TEC-5",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [
+          "TEC-1"
+        ],
+        "source_refs": [],
+        "statement": "Cross-asset proxies to 2026-10-27: TLT and IEF rose over twenty sessions with TLT the more volatile, UUP rose near its range high and FXE fell near its range low, consistent with the rate and currency moves in official data.",
+        "value_refs": [
+          "T:price:series:iex:TLT",
+          "T:price:series:iex:IEF",
+          "T:price:series:iex:UUP",
+          "T:price:series:iex:FXE",
+          "T:price:rvol20:iex:TLT",
+          "T:price:rvol20:iex:IEF"
+        ]
+      },
+      {
+        "claim_id": "TEC-6",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [
+          "TEC-1"
+        ],
+        "source_refs": [
+          "E:missing:nulls"
+        ],
+        "statement": "Price action after 2026-10-27, including any reaction to the FOMC decision and the late-October earnings, is not observed in this packet.",
+        "unknown_reason": "the validated IEX series ends at 2026-10-27; later sessions were not delivered to the packet",
+        "value_refs": []
+      }
+    ],
+    "role": "technical_analyst",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-02T07:43:55+00:00",
+    "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+    "provider": "grok-bot-host-session",
+    "request_id": "96b37307791cb51f066b1826"
+  }
+}

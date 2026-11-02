@@ -222,8 +222,16 @@ def build_day_packet(inputs: dict, bundle: dict, bundle_sha256: str | None = Non
     rates = _select(bundle, lambda i: i.startswith("T:rates:ust:"))
     fx = _select(bundle, lambda i: i.startswith("T:fx:ecb:"))
     fed = _select(bundle, lambda i: i.startswith("T:rates:fed_h15:") or i.startswith("T:fx:fed_h10:"))
+    vstats = _select(bundle, lambda i: i.startswith("T:price:rvol20:iex:") or i.startswith("T:price:atr20:iex:"))
+    ex99 = _select(bundle, lambda i: i.startswith("T:sec:8k:ex99:"))
+    bls = _select(bundle, lambda i: i.startswith("T:macro:bls:"))
+    fpath = _select(bundle, lambda i: i.startswith("T:fed:implied:"))
+    nyfed = _select(bundle, lambda i: i.startswith("T:rates:nyfed:"))
+    nextw = _select(bundle, lambda i: i.startswith("T:sec:8k:next_window:"))
     odds = _select(bundle, lambda i: i.startswith("T:odds:polymarket:"))
-    positioning = _select(bundle, lambda i: i.startswith("T:positioning:cftc_tff:"))
+    cot = _select(bundle, lambda i: i.startswith("T:positioning:cftc_tff:"))
+    xn = _select(bundle, lambda i: i.startswith("T:narrative:x:"))
+    positioning = cot                                   # PR #6 key alias (D-133)
     return {"schema": "dac_packet/1", "as_of": inputs["as_of"], "information_cutoff": inputs.get("information_cutoff"),
             "bundle_sha256": bundle_sha256,
             "evidence_keys": {"prices": [r["output_id"] for r in prices],
@@ -233,6 +241,15 @@ def build_day_packet(inputs: dict, bundle: dict, bundle_sha256: str | None = Non
                               "rates": [r["output_id"] for r in rates],
                               "fx": [r["output_id"] for r in fx],
                               "fed": [r["output_id"] for r in fed],
+                              "vehicle_stats": [r["output_id"] for r in vstats],
+                              "sec_ex99": [r["output_id"] for r in ex99] + _evidence_ids(bundle, "E:sec:8k:ex99:"),
+                              "bls": [r["output_id"] for r in bls],
+                              "fed_policy_path": [r["output_id"] for r in fpath],
+                              "nyfed": [r["output_id"] for r in nyfed],
+                              "earnings_next_window": [r["output_id"] for r in nextw],
+                              "policy_odds_market": [r["output_id"] for r in odds],
+                              "cot_tff": [r["output_id"] for r in cot],
+                              "x_narrative": [r["output_id"] for r in xn],
                               "policy_odds": [r["output_id"] for r in odds],
                               "positioning": [r["output_id"] for r in positioning]},
             "prices": prices,
@@ -245,6 +262,22 @@ def build_day_packet(inputs: dict, bundle: dict, bundle_sha256: str | None = Non
             "news": [e for e in bundle.get("evidence") or [] if str(e.get("evidence_id", "")).startswith("E:news:")],
             "holdings": next((e for e in bundle.get("evidence") or [] if e.get("evidence_id") == "E:portfolio:holdings"), None),
             "calendar": cal,
+            "vehicles": fe.get("vehicles"),
+            "vehicle_stats": vstats,
+            "sec_ex99": [e for e in bundle.get("evidence") or [] if str(e.get("evidence_id", "")).startswith("E:sec:8k:ex99:")],
+            "sec_ex99_outputs": ex99,
+            "fed_policy": fe.get("fed_policy"),
+            "fed_policy_path": {**(fe.get("fed_policy_path") or {}), "outputs": fpath} if fe.get("fed_policy_path") else None,
+            "nyfed_rates": {**(fe.get("nyfed_rates") or {}), "outputs": nyfed} if fe.get("nyfed_rates") else None,
+            "ex99_baseline": {**(fe.get("ex99_baseline") or {}), "next_window_outputs": nextw}
+            if fe.get("ex99_baseline") else None,
+            "ecb_policy": fe.get("ecb_policy"),
+            "bls_prints": {**(fe.get("bls_prints") or {}), "outputs": bls} if fe.get("bls_prints") else None,
+            "policy_odds_market": {**(fe.get("policy_odds_market") or {}), "outputs": odds}
+            if fe.get("policy_odds_market") else None,
+            "cot_tff": {**(fe.get("cot_tff") or {}), "outputs": cot} if fe.get("cot_tff") else None,
+            "x_narrative": {**(fe.get("x_narrative") or {}), "outputs": xn} if fe.get("x_narrative") else None,
+            "learning_meta": fe.get("learning_meta"),
             "gaps": list(fe.get("gaps") or []),
             "note": "IEX HIST closes and multi-day series may be stored (D-095). Alpaca SIP is an in-memory cross-check "
                     "of the latest session only; Alpaca series are not stored. Benzinga titles are not stored. "
@@ -253,7 +286,21 @@ def build_day_packet(inputs: dict, bundle: dict, bundle_sha256: str | None = Non
                     "Polymarket keys are normalised public-market prices, not CME FedWatch. "
                     "CFTC TFF keys are descriptive positioning. "
                     "Fed and ECB press RSS titles sit in the calendar block when that store has been refreshed; "
-                    "statement bodies are not stored. Still not free: pre-2016 history, dividends, non-US single stocks. "
+                    "statement bodies are not stored before release (fed_policy.statement_hook fetches the FOMC statement after "
+                    "the scheduled time). Macro vehicles TLT/IEF/FXE/UUP carry IEX series plus T:price:rvol20/atr20 keys. "
+                    "EX-99.1 numeric facts cite T:sec:8k:ex99:<ACC>:<metric>; BLS prints cite T:macro:bls:<SERIES>:<YYYY-MM>. "
+                    "Front-end policy-path PROXY (not odds): T:fed:implied:h15:* (H.15 bills/CMT minus EFFR, simple forwards). "
+                    "NY Fed reference rates (D-118; realised, not odds; Terms of Use at newyorkfed.org): T:rates:nyfed:* "
+                    "(SOFR/EFFR levels with percentiles, target range, dispersion, changes) and "
+                    "T:fed:implied:nyfed_h15:* (H.15 bills minus SOFR, forwards minus the range midpoint; proxy). "
+                    "EX-99.1 model surprises vs the issuer's own prior filings: T:sec:8k:ex99:<ACC>:<metric>:est|surprise:srw, "
+                    ":est|sue:srw_drift (is_estimate), :yoy_stated (quote); T:sec:8k:next_window:<CIK> (cadence estimate). "
+                    "BLS no-consensus z: T:macro:bls:surp:*. "
+                    "Policy odds PROXY (D-120): T:odds:polymarket:<fed|ecb>:<YYYY-MM>:<bucket> = Polymarket prediction-market "
+                    "mid, normalised over the meeting's buckets (is_probability, NOT CME FedWatch, thin books flagged). "
+                    "Positioning (D-121): T:positioning:cftc_tff:* = CFTC COT TFF, descriptive only (COT signals rejected "
+                    "D-051/D-058). Narrative (D-122): T:narrative:x:* = X post-count attention, never odds. "
+                    "learning_meta is NOT evidence. CME/futures-implied odds: none (licence). Still not free: pre-2016 history, dividends, non-US single stocks. "
                     "Blocked vendors are not used."}
 
 

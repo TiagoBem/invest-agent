@@ -1,5 +1,7 @@
 # Advanced daily operational-experience sim (27 Oct 2026)
 
+> **Private-tree integration note (2 Nov 2026, D-134).** `studies/historical_sim/advanced_lived/` is owned by the host-queue runner (`scripts/historical_sim/advanced.py --out-dir … --host-queue …`, 1,478 lived days, `paused_quota`). The file-queue runner below refuses that directory (`control.assert_single_writer`) and refuses any directory whose `control/status.json` is `paused_quota`. To run it, pass its own directory, e.g. `--studies-dir studies/historical_sim/advanced_lived_fq`; `read_lessons --root auto` does not read that directory. Decisions D-116/D-117H of this document are D-116H/D-117H in the private log. See `docs/HIST_SIM_GUIDE.md` §6.
+
 Not weight training. Two daily trees sit beside the weekly baseline. Neither daily runner writes `studies/historical_sim/ledger.jsonl` or `progress.json`. The lived runner also refuses to open `studies/historical_sim/advanced/`.
 
 | | Weekly baseline (already run) | rule_dac_v1 (already on disk, mid-run) | Lived file-queue pass |

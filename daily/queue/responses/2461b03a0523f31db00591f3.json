@@ -1,0 +1,139 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "QNT-1",
+        "claim_type": "model_derived_estimate",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:ranking:rule"
+        ],
+        "statement": "Under rule `R/1` the five highest composite scores belong to General Motors, Meta Platforms, Alphabet, Apple and McKesson, unchanged in order from the previous run.",
+        "value_refs": [
+          "T:rank:1467858:composite",
+          "T:rank:1326801:composite",
+          "T:rank:1652044:composite",
+          "T:rank:320193:composite",
+          "T:rank:927653:composite"
+        ]
+      },
+      {
+        "claim_id": "QNT-2",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "QNT-1"
+        ],
+        "source_refs": [
+          "E:company:1467858"
+        ],
+        "statement": "General Motors' first place is fragile: it rests on an extreme ratio of free cash flow to net income, strong free-cash-flow growth and a large share-count reduction, while its operating margin is the weakest of the top three and two quality checks fail.",
+        "value_refs": [
+          "T:screen:1467858:fcf_conversion",
+          "T:screen:1467858:fcf_cagr_3y",
+          "T:screen:1467858:share_change_yoy",
+          "T:screen:1467858:operating_margin"
+        ]
+      },
+      {
+        "claim_id": "QNT-3",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [
+          "QNT-1"
+        ],
+        "source_refs": [
+          "E:company:1326801",
+          "E:company:1652044"
+        ],
+        "statement": "Meta Platforms and Alphabet combine high operating margins with high return-on-capital approximations, so their ranks do not depend on a single outlier; both carry the heaviest share-based compensation relative to revenue among ranked names, Meta clearly the highest.",
+        "value_refs": [
+          "T:screen:1326801:operating_margin",
+          "T:screen:1326801:roic_approx",
+          "T:screen:1326801:sbc_to_revenue",
+          "T:screen:1652044:operating_margin",
+          "T:screen:1652044:roic_approx",
+          "T:screen:1652044:sbc_to_revenue"
+        ]
+      },
+      {
+        "claim_id": "QNT-4",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [
+          "QNT-1"
+        ],
+        "source_refs": [
+          "E:company:789019"
+        ],
+        "statement": "Microsoft has the highest operating margin in the screen but ranks only eighth because its free-cash-flow growth and conversion are modest, which shows how the equal-weight composite rewards cash-flow growth over margin quality.",
+        "value_refs": [
+          "T:screen:789019:operating_margin",
+          "T:screen:789019:fcf_cagr_3y",
+          "T:screen:789019:fcf_conversion",
+          "T:rank:789019:position"
+        ]
+      },
+      {
+        "claim_id": "QNT-5",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [],
+        "source_refs": [
+          "E:company:1618921",
+          "E:company:1071739"
+        ],
+        "statement": "Walgreens Boots Alliance ranks last with negative operating margin and a negative return-on-capital approximation, and its latest fiscal year is older than its peers', so the comparison is not period-aligned; Centene, second to last, has negative operating margin and negative cash conversion.",
+        "value_refs": [
+          "T:rank:1618921:position",
+          "T:screen:1618921:operating_margin",
+          "T:screen:1618921:roic_approx",
+          "T:screen:1071739:operating_margin",
+          "T:screen:1071739:fcf_conversion"
+        ]
+      },
+      {
+        "claim_id": "QNT-6",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:ranking:rule"
+        ],
+        "statement": "About a third of the universe, including Berkshire Hathaway, Cigna, Chevron and JPMorgan Chase, is excluded because too few screen metrics can be computed, so financials, conglomerates, insurers and energy are under-represented.",
+        "unknown_reason": "industrial screen metrics are not defined or not reported for these business models in the extracted facts",
+        "value_refs": [
+          "T:dq:universe:size",
+          "T:dq:rank:ranked",
+          "T:dq:rank:excluded"
+        ]
+      },
+      {
+        "claim_id": "QNT-7",
+        "claim_type": "interpretation",
+        "confidence": "high",
+        "derived_from": [
+          "QNT-1"
+        ],
+        "source_refs": [
+          "E:ranking:rule",
+          "E:universe:rule"
+        ],
+        "statement": "The screen measures reported fundamentals only; it contains no valuation input, so a high rank says nothing about expected return, and the ranking has not changed this week because no new annual filings entered the screen.",
+        "value_refs": []
+      }
+    ],
+    "role": "quant_analyst",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-02T07:43:55+00:00",
+    "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+    "provider": "grok-bot-host-session",
+    "request_id": "2461b03a0523f31db00591f3"
+  }
+}

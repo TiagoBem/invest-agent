@@ -421,6 +421,8 @@ class AdvancedDaily(unittest.TestCase):
             self.assertFalse((Path(td) / "progress.json").exists())
         self.assertEqual(before, (weekly_ledger.read_bytes(), weekly_progress.read_bytes()))
 
+    @unittest.skipUnless((ROOT / "studies" / "historical_sim" / "advanced" / "lessons.jsonl").exists(),
+                         "rule_dac_v1 lessons.jsonl not in this tree (e.g. an export without the studies outputs)")
     def test_lived_tree_does_not_open_rule_or_weekly_files(self):
         from historical_sim.advanced_batch import run_advanced
         from historical_sim.clock import LIVED_DIR_NAME, lived_studies_dir
@@ -448,6 +450,8 @@ class AdvancedDaily(unittest.TestCase):
                          rule / "lessons.jsonl", max_days=1)
         self.assertEqual(before, [p.read_bytes() for p in watched])
 
+    @unittest.skipUnless((ROOT / "studies" / "historical_sim" / "advanced" / "lessons.jsonl").exists(),
+                         "rule_dac_v1 lessons.jsonl not in this tree (e.g. an export without the studies outputs)")
     def test_lesson_dual_read_prefers_lived_then_rule(self):
         from historical_sim.lessons import append_lesson, lessons_for_paper, read_lessons
         from historical_sim import read_lessons as reader
@@ -563,6 +567,69 @@ class AdvancedDaily(unittest.TestCase):
                          provider=again, max_days=2, start=date(2000, 1, 3), retry_timeouts=True)
             self.assertEqual(again.calls, [])
             self.assertEqual(len(Ledger(ledger_p).days()), 3)
+
+
+class PR3IntegrationGuards(unittest.TestCase):
+    """D-134: both lived runners honour paused_quota and one directory has one writer."""
+
+    def _paused(self, root: Path) -> bytes:
+        status = root / "control" / "status.json"
+        status.parent.mkdir(parents=True)
+        status.write_text(json.dumps({"phase": "paused_quota", "days_done": 7}), encoding="utf-8")
+        return status.read_bytes()
+
+    def test_host_queue_runner_refuses_paused_quota_and_keeps_the_file(self):
+        from historical_sim import advanced
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "lived"
+            before = self._paused(root)
+            saved = advanced.OUT
+            try:
+                with self.assertRaises(RuntimeError):
+                    advanced.run(date(2000, 1, 5), max_days=1, out_dir=root)
+            finally:
+                advanced.OUT = saved
+            self.assertEqual((root / "control" / "status.json").read_bytes(), before)
+            self.assertFalse((root / "state.json").exists())
+            self.assertFalse((root / "decisions.jsonl").exists())
+
+    def test_single_writer_detection(self):
+        from historical_sim.control import assert_single_writer, lived_writer
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            self.assertIsNone(lived_writer(root))
+            assert_single_writer(root, "host_queue")
+            assert_single_writer(root, "file_queue")
+            (root / "state.json").write_text("{}", encoding="utf-8")
+            self.assertEqual(lived_writer(root), "host_queue")
+            assert_single_writer(root, "host_queue")
+            with self.assertRaises(RuntimeError):
+                assert_single_writer(root, "file_queue")
+            (root / "ledger_advanced.jsonl").write_text("", encoding="utf-8")
+            self.assertEqual(lived_writer(root), "mixed")
+            with self.assertRaises(RuntimeError):
+                assert_single_writer(root, "host_queue")
+            with self.assertRaises(ValueError):
+                assert_single_writer(root, "other")
+
+    def test_file_queue_runner_refuses_a_host_queue_directory(self):
+        from historical_sim.advanced_batch import run_advanced
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "state.json").write_text("{}", encoding="utf-8")
+            with self.assertRaises(RuntimeError) as cm:
+                run_advanced(None, root / "ledger_advanced.jsonl", root / "progress_advanced.json",
+                             root / "lessons.jsonl")
+            self.assertIn("host_queue", str(cm.exception))
+            self.assertFalse((root / "ledger_advanced.jsonl").exists())
+
+    def test_reader_keeps_the_legacy_root_names(self):
+        from historical_sim import read_lessons as reader
+        self.assertEqual(reader.normalize_root("lived"), "advanced_lived")
+        self.assertEqual(reader.normalize_root("rule"), "advanced")
+        self.assertEqual(reader.normalize_root("auto"), "auto")
+        for name in ("auto", "advanced", "advanced_lived", "lived", "rule"):
+            self.assertIn(name, reader.ALL_ROOTS)
 
 
 if __name__ == "__main__":

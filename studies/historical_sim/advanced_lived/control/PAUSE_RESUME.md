@@ -15,8 +15,8 @@ Goal: if Grok Bot weekly quota is exhausted mid-pass, the work looks continuous 
 
 ## On quota renewal
 1. Read `control/status.json` and `state.json`.
-2. While `phase` is `paused_quota`, do not start the runner. `scripts/historical_sim/advanced_batch.py` (`run_advanced`) refuses that phase and does not rewrite `status.json`. A person sets `phase` to `running` only when the hold is lifted. The dreaming job and the fan-in close do not clear this hold.
-3. After the phase is `running`, the same runner command resumes from disk. Answered days stay answered.
+2. While `phase` is `paused_quota`, do not start the runner. Both runners refuse that phase and do not rewrite `status.json`: the host-queue runner that owns this directory (`scripts/historical_sim/advanced.py --out-dir studies/historical_sim/advanced_lived`, D-134) and the PR #3 file-queue runner (`advanced_batch.py` / `run_advanced`, D-129). A person sets `phase` to `running` only when the hold is lifted. The dreaming job and the fan-in close do not clear this hold.
+3. After the phase is `running`, the same runner command resumes from disk: `python3 -m scripts.historical_sim.advanced --out-dir studies/historical_sim/advanced_lived --host-queue studies/historical_sim/advanced_lived/host_queue --host-wait 300 --target 2026-10-27`, then drain the host queue (`host_peek` → `host_answer`). Answered days stay answered. This directory has one writer (D-134, `control.assert_single_writer`); the file-queue runner needs its own `--studies-dir`.
 4. Append a line to `control/resume_log.jsonl` when a resume actually starts.
 
 ## Continuity semantics

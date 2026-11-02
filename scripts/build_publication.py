@@ -53,6 +53,9 @@ RULES = [
 RESTRICTED_SOURCE = re.compile(r"yahoo|stooq|fred|alphavantage|alpha_vantage|eodhd|eodhistorical|tiingo", re.I)
 REDACTED = "[REDACTED: value from a source whose redistribution is not cleared]"
 MAX_BYTES = 5_000_000
+# D-136: per-path size caps above MAX_BYTES. The rule_dac_v1 lesson file (6,997 simulated days, ~15 MB, no third-party
+# values, REDACT rule still applies) is already on GitHub at an older size; excluding it by size would delete it remotely.
+SIZE_OVERRIDES = {"studies/historical_sim/advanced/lessons.jsonl": 25_000_000}
 # request/check metadata, never data values
 METADATA_KEYS = {"index", "bytes", "attempts", "elapsed_ms", "http_status", "latency_ms", "rows", "network", "key_length",
                  "requests", "last_request_epoch", "version", "status_code"}
@@ -260,6 +263,10 @@ ALLOWED_EMAIL = re.compile(r"@(example\.invalid|localhost\.invalid|users\.norepl
 # Public organisational contact addresses quoted from providers' own terms pages (not personal data).
 PUBLIC_ORG_EMAILS = {"copyright@imf.org", "support@alphavantage.co", "premium@alphavantage.co"}
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+# D-136: iCalendar event UIDs from the European Commission / Eurostat release calendar (RFC 5545 "UID" property,
+# e.g. 20281017T235554Z-1@<host>.cc.cec.eu.int) are machine identifiers kept so a rescheduled release is tracked as a
+# revision of the same event (agent/collectors/calendars.py). They match the email regex but address no mailbox.
+ICAL_UID = re.compile(r"^\d{8}T\d{6}Z-\d+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.cec\.eu\.int$")
 SECRET_PATTERNS = [re.compile(p) for p in (
     r"AKIA[0-9A-Z]{16}", r"gh[pousr]_[A-Za-z0-9]{36,}", r"github_pat_[A-Za-z0-9_]{50,}", r"xox[baprs]-[A-Za-z0-9-]{10,}",
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----", r"sk-[A-Za-z0-9]{32,}", r"(?i)(api[_-]?key|secret|password)\s*[:=]\s*['\"][^'\"]{8,}['\"]")]
@@ -289,8 +296,8 @@ def main():
             if not m.isfile():
                 continue
             action, reason = classify(m.name)
-            if action != "EXCLUDE" and m.size > MAX_BYTES:
-                action, reason = "EXCLUDE", f"larger than {MAX_BYTES // 1_000_000} MB"
+            if action != "EXCLUDE" and m.size > SIZE_OVERRIDES.get(m.name, MAX_BYTES):
+                action, reason = "EXCLUDE", f"larger than {SIZE_OVERRIDES.get(m.name, MAX_BYTES) // 1_000_000} MB"
             data = b"" if action == "EXCLUDE" else tf.extractfile(m).read()
             nred = 0
             if action == "REDACT":
@@ -318,7 +325,8 @@ def main():
             problems.append(f"forbidden file type: {p}")
         txt = (root / p).read_text("utf-8", errors="replace")
         for e in EMAIL.findall(txt):
-            if not ALLOWED_EMAIL.search(e) and not e.startswith("@") and "unittest" not in e and e not in PUBLIC_ORG_EMAILS:
+            if not ALLOWED_EMAIL.search(e) and not e.startswith("@") and "unittest" not in e and e not in PUBLIC_ORG_EMAILS \
+                    and not ICAL_UID.match(e):
                 problems.append(f"email {e} in {p}")
         for name, val in secrets.items():
             if val in txt:

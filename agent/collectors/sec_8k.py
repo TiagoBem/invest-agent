@@ -100,6 +100,123 @@ def fiscal_period(text):
     return f"Q{m.group(10)} FY{('20' + yr) if len(yr) == 2 else yr}"
 
 
+FACT_RX = re.compile(r"\b(revenues?|net sales|net income|net loss|operating income|diluted (earnings|net income|loss)|"
+                     r"per diluted share|diluted EPS|EPS)\b", re.I)
+MONEY_RX = re.compile(r"\$\s?\(?\d[\d,]*(\.\d+)?\)?(\s?(billion|million|thousand))?", re.I)
+REV_RX = re.compile(r"\b(?:total |consolidated |operating )?(?:revenues?|net sales)\b[^$]{0,60}?(?:was|were|of|totaled|to|reached)\s+"
+                    r"\$\s?(\d[\d,]*(?:\.\d+)?)\s?(billion|million)", re.I)
+EPS_RX = re.compile(r"(?:\$\s?(\(?\d+\.\d{2}\)?)\s+per diluted share)|(?:diluted (?:earnings|net income|EPS|loss)[^$]{0,50}?"
+                    r"(?:of|was|were|to)\s+\$\s?(\(?\d+\.\d{2}\)?))|"
+                    # v3: "net loss per share was $(0.02)" (a loss per share is the same basic and diluted)
+                    r"(?:net loss per (?:basic and diluted |diluted )?share[^$]{0,20}?(?:of|was|were)\s+\$\s?(\(?\d+\.\d{2}\)?))",
+                    re.I)
+# v3: summary-table label with the unit in the label, e.g. "Total revenues (in millions)" then "$" then "50,647".
+TABLE_REV_RX = re.compile(r"^(total revenues?|total net revenues?|total net sales)\s*\((?:\$\s*)?in (millions|billions)\)\s*$",
+                          re.I)
+
+
+def _sentences(text):
+    out = []
+    for line in text.splitlines():                      # html_text breaks on block tags, so a line is a paragraph or bullet
+        out.extend(x.strip() for x in re.split(r"(?<=[.!?])\s+(?=[A-Z(\u2022])|\s*[\u2022\u25e6\u25aa\u00b7]\s*", line)
+                   if x.strip())
+    return out
+
+
+def fact_sentences(text, limit=10):
+    """Sentences that carry a reported money figure next to revenue / income / EPS wording (EX-99.1 is SEC public text)."""
+    out = []
+    for s in _sentences(text):
+        if 20 < len(s) < 700 and FACT_RX.search(s) and MONEY_RX.search(s) and \
+                not re.search(r"forward-looking statements|safe harbor|reconciliation", s, re.I):
+            out.append(s[:400])
+            if len(out) >= limit:
+                break
+    return out
+
+
+def _num(v):
+    neg = v.startswith("(") and v.endswith(")")
+    x = float(v.strip("()").replace(",", ""))
+    return -x if neg else x
+
+
+def _rev_fact(s, i):
+    m = REV_RX.search(s)
+    if not m:
+        return None
+    mult = 1e9 if m.group(2).lower() == "billion" else 1e6
+    sub = re.search(r"(subscription|segment|premium|service|recurring|brand|product)\s+(and \w+\s+)?(revenue|net sales)",
+                    s[max(0, m.start() - 30):m.end()], re.I)
+    return {"metric": "revenue", "value_usd": round(_num(m.group(1)) * mult, 2), "sentence_idx": i,
+            "match": m.group(0)[:160], "scope": "sub_line" if sub else "headline"}
+
+
+def _eps_fact(s, i):
+    m = EPS_RX.search(s)
+    if not m:
+        return None
+    return {"metric": "diluted_eps", "value_usd": _num(m.group(1) or m.group(2) or m.group(3)), "sentence_idx": i,
+            "match": m.group(0)[:160], "adjusted": bool(re.search(r"adjusted|non-gaap", s[:max(0, m.start()) + 40], re.I))}
+
+
+def numeric_facts(sentences):
+    """Best-effort regex parse of revenue and diluted EPS figures. Each value carries its source sentence index;
+    the sentence itself is the citation (values are not inferred beyond what the text states).
+    v3: a headline (total) revenue beats an earlier sub-line figure; a GAAP EPS beats an earlier adjusted one."""
+    rev = eps = None
+    for i, s in enumerate(sentences):
+        if rev is None or rev["scope"] == "sub_line":
+            f = _rev_fact(s, i)
+            if f and (rev is None or f["scope"] == "headline"):
+                rev = f
+        if eps is None or eps["adjusted"]:
+            f = _eps_fact(s, i)
+            if f and (eps is None or not f["adjusted"]):
+                eps = f
+    out = []
+    for f in sorted((x for x in (rev, eps) if x), key=lambda x: x["sentence_idx"]):
+        out.append(f)
+    return out
+
+
+def table_revenue(text):
+    """v3: total revenue from a summary-table label that states its unit, e.g. Centene's
+    "Total revenues (in millions)" / "$" / "50,647". -> (quoted cell text, fact) or None. First hit only."""
+    lines = text.splitlines()
+    for j, line in enumerate(lines):
+        m = TABLE_REV_RX.match(line.strip())
+        if not m:
+            continue
+        for k in range(j + 1, min(j + 4, len(lines))):
+            v = lines[k].strip()
+            if v in ("$", "US$"):
+                continue
+            if re.fullmatch(r"\(?\d[\d,]*(\.\d+)?\)?", v):
+                mult = 1e9 if m.group(2).lower() == "billions" else 1e6
+                quote = f"{line.strip()} $ {v}"
+                return quote, {"metric": "revenue", "value_usd": round(_num(v) * mult, 2), "match": quote[:160],
+                               "scope": "headline", "source": "summary_table"}
+            break
+    return None
+
+
+def merge_table_revenue(fs, facts, text):
+    """Add or replace the revenue fact with a summary-table total when the sentences gave none or only a sub-line.
+    The flattened table cells are appended to fact_sentences so the value keeps a quoted citation."""
+    cur = next((f for f in facts if f["metric"] == "revenue"), None)
+    if cur is not None and cur.get("scope") != "sub_line":
+        return fs, facts
+    hit = table_revenue(text)
+    if not hit:
+        return fs, facts
+    quote, f = hit
+    fs = list(fs) + [quote]
+    f["sentence_idx"] = len(fs) - 1
+    facts = [x for x in facts if x["metric"] != "revenue"] + [f]
+    return fs, facts
+
+
 def guidance_sentences(text, limit=15):
     sents = re.split(r"(?<=[.!?])\s+(?=[A-Z(])", text.replace("\n", " "))
     out = []
@@ -113,7 +230,7 @@ def guidance_sentences(text, limit=15):
 
 class SEC8KEarnings(Collector):
     source_id = "sec_edgar"
-    ADAPTER_VERSION = "1"
+    ADAPTER_VERSION = "3"  # v2: fact_sentences + numeric_facts from EX-99.1 (MAC r2 gap 28 Oct); v3: headline/GAAP preference, summary-table total revenue (28 Oct night)
 
     def collect(self, ciks=(), since="2025-01-01", limit_per_cik=4, fetch_exhibit=True, **kw):
         out = []
@@ -169,7 +286,9 @@ class SEC8KEarnings(Collector):
             lines = [l for l in text.splitlines() if len(l) > 15 and len(l.split()) >= 3 and not HEADER_LINE.match(l)]
             rp = fiscal_period(text)
             g = guidance_sentences(text)
-            payload.update({"ex99_sha256": rx.sha256, "ex99_chars": len(text),
+            fs = fact_sentences(text)
+            fs, nf = merge_table_revenue(fs, numeric_facts(fs), text)
+            payload.update({"fact_sentences": fs, "numeric_facts": nf, "ex99_sha256": rx.sha256, "ex99_chars": len(text),
                             "headline": (lines[0] if lines else "")[:300], "fiscal_period": rp,
                             "guidance_sentences": g, "has_guidance_language": bool(g)})
         payload["event_tags"] = tag_filing(payload.get("items") or "", payload.get("headline") or "")

@@ -1,0 +1,96 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "PRT-1",
+        "claim_type": "model_derived_estimate",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:portfolio:holdings"
+        ],
+        "statement": "The paper account holds open positions plus a cash balance, as recorded in the packet.",
+        "value_refs": [
+          "T:portfolio:positions:count",
+          "T:portfolio:cash"
+        ]
+      },
+      {
+        "claim_id": "PRT-2",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [
+          "PRT-1"
+        ],
+        "source_refs": [
+          "E:portfolio:holdings"
+        ],
+        "statement": "At entry cost the two broad index funds SPY and QQQ are by far the largest positions, together well over half of the invested amount, so the book's behaviour is dominated by US large-cap and Nasdaq beta rather than by the single-name sleeve.",
+        "value_refs": [
+          "T:portfolio:qty:SPY",
+          "T:portfolio:avg_cost:SPY",
+          "T:portfolio:qty:QQQ",
+          "T:portfolio:avg_cost:QQQ",
+          "T:portfolio:cash"
+        ]
+      },
+      {
+        "claim_id": "PRT-3",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "PRT-2"
+        ],
+        "source_refs": [
+          "E:portfolio:holdings"
+        ],
+        "statement": "Cash is larger than the invested amount at cost, so the account is less than half deployed; the remaining single-name positions are small and spread across software, healthcare, consumer and housing names, which limits single-name concentration but adds a technology and growth tilt on top of QQQ.",
+        "value_refs": [
+          "T:portfolio:cash",
+          "T:portfolio:qty:FICO",
+          "T:portfolio:qty:TEAM",
+          "T:portfolio:qty:MSCI",
+          "T:portfolio:qty:NVR"
+        ]
+      },
+      {
+        "claim_id": "PRT-4",
+        "claim_type": "model_derived_estimate",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:portfolio:holdings"
+        ],
+        "statement": "The ETHUSD line is a residual dust quantity left after an earlier exit, not a meaningful crypto exposure.",
+        "value_refs": [
+          "T:portfolio:qty:ETHUSD"
+        ]
+      },
+      {
+        "claim_id": "PRT-5",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [
+          "PRT-1"
+        ],
+        "source_refs": [
+          "E:portfolio:holdings"
+        ],
+        "statement": "Current profit and loss, market-value weights and any constraint breach measured at market cannot be stated.",
+        "unknown_reason": "the holdings record states that live marks are not stored; only quantities and average entry costs are in the packet",
+        "value_refs": []
+      }
+    ],
+    "role": "portfolio_analyst",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-02T07:43:55+00:00",
+    "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+    "provider": "grok-bot-host-session",
+    "request_id": "8cf090f0d2ce74d56f5e84a2"
+  }
+}
