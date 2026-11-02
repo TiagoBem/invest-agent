@@ -7,16 +7,16 @@ Column rules (enforced by the script): **validated real data** = yes only with s
 | Status | Count |
 |---|---|
 | verified | 21 |
-| implemented_unvalidated | 57 |
+| implemented_unvalidated | 58 |
 | partial | 11 |
 | not_implemented | 0 |
 | blocked | 9 |
-| **total** | 98 |
+| **total** | 99 |
 
 | Level | Capabilities at 'yes' |
 |---|---|
-| implemented | 81 |
-| tested_synthetic | 90 |
+| implemented | 82 |
+| tested_synthetic | 91 |
 | validated_real_data | 21 |
 | validated_unattended | 0 |
 | validated_oos | 0 |
@@ -158,6 +158,7 @@ Column rules (enforced by the script): **validated real data** = yes only with s
 | WC8 | X narrative drop from the MCP x connector (assemble, check, labelled stale fallback) | implemented_unvalidated | yes | yes | no | no | n/a | — | test_d137_daily_intelligence | Offline assembly and check tests; no drop written by a morning routine yet (D-137) | Add the steps to the Pre-DAC routine prompt |
 | O11 | DAC fan-in day close (COMPLETE/DEGRADED, derived drops, coverage, session log) | verified | yes | yes | yes | no | n/a | — | test_d126_intelligence, test_d137_daily_intelligence | Real close of debate/2026-11-02: COMPLETE with coverage warnings ecb_policy and sec_ex99 (D-138) | Add to the DAC routine after the verdict |
 | O12 | Time Machine session replay (seed 19) on an in-memory 5-minute pool | partial | yes | yes | no | no | n/a | — | test_d126_intelligence | Synthetic determinism and degrade tests only; every live note degrades (no pool, no target/entry time) | Fetch a per-run in-memory pool and extend the EXE intent schema |
+| O13 | Lived hist-sim packet v2: extra PIT channels (Treasury curve, ECB crosses, NY Fed EFFR/target, CFTC TFF), release events, coverage, evidence ids, prompt v2 roles block, per-day fan-in | implemented_unvalidated | yes | yes | no | no | n/a | — | test_hist_sim_pit_v2 | pit_ext.json built 2 Nov 2026 (22 series, 4 sources ok); dry run on a copy of the lived state wrote 4 v2 days (2 COMPLETE, 2 DEGRADED by design); the lived clock stays paused_quota (D-141) | First resumed batch: measure the COMPLETE share and host cost per day |
 
 ## Technical functioning vs investment performance (kept separate)
 

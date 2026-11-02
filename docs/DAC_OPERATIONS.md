@@ -206,6 +206,10 @@ Host-in-role, not per-bot; leakage-flagged; `us_mkt` too small (n ≈ 32) for co
 
 ---
 
+### 6.6 Packet v2 in the briefs (D-141)
+
+From D-141 every `INJECT_<ROLE>.md` ends with a packet v2 section: which lived channels exist (curve, FX crosses, EFFR and FOMC target, CFTC TFF, events, coverage) and one role-specific line on how to use them. Lived days after 2005-08-31 record a `fan_in` status with the same COMPLETE/DEGRADED semantics as §9–10. The briefs are priors, not evidence. See `HIST_SIM_GUIDE.md` §7.1.
+
 ## 7. Phase status
 | Phase | Status |
 |---|---|

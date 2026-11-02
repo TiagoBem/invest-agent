@@ -170,6 +170,19 @@ def fetch_ecb(cache: Path) -> dict:
             "last": rows[-1]["obs"] if rows else None}
 
 
+def ensure_pit_ext(cache: Path, max_age_hours: float = 20.0) -> dict:
+    """D-141 extra PIT channels (curve, FX crosses, EFFR/target, CFTC TFF). Rebuilt at most once per ~day."""
+    dest = cache / "agg" / "pit_ext.json"
+    if dest.exists() and (datetime.now(timezone.utc).timestamp() - dest.stat().st_mtime) < max_age_hours * 3600:
+        return {"ok": True, "cached": True, "file": str(dest)}
+    try:
+        from .prepare_pit import build
+        rep = build(cache)
+    except Exception as e:  # a failure keeps the previous file (if any) and is reported
+        return {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}
+    return {"ok": True, "report": {k: v.get("ok") for k, v in rep["report"].items() if isinstance(v, dict)}}
+
+
 def prepare(cache: Path | None = None) -> dict:
     cache = Path(cache or CACHE)
     cache.mkdir(parents=True, exist_ok=True)
@@ -190,5 +203,6 @@ def prepare(cache: Path | None = None) -> dict:
         report["ecb"] = fetch_ecb(cache)
     except Exception as e:
         report["ecb"] = {"ok": False, "error": f"{type(e).__name__}: {e}"}
+    report["pit_ext"] = ensure_pit_ext(cache)
     (cache / "agg" / "prepare_report.json").write_text(json.dumps(report, indent=1, default=str) + "\n", encoding="utf-8")
     return report

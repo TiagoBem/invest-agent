@@ -233,6 +233,17 @@ The authoritative operational file is `studies/historical_sim/advanced_lived/con
 
 `control/status.json` at 22:42 Lisbon: `phase: running`, `days_done: 690`, `last_day: 2002-08-23`, `brain: {host: 686, rule_dac_v1: 4}`.
 
+### 7.1 Pre-resume enrichment (D-141, 2 Nov 2026)
+
+The resume runs the current code on new days only, so the packet, prompt and fan-in were upgraded while the pass stayed `paused_quota` (1478 days, last day 2005-08-31). Full gap matrix and rationale: [`proposals/HIST_SIM_PRE_RESUME_ENRICHMENT_2026-11-02.md`](proposals/HIST_SIM_PRE_RESUME_ENRICHMENT_2026-11-02.md).
+
+- **Packet v2** (`packet_version: 2`, from the first day after 2005-08-31): `context` blocks for the Treasury curve (3m, 2y, 10y, 30y, slopes), ECB FX crosses (USDJPY, GBPUSD, USDCHF), NY Fed EFFR and the FOMC target, CFTC TFF positioning (from 2006-06, descriptive only), and GDELT when a corpus is loaded; `events_today` (CPI print, JKP month, FOMC target change, COT release, each visible only from its publication time); `coverage` per channel (IN / PARTIAL / STALE / ABSENT / OUT); `gaps` computed, not hardcoded; `evidence_ids`.
+- **Corpus:** `python3 -m scripts.historical_sim.prepare_pit` writes `data-cache/historical_sim/agg/pit_ext.json`. Publication times are conservative: next federal business day for NY Fed rates, holiday and shutdown release dates for COT (`us_calendar.py`).
+- **Prompt v2** (`dac-m0-daily-2`): asks for the D-126 roles block (QNT, MAC, ADV with three lenses and fresh context, JUI, RSK, EXE) and evidence ids; `host_queue/STANDING_RULES.md` holds the standing rules for every role.
+- **Lived fan-in:** every new day records `fan_in` COMPLETE (host answer, valid roles block, packet-only evidence ids), DEGRADED (with the reason), NO_TARGETS (nothing due) or RULE_ONLY (rule tree). A schema-failing roles block no longer throws away the host's targets; the day is DEGRADED instead.
+- **Host tools:** `host_peek.py --rules` once per session; `host_peek.py` skips stale requests (the unanswered v1 request for 2005-09-01 written before the pause is one) and prints context, events and gaps; `host_answer.py --require-roles` checks roles and evidence before writing.
+- **Unchanged:** the 1478 finished days, `state.json` semantics (new counters are added with defaults), the rule brain, and the PR #3 file-queue runner.
+
 ---
 
 ## 8. From simulation to the live team: expertise distillation and injection

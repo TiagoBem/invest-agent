@@ -2387,5 +2387,30 @@
    "validated_unattended": "no",
    "validated_oos": "n/a"
   }
+ },
+ {
+  "id": "O13",
+  "area": "Operations",
+  "milestone": "M7",
+  "capability": "Lived hist-sim packet v2: extra PIT channels (Treasury curve, ECB crosses, NY Fed EFFR/target, CFTC TFF), release events, coverage, evidence ids, prompt v2 roles block, per-day fan-in",
+  "status": "implemented_unvalidated",
+  "tests": [
+   "test_hist_sim_pit_v2"
+  ],
+  "evidence": "pit_ext.json built 2 Nov 2026 (22 series, 4 sources ok); dry run on a copy of the lived state wrote 4 v2 days (2 COMPLETE, 2 DEGRADED by design); the lived clock stays paused_quota (D-141)",
+  "dependencies": [
+   "owner clears paused_quota (item 1)",
+   "host answers with the roles block"
+  ],
+  "limitations": "GDELT corpus absent; Polymarket, X, Time Machine pool, historical calendars, SEC 8-K tags OUT for 2005-2026; host answers carry parametric leakage",
+  "activation": "python3 -m scripts.historical_sim.prepare_pit; then the existing advanced.py resume command once phase is running",
+  "next": "First resumed batch: measure the COMPLETE share and host cost per day",
+  "levels": {
+   "implemented": "yes",
+   "tested_synthetic": "yes",
+   "validated_real_data": "no",
+   "validated_unattended": "no",
+   "validated_oos": "n/a"
+  }
  }
 ]

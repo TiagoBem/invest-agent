@@ -19,6 +19,14 @@ Goal: if Grok Bot weekly quota is exhausted mid-pass, the work looks continuous 
 3. After the phase is `running`, the same runner command resumes from disk: `python3 -m scripts.historical_sim.advanced --out-dir studies/historical_sim/advanced_lived --host-queue studies/historical_sim/advanced_lived/host_queue --host-wait 300 --target 2026-10-27`, then drain the host queue (`host_peek` → `host_answer`). Answered days stay answered. This directory has one writer (D-134, `control.assert_single_writer`); the file-queue runner needs its own `--studies-dir`.
 4. Append a line to `control/resume_log.jsonl` when a resume actually starts.
 
+## Pre-resume enrichment (D-141, 2 Nov 2026)
+Done while the hold stayed in place; `status.json` was not modified. Before the first resumed day:
+1. Refresh the extra channels: `python3 -m scripts.historical_sim.prepare_pit` (Treasury curve, ECB crosses, NY Fed EFFR/target, CFTC TFF → `data-cache/historical_sim/agg/pit_ext.json`; four sources should report `ok`).
+2. The runner writes packet v2 and prompt `dac-m0-daily-2` for new days only, and `host_queue/STANDING_RULES.md` on start.
+3. Host drain: `host_peek.py --rules` once per host session, then `host_peek.py` → answer with targets (with `evidence` ids), the D-126 `roles` block and `lesson` → `host_answer.py --require-roles`. The unanswered v1 request for 2005-09-01 is stale and is skipped, not deleted.
+4. Each new day carries `fan_in` (COMPLETE / DEGRADED / NO_TARGETS). `progress_advanced.json` shows the tally.
+Details: `docs/HIST_SIM_GUIDE.md` §7.1 and `docs/proposals/HIST_SIM_PRE_RESUME_ENRICHMENT_2026-11-02.md`.
+
 ## Continuity semantics
 - As-of clock is historical (force-advance); wall-clock gaps do **not** create holes in the simulated timeline.
 - Days already answered stay answered; resume never rewrites them.

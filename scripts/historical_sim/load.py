@@ -65,6 +65,19 @@ def load_points_json(path: Path, series: str) -> list[Point]:
     return out
 
 
+def load_pit_ext(path: Path) -> dict[str, list[Point]]:
+    """D-141 extra channels written by prepare_pit. Missing file -> no channels (gaps, not zeros)."""
+    if not path.exists():
+        return {}
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    if doc.get("schema") != "hist_sim_pit_ext/1":
+        return {}
+    out = {}
+    for name, rows in (doc.get("series") or {}).items():
+        out[name] = [Point(_dt(r["pub"]), r["obs"], float(r["value"]), f"EXT:{name}") for r in rows]
+    return out
+
+
 def load_corpus(cache: Path | None = None) -> Corpus:
     cache = Path(cache or CACHE)
     notes = []
@@ -77,6 +90,8 @@ def load_corpus(cache: Path | None = None) -> Corpus:
         notes.append("JKP US market zip missing; market channel empty")
     if not gdelt.exists():
         notes.append("GDELT 1979 aggregate missing; news channel empty")
+    if not (cache / "agg" / "pit_ext.json").exists():
+        notes.append("pit_ext.json missing (run prepare_pit); curve, FX crosses, EFFR and CFTC channels empty")
     corpus = Corpus(
         mkt=load_jkp(jkp),
         cpi=load_points_json(cpi, "BLS:CUUR0000SA0"),
@@ -84,5 +99,6 @@ def load_corpus(cache: Path | None = None) -> Corpus:
         fx=load_points_json(fx, "FX:EURUSD"),
         gdelt=load_gdelt_agg(gdelt),
         notes=notes,
+        ext=load_pit_ext(cache / "agg" / "pit_ext.json"),
     )
     return corpus

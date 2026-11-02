@@ -38,6 +38,9 @@ class Corpus:
     fx: list[Point] = field(default_factory=list)
     gdelt: list[GdeltBucket] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
+    # D-141: extra point-in-time channels from agg/pit_ext.json (curve, FX crosses, EFFR/target, CFTC TFF).
+    # name -> points sorted by pub; an absent name is an absent channel, never a filled one.
+    ext: dict = field(default_factory=dict)
 
     def __post_init__(self):
         self.mkt.sort(key=lambda p: p.pub)
@@ -50,6 +53,18 @@ class Corpus:
         self._ust_pubs = [p.pub for p in self.ust]
         self._fx_pubs = [p.pub for p in self.fx]
         self._gdelt_pubs = [g.pub for g in self.gdelt]
+        self.ext = {k: sorted(v, key=lambda p: p.pub) for k, v in (self.ext or {}).items()}
+        self._ext_pubs = {k: [p.pub for p in v] for k, v in self.ext.items()}
+
+    def visible_ext(self, name: str, as_of: datetime) -> list[Point]:
+        """Points of an extra channel published at or before as_of. Unknown name -> empty list."""
+        if name not in self.ext:
+            return []
+        out = self.ext[name][:_cut(self._ext_pubs[name], as_of)]
+        # Sorted by pub, so the last visible point bounds every earlier one (O(1) gate, not O(n)).
+        if out and out[-1].pub > as_of:
+            raise LeakageError(f"{name} published {out[-1].pub.isoformat()} after {as_of.isoformat()}")
+        return out
 
 
 def _cut(pubs: list[datetime], as_of: datetime) -> int:

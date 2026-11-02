@@ -190,6 +190,9 @@ def build(root: Path, last_n: int = 8) -> dict[str, dict]:
         "drawdown": progress.get("drawdown"),
         "gaps": progress.get("gaps", []),
         "caveat": "Paper hist-sim with host-lived debate; parametric_leakage_risk on host days; not evidence of live edge.",
+        # D-141: which packet generation each lived day saw, and the lived fan-in tally (v1 days have none).
+        "packet_versions": dict(Counter(str(r.get("packet_version", 1)) for r in days)),
+        "fan_in": dict(Counter((r.get("fan_in") or {}).get("status", "pre_D141") for r in days)),
     }
 
     # ---- forecaster streams

@@ -39,6 +39,25 @@ MISSION = {
 }
 
 
+# D-141: how each role reads the packet v2 channels. Priors, not evidence; outside the lived word budget.
+PACKET_V2 = {
+    "QNT": "Curve slope (`ctx:curve:*` s2s10s, 3m10y, 63-day change) and FX-cross 20-day changes are quant inputs. Cite the ctx id; a PARTIAL or STALE block is a smaller size, not a filled number.",
+    "MAC": "Transmission reads `ctx:policy:*` (EFFR, FOMC target, last change, 12-month count), the curve and `events_today` (`evt:fomc_target_change:*`, `evt:cpi_print:*`). CPI timing is the conservative month+2 rule, not the release minute.",
+    "ADV": "Attack through `coverage`: a thesis that leans on an ABSENT, STALE, PARTIAL or OUT channel fails the source_real lens; a thesis sized on CFTC positioning alone fails correct (COT signals were rejected, D-051/D-058).",
+    "JUI": "A lived day is COMPLETE only with a valid roles block and evidence ids printed in the packet; otherwise DEGRADED with the reason. Data gaps are coverage warnings, not failures (D-138 parity).",
+    "RSK": "Positioning (`ctx:cot:*`) is descriptive context: it may shrink a size, never raise one. A day with STALE policy or curve data keeps the cap tight.",
+    "EXE": "Packet v2 adds no execution input. A timeout or DEGRADED day is never improvised into an order.",
+}
+
+
+def packet_v2_section(role: str) -> str:
+    return ("\n\n## Packet v2 (D-141, lived days after 2005-08-31; live packets carry comparable families: H.10/H.15, NY Fed, CFTC TFF)\n\n"
+            "Channels: Treasury 3m/2y/10y/30y curve, ECB USDJPY/GBPUSD/USDCHF crosses, NY Fed EFFR and FOMC target, "
+            "CFTC TFF positioning (from 2006-06), GDELT when loaded, `events_today`, and `coverage` "
+            "(IN / PARTIAL / STALE / ABSENT / OUT). OUT in the lived window: Polymarket, X narrative, Time Machine "
+            "5-minute pool, historical BEA/BLS calendars, SEC 8-K tags.\n\n- " + PACKET_V2[role] + "\n")
+
+
 def words(s: str) -> int:
     return len(s.split())
 
@@ -81,7 +100,7 @@ def brief(role: str, j: dict, max_words: int) -> str:
         parts = head + body + foot
         text = "\n".join(parts)
     # D-126..D-132 (PR #6): every role carries the same standing rules, outside the lived-experience word budget
-    return text + "\n\n## Regras permanentes (D-126..D-132)\n\n" + rules_for(role)
+    return text + "\n\n## Regras permanentes (D-126..D-132)\n\n" + rules_for(role) + packet_v2_section(role)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -111,6 +130,7 @@ def main(argv: list[str] | None = None) -> int:
         f"- source root: `{meta.get('root')}`",
         f"- days_covered: {meta.get('days_covered')} / {meta.get('days_total')} ({meta.get('first_day')} → {meta.get('last_day')})",
         f"- brain days: {meta.get('brain_days')} · scored outcomes: {meta.get('scored_outcomes')} · leakage-flag days: {meta.get('leakage_flag_days')}",
+        f"- packet versions (days): {meta.get('packet_versions')} · lived fan-in: {meta.get('fan_in')}",
         "",
         "| role | playbook | stats | inject brief (words) | n | hit_rate |",
         "|---|---|---|---|---|---|",
