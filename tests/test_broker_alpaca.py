@@ -81,6 +81,14 @@ class FakeAlpaca:
             return 207, []
         if path.endswith("/v2/account/activities") and method == "GET":
             return 200, list(self.activities)
+        if "/v2/orders/" in path and method == "DELETE":
+            o = self.orders.get(path.rsplit("/", 1)[1])
+            if o is None:
+                return 404, {"message": "order not found"}
+            if o["status"] not in ("accepted", "new"):
+                return 422, {"message": f"order is {o['status']}"}
+            o["status"] = "pending_cancel" if getattr(self, "slow_cancel", False) else "canceled"
+            return 204, None
         if "/v2/orders/" in path and method == "GET":
             return 200, self.orders[path.rsplit("/", 1)[1]]
         if path.endswith("/v2/stocks/snapshots"):

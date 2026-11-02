@@ -94,3 +94,24 @@ def interval_coverage(intervals, realised, nominal: float) -> dict:
     lo, hi = wilson_interval(hits, n)
     return {"coverage": hits / n, "nominal": nominal, "n": n, "wilson95": [lo, hi],
             "nominal_inside_ci": lo <= nominal <= hi}
+
+
+def brier_skill(ps, outcomes, ref_ps, n_bins=10) -> dict:
+    """D-146: Brier skill score vs a reference forecast (e.g. PIT climatology) + Murphy decomposition.
+    BSS = 1 - Brier / Brier_ref; Brier = REL - RES + UNC (binned). Score each question separately; never pool."""
+    if not ps or len(ps) != len(outcomes) or len(ps) != len(ref_ps):
+        raise ValueError("ps, outcomes and ref_ps must be non-empty and aligned")
+    for p in list(ps) + list(ref_ps):
+        _check_p(p)
+    ys = [1.0 if o else 0.0 for o in outcomes]
+    n = len(ys)
+    bs = sum((p - y) ** 2 for p, y in zip(ps, ys)) / n
+    br = sum((p - y) ** 2 for p, y in zip(ref_ps, ys)) / n
+    yb = sum(ys) / n
+    bins = {}
+    for p, y in zip(ps, ys):
+        bins.setdefault(min(int(p * n_bins), n_bins - 1), []).append((p, y))
+    rel = sum(len(b) * (sum(p for p, _ in b) / len(b) - sum(y for _, y in b) / len(b)) ** 2 for b in bins.values()) / n
+    res = sum(len(b) * (sum(y for _, y in b) / len(b) - yb) ** 2 for b in bins.values()) / n
+    return {"n": n, "brier": bs, "brier_ref": br, "bss": (1 - bs / br) if br > 0 else None,
+            "rel": rel, "res": res, "unc": yb * (1 - yb), "base_rate": yb}

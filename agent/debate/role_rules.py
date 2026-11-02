@@ -21,14 +21,16 @@ Time Machine. When a licence-clean 5-minute pool is in memory, the printed verdi
 
 Always-bet. QNT and MAC each propose at least one directional scorable thesis. Abstain only for no_capital_under_brakes or a scorable hold_thesis. Rounds continue until one full round adds no new material objection, no new evidence and no probability change.
 
+Base rate (D-144). Without a second channel (an evidence id that the base rate does not already carry) or an edge the counterfactual backtest reports as `better` (|t| >= 2, n >= 30), a role's p(up) is the point-in-time historical base rate of that series, not 0.5 and not the role's own tilt. In the lived hist-sim packet the base rate is `bt:climatology` (share of scored outcomes that resolved up, settled by the as-of). In a live packet it is the base rate printed by the scoring tool; when no base rate is printed, p stays at 0.5 and the size stays minimal. A tilt away from the base rate cites the second channel or the backtest verdict. This applies forward; recorded lessons are not rewritten.
+
 Dreaming. A weekly job may propose prompt, catalogue and lesson edits under docs/proposals/ or learning/. It does not apply them. Proposals feed the next simulated day as text to review, not as facts.
 """
 
 _ROLE = {
-    "QNT": "QNT writes the quant thesis from packet facts only. Evidence ids are required. A near-baseline probability is allowed and is sized small.",
-    "MAC": "MAC writes the macro thesis from packet facts only, including calendar rows and 8-K tags. Item 2.02 is an earnings tag, not a price.",
+    "QNT": "QNT writes the quant thesis from packet facts only. Evidence ids are required. A near-baseline probability is allowed and is sized small. No second channel and no demonstrated edge: p is the base rate (`bt:climatology` in the lived packet), not 0.5.",
+    "MAC": "MAC writes the macro thesis from packet facts only, including calendar rows and 8-K tags. Item 2.02 is an earnings tag, not a price. A macro tilt away from the base rate needs an evidence id that the base rate does not carry.",
     "ADV": "ADV attacks from a fresh context. Fill all three lenses. Do not ask for the other role's chat.",
-    "JUI": "JUI copies the printed score line. The lens majority is an input, not a vote. JUI does not debate.",
+    "JUI": "JUI copies the printed score line. The lens majority is an input, not a vote. JUI does not debate. When no thesis cites a second channel or a demonstrated edge, JUI closes M0_after at the base rate, not at 0.5; Brier is judged per question against that base rate (BSS).",
     "RSK": "RSK copies the printed size line. A PASS is that fingerprint on that date only. An exit is not blocked by a day limit. The daily risk budget is the sum of max losses at stops, win or lose.",
     "EXE": "EXE submits only an order whose risk PASS matches today's fingerprint. An edit requires a new check. EXE does not choose the size.",
 }

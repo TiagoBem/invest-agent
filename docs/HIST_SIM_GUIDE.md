@@ -244,6 +244,42 @@ The resume runs the current code on new days only, so the packet, prompt and fan
 - **Host tools:** `host_peek.py --rules` once per session; `host_peek.py` skips stale requests (the unanswered v1 request for 2005-09-01 written before the pause is one) and prints context, events and gaps; `host_answer.py --require-roles` checks roles and evidence before writing.
 - **Unchanged:** the 1478 finished days, `state.json` semantics (new counters are added with defaults), the rule brain, and the PR #3 file-queue runner.
 
+### 7.2 Counterfactual backtest inside the daily passes (D-143)
+
+Backtesting runs inside the simulation, not beside it. When a bet settles, `scripts/historical_sim/backtest.py` scores a fixed menu on the same made-day fields and the same revealed outcome:
+
+| strategy | p | weight |
+|---|---|---|
+| ACTUAL | the day's M0_after | the day's weight |
+| FLAT | 0.5 | 0 |
+| BASE_M0 | M0_before | rule RSK (`edge * 0.5`, cap 3%) |
+| RULE_INRUN | rule_dac_v1 draft, same day and state | rule weight |
+| RULE_CONTROL (offline) | rule tree `advanced/`, same made-day | its weight |
+| BLEND_50 | midpoint of M0_before and M0_after | rule RSK |
+| ACTUAL_HALF / ACTUAL_RSK / ACTUAL_CAP | M0_after | half / rule RSK / ±3% |
+| ROLE_QNT, ROLE_MAC, ROLE_host_QNT, ROLE_host_MAC | one role alone | rule RSK |
+
+- Metrics: Brier, the P&L proxy (`weight * ret`, the settlement `ret`), hit, best strategy by Brier and by P&L. Cumulative paired differences vs ACTUAL with a t statistic; `better` / `worse` need |t| >= 2 and n >= 30, otherwise `not_demonstrated`.
+- Where it lands: `settled[].backtest` in each day lesson, a `backtest <series>:` lesson line, `state.agg.backtest`, the monthly consolidated record, `progress_advanced.json` (`backtest`), the host packet (`backtest_so_far`, evidence id `bt:cumulative`, outcomes revealed by the as-of only), `host_peek` (BT and BT-HIST lines), and a per-role section in `INJECT_<ROLE>.md`.
+- Offline: `python3 -m scripts.historical_sim.backtest --root lived --control rule` recomputes every scored lived outcome into `advanced_lived/backtest/` (`counterfactual.jsonl`, `summary.json`, `BACKTEST.md`). It reads lessons and decisions and never writes them; run it before `inject_role_expertise`.
+- Not a strategy search: the menu is fixed before any outcome, nothing is fitted, and host-derived rows keep the parametric leakage flag. Finished days are not re-run.
+
+### 7.3 Brier minimization tools (D-144, D-145)
+
+- **Recalibration rows.** `ACTUAL_RECAL` and `BASE_M0_RECAL` are D-143 menu rows: a per-series shrunk histogram map fitted only on outcomes settled on or before the made-day, identity below 30 known outcomes, updated after the bet is scored. Maps are in `state.agg.recal`; a tree checkpointed before D-145 re-seeds them from its own lessons at runner start. `promotion_gate` in `backtest.py` (also printed by the CLI and stored in `summary.json`) says whether a row is `better`; promotion to the actual probability needs that verdict and a decision-log entry.
+- **Base-rate rule.** The host packet carries `climatology` (`bt:climatology`): PIT share of up outcomes per series plus a running check of base rate vs 0.5. Standing rule `Base rate (D-144)` in `role_rules.py`: without a second channel or a demonstrated edge, p(up) is that base rate, not 0.5.
+- **Model-only volatility questions.** `python3 -m scripts.historical_sim.vol_questions --root lived --write` scores `ust10y_vol` and `eurusd_vol` (next |change| above the trailing-250 median) with a fixed online logistic, BSS vs PIT climatology, labels revealed by the tree's clock only; no host tokens. Output `backtest/VOL_QUESTIONS.md`.
+- **Decomposition.** `python3 -m scripts.historical_sim.brier_decompose --write` (REL / RES / UNC, BSS per strategy).
+- Brier 0.00 on market direction is perfect foresight, not a target; the headline is BSS per question.
+
+### 7.4 Brier levers (D-146)
+
+- `python3 -m scripts.historical_sim.brier_levers --root lived --write` → `backtest/BRIER_LEVERS.md`, `brier_levers.json`. Read-only on lessons, decisions and state.
+- **Questions (model-only, no host tokens):** direction 5d/20d, 5-day realized-variance regime, 80% band, FOMC hike / cut within 20 observations (3m bill and 2y vs target), CPI YoY up (base effect). Online logistic with offset logit(PIT climatology), L2 toward it; delayed-label queue (a label enters only once settled on or before the made-day). One BSS per question with HAC t, Holm adjustment, a naive persistence reference and BSS vs 0.5.
+- **Combiners over lived rows:** TEMP_BASE_M0 / TEMP_ACTUAL (Platt around climatology), EQ_POOL_LF, BW_POOL_LF / _ALL (Brier-weighted linear pool), STACK_LF / _ALL, GATE_SMS (trailing superior-set gate). `promotable` needs `better` vs climatology and vs ACTUAL (HAC |t| >= 2, n >= 30) and Romano-Wolf p_adj < 0.05, plus a decision-log entry.
+- **Conformal:** adaptive conformal inference on the EWMA-scaled change, nominal 80%, coverage reported.
+- **Runner (next restart):** host packet `model_questions` (`bt:levers`) with p_model, PIT climatology, p_use and BSS so far; forecasts made strictly before the as-of day. `progress_advanced.json` carries `brier_levers`.
+
 ---
 
 ## 8. From simulation to the live team: expertise distillation and injection
@@ -271,6 +307,9 @@ cat studies/historical_sim/advanced_lived/control/status.json
 tail -5 studies/historical_sim/advanced_lived/host_responder_status.jsonl
 python3 scripts/historical_sim/host_peek.py
 python3 -m scripts.historical_sim.read_lessons --n 5 --root advanced_lived --kind all
+python3 -m scripts.historical_sim.backtest --root lived          # counterfactual table -> advanced_lived/backtest/ (D-143)
+python3 -m scripts.historical_sim.vol_questions --root lived --write   # model-only vol questions, BSS (D-145)
+python3 -m scripts.historical_sim.brier_decompose --write        # REL/RES/UNC per strategy (D-144)
 python3 -m scripts.historical_sim.inject_role_expertise          # refresh dossiers + briefs (read-only on the run)
 cat studies/historical_sim/advanced/progress_advanced.json       # baseline, read only
 python3 -m unittest tests.test_historical_sim

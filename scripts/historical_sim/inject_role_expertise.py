@@ -58,11 +58,133 @@ def packet_v2_section(role: str) -> str:
             "5-minute pool, historical BEA/BLS calendars, SEC 8-K tags.\n\n- " + PACKET_V2[role] + "\n")
 
 
+# D-143: the counterfactual backtest table, read from <root>/backtest/summary.json (written by
+# `python3 -m scripts.historical_sim.backtest`). Each role reads the strategies it owns.
+BACKTEST_FOCUS = {
+    "QNT": ("ROLE_QNT", "ROLE_host_QNT", "BASE_M0", "BASE_M0_RECAL", "RULE_INRUN", "RULE_CONTROL"),
+    "MAC": ("ROLE_MAC", "ROLE_host_MAC", "BASE_M0", "BASE_M0_RECAL", "RULE_INRUN", "RULE_CONTROL"),
+    "ADV": ("BASE_M0", "BLEND_50", "ACTUAL_RECAL", "RULE_INRUN", "RULE_CONTROL", "ROLE_QNT", "ROLE_MAC"),
+    "JUI": ("BASE_M0", "BLEND_50", "ACTUAL_RECAL", "BASE_M0_RECAL", "RULE_INRUN", "RULE_CONTROL"),
+    "RSK": ("FLAT", "ACTUAL_HALF", "ACTUAL_RSK", "ACTUAL_CAP"),
+    "EXE": ("FLAT", "ACTUAL_HALF", "ACTUAL_RSK", "ACTUAL_CAP"),
+}
+BACKTEST_USE = {
+    "QNT": "If ROLE_QNT is not `better` than BASE_M0, a momentum tilt is a prior to shrink, not a thesis to size.",
+    "MAC": "If ROLE_MAC is not `better` than BASE_M0, a macro channel needs a packet evidence id that the base rate lacks.",
+    "ADV": "Attack any proposal whose strategy family is `worse` than BASE_M0 or RULE_CONTROL in this table.",
+    "JUI": "When BASE_M0 or BLEND_50 is `better` on Brier, shrink M0_after toward M0_before; `not_demonstrated` is not edge. ACTUAL_RECAL replaces the actual probability only after it is `better` (|t| >= 2) and a decision-log entry promotes it.",
+    "RSK": "Size from the P&L verdicts: a sizing variant that is `better` with |t| >= 2 may replace the default; otherwise keep the cap tight.",
+    "EXE": "No sizing variant changes execution unless RSK adopts it; never improvise size from this table.",
+}
+
+
+def backtest_section(role: str, doc: dict | None) -> str:
+    if not doc or not doc.get("summary"):
+        return ""
+    rows = (doc["summary"].get("ALL") or {})
+    act = rows.get("ACTUAL")
+    if not act:
+        return ""
+    out = ["", "", f"## Counterfactual backtest (D-143, {doc.get('n_outcomes')} scored outcomes settled "
+           f"{doc.get('first_settle')} → {doc.get('last_settle')})", "",
+           "Same as-of inputs, same revealed outcome; paired difference vs ACTUAL. `better`/`worse` only with "
+           "|t| >= 2 and n >= 30, otherwise `not_demonstrated`. Tool-printed by `scripts/historical_sim/backtest.py`.", "",
+           f"- ACTUAL: Brier {act['brier']:.4f}, P&L sum {act['pnl_sum']:+.5f}, hit {pct(act.get('hit_rate'))}"]
+    for name in BACKTEST_FOCUS[role]:
+        r = rows.get(name)
+        if not r:
+            continue
+        tag = "" if r.get("leakage_free") else " [host-derived]"
+        out.append(f"- {name}{tag} n={r['n']}: Brier {r['brier']:.4f} (d {r['d_brier_vs_actual']:+.5f}, t {r['t_brier']}, "
+                   f"{r['brier_verdict']}); P&L d {r['d_pnl_vs_actual']:+.5f} (t {r['t_pnl']}, {r['pnl_verdict']})")
+    out += ["", "- " + BACKTEST_USE[role]]
+    return "\n".join(out) + "\n"
+
+
+# D-144: standing base-rate rule with the tool-printed PIT base rate per series (summary.json "climatology").
+BASE_RATE_USE = {
+    "QNT": "No second channel and no `better` verdict: p(up) = base rate of the series, sized small.",
+    "MAC": "A macro tilt away from the base rate cites an evidence id the base rate lacks; otherwise p(up) = base rate.",
+    "ADV": "Attack any p away from the base rate that cites neither a second channel nor a `better` backtest verdict.",
+    "JUI": "No thesis with a second channel or a demonstrated edge: close M0_after at the base rate, not 0.5. Judge Brier per question against the base rate (BSS), never one pooled number.",
+    "RSK": "A p at the base rate is no edge: size at the floor or flat.",
+    "EXE": "A day closed at the base rate carries no new exposure unless RSK prints a size.",
+}
+
+
+def base_rate_section(role: str, doc: dict | None) -> str:
+    clim = (doc or {}).get("climatology") or {}
+    rows = clim.get("series") or {}
+    out = ["", "", "## Base rate (D-144)", "",
+           "Without a second channel or a demonstrated edge, p(up) is the point-in-time base rate, not 0.5 "
+           "(lived packet id `bt:climatology`)."]
+    if rows:
+        out.append("Tool-printed base rates (scored outcomes settled through " + str(clim.get("through")) + "): "
+                   + "; ".join(f"{s} {r['base_rate_up']:.3f} (n={r['n']})" for s, r in sorted(rows.items())) + ".")
+    out += ["", "- " + BASE_RATE_USE[role]]
+    return "\n".join(out) + "\n"
+
+
+# D-146: per-question BSS of the model-only questions and the combiner verdicts (backtest/brier_levers.json).
+LEVERS_FOCUS = {
+    "QNT": ("ust10y_vol_5d", "eurusd_vol_5d", "ust10y_band80", "eurusd_band80", "ust10y_dir_5d", "eurusd_dir_5d",
+            "ust10y_dir_20d", "eurusd_dir_20d"),
+    "MAC": ("fed_hike_20d", "fed_cut_20d", "cpi_yoy_up", "ust10y_dir_20d", "eurusd_dir_20d"),
+    "ADV": ("ust10y_dir_5d", "eurusd_dir_5d", "ust10y_dir_20d", "eurusd_dir_20d", "fed_hike_20d", "fed_cut_20d"),
+    "JUI": ("ust10y_vol_5d", "ust10y_band80", "fed_hike_20d", "fed_cut_20d", "cpi_yoy_up", "ust10y_dir_5d"),
+    "RSK": ("ust10y_vol_5d", "eurusd_vol_5d", "ust10y_band80", "eurusd_band80"),
+    "EXE": ("ust10y_vol_5d", "eurusd_vol_5d"),
+}
+LEVERS_USE = {
+    "QNT": "Momentum 5d/20d is `worse` than the base rate: do not size a trend on it. Volatility and band questions carry the resolution; cite `bt:levers` p_use for regime, not for direction.",
+    "MAC": "FOMC hike/cut 20d from the 3m bill and 2y vs target carries large BSS: cite `bt:levers` fed_* p_use before any policy-path claim; CPI YoY-up uses the base effect (small n).",
+    "ADV": "Attack any direction thesis built on 5d/20d momentum (tool verdict `worse`) and any policy claim that contradicts `bt:levers` fed_* p_use without new evidence.",
+    "JUI": "Score each question by its own BSS vs PIT climatology; never pool. A combiner replaces the actual probability only when `promotable` (HAC |t| >= 2 vs CLIM and vs ACTUAL, Romano-Wolf p_adj < 0.05) and a decision-log entry promotes it.",
+    "RSK": "High p_use on vol_5d / low p_use on band80 = wider expected moves: cut size or widen stops; never add size on a direction call from these.",
+    "EXE": "Volatility context only: execution size still comes from RSK.",
+}
+
+
+def levers_section(role: str, doc: dict | None) -> str:
+    q = (doc or {}).get("questions") or {}
+    if not q:
+        return ""
+    out = ["", "", f"## Brier levers (D-146, labels revealed through {doc.get('through')})", "",
+           "Model-only PIT questions, BSS vs PIT climatology (HAC t; Holm over the family). Tool-printed by "
+           "`scripts/historical_sim/brier_levers.py`; lived packet id `bt:levers`."]
+    for k in LEVERS_FOCUS[role]:
+        r = q.get(k)
+        if r and r.get("n"):
+            out.append(f"- {k} n={r['n']}: BSS {r['bss']:+.4f} (t {r['t_hac']}, {r['verdict']}; vs naive "
+                       f"{r.get('bss_vs_naive', 0):+.4f})")
+    promo = [f"{s}:{k}" for s, c in sorted((doc.get("combiners") or {}).items())
+             for k, v in sorted((c.get("levers") or {}).items()) if v.get("promotable")]
+    out.append("- Direction combiners (stack / Brier-weighted pool / temperature / gate): "
+               + (", ".join(promo) + " promotable" if promo else "none promotable; direction stays at ACTUAL / base rate"))
+    out += ["", "- " + LEVERS_USE[role]]
+    return "\n".join(out) + "\n"
+
+
+def load_levers(root: Path) -> dict | None:
+    try:
+        return json.loads((Path(root) / "backtest" / "brier_levers.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def load_backtest(root: Path) -> dict | None:
+    p = Path(root) / "backtest" / "summary.json"
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 def words(s: str) -> int:
     return len(s.split())
 
 
-def brief(role: str, j: dict, max_words: int) -> str:
+def brief(role: str, j: dict, max_words: int, backtest: dict | None = None, levers: dict | None = None) -> str:
     head = [
         f"# INJECT {role} — experiência vivida (hist-sim {j['first_day']} → {j['last_day']})",
         "",
@@ -100,7 +222,8 @@ def brief(role: str, j: dict, max_words: int) -> str:
         parts = head + body + foot
         text = "\n".join(parts)
     # D-126..D-132 (PR #6): every role carries the same standing rules, outside the lived-experience word budget
-    return text + "\n\n## Regras permanentes (D-126..D-132)\n\n" + rules_for(role) + packet_v2_section(role)
+    return (text + "\n\n## Regras permanentes (D-126..D-132)\n\n" + rules_for(role) + packet_v2_section(role)
+            + backtest_section(role, backtest) + base_rate_section(role, backtest) + levers_section(role, levers))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -116,10 +239,12 @@ def main(argv: list[str] | None = None) -> int:
         export_main(["--root", str(root)])
     rows = []
     meta = {}
+    bt = load_backtest(root)
+    lv = load_levers(root)
     for role in ROLES:
         j = json.loads((outdir / f"{role}.json").read_text(encoding="utf-8"))
         meta = j
-        t = brief(role, j, a.max_words)
+        t = brief(role, j, a.max_words, bt, lv)
         (outdir / f"INJECT_{role}.md").write_text(t, encoding="utf-8")
         rows.append((role, words(t), j))
     now = datetime.now(LISBON).strftime("%Y-%m-%d %H:%M %Z")
@@ -131,6 +256,8 @@ def main(argv: list[str] | None = None) -> int:
         f"- days_covered: {meta.get('days_covered')} / {meta.get('days_total')} ({meta.get('first_day')} → {meta.get('last_day')})",
         f"- brain days: {meta.get('brain_days')} · scored outcomes: {meta.get('scored_outcomes')} · leakage-flag days: {meta.get('leakage_flag_days')}",
         f"- packet versions (days): {meta.get('packet_versions')} · lived fan-in: {meta.get('fan_in')}",
+        f"- counterfactual backtest (D-143): " + (f"{bt.get('n_outcomes')} outcomes, `backtest/BACKTEST.md`" if bt else
+                                                 "not computed (run `python3 -m scripts.historical_sim.backtest`)"),
         "",
         "| role | playbook | stats | inject brief (words) | n | hit_rate |",
         "|---|---|---|---|---|---|",

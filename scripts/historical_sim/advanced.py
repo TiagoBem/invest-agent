@@ -34,7 +34,9 @@ from agent.core.pit import LeakageError
 from agent.debate.role_rules import HOST_PROMPT_LINE, ROLES as DAC_ROLES, rules_for
 
 from .advanced_debate_host import ROLES, rule_debate
-from .clock import STUDIES, TARGET, as_of_dt
+from . import backtest as _bt
+from . import brier_levers as _bl
+from .clock import CACHE, STUDIES, TARGET, as_of_dt
 from .corpus import visible_points
 from .load import load_corpus
 from .pit_context import COVERAGE_VERSION, OUT_OF_SCOPE, PACKET_VERSION, build_context
@@ -252,6 +254,7 @@ def _host_debate(pk: dict, draft: dict, provider) -> dict | None:
         if not 0.0 < p < 1.0:
             continue
         tgt["m0_after_rule"] = tgt["m0_after"]
+        tgt["weight_rule"] = tgt["weight"]  # D-143: the rule draft stays scoreable as a counterfactual
         tgt["m0_after"] = p
         if "weight" in t:
             tgt["weight"] = max(-0.03, min(0.03, float(t["weight"])))
@@ -324,9 +327,20 @@ def _settle(corpus, as_of: datetime, st: dict) -> list[dict]:
         else:
             a["helped"] += 1
             note = f"debate beat base: post {pend['post']:.3f} vs pre {pend['pre']:.3f}, outcome {'up' if up else 'down'}"
-        done.append({"series": s, "status": "scored", "obs": pt.obs, "made_day": pend["day"], "up": bool(up),
-                     "move": move, "brier_pre": b_pre, "brier_post": b_post, "pnl_frac": pnl,
-                     "reveal_at": _iso(pt.pub), "broken_inference_note": note, "brain": pend["brain"]})
+        rec = {"series": s, "status": "scored", "obs": pt.obs, "made_day": pend["day"], "up": bool(up),
+               "move": move, "brier_pre": b_pre, "brier_post": b_post, "pnl_frac": pnl,
+               "reveal_at": _iso(pt.pub), "broken_inference_note": note, "brain": pend["brain"]}
+        # D-143: counterfactual backtest on the same made-day fields and the same revealed outcome. Additive; a
+        # failure here never blocks settlement (the day is still scored, the block is just absent).
+        try:
+            # D-144: ACTUAL_RECAL / BASE_M0_RECAL use the per-series PIT recalibration maps in agg["recal"]
+            bt = _bt.score_pending(pend, bool(up), ret, recal=a.setdefault("recal", {}), series=s,
+                                   settle_day=as_of.date().isoformat())
+            _bt.accumulate(a.setdefault("backtest", {}), s, bt)
+            rec["backtest"] = bt
+        except Exception as exc:  # noqa: BLE001
+            rec["backtest_error"] = f"{type(exc).__name__}: {exc}"[:160]
+        done.append(rec)
     # Hedge weights from decayed log-loss (scored outcomes only)
     for s in ("ust10y", "eurusd", "us_mkt"):
         ls = {r: st["loss"].get(f"{s}:{r}") for r in ROLES}
@@ -343,6 +357,9 @@ def _lesson_text(day: str, settled: list[dict], deb: dict) -> str:
     for x in settled:
         if x["status"] == "scored":
             parts.append(f"{x['series']}: {x['broken_inference_note']}")
+    for x in settled:
+        if x["status"] == "scored" and x.get("backtest"):
+            parts.append(_bt.lesson_note(x["series"], x["backtest"]))
     for s, t in deb["targets"].items():
         if t["adv_attack"] != "no attack sustained":
             parts.append(f"ADV on {s}: {t['adv_attack'].split(';')[0]}")
@@ -368,9 +385,26 @@ def _consolidated(st: dict, month: str) -> dict:
         txt.append(f"{s}: debate {'improves' if d > 0 else 'does not improve'} on base by {d:+.5f} Brier (n={c['n']})")
     if best:
         txt.append(f"most reliable role so far {best[0][1]} hit {best[0][0]:.3f}; weakest {best[-1][1]} hit {best[-1][0]:.3f}")
-    return {"record_type": "consolidated", "day": st["last_day"], "month": month, "calibration": cal,
-            "roles": roles, "nav": st["nav"], "lesson": " | ".join(txt) or "too few scored outcomes",
-            "parametric_leakage_risk": False, "brain": "orchestrator_stats"}
+    rec = {"record_type": "consolidated", "day": st["last_day"], "month": month, "calibration": cal,
+           "roles": roles, "nav": st["nav"], "lesson": " | ".join(txt) or "too few scored outcomes",
+           "parametric_leakage_risk": False, "brain": "orchestrator_stats"}
+    if a.get("backtest"):  # D-143: cumulative counterfactual table (outcomes settled since backtest was enabled)
+        rec["backtest"] = _bt.summarize(a["backtest"])
+        rec["backtest_version"] = _bt.BT_VERSION
+    return rec
+
+
+def _levers_headline(root: Path) -> dict | None:
+    """D-146: per-question BSS headline from the offline backtest/brier_levers.json (never one pooled Brier)."""
+    try:
+        doc = json.loads((root / "backtest" / "brier_levers.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    q = {k: {"bss": v.get("bss"), "verdict": v.get("verdict"), "n": v.get("n")}
+         for k, v in (doc.get("questions") or {}).items() if v.get("n")}
+    promo = sorted(f"{s}:{k}" for s, c in (doc.get("combiners") or {}).items()
+                   for k, v in (c.get("levers") or {}).items() if v.get("promotable"))
+    return {"through": doc.get("through"), "questions_bss": q, "promotable_combiners": promo}
 
 
 def _progress(path: Path, st: dict, phase: str, total: int, t0: float, done0: int, target: date, extra=None):
@@ -394,6 +428,8 @@ def _progress(path: Path, st: dict, phase: str, total: int, t0: float, done0: in
                                            "ECB USDJPY/GBPUSD/USDCHF crosses, NY Fed EFFR + FOMC target (2000-07+), "
                                            "CFTC TFF positioning (2006-06+), GDELT when loaded"},
            "packet_version": PACKET_VERSION, "prompt_version": PROMPT_VERSION, "fan_in": a.get("fan_in", {}),
+           "backtest": (_bt.summarize(a["backtest"]).get("ALL") if a.get("backtest") else None),
+           "brier_levers": _levers_headline(path.parent),
            "gaps": ["GDELT corpus not on disk (news channel ABSENT; wiring present)",
                     "no single-stock/daily equity bars before IEX",
                     "no LLM provider on box: rule_dac_v1 brain unless a host answers the file queue",
@@ -419,6 +455,12 @@ def run(target: date, max_days: int = 0, host_queue: str | None = None, host_wai
     st = json.loads(sp.read_text()) if sp.exists() else fresh_state()
     _truncate_after(dp, st["last_day"])
     _truncate_after(lp, st["last_day"])
+    if "recal" not in st["agg"] and st["last_day"]:
+        # D-144: rebuild the PIT recalibration maps from the scored outcomes already checkpointed (read-only)
+        try:
+            st["agg"]["recal"] = _bt.recal_seed(OUT, st["last_day"])
+        except Exception:  # noqa: BLE001 - maps start empty; the RECAL rows stay identity until n >= 30
+            st["agg"]["recal"] = {}
     provider = None
     if host_queue:
         from agent.agents.providers import HostSessionProvider
@@ -443,6 +485,25 @@ def run(target: date, max_days: int = 0, host_queue: str | None = None, host_wai
             settled = _settle(corpus, as_of, st)
             pk = build_packet(corpus, as_of, st, prev_as_of=prev)
             deb = rule_debate(pk, st["stats"], st["weights"])
+            if provider is not None:
+                # D-143: the host sees its own cumulative counterfactual table (outcomes revealed by this as-of only)
+                btb = _bt.packet_block(st["agg"].get("backtest") or {}, st["last_day"])
+                if btb:
+                    pk["backtest_so_far"] = btb
+                    pk["evidence_ids"] = list(pk.get("evidence_ids") or []) + [btb["id"]]
+                # D-144: PIT base rate per series (standing rule: no second channel -> base rate, not 0.5)
+                clb = _bt.climatology_block(st["agg"].get("recal"), st["last_day"])
+                if clb:
+                    pk["climatology"] = clb
+                    pk["evidence_ids"] = list(pk.get("evidence_ids") or []) + [clb["id"]]
+                # D-146: model-only question forecasts (vol / band / FOMC / CPI) with their PIT BSS so far
+                try:
+                    lvb = _bl.packet_block(CACHE, d.isoformat())
+                except Exception:  # never block a lived day on the context block
+                    lvb = None
+                if lvb:
+                    pk["model_questions"] = lvb
+                    pk["evidence_ids"] = list(pk.get("evidence_ids") or []) + [lvb["id"]]
             if provider is not None and deb["targets"]:
                 deb = _host_debate(pk, deb, provider) or deb
             for s, t in deb["targets"].items():
@@ -454,7 +515,13 @@ def run(target: date, max_days: int = 0, host_queue: str | None = None, host_wai
                                     "roles": {r: v["p_after_adv"] for r, v in t["roles"].items() if r in ROLES},
                                     "raw": {r: v["p"] for r, v in t["roles"].items() if r in ROLES},
                                     "why": {r: v["why"] for r, v in t["roles"].items() if r in ROLES},
-                                    "brain": deb["brain"]}
+                                    "brain": deb["brain"],
+                                    # D-143 counterfactual inputs, frozen at the made-day
+                                    "dd": pk.get("drawdown", 0.0),
+                                    "rule_post": t.get("m0_after_rule", t["m0_after"]),
+                                    "rule_weight": t.get("weight_rule", t["weight"]),
+                                    "host": {r: v.get("p") for r, v in t["roles"].items()
+                                             if r in ("host_QNT", "host_MAC") and isinstance(v, dict)}}
             if pk["_mkt_last_obs"]:
                 st["mkt_last_obs"] = pk["_mkt_last_obs"]
             a = st["agg"]

@@ -210,6 +210,20 @@ Host-in-role, not per-bot; leakage-flagged; `us_mkt` too small (n ≈ 32) for co
 
 From D-141 every `INJECT_<ROLE>.md` ends with a packet v2 section: which lived channels exist (curve, FX crosses, EFFR and FOMC target, CFTC TFF, events, coverage) and one role-specific line on how to use them. Lived days after 2005-08-31 record a `fan_in` status with the same COMPLETE/DEGRADED semantics as §9–10. The briefs are priors, not evidence. See `HIST_SIM_GUIDE.md` §7.1.
 
+### 6.7 Base rate instead of 0.5 (D-144, D-145)
+
+Standing rule for every role (`agent/debate/role_rules.py`, so also `STANDING_RULES.md` and every INJECT brief): without a second channel (an evidence id the base rate does not already carry) or an edge the counterfactual backtest reports as `better` (|t| >= 2, n >= 30), p(up) is the point-in-time historical base rate of the series, not 0.5 and not the author's tilt.
+
+- **JUI.** When no thesis cites a second channel or a demonstrated edge, JUI closes M0_after at the base rate. In the lived packet the base rate is `bt:climatology`; in a live packet it is the base rate printed by the scoring tool, and when none is printed p stays at 0.5 with minimal size. JUI reports Brier per question as Brier skill score against that base rate, never one pooled Brier across easy and hard questions.
+- **QNT / MAC.** A tilt away from the base rate cites the second channel or the backtest verdict.
+- **ADV.** Attacks any p away from the base rate that cites neither.
+- `ACTUAL_RECAL` (recalibrated actual probability) stays a backtest row until `promotion_gate` reports `better` and a decision-log entry promotes it.
+- Recorded lessons are not rewritten; the rule applies forward.
+
+### 6.8 Brier levers in the briefs and JUI scoring (D-146)
+
+Every `INJECT_<ROLE>.md` ends with `## Brier levers (D-146)`: per-question BSS of the model-only questions (FOMC hike / cut 20d, 5-day volatility, 80% band, CPI YoY, momentum direction) and whether any direction combiner is promotable. Roles cite `bt:levers` p_use only where the tool verdict is `better`; momentum direction is `worse` and is not a sizing input. JUI scores live forecasts with `agent/evaluation/metrics.brier_skill(ps, outcomes, ref_ps)` (BSS vs the printed base rate + Murphy REL / RES / UNC), one question at a time.
+
 ## 7. Phase status
 | Phase | Status |
 |---|---|

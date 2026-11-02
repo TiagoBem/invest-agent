@@ -29,6 +29,8 @@ NY = ZoneInfo("America/New_York")
 REPO = Path(__file__).resolve().parents[2]
 PROTOCOL = REPO / "docs/protocols/ALPACA_PAPER_001_BASKET_SUBSET.md"
 SUMMARY_DIR = REPO / "reports/alpaca_paper"
+PROTECTIVE_TYPES = {"stop", "stop_limit", "trailing_stop"}
+CANCEL_CONFIRM_TRIES = 5
 TERMINAL = {"filled", "canceled", "expired", "rejected", "done_for_day", "replaced", "stopped", "suspended"}
 COST_BPS = {"us_equity": 10.0, "crypto": 15.0}     # shadow cost model: 5 bp fee/impact + half-spread (D-100 §1)
 CRYPTO_QTY_TOL = 0.005                              # crypto fees may be taken in the received coin
@@ -142,6 +144,7 @@ class Cycle:
         self.protocol_meta = None
         self.bar_pool = None
         self.timemachine_notes = []
+        self.close_stop_cancels = []
 
     # ---------------- helpers ----------------
     def _rec(self, rec):
@@ -534,7 +537,8 @@ class Cycle:
                        "mode": "submit" if self.submit else "dry-run", "n_planned": len(self.plan), "n_blocked": len(self.blocked),
                        "n_submitted": n_sub, "status": "complete" if not killed else "killed", "log": self.log[-20:]})
         out.update(mark=m, benchmark=self.benchmark, plan=self.plan, blocked=self.blocked, results=self.results, recon=self.recon, log=self.log, done_before=done,
-                   killed=killed, brake=brake, timemachine=self.timemachine_notes)
+                   killed=killed, brake=brake, timemachine=self.timemachine_notes,
+                   close_stop_cancels=self.close_stop_cancels)
         if self.phase == "close" and self.debate_dir and (self.debate_dir / "00_pacote.json").is_file():
             from ..debate.fan_in import close_day
             out["dac_status"] = close_day(self.debate_dir, write=bool(self.submit))
@@ -553,11 +557,6 @@ class Cycle:
         self.notes = notes
         bpos = {norm(p["symbol"]): p for p in self.broker.positions()}
         opn = self.broker.orders("open")
-        pend = {}
-        for o in opn:
-            k = norm(o["symbol"])
-            q = _f(o.get("qty")) - _f(o.get("filled_qty"))
-            pend.setdefault(k, {"buy": 0.0, "sell": 0.0})[o["side"]] += q
         tmap = {t["symbol"]: t for t in targets}
         for s in bpos:          # held but no longer a target -> target 0
             if not any(norm(t) == s for t in tmap):
@@ -589,6 +588,14 @@ class Cycle:
                         tmap[sym] = {"symbol": sym, "tier": "tactical", "weight": 0.0, "day_trade": True, "session_close": True,
                                      "thesis_id": intent.get("thesis_id"), "signal_ref": intent.get("signal_ref"),
                                      "stop_price": intent.get("stop_price")}
+            # D-146: a resting protective stop is not an exit at close. Cancel it first so the full held qty is sold.
+            flat = {norm(s) for s, t in tmap.items() if t.get("session_close")}
+            opn, bpos = self._clear_close_stops(opn, bpos, flat)
+        pend = {}
+        for o in opn:
+            k = norm(o["symbol"])
+            q = _f(o.get("qty")) - _f(o.get("filled_qty"))
+            pend.setdefault(k, {"buy": 0.0, "sell": 0.0})[o["side"]] += q
         allow = set(tmap)
         day_dd, week_dd = window_drawdowns(st, eq, sess["trading_date"])
         loss_streak = self._loss_streak_for_gate()
@@ -760,6 +767,52 @@ class Cycle:
         self._note_timemachine()
 
 
+    def _clear_close_stops(self, opn, bpos, flat):
+        """Close phase (D-146): cancel open protective sell stops (stop / stop_limit / trailing_stop) on symbols that must
+        flatten, confirm the cancel at the broker, and drop them from the open-order list so they are not counted as a
+        pending sell. Dry-run cancels nothing and plans the flatten as if the cancel succeeded. A stop whose cancel is not
+        confirmed stays counted (selling on top of it could oversell) and the symbol is reported as blocked."""
+        stops = [o for o in opn if o.get("side") == "sell" and norm(o["symbol"]) in flat
+                 and (o.get("type") or o.get("order_type")) in PROTECTIVE_TYPES]
+        if not stops:
+            return opn, bpos
+        ids = {o["id"] for o in stops}
+        if not self.submit:
+            for o in stops:
+                self.log.append(f"close: would cancel protective {o.get('type') or o.get('order_type')} {o['symbol']} "
+                                f"({o['id']}) before flattening")
+                self.close_stop_cancels.append({"symbol": o["symbol"], "id": o["id"], "status": "dry-run"})
+            return [o for o in opn if o["id"] not in ids], bpos
+        for o in stops:
+            try:
+                self.broker.cancel(o["id"])
+            except HTTPError as e:                      # e.g. 422 already filled/canceled; the status poll decides
+                self.log.append(f"close: cancel {o['symbol']} ({o['id']}) returned {e.status}: {str(e.message)[:120]}")
+        status = {}
+        waiting = set(ids)
+        for attempt in range(CANCEL_CONFIRM_TRIES):
+            for oid in sorted(waiting):
+                try:
+                    status[oid] = self.broker.order(oid).get("status")
+                except HTTPError as e:
+                    status[oid] = f"unknown ({e.status})"
+            waiting = {oid for oid in waiting if status.get(oid) not in TERMINAL}
+            if not waiting:
+                break
+            self.sleep(1)
+        for o in stops:
+            st = status.get(o["id"])
+            self.close_stop_cancels.append({"symbol": o["symbol"], "id": o["id"], "status": st})
+            if o["id"] in waiting:
+                self.log.append(f"close: protective stop {o['symbol']} ({o['id']}) still {st}; flatten not submitted")
+                self.blocked.append({"symbol": o["symbol"], "side": "sell",
+                                     "reason": f"close flatten: protective stop cancel not confirmed (status {st})"})
+            else:
+                self.log.append(f"close: protective stop {o['symbol']} ({o['id']}) -> {st}")
+        self.sync_orders()                              # writes order_end (or a late stop fill) before the flatten intent
+        bpos = {norm(p["symbol"]): p for p in self.broker.positions()}   # a stop may have filled during the cancel
+        return [o for o in opn if o["id"] not in ids or o["id"] in waiting], bpos
+
     def _note_timemachine(self):
         """Attach a tool verdict for each tactical buy. A missing pool degrades; it does not veto."""
         from . import timemachine as TM
@@ -831,6 +884,9 @@ def summary_pt(c: Cycle, out: dict) -> str:
         L.append(f"- **Ordens ({len(res)}):** " + "; ".join(f"{r['side']} {r['qty']:g} {r['symbol']} lim {r['limit']:g} ({r['status']})" for r in res[:40]))
     else:
         L.append("- **Ordens:** nenhuma (carteira já dentro das bandas).")
+    if out.get("close_stop_cancels"):
+        L.append("- **Stops protetores cancelados antes do fecho:** " + "; ".join(
+            f"{c['symbol']} ({c['status']})" for c in out["close_stop_cancels"][:10]))
     if out["blocked"]:
         L.append(f"- **Bloqueadas pelas regras ({len(out['blocked'])}):** " + "; ".join(f"{b['symbol']}: {b['reason']}" for b in out["blocked"][:10]))
     r = out["recon"] or {}

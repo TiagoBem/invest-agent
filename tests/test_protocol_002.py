@@ -142,6 +142,82 @@ class Protocol002(unittest.TestCase):
         self.assertTrue(sells[0]["session_close"])
         self.assertFalse(any(p["side"] == "buy" for p in out["plan"]))
 
+    def _held_tactical_with_stop(self, fa, stop_type="stop_limit", side_type=None):
+        """ZZZ bought (tactical) and protected by a resting midday stop for the full qty (incident 2026-11-02, UUP)."""
+        led = BrokerLedger(self.p / "broker.jsonl")
+        led.append({"record_type": "open", "start_cash": 100000.0, "start_equity": 100000.0,
+                    "protocol": {"path": PROTO, "sha256": _sha(PROTO), "protocol_id": "ALPACA-PAPER-002"}})
+        led.append({"record_type": "intent", "cid": "ia-ut-zzz", "trading_date": "2026-10-21", "phase": "open",
+                    "symbol": "ZZZ", "side": "buy", "qty": 10, "limit_price": 10, "tier": "tactical",
+                    "asset_class": "us_equity", "thesis_id": "DAC-UT", "stop_price": 9.0})
+        led.append({"record_type": "ack", "cid": "ia-ut-zzz", "broker_order_id": "oid-z", "status": "filled"})
+        led.append({"record_type": "fill", "cid": "ia-ut-zzz", "broker_order_id": "oid-z", "symbol": "ZZZ",
+                    "side": "buy", "qty": 10, "price": 10, "modelled_cost_usd": 0})
+        led.append({"record_type": "order_end", "cid": "ia-ut-zzz", "status": "filled"})
+        led.append({"record_type": "intent", "cid": "ia-ut-zzz-stop", "trading_date": "2026-10-21", "phase": "midday",
+                    "symbol": "ZZZ", "side": "sell", "qty": 10, "limit_price": 8.95, "stop_price": 9.0, "tier": "tactical",
+                    "asset_class": "us_equity", "thesis_id": "DAC-UT", "order_type": stop_type})
+        led.append({"record_type": "ack", "cid": "ia-ut-zzz-stop", "broker_order_id": "oid-stop", "status": "accepted"})
+        fa.cash = 99900.0
+        fa.positions["ZZZ"] = {"qty": 10, "cls": "us_equity", "cost": 100}
+        fa.orders["oid-stop"] = {"id": "oid-stop", "client_order_id": "ia-ut-zzz-stop", "symbol": "ZZZ", "side": "sell",
+                                 "qty": "10", "limit_price": "8.95", "stop_price": "9", "type": stop_type,
+                                 "time_in_force": "day", "status": "accepted", "filled_qty": "0", "filled_avg_price": None}
+        return led
+
+    def test_close_cancels_protective_stop_then_flattens(self):
+        fa = FakeAlpaca()
+        led = self._held_tactical_with_stop(fa)
+        out = self.cycle(fa, submit=True, session_phase="close").run()
+        self.assertFalse(out["killed"], (out["recon"], out["log"]))
+        self.assertEqual(fa.orders["oid-stop"]["status"], "canceled")
+        sells = [p for p in out["plan"] if p["symbol"] == "ZZZ" and p["side"] == "sell"]
+        self.assertEqual(len(sells), 1, (out["blocked"], out["log"]))
+        self.assertAlmostEqual(sells[0]["qty"], 10.0)
+        self.assertEqual(sells[0]["pending_sell"], 0.0)
+        self.assertTrue(sells[0]["session_close"])
+        self.assertEqual(sells[0]["order_type"], "limit")
+        calls = [(m, u.split("?")[0].rsplit("/v2/", 1)[1]) for m, u in fa.calls]
+        i_cancel = calls.index(("DELETE", "orders/oid-stop"))
+        i_sell = max(i for i, c in enumerate(calls) if c == ("POST", "orders"))
+        self.assertLess(i_cancel, i_sell)
+        self.assertTrue(any(r["symbol"] == "ZZZ" and r["side"] == "sell" for r in out["results"]))
+        self.assertEqual(led.state()["orders"]["ia-ut-zzz-stop"]["status"], "canceled")
+        self.assertEqual(out["close_stop_cancels"], [{"symbol": "ZZZ", "id": "oid-stop", "status": "canceled"}])
+
+    def test_close_cancels_plain_stop_too(self):
+        fa = FakeAlpaca()
+        self._held_tactical_with_stop(fa, stop_type="stop")
+        out = self.cycle(fa, submit=True, session_phase="close").run()
+        self.assertEqual(fa.orders["oid-stop"]["status"], "canceled")
+        self.assertTrue(any(p["symbol"] == "ZZZ" and p["side"] == "sell" and p["qty"] == 10 for p in out["plan"]))
+
+    def test_close_dry_run_plans_flatten_without_cancelling(self):
+        fa = FakeAlpaca()
+        self._held_tactical_with_stop(fa)
+        out = self.cycle(fa, session_phase="close").run()
+        self.assertEqual(fa.orders["oid-stop"]["status"], "accepted")
+        self.assertFalse(any(m == "DELETE" for m, _ in fa.calls))
+        sells = [p for p in out["plan"] if p["symbol"] == "ZZZ" and p["side"] == "sell"]
+        self.assertEqual(len(sells), 1, out["blocked"])
+        self.assertAlmostEqual(sells[0]["qty"], 10.0)
+        self.assertTrue(any("would cancel protective" in line for line in out["log"]))
+
+    def test_close_unconfirmed_cancel_blocks_instead_of_overselling(self):
+        fa = FakeAlpaca()
+        fa.slow_cancel = True
+        self._held_tactical_with_stop(fa)
+        out = self.cycle(fa, submit=True, session_phase="close").run()
+        self.assertFalse(any(p["symbol"] == "ZZZ" and p["side"] == "sell" for p in out["plan"]))
+        self.assertTrue(any("cancel not confirmed" in b.get("reason", "") for b in out["blocked"]), out["blocked"])
+
+    def test_midday_keeps_the_protective_stop(self):
+        fa = FakeAlpaca()
+        self._held_tactical_with_stop(fa)
+        self.cycle(fa, submit=True, session_phase="midday").run()
+        self.assertEqual(fa.orders["oid-stop"]["status"], "accepted")
+        self.assertFalse(any(m == "DELETE" for m, _ in fa.calls))
+
     def test_day_and_loss_brakes_are_002_only(self):
         L = limits_for("002")
         o = {"symbol": "SPY", "side": "buy", "qty": 1, "limit_price": 100, "ref_price": 100, "type": "limit",

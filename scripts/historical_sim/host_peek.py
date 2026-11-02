@@ -25,6 +25,54 @@ def _current_prompt() -> str:
     return PROMPT_VERSION
 
 
+def bt_line(pk: dict, st: dict | None) -> str | None:
+    """D-143: one compact line of the cumulative counterfactual table (demonstrated verdicts only)."""
+    blk, src = pk.get("backtest_so_far"), "packet, cite bt:cumulative"
+    if not blk and st and (st.get("agg") or {}).get("backtest"):
+        try:
+            from scripts.historical_sim.backtest import packet_block
+        except ImportError:  # pragma: no cover
+            sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+            from scripts.historical_sim.backtest import packet_block  # type: ignore
+        blk, src = packet_block(st["agg"]["backtest"], st.get("last_day")), "state, not citable"
+    if not blk:
+        return None
+    a = blk["actual"]
+    shown, quiet = [], 0
+    for name, r in sorted(blk["vs_actual"].items()):
+        tags = [f"brier {r['brier']} t={r['t_brier']}"] if r["brier"] in ("better", "worse") else []
+        tags += [f"pnl {r['pnl']} t={r['t_pnl']}"] if r["pnl"] in ("better", "worse") else []
+        if tags:
+            shown.append(f"{name}(n={r['n']}): " + ", ".join(tags))
+        else:
+            quiet += 1
+    return (f" BT [{src}] through {blk['through']} ACTUAL n={a['n']} brier={a['brier']} pnl={a['pnl_sum']:+.5f} | "
+            + ("; ".join(shown) or "no alternative demonstrated") + f" | not_demonstrated={quiet}")
+
+
+def bt_hist_line(day: str) -> str | None:
+    """D-143: the offline recompute (backtest/summary.json) over all lived outcomes, shown only when every outcome
+    in it settled before this request's day (point-in-time). Demonstrated verdicts only; not citable."""
+    try:
+        doc = json.loads((OUT / "backtest" / "summary.json").read_text())
+    except (OSError, ValueError):
+        return None
+    if not doc.get("last_settle") or doc["last_settle"] >= day:
+        return None
+    rows = (doc.get("summary") or {}).get("ALL") or {}
+    act = rows.get("ACTUAL")
+    if not act:
+        return None
+    shown = [f"{k}(n={r['n']}): " + ", ".join(
+                ([f"brier {r['brier_verdict']} t={r['t_brier']}"] if r["brier_verdict"] in ("better", "worse") else [])
+                + ([f"pnl {r['pnl_verdict']} t={r['t_pnl']}"] if r["pnl_verdict"] in ("better", "worse") else []))
+             for k, r in sorted(rows.items())
+             if k != "ACTUAL" and ("better" in (r["brier_verdict"], r["pnl_verdict"])
+                                   or "worse" in (r["brier_verdict"], r["pnl_verdict"]))]
+    return (f" BT-HIST [offline, not citable] {doc.get('first_settle')}..{doc['last_settle']} ACTUAL n={act['n']} "
+            f"brier={act['brier']} pnl={act['pnl_sum']:+.5f} | " + ("; ".join(shown) or "no alternative demonstrated"))
+
+
 def pending(q: Path, last_day: str | None, prompt_version: str) -> tuple[list[tuple[Path, dict]], int]:
     live, stale = [], 0
     for p in sorted((q / "requests").glob("*.json"), key=lambda p: p.stat().st_mtime):
@@ -101,6 +149,12 @@ def main():
         print(f" STATE nav={st['nav']:.5f} scored(n,pre,post)={bs} helped={a['helped']} hurt={a['hurt']} "
               f"fan_in={a.get('fan_in', {})}")
         print(" HIT", " ".join(f"{k}={v['hits']}/{v['n']},l20={sum(v['recent'][-20:])}" for k, v in st["stats"].items()))
+    bl = bt_line(pk, st)
+    if bl:
+        print(bl)
+    bh = bt_hist_line(pk["day"])
+    if bh:
+        print(bh)
     print(f" PENDING {len(live)} stale_skipped={stale}")
 
 

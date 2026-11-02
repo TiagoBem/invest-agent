@@ -7,7 +7,7 @@
 ## 2 Nov 2026 evening (state after D-134..D-140)
 
 - Private `main` carries PR #3 (D-134). GitHub `main` = `1fb6de5` plus later exports; the 21:00 sync is unblocked. Never force-push.
-- Lived hist-sim: `paused_quota`, 1,478/6,997 days. Do not resume without Tiago's explicit message. Two runners exist; one writer per lived directory (`control.assert_single_writer`). Pre-resume enrichment is done (D-141): before the first resumed day run `python3 -m scripts.historical_sim.prepare_pit`; host drain uses `host_peek.py --rules` once, then `host_peek.py` → `host_answer.py --require-roles` (roles block + evidence ids). Steps: `docs/HIST_SIM_GUIDE.md` §7.1.
+- Lived hist-sim: `paused_quota` (D-142 batch checkpoint), 1,521/6,997 days, last day 2005-10-31; resume authorised by Tiago (t222u) in host-drain batches up to ~85% weekly usage. Further batches need no new OK while usage < ~82% (t222u); never run the runner without a live host drain. Two runners exist; one writer per lived directory (`control.assert_single_writer`). Pre-resume enrichment is done (D-141): before the first resumed day run `python3 -m scripts.historical_sim.prepare_pit`; host drain uses `host_peek.py --rules` once, then `host_peek.py` → `host_answer.py --require-roles` (roles block + evidence ids). Steps: `docs/HIST_SIM_GUIDE.md` §7.1.
 - Suite: 545 tests OK (7 skipped) on 2 Nov.
 - Pre-DAC 09:00 and DAC close steps: `DAC_OPERATIONS.md` §10. The routine prompts still need these steps (owner's agent edits routines).
 - Open gaps: Time Machine pool (G-22), GDELT HTTP 429 from the box egress (G-21), dreaming routine not enabled, 29–30 Oct missing (D-140). Audit: `proposals/AUDIT_D126_D133_2026-11-02.md`.
