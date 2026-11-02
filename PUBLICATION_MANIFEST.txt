@@ -1,8 +1,8 @@
 invest-agent sanitised export
-source commit: 51729bb96b0d50faca676a5909778f00e267394f
+source commit: 3bfcbb0d736c53ae9764e6b0d58d037edac3c829
 built: 2026-11-02
 gitleaks: no leaks found
-tests: Ran 568 tests in 64.820s |  | OK (skipped=15)
+tests: Ran 568 tests in 64.627s |  | OK (skipped=15)
 files kept: 913
 files excluded: 183
 secret-value scan: 12 values checked
@@ -770,7 +770,7 @@ e7afc11d945aa52c35338570a4f0a927d4fe8756f61fd542e79f72d9a26de784  scripts/histor
 4a96b481ac44e4329dd827bc78995070a7ae28a3fdc230283afc921308118d1a  scripts/historical_sim/export_role_expertise.py
 e69a6dc7948f65264b4e03bc5aaa125f8bbac54eb17290ffa50bc0d273e64e0f  scripts/historical_sim/gdelt_parse.py
 51111a510a87f4752cf005970f8f0d5f52c4bc2f52400c567721b8e9a4d47c7b  scripts/historical_sim/host_answer.py
-f13516019bf6d3561200d16182b8d9e3e206c02c8c18fb75fee52c150c4f14e2  scripts/historical_sim/host_peek.py
+82932892cc090610d2dc55aef330a5f14556f30c5a90609d6dfcb965903f6fe1  scripts/historical_sim/host_peek.py
 9acd28f7f6945d13357eb6bfaf3a9c8c4bbd045432d17a9def81183b054d2917  scripts/historical_sim/inject_role_expertise.py
 d180df0bb59ec4afb9ad61b6a42b8f8f57dac9494ca7633bd0237cb06502baa4  scripts/historical_sim/ledger.py
 1e1358a96951911616f1be17503d6132909e770942f4a23197a96800b9d11c4c  scripts/historical_sim/lessons.py
@@ -889,7 +889,7 @@ e40abb818205cce77c16cf2a99239479d6b46e275f502dddbffea161e4816c4c  tests/test_fac
 acc773fcbb5027b8b43f5a58f9b3a290c458f2d8bae41eaf7b951c3f2fdd00c9  tests/test_free_prices.py
 9f273eb92c3c0e495b97b8316c0dacd7c37e89e914a11c9abe0ce5429fc62834  tests/test_fundamental_forecast.py
 590101b180c1f4adc93f248e0cd4e994e3b1a8c0854b717664a7bd869683a6bb  tests/test_gdelt.py
-7113184dd4ad48b780e5469d52b7b0c67e7303d3e4bda7205b0db05b72e44882  tests/test_hist_sim_pit_v2.py
+901f29bd69738d3715390feca76121c2feb35526196e95cff07c9688e68f9c99  tests/test_hist_sim_pit_v2.py
 b2a20b8ea60782edf0f1a8bcdad5de8d43f975050e22be10dc760092ff45e7b0  tests/test_historical_sim.py
 2fc9a34a6cd14591dbdc988056d904b71f63d031e0ea5eb4143e1036272ffa7b  tests/test_hypotheses.py
 7d6814c6cc9fe5fbfbae4c34e2fa4efd895e51f17ba8ea5f5dc7468e9a5341e8  tests/test_j2b_events.py

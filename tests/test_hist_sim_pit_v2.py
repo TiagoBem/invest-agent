@@ -264,7 +264,10 @@ class ResumeForwardOnly(unittest.TestCase):
                         resp = q / "responses" / r.name
                         if resp.exists():
                             continue
-                        req = json.loads(r.read_text())
+                        try:
+                            req = json.loads(r.read_text())
+                        except ValueError:  # request still being written by the runner; next poll
+                            continue
                         tg = {s: {"m0_after": 0.51, "weight": 0.0, "evidence": req["packet"]["evidence_ids"][:1]}
                               for s in req["rule_draft"]["targets"]}
                         tmp = q / "responses" / f".{r.name}.tmp"
@@ -279,7 +282,7 @@ class ResumeForwardOnly(unittest.TestCase):
                 decisions_before = (out / "decisions.jsonl").read_bytes()
                 t = threading.Thread(target=responder, daemon=True)
                 t.start()
-                advanced.run(date(2005, 9, 7), max_days=3, host_queue=str(q), host_wait=10, out_dir=out)
+                advanced.run(date(2005, 9, 7), max_days=3, host_queue=str(q), host_wait=60, out_dir=out)
             finally:
                 stop.set()
                 advanced.OUT, advanced.load_corpus = saved_out, saved_load

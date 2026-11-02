@@ -30,7 +30,10 @@ def pending(q: Path, last_day: str | None, prompt_version: str) -> tuple[list[tu
     for p in sorted((q / "requests").glob("*.json"), key=lambda p: p.stat().st_mtime):
         if (q / "responses" / p.name).exists():
             continue
-        r = json.loads(p.read_text())
+        try:
+            r = json.loads(p.read_text())
+        except ValueError:  # the runner is still writing this request; it shows on the next peek
+            continue
         day = (r.get("packet") or {}).get("day") or ""
         if r.get("prompt_version") != prompt_version or (last_day and day <= last_day):
             stale += 1
