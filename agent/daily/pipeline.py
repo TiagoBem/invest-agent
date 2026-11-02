@@ -143,6 +143,8 @@ def _run(base, as_of, provider, queue_dir, n_universe, fetcher, refresh, paralle
                           "rates_ust": sum(1 for o in bundle["tool_outputs"] if str(o["output_id"]).startswith("T:rates:ust:")),
                           "fx_ecb": sum(1 for o in bundle["tool_outputs"] if str(o["output_id"]).startswith("T:fx:ecb:")),
                           "fed": sum(1 for o in bundle["tool_outputs"] if str(o["output_id"]).startswith(("T:rates:fed_h15:", "T:fx:fed_h10:"))),
+                          "policy_odds": sum(1 for o in bundle["tool_outputs"] if str(o["output_id"]).startswith("T:odds:polymarket:")),
+                          "positioning": sum(1 for o in bundle["tool_outputs"] if str(o["output_id"]).startswith("T:positioning:cftc_tff:")),
                           "news": sum(1 for e in bundle["evidence"] if str(e.get("evidence_id", "")).startswith("E:news:")),
                           "holdings": any(e.get("evidence_id") == "E:portfolio:holdings" for e in bundle["evidence"]),
                           "gaps": list(fe.get("gaps") or [])}

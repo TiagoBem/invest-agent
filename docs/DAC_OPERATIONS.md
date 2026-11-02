@@ -230,3 +230,5 @@ The same text is what every role and the lived host are given:
 The lived runner is not started while `studies/historical_sim/advanced_lived/control/status.json` has `phase: paused_quota`. The guard does not change that file.
 
 Credit: day-trader-skill (MIT, Jake Schincariol 2026) for the risk-gate and session-replay methods, reimplemented here. Anthropic Managed Agents / Graph Engineering for the session-log idea only. No Yahoo and no Stooq.
+
+The 2 Nov report (D-133) showed why a day can look complete in the packet and still fail health. Series paths are summarised in the report. Digits in a label such as H.15 carry the tool reference. Horizon words 5d, 3m and 1w do not. Polymarket weights and CFTC TFF nets are packet blocks `policy_odds` and `positioning` when the box env collected them. They are context, not a veto and not a price source.

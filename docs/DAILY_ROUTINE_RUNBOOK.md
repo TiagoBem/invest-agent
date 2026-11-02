@@ -173,7 +173,7 @@ Keys stay in `~/.config/invest-agent/` (mode `0600`), never in the repo or in ch
 | `~/.config/invest-agent/env` (or `/home/box/.config/invest-agent/env` when that file exists) | `SEC_CONTACT_EMAIL` | SEC fetches. The wrapper loads this only |
 | `~/.config/invest-agent/alpaca_paper.env` | `ALPACA_PAPER_KEY_ID`, `ALPACA_PAPER_SECRET_KEY` | in-memory SIP cross-check, Benzinga metadata, paper positions |
 
-IEX bars are read from `$IEX_CACHE` or `/workspace/data-cache/iex` (already built; this run does not download pcaps). Calendar rows are read, not fetched, from `INVEST_AGENT_COLLECT_DIR` or `~/.local/share/invest-agent/collections` when the box env is on.
+IEX bars are read from `$IEX_CACHE` or `/workspace/data-cache/iex`. On a box-env run the wrapper fills weekdays after the last cached session, up to the last completed US session before the as-of (D-133). It does not download a history when the cache is empty, and it does not keep the pcap. A day that was already pinned stays on that pin until `--refresh`. Calendar rows are read, not fetched, from `INVEST_AGENT_COLLECT_DIR` or `~/.local/share/invest-agent/collections` when the box env is on.
 
 ```bash
 scripts/daily_routine.sh --label "d111 check"          # box env on; pins free evidence

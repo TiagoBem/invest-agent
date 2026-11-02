@@ -195,6 +195,8 @@ Price-provider evaluation (EODHD in detail, plus Sharadar, Norgate and others; d
 
 Not used: FRED, Yahoo, Stooq, Tiingo, Alpha Vantage (storage/backtest). Equity-index futures prices: no legal weekly series → not tested.
 
+**Update 2 Nov 2026 (D-133).** Polymarket public search is a derived policy-odds proxy in the daily packet (`polymarket`: storage of derived weights, no redistribution of the raw payload). CFTC TFF is read from the public SODA dataset gpe5-46if under the existing `cftc_cot` contract. Neither is Yahoo, Stooq, FRED, or CME FedWatch. IEX HIST daily bars remain the stored equity path; the morning run builds only the missing days after the last cached session and does not keep the pcap.
+
 **Update 1 Nov 2026 (D-130).** The session-replay Time Machine takes 5-minute sessions the caller already holds in memory. It does not call Yahoo or Stooq. It does not write Alpaca IEX bars (D-102). IEX HIST daily bars (D-095) are a legal stored price path and are not a substitute for those 5-minute sessions; a short pool returns a degraded result with no odds.
 
 FiscalData `auctions_query` (US Treasury, public domain; contract `fiscaldata`): fetched 21 Oct ~01:50 Lisbon, auction dates 2008-01..2023-12 only, 2 pages, sha256 in `/workspace/data-cache/fiscaldata/auctions/2026-10-21/SHA256SUMS` and `reports/data_vintages/fiscaldata_auctions_2026-10-21.json`.

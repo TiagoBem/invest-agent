@@ -13,8 +13,45 @@ ROLE_TITLES = {"fundamental_analyst": "Fundamental Analyst", "red_team": "Red Te
                "challenger": "Challenger", "risk_officer": "Risk Officer"}
 
 
+def _series_rows(value):
+    if isinstance(value, list) and value and all(isinstance(r, dict) for r in value):
+        return value
+    return None
+
+
+def fmt_series(value) -> str | None:
+    """One line for a path of session points. The full path is not printed."""
+    rows = _series_rows(value)
+    if rows is None:
+        return None
+
+    def sess(row):
+        return str(row.get("session") or row.get("date") or "")[:10]
+
+    def num(row):
+        for key in ("close", "value", "level"):
+            raw = row.get(key)
+            if isinstance(raw, (int, float)) and not isinstance(raw, bool):
+                return raw
+        return None
+
+    first = next((sess(r) for r in rows if sess(r)), "")
+    last = rows[-1]
+    last_s = sess(last)
+    last_n = num(last)
+    parts = [f"{len(rows)} points"]
+    if first and last_s:
+        parts.append(f"from {first} to {last_s}")
+    if last_n is not None:
+        parts.append(f"last {last_n:g}")
+    return ", ".join(parts)
+
+
 def fmt(o) -> str:
     v, u = o.value, o.unit
+    series = fmt_series(v)
+    if series is not None:
+        return series
     if v is None:
         return "n/a"
     if u.endswith("_per_EUR"):
@@ -65,6 +102,20 @@ class RefState:
                         + ' | inputs: ' + ', '.join(map(str, t.inputs)) + ' | sources: ' + ', '.join(t.sources))
 
 
+def cited(o, st: RefState) -> str:
+    """Label and value with a reference after every number that the lint would see.
+
+    A series is the summary from `fmt`, not the session list. Horizon tokens such as
+    5d and 3m stay in the label; H.15 is cited.
+    """
+    from ..citations import cite_numbers
+    ref = st.tool(o)
+    body = cite_numbers(f"{o.label}: {fmt(o)}", ref)
+    if ref not in body:
+        body = f"{body} {ref}"
+    return body
+
+
 def render(run: dict, bundle: dict, state: "RefState | None" = None, appendix: bool = True, level: int = 1) -> tuple[str, dict]:
     from .context import tools_for
     reg = tools_for(bundle)
@@ -91,7 +142,7 @@ def render(run: dict, bundle: dict, state: "RefState | None" = None, appendix: b
             vals = []
             for v in c["value_refs"]:
                 t = reg.outputs[v]
-                vals.append(f"{t.label}: {fmt(t)} {st.tool(t)}")
+                vals.append(cited(t, st))
             srcs = [ref("evidence" if s.startswith("E:") else "tool", s, s) for s in c["source_refs"]]
             line = f"- `{c['claim_id']}` *{c['claim_type']}* ({c['confidence']}): {c['statement']}"
             if vals:
