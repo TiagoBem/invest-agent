@@ -1,0 +1,59 @@
+{
+ "role": "ADV",
+ "round": 2,
+ "fresh_context": true,
+ "doctrine": "2026-11-09-f881049929ac",
+ "attacks": [
+  {
+   "attack_id": "ADV-R2-M5",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "lens": "horizon",
+   "material": true,
+   "claim": "D-160 target realism. Target 92.27 is the prior close 91.79 + 1.0 x ATR20 (0.477), about 52bp. It has to be reached between the 14:30 UTC open and 21:00 UTC. ATR20 is a full-day range including the gap, and the daily stdev is 38.4bp, so +52bp is ~1.36 sd. A driftless touch estimate within the session is ~0.17 (2 x (1 - Phi(1.36))), and lower still because the session is shorter than the day. Meanwhile the thesis's own expected_move_bps is 3.5. Target and invalidation are asymmetric (+1 ATR vs -0.5 ATR) with p 0.545, so the pitch implies a reward/risk the probability does not support: the target will mostly not be hit, and exits default to the stop or the close.",
+   "p_materializes": 0.8,
+   "resolution": "The attack holds if IEF on IEX does not trade at or above 92.27 between 14:30 and 21:00 UTC on 2026-11-10."
+  },
+  {
+   "attack_id": "ADV-R2-Q5",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "lens": "sizing",
+   "material": true,
+   "claim": "Internal inconsistency in the move field. expected_move_bps is 52, which is the ATR20 pct_of_close 0.005199, a range and not a directional expectation. QNT's own edge note gives a directional expectation of (2p-1) x 39 = ~2.3bp gross, ~0 net. If the sizer or the head-to-head reads expected_move_bps 52 as edge, the bet looks ~20x better than its own computation, and Kelly/expected-P&L rankings are inflated.",
+   "p_materializes": 0.35,
+   "resolution": "The attack holds if SIZE/RSK.json or any F/<ROLE>.json ranking uses an expected edge > 5bp for this thesis, or if QNT does not restate expected_move_bps to its directional value (<= 2.3bp) in a revision."
+  },
+  {
+   "attack_id": "ADV-R2-Q6",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "lens": "horizon",
+   "material": false,
+   "claim": "D-160 target realism. 92.15 and 91.43 are ±0.36 (~39bp, ~1.0 sd daily) from the prior close, not from the fill. They are symmetric and plausible for a full day, but the day-trade only holds from the post-CPI entry, so the effective distances depend on the gap. This duplicates the core of R1 Q2 (scoreability) and is not counted again."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "objection": "The delta shows no defence, concession or revision for R1 attacks M1-M4 and Q1-Q3 (history_since_last is empty, and both theses are unchanged with p 0.545/0.53). Under D-156 rule 3, unanswered material attacks eliminate the thesis unless it was revised. ADV maintains all R1 attacks at the same p_materializes. New in R2: MAC's target is unrealistic within the session horizon (M5), and QNT's expected_move_bps is a range, not an edge (Q5).",
+ "maintained_r1": [
+  "ADV-R1-M1",
+  "ADV-R1-M2",
+  "ADV-R1-M3",
+  "ADV-R1-M4",
+  "ADV-R1-Q1",
+  "ADV-R1-Q2",
+  "ADV-R1-Q3"
+ ],
+ "lenses": {
+  "correct": {
+   "material": true,
+   "note": "R1 base-rate/mechanism attacks unanswered; MAC target/stop asymmetry unsupported by p (M5)."
+  },
+  "current": {
+   "material": false,
+   "note": "No post-cutoff outcome used."
+  },
+  "source_real": {
+   "material": true,
+   "note": "Cost lines still unprinted; QNT move field mislabels ATR as edge (Q5)."
+  }
+ }
+}

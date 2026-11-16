@@ -1,0 +1,22 @@
+{
+  "role": "ADV",
+  "thesis_id": "MAC-2026-11-09-r0-UUP-long",
+  "round": 1,
+  "attacks_sha256": "7389d23732ba1c22883c8b50b84026e1feaefa89c80be6f17ac0eb0f08aa998f",
+  "objection": "R1 MAC UUP long. (1) D-144: no second channel with a backtest `better` for UUP same-session direction; the Friday +0.76% and the payroll surprises are already in the 29.145 close, so p=0.54 is a tilt over the tool base 0.5108 without a qualifying channel. (2) Misuse of mq:fed_hike_20d_pool: the 20-obs window from 2026-11-05 ends before the 2026-12 FOMC meeting, so p_use 0.1326 is an inter-meeting hike probability and says nothing about today's USD; the promoted ML channels mqml:fed_hike_20d_pool rf/xgb print 0.014/0.017, i.e. the better-scored voices are far lower. (3) Relative policy: Polymarket ECB 2026-12 hike25 0.849 > Fed 2026-12 hike25 0.757; the hawkish-Fed leg is matched by a hawkish-ECB leg. (4) CFTC TFF EUR FX asset-manager z52w -2.06 and leveraged z -1.87: crowded EUR shorts = squeeze risk (descriptive only). (5) mq:eurusd_dir_5d at climatology 0.5029 with verdict worse: the direction model has no skill; mq:eurusd_vol_5d 0.602 better => larger two-way moves, size not direction. (6) H.15 2y-EFFR -15bp 5d (stale session 11-05) contradicts the hawkish narrative. (7) policy_odds_disagreement row (market_p 0.383654 for cut) sums cut buckets across every Fed and ECB meeting, so it is not a probability; it must not be cited either way. (8) GDELT 'Yuan holds firm ... offsets greenback strength' and X dollar attention 0.51x prior mean: no attention momentum. (9) Monday gap: Friday close is not the entry; need a live quote gate.",
+  "fresh_context": true,
+  "lenses": {
+    "correct": {
+      "material": true,
+      "note": "p tilt without a qualifying second channel (1,2); relative-policy offset (3)"
+    },
+    "current": {
+      "material": true,
+      "note": "H.15 session 11-05 stale; Friday close is not Monday's entry (6,9)"
+    },
+    "source_real": {
+      "material": true,
+      "note": "mq hike window excludes the meeting; disagreement row is a cross-meeting sum (2,7)"
+    }
+  }
+}

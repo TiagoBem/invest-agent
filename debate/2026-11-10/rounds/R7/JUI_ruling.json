@@ -1,0 +1,15 @@
+{
+ "role": "JUI",
+ "round": 7,
+ "kind": "ruling",
+ "doctrine_version": "2026-11-09-f881049929ac",
+ "rulings": [
+  {
+   "attack_id": "ADV-R6-Q10",
+   "target_thesis_id": "QNT-2026-11-10-R5-IEF-close",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R7; QNT revised to QNT-2026-11-10-R7-IEF-close (kind non_trade, bracket/fill fields removed, refutation aligned with the closes-only resolution)."
+  }
+ ],
+ "notes": "ADV-R6-Q10 was the only material R6 attack on the live thesis. JUI-R6-N1 and MAC-R6-A1 are non-material (addressed in the same revision). Per QNT's change_reason, p, question and resolution are unchanged in QNT-2026-11-10-R7-IEF-close; if so, it remains scoreable: IEX close 2026-11-10 > 91.79 from T:price:series:iex:IEF, p = baseline = 0.5, no order."
+}

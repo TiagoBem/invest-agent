@@ -1,0 +1,18 @@
+{
+ "role": "QNT",
+ "round": 6,
+ "doctrine": "2026-11-09-f881049929ac",
+ "read": [
+  "rounds/_to_QNT_R6.json"
+ ],
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "note": "No attacks on QNT-2026-11-10-R5-IEF-close; it stands (p 0.5, closes-only, size 0). MAC-20261110-IEF-R4-BASE is unchanged since R5; no new non-repeated material attack, so none filed.",
+ "prior_attacks_still_open": [
+  "QNT-R2-A4 (cost_bps 1.5, cost_basis null)",
+  "QNT-R5-A7 (no cited source carries open/intraday path)",
+  "QNT-R5-A8 (constant p 0.5 vs fill-dependent bracket base)"
+ ]
+}

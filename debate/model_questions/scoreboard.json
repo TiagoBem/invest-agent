@@ -1,0 +1,84 @@
+{
+ "channels": {},
+ "channels_note": "Per-question/per-channel live scores; excluded from portfolio and never pooled. bss scores gated p_use; bss_model scores the calibrated candidate.",
+ "generated_utc": "2026-11-10T09:57:46+00:00",
+ "open": 45,
+ "pooled_raw_brier": 0.21035,
+ "pooled_raw_brier_note": "row-weighted mean over unlike questions; NOT a skill measure (a lopsided Fed question lowers it without skill). Read portfolio_bss and the per-question BSS.",
+ "portfolio": {
+  "mean_brier_per_question": 0.21035,
+  "mean_brier_ref_per_question": 0.25026,
+  "mean_bss_equal_weight": 0.1556,
+  "n_questions": 4,
+  "portfolio_bss": 0.1594,
+  "rule": "portfolio BSS = 1 - sum_q Brier_q / sum_q Brier_ref_q, each question once (not row-weighted)"
+ },
+ "portfolio_by_family": {
+  "direction": {
+   "mean_brier_per_question": 0.23266,
+   "mean_brier_ref_per_question": 0.23266,
+   "mean_bss_equal_weight": 0.0,
+   "n_questions": 2,
+   "portfolio_bss": 0.0,
+   "rule": "portfolio BSS = 1 - sum_q Brier_q / sum_q Brier_ref_q, each question once (not row-weighted)"
+  },
+  "vol": {
+   "mean_brier_per_question": 0.18804,
+   "mean_brier_ref_per_question": 0.26784,
+   "mean_bss_equal_weight": 0.3112,
+   "n_questions": 2,
+   "portfolio_bss": 0.298,
+   "rule": "portfolio BSS = 1 - sum_q Brier_q / sum_q Brier_ref_q, each question once (not row-weighted)"
+  }
+ },
+ "questions": {
+  "eurusd_dir_5d": {
+   "base_rate": 0.0,
+   "brier": 0.25281,
+   "brier_half": 0.25,
+   "brier_model": 0.44743,
+   "brier_ref": 0.25281,
+   "bss": 0.0,
+   "bss_vs_half": -0.0112,
+   "family": "direction",
+   "n": 1
+  },
+  "eurusd_vol_5d": {
+   "base_rate": 1.0,
+   "brier": 0.29279,
+   "brier_half": 0.25,
+   "brier_model": 0.29279,
+   "brier_ref": 0.27752,
+   "bss": -0.055,
+   "bss_vs_half": -0.1712,
+   "family": "vol",
+   "n": 1
+  },
+  "ust10y_dir_5d": {
+   "base_rate": 0.0,
+   "brier": 0.21252,
+   "brier_half": 0.25,
+   "brier_model": 0.25654,
+   "brier_ref": 0.21252,
+   "bss": 0.0,
+   "bss_vs_half": 0.1499,
+   "family": "direction",
+   "n": 1
+  },
+  "ust10y_vol_5d": {
+   "base_rate": 1.0,
+   "brier": 0.08329,
+   "brier_half": 0.25,
+   "brier_model": 0.08329,
+   "brier_ref": 0.25817,
+   "bss": 0.6774,
+   "bss_vs_half": 0.6668,
+   "family": "vol",
+   "n": 1
+  }
+ },
+ "registered": 49,
+ "schema": "dac_model_questions/1/scoreboard",
+ "settled": 4,
+ "version": "mq-live-1"
+}

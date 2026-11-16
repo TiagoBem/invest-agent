@@ -1,0 +1,90 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "AUD-1",
+        "claim_type": "observed_fact",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:gate:forecast"
+        ],
+        "statement": "The deterministic gate marks both proposals as registrable: question, outcome definition, horizon, evaluation date, baseline, benchmark, scoring method and a validated official outcome source are all defined before the outcome is known.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "AUD-2",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "MAC-4",
+          "MAC-6"
+        ],
+        "source_refs": [
+          "E:gate:forecast"
+        ],
+        "statement": "The ten-year proposal under `DF-RATES/1` is a Laplace-smoothed frequency of rises over overlapping windows; it extrapolates the longer-run upward tendency while the weekly and monthly changes described by the macro analyst are declines. Its effective sample is far smaller than the window count, so the probability is likely overconfident; it is acceptable only as a learning-loop exercise scored by Brier against the random-walk baseline.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "AUD-3",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "MAC-7"
+        ],
+        "source_refs": [
+          "E:gate:forecast"
+        ],
+        "statement": "The euro proposal under `DF-FX/1` is a zero-drift interval centred on the latest reference rate from short realised volatility, while its baseline is the min-max range of the pinned window, which sits mostly above the current rate; coverage scoring therefore compares methods that differ in centring as well as width, and this should be noted at evaluation.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "AUD-4",
+        "claim_type": "interpretation",
+        "confidence": "high",
+        "derived_from": [
+          "AUD-1"
+        ],
+        "source_refs": [
+          "E:gate:forecast"
+        ],
+        "statement": "Neither proposal is a market view or evidence of skill; a single resolved case says nothing about either rule, and assessment needs many matured cases scored against their baselines with calibration, not hit rate alone.",
+        "value_refs": []
+      }
+    ],
+    "forecast_decision": {
+      "decision": "register",
+      "items": [
+        {
+          "decision": "register",
+          "key": "rates_10y_above",
+          "reasons": [
+            "measurable from the Treasury CSV; heuristic likely overconfident given recent declines, scored by Brier against the random-walk baseline"
+          ]
+        },
+        {
+          "decision": "register",
+          "key": "fx_eurusd_interval80",
+          "reasons": [
+            "measurable from ECB reference rates; baseline band not centred on the reference value, noted for evaluation"
+          ]
+        }
+      ],
+      "reasons": [
+        "both designs are measurable from validated official outcome sources; registered as learning-loop exercises with no skill claim"
+      ]
+    },
+    "role": "forecast_auditor",
+    "spec_version": "1.1.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-03T07:59:35+00:00",
+    "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+    "provider": "grok-bot-host-session",
+    "request_id": "7160854dd98ed9cae2f16952"
+  }
+}

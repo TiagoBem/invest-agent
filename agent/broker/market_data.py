@@ -69,3 +69,31 @@ def reference_price(snap: dict) -> tuple[float | None, str]:
     if pdb.get("c"):
         return float(pdb["c"]), f"IEX prevDailyBar close {pdb.get('t', '')[:10]}"
     return None, "none"
+
+
+def quote_for_risk(snap: dict, side: str = "buy") -> tuple[float | None, str | None, str]:
+    """Live IEX touch for risk math (D-158/D-159): ask on a buy, bid on a sell.
+
+    Returns (price, iso_timestamp, note). price is None when the snapshot has no usable quote.
+    A wide spread (>2% of mid) is refused so a stale one-sided book cannot invent an entry.
+    The limit reference (`reference_price`) stays on dailyBar/trade; only stop / max-loss math
+    should use this touch so a thin dailyBar print cannot put a valid stop above the book.
+    """
+    if not snap or side not in ("buy", "sell"):
+        return None, None, "no quote"
+    q = snap.get("latestQuote") or {}
+    try:
+        bid, ask = float(q["bp"]), float(q["ap"])
+    except (KeyError, TypeError, ValueError):
+        return None, None, "no quote"
+    if bid <= 0 or ask <= 0 or ask < bid - 1e-12:
+        return None, None, "no quote"
+    mid = 0.5 * (bid + ask)
+    if mid > 0 and (ask - bid) / mid > 0.02 + 1e-12:
+        return None, None, "quote spread > 2%"
+    px = ask if side == "buy" else bid
+    ts = q.get("t")
+    if not ts:
+        return None, None, "quote missing timestamp"
+    return px, str(ts), f"IEX latestQuote {'ask' if side == 'buy' else 'bid'}"
+

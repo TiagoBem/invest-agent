@@ -1,0 +1,50 @@
+{
+ "role": "ADV",
+ "round": 3,
+ "attacks": [
+  {
+   "attack_id": "ADV-R3-Q7",
+   "target_thesis_id": "QNT-2026-11-10-R2-IEF-long",
+   "lens": "base_rate",
+   "material": true,
+   "claim": "The revised thesis restores p 0.5393 from the 5-obs 10y proxy for a bracket event, one session, from the 14:30 fill. The R2 upheld ruling on ADV-R1-Q1 already addressed exactly this R2 bracket question and found the proxy inadmissible, so p = 0.5. QNT's own baseline_note concedes 'if JUI rules the proxy inadmissible, p = 0.5 and size 0'. Its only positive net edge (+1.0bp = 3.0 - 2 assumed cost) exists only through the inadmissible p. At p 0.5 the net is -2bp.",
+   "p_materializes": 0.85,
+   "resolution": "The attack holds if the R2 ruling on ADV-R1-Q1 (proxy inadmissible for the bracket question, p = 0.5) stands for QNT-2026-11-10-R2-IEF-long; then the thesis's p is 0.5 and its expected_net_bps <= 0."
+  },
+  {
+   "attack_id": "ADV-R3-Q8",
+   "target_thesis_id": "QNT-2026-11-10-R2-IEF-long",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "A fixed p is miscalibrated for a fill-dependent bracket. TP 92.15 and stop 91.43 are fixed and the fill can be anywhere in the void band [91.61, 91.97], so the distances to TP and stop range from 0.18/0.54 to 0.54/0.18. Under zero drift, P(TP before stop) is roughly d_stop/(d_stop + d_tp), which spans ~0.25 to ~0.75 across the band. A pre-registered constant p (0.5393 or 0.5) is therefore systematically wrong at most fills, so the Brier score measures where the open landed, not forecasting skill. At a fill of 91.97 the bet wins often but small (+0.18) and loses big (-0.54). P(YES) and payoff move in opposite directions, so p tells RSK nothing about EV.",
+   "p_materializes": 0.5,
+   "resolution": "Using the actual 14:30 UTC fill, compute the zero-drift bracket probability d_stop/(d_stop + d_tp), with d_stop = fill - 91.43 and d_tp = 92.15 - fill. The attack holds if it differs from the thesis p by more than 0.10, i.e. the fill is outside ~[91.72, 91.86] for p 0.5393."
+  },
+  {
+   "attack_id": "ADV-R3-M6",
+   "target_thesis_id": "MAC-20261110-IEF-R2-BASE",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "The scored forecast is not the sized trade. The revised resolution is close(11-10) > 91.79 (prior close), which includes the 13:30 UTC CPI gap. The trade is entered at the 14:30 open inside [91.55, 92.03], with stop 91.31 and TP 92.27. The forecast and the P&L can disagree in sign. Example: the open gaps to 92.00 and closes at 91.90, so the forecast says YES while the trade loses. RSK would size a bet whose probability was never stated, and the thesis's p 0.5 refers to a different event. QNT conceded this same defect (ADV-R1-Q2) by moving to fill-to-close.",
+   "p_materializes": 0.3,
+   "resolution": "The attack holds if, on 2026-11-10, the sign of (IEX close - 91.79) differs from the sign of the trade's fill-to-exit P&L, or if no fill occurs (open outside the band) while the forecast is still scored."
+  },
+  {
+   "attack_id": "ADV-R3-M7",
+   "target_thesis_id": "MAC-20261110-IEF-R2-BASE",
+   "lens": "costs",
+   "material": false,
+   "claim": "MAC self-declares expected_net_bps -1.5 and accepts an RSK veto. A trade thesis with stated negative net EV cannot rank above no-trade in the head-to-head on expected P&L after costs. This is noted for F ranking. The point was already accepted (ADV-R1-M4), so it is not counted again."
+  },
+  {
+   "attack_id": "ADV-R3-X2",
+   "target_thesis_id": "QNT-2026-11-10-R2-IEF-long",
+   "lens": "costs",
+   "material": false,
+   "claim": "Cross-thesis note for the head-to-head. Under the ruled p 0.5, both surviving IEF longs have expected net <= 0 (MAC -1.5bp self-stated; QNT -2bp at p 0.5), and both share the same exposure and catalyst. Neither has a qualified second channel for one-session IEF direction. Not a new material objection, so it is not counted."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": []
+}

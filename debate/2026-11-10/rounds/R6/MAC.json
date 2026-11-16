@@ -1,0 +1,46 @@
+{
+ "role": "MAC",
+ "round": 6,
+ "doctrine": "2026-11-09-f881049929ac",
+ "defences": [
+  {
+   "attack_id": "QNT-R5-A7",
+   "concede": true,
+   "note": "conceded; thesis withdrawn"
+  },
+  {
+   "attack_id": "QNT-R5-A8",
+   "concede": true,
+   "note": "conceded; thesis withdrawn"
+  },
+  {
+   "attack_id": "ADV-R5-M8",
+   "concede": true,
+   "note": "conceded; thesis withdrawn"
+  },
+  {
+   "attack_id": "ADV-R5-M9n",
+   "concede": true,
+   "note": "conceded; thesis withdrawn"
+  },
+  {
+   "attack_id": "JUI-R5-A1",
+   "concede": true,
+   "note": "conceded; thesis withdrawn"
+  }
+ ],
+ "revisions": [],
+ "withdraw": [
+  "MAC-20261110-IEF-R4-BASE"
+ ],
+ "withdraw_reason": "The packet's only cited IEF source is IEX closes only, so no fill-to-exit or open-based event is resolvable from a cited source (QNT-R5-A7, JUI-R5-A1), and the fixed bracket with a floating fill makes a constant p 0.5 miscalibrated (QNT-R5-A8, ADV-R5-M8). The only resolvable version is close-only vs 91.79 at p 0.5 with size 0, which is exactly QNT-2026-11-10-R5-IEF-close; a duplicate adds no information (ADV-R1-X1, D-151). MAC met the always-bet duty in R0; with no qualified direction channel and net EV = -cost, MAC withdraws rather than duplicate.",
+ "attacks": [
+  {
+   "attack_id": "MAC-R6-A1",
+   "target_thesis_id": "QNT-2026-11-10-R5-IEF-close",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "Stale fields after the close-only revision: refutation still reads 'stop hit first, or close <= fill without target', exit still describes a bracket, and range_note still cites the void band, all contradicting the close-only resolution and size 0. Clean-up only; resolution and resolution_source are what count."
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+  "role": "ADV",
+  "thesis_id": "MAC-2026-11-09-r0b-UUP-long",
+  "round": 2,
+  "attacks_sha256": "9a8bdd8572eaf8e965bd9ce230fc8c54aba3e95be0134ccab20bdcd4d3b9d072",
+  "objection": "R2 MAC r0b. No new decision-changing objection. Residuals (monitor): (a) base 0.5108 has se 0.0424 and is measured open->close while entry is open+30; (b) mixed sampling in the IEX cache (monthly files before the last year, daily since) - p_1y 0.5333 (n 75) is on the same side, so the direction of the base does not flip; (c) CPI is tomorrow, so today's session is pre-event drift only. p = base, floor size: no change requested.",
+  "fresh_context": true,
+  "lenses": {
+    "correct": {
+      "material": false,
+      "note": "p at tool base; no tilt left"
+    },
+    "current": {
+      "material": false,
+      "note": "live gate covers the Monday gap"
+    },
+    "source_real": {
+      "material": false,
+      "note": "ids traced; disagreement row dropped"
+    }
+  }
+}

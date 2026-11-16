@@ -1,0 +1,39 @@
+{
+ "role": "JUI",
+ "round": 1,
+ "doctrine_version": "2026-11-09-f881049929ac",
+ "jui_checks": {
+  "MAC-20261110-IEF-CPIDECEL": [],
+  "QNT-2026-11-10-R0-IEF-long": []
+ },
+ "jui_checks_note": "agent.debate.ownership.jui_checks returned [] for both theses (tilt cites qualified ids; no rates_to_usd shape; blind; D-160 pitch levels present).",
+ "defences": [],
+ "revisions": [],
+ "attacks": [
+  {
+   "attack_id": "JUI-R1-A1",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "Resolution keys on 'fill price of the entry at/after 14:30 UTC'. That y exists only if this thesis wins the head-to-head, RSK does not veto and EXE fills. If not, the forecast is unresolvable, which is the same failure that left 4 IEF forecasts unresolved on 2026-11-09 (ledger kind=unresolved: no IEF trade, IEX HIST cache empty). The price source 'IEX/SIP' is also two sources, not one. Fix: score against a print that exists whether or not you trade (e.g. the T:price:series:iex:IEF 14:30 UTC open vs the regular-session close), from one named source, with the fill used only for P&L.",
+   "p_materializes": 0.55,
+   "resolution": "Right if at the 2026-11-10 settle this thesis's forecast has no y (recorded unresolved or void for lack of a fill or price), or is settled from a different source than the one named. Wrong if it settles with a y from a single named source."
+  },
+  {
+   "attack_id": "JUI-R1-A2",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "The scored question is close-to-close (IEF IEX close 2026-11-10 > 91.79), but the trade enters at the 14:30 UTC open, after the 13:30 UTC CPI print, and the refutation adds an intraday stop at 91.43 that is not in the resolution. So the Brier y can disagree with the trade outcome: the CPI gap is scored but cannot be traded, and a stop-out with the close above 91.79 still scores YES. Fix: one resolution that matches the trade (entry reference = 14:30 UTC open, the stop included) or drop the stop from the refutation.",
+   "p_materializes": 0.3,
+   "resolution": "Right if at the 2026-11-10 settle [IEF IEX close > 91.79] differs from [IEF IEX close > IEF IEX 14:30 UTC open], or IEF trades at or below 91.43 intraday while the close is above 91.79. Wrong otherwise."
+  },
+  {
+   "attack_id": "JUI-R1-N1",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "lens": "base_rate",
+   "material": false,
+   "claim": "Baseline 0.5393 = 1 - p_use(ust10y_dir_5d), a 5-obs yield question used as the base for a 1-session IEF price question; there is no printed 1-session base. BSS for this question will be judged against a proxy base, not a PIT climatology of the scored event. Shrinking p to 0.53 (below baseline) is a move away from the printed base without a channel for the direction itself. Same note applies to MAC (baseline 0.539)."
+  }
+ ]
+}

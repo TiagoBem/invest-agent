@@ -1,0 +1,44 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "GEO-1",
+        "claim_type": "model_derived_estimate",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:news:benzinga:batch"
+        ],
+        "statement": "The news packet holds only Benzinga metadata items (identifier, time, tagged symbols and a generic paraphrase); headlines and bodies are not stored, and no item is tagged with a geopolitical theme.",
+        "value_refs": [
+          "T:news:items:benzinga"
+        ]
+      },
+      {
+        "claim_id": "GEO-2",
+        "claim_type": "unknown",
+        "confidence": "low",
+        "derived_from": [
+          "GEO-1"
+        ],
+        "source_refs": [
+          "E:news:benzinga:batch"
+        ],
+        "statement": "Geopolitical and event risks for the universe and the macro snapshot cannot be assessed today: the metadata identify which tickers were mentioned, not what happened, so no event, conflict, sanction or policy shock can be stated.",
+        "unknown_reason": "Metadata-only news evidence without content or a second licence-cleared event source.",
+        "value_refs": []
+      }
+    ],
+    "role": "geopolitical_analyst",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-03T07:57:01+00:00",
+    "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+    "provider": "grok-bot-host-session",
+    "request_id": "ecadd6a8b178e1e60991cbb5"
+  }
+}

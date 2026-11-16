@@ -1,0 +1,46 @@
+{
+ "phase": "SIZE",
+ "role": "RSK",
+ "rule": "Size only the winner (rsk_size/2: p_used, kelly_fraction, weight, risk_pct_equity, qty, stop_price, max_loss_usd, veto) and sign (signed_by RSK, body_sha256). stop_price MUST equal the winner thesis invalidation (D-160); do not change risk sizing rules.",
+ "winner": {
+  "abstain": false,
+  "baseline": 0.5,
+  "catalysts": [
+   "BLS CPI Oct-2026 2026-11-10T13:30Z (its gap is inside y and not claimed either way)"
+  ],
+  "cost_basis": "ASSUMPTION; no cost line in the packet (conceded ADV-R1-Q3 evidence_real).",
+  "cost_bps": 2,
+  "direction": "long",
+  "evidence_ids": [
+   "mq:ust10y_dir_5d:2026-11-09",
+   "mqml:ust10y_dir_5d:rf:2026-11-09",
+   "mq:cpi_mm_above_nowcast:2026-11-09",
+   "mq:cpi_mm_accel_cle:2026-11-09",
+   "mq:ust10y_vol_5d:2026-11-09",
+   "mq:ust2y_vol_5d:2026-11-09",
+   "T:price:validated:iex:IEF:2026-11-09",
+   "T:price:rvol20:iex:IEF",
+   "T:price:atr20:iex:IEF",
+   "T:price:series:iex:IEF"
+  ],
+  "expected_move_bps": 0.0,
+  "expected_move_note": "Gross 0 at p 0.5; net = -cost (cost is an assumption, no printed line), hence size 0.",
+  "horizon": "2026-11-10 session close (21:00 UTC)",
+  "key_risks": [
+   "CPI 13:30 UTC gap dominates the session (rvol20 38.4 bp/day); p 0.5 claims no direction",
+   "Any size > 0 has negative EV at p 0.5 net of cost"
+  ],
+  "kind": "non_trade",
+  "mechanism": "Outside view only, p = 0.5 (D-144: no printed base rate for 1-session IEF close direction; no qualified direction channel: mq:ust10y_dir_5d worse; CPI channels score the print, not the bond move). The CPI gap is inside y and is not claimed either way.",
+  "p": 0.5,
+  "pre_debate_p": 0.5,
+  "question": "Is the IEF IEX close for session 2026-11-10 > 91.79 (IEX close 2026-11-09)? Single source: T:price:series:iex:IEF (closes only).",
+  "refutation": "Wrong if NO per the resolution rule: IEX close 2026-11-10 <= 91.79.",
+  "resolution": "YES if T:price:series:iex:IEF close for 2026-11-10 > 91.79; equal or lower = NO. Closes only: no open, intraday path or fill needed; no VOID branch.",
+  "resolution_source": "T:price:series:iex:IEF",
+  "role": "QNT",
+  "sizing": "Non-trade forecast: no order, no orders_intent, size 0 (RSK veto accepted; net EV = -cost at p 0.5). No target, stop or bracket fields, so nothing can be copied into an order.",
+  "symbol": "IEF",
+  "thesis_id": "QNT-2026-11-10-R7-IEF-close"
+ }
+}

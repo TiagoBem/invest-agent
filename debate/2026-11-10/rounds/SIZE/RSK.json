@@ -1,0 +1,22 @@
+{
+ "role": "RSK",
+ "schema": "rsk_size/2",
+ "doctrine": "2026-11-09-f881049929ac",
+ "thesis_id": "QNT-2026-11-10-R7-IEF-close",
+ "symbol": "IEF",
+ "p_used": 0.5,
+ "kelly_fraction": 0.0,
+ "weight": 0.0,
+ "risk_pct_equity": 0.0,
+ "qty": 0,
+ "stop_price": 0.0,
+ "max_loss_usd": 0.0,
+ "daily_loss_used_usd": 0.0,
+ "p_stop_hit": 0.0,
+ "veto": true,
+ "veto_reason": "Winner is kind non_trade (forecast only): no order, no invalidation, no target. At p 0.5 the gross edge is 0 and the net edge after the modelled 2 bp cost (an assumption, no printed cost line) is negative, so Kelly is 0 and RSK profile rule 2 sets size 0 (veto). stop_price 0.0 is a placeholder, not a stop: the winner has no invalidation to copy under D-160, and with veto=true no order is built. p_stop_hit 0: no position, no stop.",
+ "limits_checked": "weight 0 <= 5%; risk 0 <= 0.5%; day-trade n/a; paper only; ALPACA-PAPER-001 / Protocol 002 limits unchanged.",
+ "signed_by": "RSK",
+ "printed": "RSK qty 0 stop 0.0 max_loss_usd 0.00 daily_loss_used_usd 0.00",
+ "body_sha256": "97f085a8098a39ce7f8182cdccd10245bbfa9cefe19665519e6a3100d1aaf7e4"
+}

@@ -1,0 +1,17 @@
+{
+ "role": "JUI",
+ "round": 7,
+ "attacks": [
+  {
+   "attack_id": "JUI-R7-N1",
+   "target_thesis_id": "QNT-2026-11-10-R5-IEF-close",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "Operational, not a thesis defect: on 2026-11-09 the IEX HIST cache was empty for all symbols at settle, so a closes-only y also depends on the 2026-11-10 IEX HIST close being ingested. If it is missing at the 21:20 close, JUI records the forecast as unresolved with that reason rather than substituting another source. No change to p or resolution requested."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "note": "No new material attack. MAC-20261110-IEF-R4-BASE withdrawn; the only live thesis QNT-2026-11-10-R5-IEF-close is scoreable as written (closes-only, single named source, p = baseline = 0.5, size 0). JUI-R6-N1 (add T:price:series:iex:IEF to evidence_ids) still applies and is not repeated."
+}

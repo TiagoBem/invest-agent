@@ -1,0 +1,17 @@
+{
+ "role": "JUI",
+ "round": 6,
+ "attacks": [
+  {
+   "attack_id": "JUI-R6-N1",
+   "target_thesis_id": "QNT-2026-11-10-R5-IEF-close",
+   "lens": "evidence_real",
+   "material": false,
+   "claim": "resolution_source is T:price:series:iex:IEF but that id is not in evidence_ids (only T:price:validated:iex:IEF:2026-11-09 is). Housekeeping: add it so the settle source is a cited id. Scoreability otherwise passes: closes-only event, one named source that carries the field."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "note": "No new material attack. MAC-20261110-IEF-R4-BASE is unchanged since R5; JUI-R5-A1 (open/intraday path missing from the closes-only source) is pending its defence and is not repeated."
+}

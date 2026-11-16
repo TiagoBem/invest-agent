@@ -1,0 +1,14 @@
+{
+ "trading_date": "2026-11-10",
+ "decision": "hold",
+ "tactical_orders": false,
+ "mode": "torneio",
+ "dissent": "QNT-2026-11-10-R0-IEF-long revised; MAC-20261110-IEF-CPIDECEL revised; QNT-2026-11-10-R2-IEF-long revised; MAC-20261110-IEF-R2-BASE revised; QNT-2026-11-10-R3-IEF-long revised; MAC-20261110-IEF-R4-BASE withdrawn; QNT-2026-11-10-R5-IEF-close revised",
+ "winner": "QNT-2026-11-10-R7-IEF-close",
+ "winner_owner": "QNT",
+ "runoff": null,
+ "rounds": 8,
+ "ledger_head": "4c7ab23395a80e43592ba4b0945a1a490b4c0b99b5870debf35ab0a0624e1704",
+ "rsk_body_sha256": "97f085a8098a39ce7f8182cdccd10245bbfa9cefe19665519e6a3100d1aaf7e4",
+ "assembled_by": "agent.debate.tournament.finalize (code)"
+}

@@ -1,0 +1,19 @@
+{
+ "id": "H-DAC-1",
+ "registered_utc": "2026-11-09T10:39:52+00:00",
+ "registered_by": "ORQ executor, owner approval t287u (9 Nov 2026)",
+ "hypothesis": "The adversarial DAC debate improves forecasts: on live theses, the post-debate probability has lower Brier than the same thesis's blind round-0 probability.",
+ "unit": "one live thesis version with a blind pre (thesis_r0_blind or thesis_pre) and a post (thesis_post / revised / winner) probability on the same resolution",
+ "metric": "paired difference d = Brier(pre) - Brier(post); positive = the debate helped",
+ "test": "nonparametric bootstrap of mean(d), 10000 resamples, seed 19, 95% percentile CI",
+ "n_required": 60,
+ "pass_rule": "n >= 60 settled pairs AND CI95 lower bound > 0",
+ "fail_rule": "n >= 60 AND CI95 lower bound <= 0 -> the default debate mode becomes Leve (DAC_OPERATIONS 1.1)",
+ "secondary_descriptive_only": [
+  "debate winner vs the automatic answer (printed baseline / scripted-host shadow) on the same day: Brier and BSS",
+  "Westworld key days (hindsight-selected, never used for the pass/fail decision): debate vs shadow"
+ ],
+ "exclusions": "pairs registered before registered_utc; theses that never resolved (VOID); key days",
+ "analysis_code": "agent/evaluation/bot_board.py::h_dac_1 (frozen at the commit that adds this file)",
+ "no_peeking_rule": "status is reported as accumulating until n_required; no early stop for success"
+}

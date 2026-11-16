@@ -1,0 +1,64 @@
+{
+ "role": "QNT",
+ "round": 1,
+ "doctrine": "2026-11-09-f881049929ac",
+ "read": [
+  "rounds/_to_QNT_R1.json"
+ ],
+ "defenses": [],
+ "live_theses": [
+  {
+   "thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "status": "live",
+   "p": 0.53,
+   "change": "none (no attacks received)"
+  }
+ ],
+ "attacks": [
+  {
+   "attack_id": "QNT-R1-A1",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "lens": "base_rate",
+   "material": true,
+   "claim": "The +0.006 tilt over base (0.545 vs 0.539) is not licensed. D-149: a channel cannot justify a DAC tilt unless promoted for that exact question. mq:cpi_mm_accel_cle (better) scores 'Oct m/m > Sep m/m 0.6485', not IEF/10y direction; the question that maps to the bond reaction, mq:cpi_mm_above_nowcast:2026-11-09, is not_demonstrated with climatology 0.5613 leaning to a print ABOVE the 0.242 nowcast, i.e. the yields-up side. The tilt reason itself admits the print->bond transmission is not scored. Honest p is at or below baseline 0.539, not above it.",
+   "evidence_ids": [
+    "mq:cpi_mm_accel_cle:2026-11-09",
+    "mq:cpi_mm_above_nowcast:2026-11-09",
+    "mq:ust10y_dir_5d:2026-11-09"
+   ],
+   "p_materializes": 0.75,
+   "resolution": "JUI rules on doctrine text (D-149 'promoted=true for that exact question' + DAC_DOCTRINE 'qualified second channel'): upheld if cpi_mm_accel_cle is not a qualified channel for the IEF intraday direction question, in which case MAC p must return to <= 0.539.",
+   "remedy": "Revise p to baseline 0.539 (or below) with a new thesis_id."
+  },
+  {
+   "attack_id": "QNT-R1-A2",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "lens": "sizing",
+   "material": true,
+   "claim": "Stop/void geometry is anchored to the prior close 91.79, not to the entry. The void band [91.55, 92.27] allows an open fill as low as 91.56, one cent above the 91.55 stop: risk per share then ~0, so any RSK sizing from (entry - stop) explodes, and the R:R is undefined. Even at an entry of 91.79 the stop is 24c = ~26bp, about 0.68 of IEF daily sd 38.4bp (T:price:rvol20:iex:IEF 0.003838), on a CPI day in an elevated vol regime (mq:ust10y_vol_5d p_use 0.6697 vs climatology 0.4922). A barrier at 0.68 sd is touched in roughly half of sessions, so P(win) for the trade as executed is well below the 0.545 quoted for close>entry.",
+   "evidence_ids": [
+    "T:price:rvol20:iex:IEF",
+    "T:price:atr20:iex:IEF",
+    "T:price:validated:iex:IEF:2026-11-09",
+    "mq:ust10y_vol_5d:2026-11-09"
+   ],
+   "p_materializes": 0.45,
+   "resolution": "Materializes if, after an entry fill on 2026-11-10, the IEF session low (IEX/SIP) is <= 91.55 before 21:00 UTC. Sizing part upheld by RSK/JUI if the void band permits an entry with (entry - stop) < 0.25 x ATR20 (0.119).",
+   "remedy": "Anchor stop and target to the fill (e.g. entry - 1 x daily sd) and narrow the void band so entry - stop >= 0.5 x ATR20; restate p for the stop-inclusive outcome."
+  },
+  {
+   "attack_id": "QNT-R1-A3",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "lens": "mechanism",
+   "material": true,
+   "claim": "Mechanism and resolution are disconnected: the CPI prints 13:30 UTC, entry is the 14:30 UTC open, so the print's information is in the gap the trade does not own. The thesis scores open->close drift after a known print, for which the packet prints no base rate and no channel. The deceleration channel cannot move the open->close p at all.",
+   "evidence_ids": [
+    "mq:cpi_mm_accel_cle:2026-11-09",
+    "T:nowcast:cle:cpi_mm:2026-10"
+   ],
+   "p_materializes": 0.6,
+   "resolution": "Upheld by JUI if MAC cannot cite a printed packet id that scores post-release open->close direction for IEF/ust10y; otherwise rejected.",
+   "remedy": "Either drop the CPI tilt (p = baseline) or change resolution to include the gap (prior close 91.79 -> close), which the paper day-trade cannot capture."
+  }
+ ]
+}

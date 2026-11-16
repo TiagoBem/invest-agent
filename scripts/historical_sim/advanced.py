@@ -404,7 +404,9 @@ def _levers_headline(root: Path) -> dict | None:
          for k, v in (doc.get("questions") or {}).items() if v.get("n")}
     promo = sorted(f"{s}:{k}" for s, c in (doc.get("combiners") or {}).items()
                    for k, v in (c.get("levers") or {}).items() if v.get("promotable"))
-    return {"through": doc.get("through"), "questions_bss": q, "promotable_combiners": promo}
+    # D-148: portfolio BSS (each question once), never one row-pooled Brier
+    return {"through": doc.get("through"), "questions_bss": q, "promotable_combiners": promo,
+            "portfolio_bss": doc.get("portfolio")}
 
 
 def _progress(path: Path, st: dict, phase: str, total: int, t0: float, done0: int, target: date, extra=None):
@@ -441,7 +443,7 @@ def _progress(path: Path, st: dict, phase: str, total: int, t0: float, done0: in
 
 
 def run(target: date, max_days: int = 0, host_queue: str | None = None, host_wait: float = 0.0,
-        follow: bool = False, out_dir: str | Path | None = None) -> dict:
+        follow: bool = False, out_dir: str | Path | None = None, host_hold_max: float = 0.0) -> dict:
     global OUT
     if out_dir is not None:
         OUT = Path(out_dir)
@@ -464,7 +466,8 @@ def run(target: date, max_days: int = 0, host_queue: str | None = None, host_wai
     provider = None
     if host_queue:
         from agent.agents.providers import HostSessionProvider
-        provider = HostSessionProvider(Path(host_queue), wait_seconds=host_wait, poll=0.5)
+        provider = HostSessionProvider(Path(host_queue), wait_seconds=host_wait, poll=0.5,
+                                       hold_max_seconds=host_hold_max)
         write_standing_rules(Path(host_queue))
     corpus = load_corpus()
     while True:
@@ -504,6 +507,14 @@ def run(target: date, max_days: int = 0, host_queue: str | None = None, host_wai
                 if lvb:
                     pk["model_questions"] = lvb
                     pk["evidence_ids"] = list(pk.get("evidence_ids") or []) + [lvb["id"]]
+                # D-150: optional RF/XGB channel evidence on this as-of (pretrained Kronos never attached)
+                try:
+                    from agent.evaluation import ml_channels as _ml
+                    ch = _ml.hist_sim_channel_block(CACHE, d.isoformat())
+                    if ch:
+                        _ml.attach_to_host_packet(pk, ch)
+                except Exception:
+                    pass
             if provider is not None and deb["targets"]:
                 deb = _host_debate(pk, deb, provider) or deb
             for s, t in deb["targets"].items():
@@ -586,12 +597,15 @@ def main(argv=None):
     ap.add_argument("--max-days", type=int, default=0)
     ap.add_argument("--host-queue", default=None, help="HostSessionProvider dir; host answers responses/<id>.json")
     ap.add_argument("--host-wait", type=float, default=0.0)
+    ap.add_argument("--host-hold-max", type=float, default=0.0,
+                    help="D-152: max seconds to keep waiting while host_queue/requests/<id>.hold exists (key-day debate)")
     ap.add_argument("--follow", action="store_true", help="after history, keep advancing on live free data")
     ap.add_argument("--out-dir", default=None,
                     help="output dir for state/decisions/lessons/progress (default studies/historical_sim/advanced "
                          "or $HIST_SIM_ADV_OUT)")
     a = ap.parse_args(argv)
-    print(json.dumps(run(date.fromisoformat(a.target), a.max_days, a.host_queue, a.host_wait, a.follow, a.out_dir),
+    print(json.dumps(run(date.fromisoformat(a.target), a.max_days, a.host_queue, a.host_wait, a.follow, a.out_dir,
+                     a.host_hold_max),
                      indent=1))
 
 

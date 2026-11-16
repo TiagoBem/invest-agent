@@ -1,0 +1,9 @@
+{
+ "ceiling_pct": 85.0,
+ "safety": 1.5,
+ "live_daily_cost_pct_default": 10.0,
+ "reset_weekday": 6,
+ "reset_time_lisbon": "16:40",
+ "live_day_end_lisbon": "21:15",
+ "note": "D-155. live_daily_cost_pct_default is replaced by the measured cost once two live-only readings exist (state/quota_usage.jsonl). 10% = ~6 bots x 1% per debate day + ~4% ORQ routines, observed 2 and 9 Nov 2026."
+}

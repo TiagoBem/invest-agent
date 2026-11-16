@@ -1,0 +1,821 @@
+{
+  "answer_to": "/workspace/invest-agent/daily/queue/responses/757ed3fb74bf72964617ae4e.json",
+  "attempt": 0,
+  "output_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "abstention_detail": {
+        "type": "string"
+      },
+      "abstention_reason": {
+        "enum": [
+          "provider_unavailable",
+          "provider_timeout",
+          "insufficient_evidence",
+          "required_evidence_missing",
+          "licence_excluded_evidence",
+          "out_of_scope",
+          "invalid_output_after_retry"
+        ]
+      },
+      "claims": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "claim_id": {
+              "minLength": 3,
+              "type": "string"
+            },
+            "claim_type": {
+              "enum": [
+                "observed_fact",
+                "source_reported_estimate",
+                "model_derived_estimate",
+                "assumption",
+                "interpretation",
+                "recommendation",
+                "unknown"
+              ]
+            },
+            "confidence": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "contradicts": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "derived_from": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "source_refs": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "statement": {
+              "minLength": 10,
+              "type": "string"
+            },
+            "unknown_reason": {
+              "type": "string"
+            },
+            "value_refs": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "claim_id",
+            "claim_type",
+            "statement",
+            "value_refs",
+            "source_refs",
+            "derived_from",
+            "confidence"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "conflicts_surfaced": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "claim_a": {
+              "type": "string"
+            },
+            "claim_b": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "resolution": {
+              "enum": [
+                "unresolved",
+                "a_supported",
+                "b_supported",
+                "both_partially"
+              ]
+            }
+          },
+          "required": [
+            "claim_a",
+            "claim_b",
+            "resolution"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "forecast_decision": {
+        "type": "object"
+      },
+      "role": {
+        "type": "string"
+      },
+      "spec_version": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "ok",
+          "abstain"
+        ]
+      }
+    },
+    "required": [
+      "role",
+      "spec_version",
+      "status",
+      "claims"
+    ],
+    "type": "object"
+  },
+  "packet": {
+    "as_of": "2026-11-10",
+    "evidence": [
+      {
+        "available_at": "2026-11-10T06:00:00+00:00",
+        "content": {
+          "coverage": {
+            "articles": 25,
+            "distinct_countries": 11,
+            "distinct_domains": 21,
+            "first_seen": "2026-11-10T03:30:00+00:00",
+            "label": "METADATA ONLY: titles/links as reported by GDELT; no article text fetched, read or verified",
+            "languages": [
+              [
+                "English",
+                18
+              ],
+              [
+                "Telugu",
+                3
+              ],
+              [
+                "Finnish",
+                1
+              ],
+              [
+                "German",
+                1
+              ],
+              [
+                "Italian",
+                1
+              ]
+            ],
+            "last_seen": "2026-11-10T06:00:00+00:00",
+            "top_countries": [
+              [
+                "India",
+                7
+              ],
+              [
+                "United States",
+                6
+              ],
+              [
+                "Australia",
+                4
+              ],
+              [
+                "Finland",
+                1
+              ],
+              [
+                "Germany",
+                1
+              ]
+            ],
+            "top_domains": [
+              [
+                "moneycontrol.com",
+                3
+              ],
+              [
+                "suryaa.com",
+                3
+              ],
+              [
+                "birminghamstar.com",
+                1
+              ],
+              [
+                "britainnews.net",
+                1
+              ],
+              [
+                "coloradostar.com",
+                1
+              ]
+            ]
+          },
+          "items": [
+            {
+              "domain": "finanznachrichten.de",
+              "language": "German",
+              "seendate": "2026-11-10T06:00:00+00:00",
+              "sourcecountry": "Germany",
+              "title": "TAGESVORSCHAU / Dienstag , 10 . November",
+              "url": "https://www.finanznachrichten.de/nachrichten-2026-11/70081891-tagesvorschau-dienstag-10-november-015.htm"
+            },
+            {
+              "domain": "yle.fi",
+              "language": "Finnish",
+              "seendate": "2026-11-10T05:00:00+00:00",
+              "sourcecountry": "Finland",
+              "title": "Luvassa tuhti lasku verottajalta : Satatuhatta suomalaista teki kryptokauppoja , harva muisti ne verotuksessa",
+              "url": "https://yle.fi/a/74-20253408"
+            },
+            {
+              "domain": "livemint.com",
+              "language": "English",
+              "seendate": "2026-11-10T05:00:00+00:00",
+              "sourcecountry": "India",
+              "title": "Gold , silver prices today , 10 Nov Tuesday : Check retail rates of 24K , 22K gold , 999 silver in Delhi , Mumbai and Kolkata",
+              "url": "https://www.livemint.com/money/personal-finance/gold-silver-prices-today-10-nov-tuesday-check-retail-rates-of-24k-22k-gold-999-silver-in-delhi-mumbai-and-kolkata-11794279668430.html"
+            },
+            {
+              "domain": "dailyliberal.com.au",
+              "language": "English",
+              "seendate": "2026-11-10T05:00:00+00:00",
+              "sourcecountry": "Australia",
+              "title": "Asian stocks climb as sliding oil prices lift sentiment",
+              "url": "https://www.dailyliberal.com.au/story/9389055/asian-stocks-climb-as-sliding-oil-prices-lift-sentiment/"
+            },
+            {
+              "domain": "suryaa.com",
+              "language": "Telugu",
+              "seendate": "2026-11-10T05:00:00+00:00",
+              "sourcecountry": "India",
+              "title": "\u0c30\u0c42\u0c2a\u0c3e\u0c2f\u0c3f\u0c15\u0c3f \u0c26\u0c28\u0c4d\u0c28\u0c41\u0c17\u0c3e \u0c1a\u0c2e\u0c41\u0c30\u0c41 \u0c24\u0c17\u0c4d\u0c17\u0c41\u0c26\u0c32 , \u0c35\u0c3f\u0c26\u0c47\u0c36\u0c40 \u0c28\u0c3f\u0c27\u0c41\u0c32\u0c41 : \u0c30\u0c3e\u0c2f\u0c3f\u0c1f\u0c30\u0c4d\u0c38\u0c4d",
+              "url": "https://www.suryaa.com/telugu-news/business/indian-rupee-supported-by-lower-crude-oil-prices-foreign-inflows-reuters-report"
+            },
+            {
+              "domain": "jamaicantimes.com",
+              "language": "English",
+              "seendate": "2026-11-10T04:30:00+00:00",
+              "sourcecountry": "Jamaica",
+              "title": "Eurogroup discusses filling 3 top ECB posts",
+              "url": "http://www.jamaicantimes.com/news/279422791/eurogroup-discusses-filling-3-top-ecb-posts"
+            },
+            {
+              "domain": "coloradostar.com",
+              "language": "English",
+              "seendate": "2026-11-10T04:30:00+00:00",
+              "sourcecountry": "United States",
+              "title": "Eurogroup discusses filling 3 top ECB posts",
+              "url": "http://www.coloradostar.com/news/279422791/eurogroup-discusses-filling-3-top-ecb-posts"
+            },
+            {
+              "domain": "moneycontrol.com",
+              "language": "English",
+              "seendate": "2026-11-10T04:30:00+00:00",
+              "sourcecountry": "India",
+              "title": "Wall Street jumps as oil slide cools inflation worries ; Nvidia slumps",
+              "url": "https://www.moneycontrol.com/news/business/markets/wall-street-jumps-as-oil-slide-cools-inflation-worries-nvidia-slumps-14075800.html"
+            },
+            {
+              "domain": "ilmessaggero.it",
+              "language": "Italian",
+              "seendate": "2026-11-10T04:30:00+00:00",
+              "sourcecountry": "Italy",
+              "title": "Unicredit , conti record . Accelerata su Commerz",
+              "url": "https://www.ilmessaggero.it/economia/news/unicredit_utile_dividendo_orcel_commerzbank-9879649.html"
+            },
+            {
+              "domain": "zimbabwestar.com",
+              "language": "English",
+              "seendate": "2026-11-10T04:30:00+00:00",
+              "sourcecountry": "Zimbabwe",
+              "title": "Eurogroup discusses filling 3 top ECB posts",
+              "url": "http://www.zimbabwestar.com/news/279422791/eurogroup-discusses-filling-3-top-ecb-posts"
+            },
+            {
+              "domain": "iranherald.com",
+              "language": "English",
+              "seendate": "2026-11-10T04:30:00+00:00",
+              "sourcecountry": "Iran",
+              "title": "Eurogroup discusses filling 3 top ECB posts",
+              "url": "http://www.iranherald.com/news/279422791/eurogroup-discusses-filling-3-top-ecb-posts"
+            },
+            {
+              "domain": "sconeadvocate.com.au",
+              "language": "English",
+              "seendate": "2026-11-10T04:30:00+00:00",
+              "sourcecountry": "Australia",
+              "title": "Asian stocks climb as sliding oil prices lift sentiment",
+              "url": "https://www.sconeadvocate.com.au/story/9389055/asian-stocks-climb-as-sliding-oil-prices-lift-sentiment/"
+            },
+            {
+              "domain": "moneycontrol.com",
+              "language": "English",
+              "seendate": "2026-11-10T04:30:00+00:00",
+              "sourcecountry": "India",
+              "title": "Gold and silver price today , November 10 : Check rates of 24K , 22K gold in Delhi , Mumbai , Kolkata other cities",
+              "url": "https://www.moneycontrol.com/news/business/personal-finance/gold-and-silver-price-today-november-10-check-rates-of-24k-22k-gold-in-delhi-mumbai-kolkata-other-cities-14075921.html"
+            },
+            {
+              "domain": "birminghamstar.com",
+              "language": "English",
+              "seendate": "2026-11-10T04:30:00+00:00",
+              "sourcecountry": "United States",
+              "title": "Eurogroup discusses filling 3 top ECB posts",
+              "url": "http://www.birminghamstar.com/news/279422791/eurogroup-discusses-filling-3-top-ecb-posts"
+            },
+            {
+              "domain": "illawarramercury.com.au",
+              "language": "English",
+              "seendate": "2026-11-10T04:30:00+00:00",
+              "sourcecountry": "Australia",
+              "title": "Asian stocks climb as sliding oil prices lift sentiment",
+              "url": "https://www.illawarramercury.com.au/story/9389055/asian-stocks-climb-as-sliding-oil-prices-lift-sentiment/"
+            },
+            {
+              "domain": "moneycontrol.com",
+              "language": "English",
+              "seendate": "2026-11-10T04:30:00+00:00",
+              "sourcecountry": "India",
+              "title": "S & P 500 rallies most since April as oil drop lures back buyers",
+              "url": "https://www.moneycontrol.com/news/business/markets/s-p-500-rallies-most-since-april-as-oil-drop-lures-back-buyers-14075820.html"
+            },
+            {
+              "domain": "suryaa.com",
+              "language": "Telugu",
+              "seendate": "2026-11-10T03:30:00+00:00",
+              "sourcecountry": "India",
+              "title": "\u0c2d\u0c3e\u0c30\u0c40\u0c17\u0c3e \u0c2a\u0c46\u0c30\u0c3f\u0c17\u0c3f\u0c28 \u0c2c\u0c02\u0c17\u0c3e\u0c30\u0c02 , \u0c35\u0c46\u0c02\u0c21\u0c3f \u0c27\u0c30\u0c32\u0c41 : \u0c2a\u0c4d\u0c30\u0c27\u0c3e\u0c28 \u0c28\u0c17\u0c30\u0c3e\u0c32\u0c4d\u0c32\u0c4b \u0c24\u0c3e\u0c1c\u0c3e \u0c30\u0c47\u0c1f\u0c4d\u0c32 \u0c35\u0c3f\u0c35\u0c30\u0c3e\u0c32\u0c41 \u0c07\u0c35\u0c47 ! ",
+              "url": "https://www.suryaa.com/telugu-news/business/gold-and-silver-prices-hike-mcx-latest-rates-in-hyderabad-vijayawada"
+            },
+            {
+              "domain": "segye.com",
+              "language": "Korean",
+              "seendate": "2026-11-10T03:30:00+00:00",
+              "sourcecountry": "South Korea",
+              "title": "28 % \ub6f4  \uacf1\ubc84\uc2a4  \ucc28\uc775\uc2e4\ud604 \u2026 \uc21c\ub9e4\uc218 1\uc704\ub294 \uae09\ub77d\ud55c \ud558\uc774\ub2c9\uc2a4 [ \uc8fc\uc2dd\uace0\uc218 ] ",
+              "url": "https://www.segye.com:443/newsView/20261109516910"
+            },
+            {
+              "domain": "oklahomastar.com",
+              "language": "English",
+              "seendate": "2026-11-10T03:30:00+00:00",
+              "sourcecountry": "United States",
+              "title": "Eurogroup discusses filling 3 top ECB posts",
+              "url": "http://www.oklahomastar.com/news/279422791/eurogroup-discusses-filling-3-top-ecb-posts"
+            },
+            {
+              "domain": "dailyadvertiser.com.au",
+              "language": "English",
+              "seendate": "2026-11-10T03:30:00+00:00",
+              "sourcecountry": "Australia",
+              "title": "Asian stocks climb as sliding oil prices lift sentiment",
+              "url": "https://www.dailyadvertiser.com.au/story/9389055/asian-stocks-climb-as-sliding-oil-prices-lift-sentiment/"
+            }
+          ],
+          "label": "METADATA ONLY: titles/links as reported by GDELT; no article text fetched, read or verified",
+          "query": "(\"Federal Reserve\" OR ECB OR FOMC)",
+          "snapshot_id": "daily"
+        },
+        "evidence_id": "E:news:gdelt:macro",
+        "kind": "news",
+        "sources": [
+          "gdelt"
+        ]
+      },
+      {
+        "available_at": "2026-11-10T06:05:49+00:00",
+        "content": {
+          "items": [
+            {
+              "id": "63078362",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about AMD, GOOGL, INTC, NVDA.",
+              "symbols": [
+                "AMD",
+                "GOOGL",
+                "INTC",
+                "NVDA"
+              ],
+              "time": "2026-11-10T06:05:49+00:00",
+              "url": "https://www.benzinga.com/markets/tech/26/11/63078362/dvanced-micro-devices-stock-surges-jim-cramer-winner-data-center-suspect"
+            },
+            {
+              "id": "63077927",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about APLD, CRWV, IREN, META, NVDA.",
+              "symbols": [
+                "APLD",
+                "CRWV",
+                "IREN",
+                "META",
+                "NVDA"
+              ],
+              "time": "2026-11-10T04:45:06+00:00",
+              "url": "https://www.benzinga.com/markets/tech/26/11/63077927/gene-munster-jensen-huang-data-center-us-china-ai-race-democrats-republicans"
+            },
+            {
+              "id": "118124801",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about GM.",
+              "symbols": [
+                "GM"
+              ],
+              "time": "2026-11-10T03:01:51+00:00",
+              "url": "https://www.tradingview.com/news/tradingview:6a2ba85420f0b:0-weekly-recap-gm-sees-inflation-pressure-on-profits-and-new-york-lawsuit/"
+            },
+            {
+              "id": "63077638",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about DIA, QQQ, SPY, UCO, USO.",
+              "symbols": [
+                "DIA",
+                "QQQ",
+                "SPY",
+                "UCO",
+                "USO"
+              ],
+              "time": "2026-11-10T02:50:05+00:00",
+              "url": "https://www.benzinga.com/news/politics/26/11/63077638/trump-iran-war-end-peace-talks-oil-prices"
+            },
+            {
+              "id": "118120577",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about AAPL.",
+              "symbols": [
+                "AAPL"
+              ],
+              "time": "2026-11-10T01:01:34+00:00",
+              "url": "https://www.tradingview.com/news/gurufocus:5a33038c4094b:0-apple-clears-major-hurdle-as-ai-push-gains-momentum/"
+            },
+            {
+              "id": "118119607",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about UNH.",
+              "symbols": [
+                "UNH"
+              ],
+              "time": "2026-11-10T00:01:46+00:00",
+              "url": "https://www.tradingview.com/news/tradingview:021892220c61e:0-unitedhealth-group-appoints-madeline-bell-as-independent-director/"
+            },
+            {
+              "id": "118001348",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about CART.",
+              "symbols": [
+                "CART"
+              ],
+              "time": "2026-11-09T23:01:55+00:00",
+              "url": "https://www.prnewswire.com/news-releases/welchs-says-cheers-to-holiday-chaos-with-new-before-the-toast-microdrama-302933361.html"
+            },
+            {
+              "id": "117949621",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about F.",
+              "symbols": [
+                "F"
+              ],
+              "time": "2026-11-09T22:32:33+00:00",
+              "url": "https://www.morningstar.com/news/pr-newswire/20261109la92895/automobility-la-examines-the-next-era-of-autonomy-as-hands-free-driving-ai-and-safety-advances-transform-the-la-auto-show-experience"
+            },
+            {
+              "id": "117949521",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about IBTA.",
+              "symbols": [
+                "IBTA"
+              ],
+              "time": "2026-11-09T22:32:08+00:00",
+              "url": "https://www.tradingview.com/news/tradingview:20f1fb54e5856:0-ibotta-chief-revenue-officer-sold-shares-worth-over-735k/"
+            },
+            {
+              "id": "117947839",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about JPM.",
+              "symbols": [
+                "JPM"
+              ],
+              "time": "2026-11-09T22:31:36+00:00",
+              "url": "https://investingnews.com/jpmorganchase-provides-1-75-million-to-help-thousands-of-veteran-and-military-spouse-entrepreneurs-grow-their-businesses-compete-for-contracts-and-create-jobs/"
+            },
+            {
+              "id": "63074897",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about AMZN, GOOGL.",
+              "symbols": [
+                "AMZN",
+                "GOOGL"
+              ],
+              "time": "2026-11-09T22:17:06+00:00",
+              "url": "https://www.benzinga.com/markets/prediction-markets/26/11/63074897/anthropic-ai-spending"
+            },
+            {
+              "id": "63073903",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about BTCUSD, MSTR, SPY.",
+              "symbols": [
+                "BTCUSD",
+                "MSTR",
+                "SPY"
+              ],
+              "time": "2026-11-09T22:00:06+00:00",
+              "url": "https://www.benzinga.com/crypto/cryptocurrency/26/11/63073903/bitcoins-glory-days-are-over-bloomberg-expert-says-as-bulls-push-back"
+            },
+            {
+              "id": "117852551",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about CVS.",
+              "symbols": [
+                "CVS"
+              ],
+              "time": "2026-11-09T21:31:58+00:00",
+              "url": "https://stockhouse.com/news/press-releases/2026/11/09/cvs-health-collaborates-with-ronald-mcdonald-house-to-bring-fall-fun-to-families"
+            },
+            {
+              "id": "117852540",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about F.",
+              "symbols": [
+                "F"
+              ],
+              "time": "2026-11-09T21:31:47+00:00",
+              "url": "https://cleantechnica.com/2026/11/09/ford-drops-clue-about-ford-fathom-ev-battery/"
+            },
+            {
+              "id": "117852539",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about ADBE.",
+              "symbols": [
+                "ADBE"
+              ],
+              "time": "2026-11-09T21:31:46+00:00",
+              "url": "https://www.tradingview.com/news/seekingalpha:b15529791094b:0-disney-taps-adobe-ai-technology-for-theme-park-content-development/"
+            },
+            {
+              "id": "117852531",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about GM.",
+              "symbols": [
+                "GM"
+              ],
+              "time": "2026-11-09T21:31:40+00:00",
+              "url": "https://www.tradingview.com/news/tradingview:6a2ba85420f0b:0-weekly-recap-gm-sees-inflation-pressure-on-profits-and-new-york-lawsuit/"
+            },
+            {
+              "id": "117852529",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about MSFT.",
+              "symbols": [
+                "MSFT"
+              ],
+              "time": "2026-11-09T21:31:39+00:00",
+              "url": "https://www.barchart.com/press-releases/8737579/northern-trust-and-microsoft-frontier-company-collaborate-to-transform-client-onboarding-through-ai"
+            },
+            {
+              "id": "63071430",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about GOOG, GOOGL, UBER.",
+              "symbols": [
+                "GOOG",
+                "GOOGL",
+                "UBER"
+              ],
+              "time": "2026-11-09T21:23:49+00:00",
+              "url": "https://www.benzinga.com/markets/private-markets/26/11/63071430/waymo-faces-fresh-federal-probe-as-robotaxis-keep-blowing-past-stopped-school-buses"
+            },
+            {
+              "id": "63069051",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about ABLV, AMCX, GMM, GTM, IBTA, LUMN, PUBM, SLE, TDIC, TRUG, TTD, UCL.",
+              "symbols": [
+                "ABLV",
+                "AMCX",
+                "GMM",
+                "GTM",
+                "IBTA",
+                "LUMN",
+                "PUBM",
+                "SLE",
+                "TDIC",
+                "TRUG",
+                "TTD",
+                "UCL"
+              ],
+              "time": "2026-11-09T21:05:47+00:00",
+              "url": "https://www.benzinga.com/trading-ideas/movers/26/11/63069051/12-communication-services-stocks-moving-monday-s-after-market-session"
+            },
+            {
+              "id": "63064828",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about AAPL.",
+              "symbols": [
+                "AAPL"
+              ],
+              "time": "2026-11-09T20:15:20+00:00",
+              "url": "https://www.benzinga.com/news/26/11/63064828/1000-invested-apple-10-years-ago-would-be-worth-much-today"
+            },
+            {
+              "id": "117713371",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about AMZN.",
+              "symbols": [
+                "AMZN"
+              ],
+              "time": "2026-11-09T20:01:43+00:00",
+              "url": "https://www.barchart.com/story/news/8737564/why-amazon-amzn-stock-is-up-today"
+            },
+            {
+              "id": "117713365",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about UNH.",
+              "symbols": [
+                "UNH"
+              ],
+              "time": "2026-11-09T20:01:28+00:00",
+              "url": "https://insurancenewsnet.com/oarticle/unitedhealthcare-calls-fairview-lawsuit-mudslinging-asks-judge-to-dismiss-it"
+            },
+            {
+              "id": "63061050",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about AMD, GOOGL, NVDA.",
+              "symbols": [
+                "AMD",
+                "GOOGL",
+                "NVDA"
+              ],
+              "time": "2026-11-09T19:16:48+00:00",
+              "url": "https://www.benzinga.com/markets/prediction-markets/26/11/63061050/amd-google-tpu"
+            },
+            {
+              "id": "117625148",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about CARG.",
+              "symbols": [
+                "CARG"
+              ],
+              "time": "2026-11-09T19:03:47+00:00",
+              "url": "https://www.tradingview.com/news/tradingview:29a951055062a:0-barclays-maintains-cargurus-at-overweight-raises-price-target-to-41-from-38/"
+            },
+            {
+              "id": "117625125",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about DOCS.",
+              "symbols": [
+                "DOCS"
+              ],
+              "time": "2026-11-09T19:03:30+00:00",
+              "url": "https://www.pymnts.com/news/artificial-intelligence/2026/doximity-expands-ai-tools-hospitals-targets-drugmaker-ad-dollars/"
+            },
+            {
+              "id": "117625094",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about CHE.",
+              "symbols": [
+                "CHE"
+              ],
+              "time": "2026-11-09T19:03:11+00:00",
+              "url": "https://www.tradingview.com/news/urn:summary_document_transcript:quartr.com:4539290:0-che-vitas-growth-accelerates-as-roto-rooter-works-to-stabilize-google-driven-marketing-costs/"
+            },
+            {
+              "id": "117622227",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about UNH.",
+              "symbols": [
+                "UNH"
+              ],
+              "time": "2026-11-09T19:01:50+00:00",
+              "url": "https://www.marketscreener.com/news/surgery-partners-said-to-reject-28-share-bid-from-unitedhealth-bloomberg-reports-ce785fd3df8cf220"
+            },
+            {
+              "id": "117622219",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about AMZN.",
+              "symbols": [
+                "AMZN"
+              ],
+              "time": "2026-11-09T19:01:41+00:00",
+              "url": "https://www.pymnts.com/commerce/2026/amazon-haul-launches-pre-holiday-deals-as-users-jump-350percent/"
+            },
+            {
+              "id": "117622216",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about META.",
+              "symbols": [
+                "META"
+              ],
+              "time": "2026-11-09T19:01:39+00:00",
+              "url": "https://www.tradingview.com/news/stocktwits:c083f9213094b:0-meta-amzn-stocks-jump-as-jpmorgan-picks-pair-over-alphabet-sees-stronger-ai-returns-cloud-growth/"
+            },
+            {
+              "id": "117622215",
+              "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored.",
+              "paraphrase": "Benzinga published an item about META.",
+              "symbols": [
+                "META"
+              ],
+              "time": "2026-11-09T19:01:39+00:00",
+              "url": "https://www.techdogs.com/tech-news/td-newsdesk/meta-expands-instagram-ai-age-detection-worldwide-even-for-teens-using-adult-birthdays"
+            }
+          ],
+          "label": "Alpaca/Benzinga metadata only; the title was read in memory and is not stored."
+        },
+        "evidence_id": "E:news:benzinga:batch",
+        "kind": "news",
+        "sources": [
+          "alpaca_benzinga_meta"
+        ]
+      },
+      {
+        "available_at": null,
+        "content": {
+          "rates_fx_nulls": []
+        },
+        "evidence_id": "E:missing:nulls",
+        "kind": "missing_data",
+        "sources": [
+          "internal"
+        ]
+      }
+    ],
+    "excluded": [],
+    "information_cutoff": "2026-11-10T07:42:51+00:00",
+    "licence_decisions": [
+      {
+        "basis": "read",
+        "decision": "allowed",
+        "permission": "ai_use",
+        "source_id": "gdelt"
+      },
+      {
+        "basis": "read",
+        "decision": "allowed",
+        "permission": "ai_use",
+        "source_id": "alpaca_benzinga_meta"
+      },
+      {
+        "basis": "read",
+        "decision": "allowed",
+        "permission": "ai_use",
+        "source_id": "internal"
+      }
+    ],
+    "missing_required_evidence": [],
+    "packet_sha256": "8aa700a4db1740e800d3a1f2baed5d5434edc4b0d3e0b3b889de4ec95cf1a6cd",
+    "prior_outputs": [],
+    "question": "Daily intelligence: describe today's official macro data and the SEC-based fundamental screen; state explicitly what cannot be concluded without validated prices, news and holdings.",
+    "role": "news_verifier",
+    "schema": "evidence_packet/1",
+    "ticker": "DAILY",
+    "tool_outputs": [
+      {
+        "available_at": null,
+        "inputs": [],
+        "label": "GDELT metadata articles in the packet",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:news:items:gdelt",
+        "sources": [
+          "gdelt"
+        ],
+        "tool": "news",
+        "unit": "count",
+        "value": 20
+      },
+      {
+        "available_at": null,
+        "inputs": [],
+        "label": "Benzinga metadata items in the packet",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:news:items:benzinga",
+        "sources": [
+          "alpaca_benzinga_meta"
+        ],
+        "tool": "news",
+        "unit": "count",
+        "value": 30
+      }
+    ]
+  },
+  "previous_errors": [],
+  "prompt": "You are the news verifier in a research team. Scope: Verify news items: corroboration across independent sources, primary-source links, timestamps before the cutoff. Use ONLY the evidence packet. Every quantity must be a value_ref to a tool output; never write digits in statements (dates and identifiers excepted). Label each claim with its claim type; interpretations are not facts. If the evidence is insufficient, abstain or make an 'unknown' claim with its reason. Never give trade instructions, price targets or position sizes. Without news evidence the system abstains for you.",
+  "prompt_version": "p1",
+  "request_id": "757ed3fb74bf72964617ae4e",
+  "role": "news_verifier",
+  "spec_version": "1.0.0",
+  "written_at_lisbon": "2026-11-10T08:07:19+00:00",
+  "written_at_utc": "2026-11-10T08:07:19Z"
+}

@@ -1,0 +1,10 @@
+{
+ "role": "RSK",
+ "round": 4,
+ "doctrine": "2026-11-09-f881049929ac",
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "notes": "No attacks on RSK. QNT-2026-11-10-R3-IEF-long now carries p 0.5, expected edge 0 gross and net -2 bp (assumed cost); MAC-20261110-IEF-R2-BASE p 0.5, net -1.5 bp. Both owners already state net EV <= 0; the fill-dependent bracket geometry (RSK-R3-A1) is unchanged, and repeating it would not count. No new material attack. Sizing consequence (profile rule 2: size 0 / veto when edge after modelled costs is not positive; stop_price = winner invalidation, D-160) is settled in SIZE/RSK.json for the winner. Limits unchanged."
+}

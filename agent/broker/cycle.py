@@ -22,8 +22,9 @@ from . import benchmark, guard, risk, signals
 from .alpaca_paper import AlpacaPaper, round_limit
 from .http import HTTPError
 from .ledger import BrokerLedger, PORTFOLIO_ID, cid_for, norm
-from .market_data import AlpacaData, reference_price
+from .market_data import AlpacaData, quote_for_risk, reference_price
 from . import protocols as PROTO
+from .cost_model import cost_bps as modelled_cost_bps
 
 NY = ZoneInfo("America/New_York")
 REPO = Path(__file__).resolve().parents[2]
@@ -32,14 +33,15 @@ SUMMARY_DIR = REPO / "reports/alpaca_paper"
 PROTECTIVE_TYPES = {"stop", "stop_limit", "trailing_stop"}
 CANCEL_CONFIRM_TRIES = 5
 TERMINAL = {"filled", "canceled", "expired", "rejected", "done_for_day", "replaced", "stopped", "suspended"}
-COST_BPS = {"us_equity": 10.0, "crypto": 15.0}     # shadow cost model: 5 bp fee/impact + half-spread (D-100 §1)
+COST_BPS = {"us_equity": 10.0, "crypto": 15.0}     # D-100 defaults; live shadow cost uses cost_model (D-162)
 CRYPTO_QTY_TOL = 0.005                              # crypto fees may be taken in the received coin
 # D-117: a USD-quoted crypto SELL pays the Alpaca fee in USD at the fill; the CFEE activity posts end of day.
 # The ledger books an estimate at the tier-1 taker rate and settles it with the posted activity. Until then the
 # cash check allows the maker/taker spread on the open estimate only (tier 1: 0.15% maker vs 0.25% taker).
 CRYPTO_USD_FEE_EST = 0.0025
 CRYPTO_USD_FEE_MIN = 0.0015
-FEE_ACTIVITY_TYPES = "CFEE,FEE"
+# D-158: also DIV (cash dividends) and INT (credit interest). Same once-per-activity-id booking as FEE/CFEE.
+FEE_ACTIVITY_TYPES = "CFEE,FEE,DIV,INT"
 
 
 def _f(x, d=0.0):
@@ -200,9 +202,12 @@ class Cycle:
                 dv = fq * fp - o["filled_value"]
                 px = dv / dq if dq else fp
                 ac = o["intent"].get("asset_class", "us_equity")
+                bps = o["intent"].get("modelled_cost_bps")
+                if bps is None:
+                    bps = modelled_cost_bps(o["intent"]["symbol"], price=px, asset_class=ac)
                 rec = {"record_type": "fill", "cid": cid, "broker_order_id": o["broker_order_id"], "symbol": o["intent"]["symbol"],
                        "side": o["intent"]["side"], "qty": dq, "price": px, "broker_filled_at": b.get("filled_at"),
-                       "modelled_cost_usd": dq * px * COST_BPS.get(ac, 10.0) / 1e4}
+                       "modelled_cost_usd": dq * px * float(bps) / 1e4}
                 if self.submit:
                     written = self.ledger.append_fill(rec)
                     if written is None:
@@ -231,9 +236,11 @@ class Cycle:
                                    source="fill")
 
     def sync_fees(self, pending=()):
-        """Book posted USD fee activities (CFEE/FEE with non-zero net_amount) once each, settling open estimates of the
-        same symbol filled on or before the activity date. Read-only on the broker; returns the records (dry-run: not
-        written; the caller passes them to `reconcile(extra=)`). A broker error is logged, never a kill."""
+        """Book posted USD cash activities (CFEE/FEE/DIV/INT with non-zero net_amount) once each by activity id.
+        CFEE may settle open fee estimates of the same symbol filled on or before the activity date (or, when Alpaca
+        posts a symbol-less Coin Pair CFEE, the closest open estimate within 50%). DIV/INT are credits (amount_usd > 0)
+        with no estimate to settle. Read-only on the broker; returns the records (dry-run: not written; the caller
+        passes them to `reconcile(extra=)`). A broker error is logged, never a kill."""
         st = self.ledger.state(() if self.submit else pending)     # submit: pending already written
         if not st["open"]:
             return []
@@ -455,7 +462,15 @@ class Cycle:
             if t["symbol"] in have:
                 self.blocked.append({"symbol": t["symbol"], "reason": "already in the core or buyback sleeve"})
                 continue
-            targets.append({**t, "weight": t["weight"] * scale})
+            row = {**t, "weight": t["weight"] * scale}
+            # Wire the live IEX ask into risk math so a thin dailyBar print cannot put a valid stop
+            # above the book (9 Nov UUP: stop 29.04, dailyBar 29.025, ask 29.05).
+            touch, touch_at, touch_note = quote_for_risk(snaps.get(t["symbol"]) or {}, "buy")
+            if touch is not None:
+                row["fresh_price"] = touch
+                row["fresh_price_at"] = touch_at
+                row["fresh_price_note"] = touch_note
+            targets.append(row)
             have.add(t["symbol"])
         notes.append({"sleeve": "core", "weights": {s: w for s, w in PROTO.CORE_WEIGHTS}, "tactical_orders": len(tactical)})
         return targets, notes, refs, info, raw
@@ -665,13 +680,18 @@ class Cycle:
             if in_buffer and not (self.phase == "close" and side == "sell"):
                 self.blocked.append({"symbol": sym, "reason": "first/last 15 minutes of the session"})
                 continue
-            intents.append({"symbol": sym, "side": side, "qty": qty, "limit_price": lim, "ref_price": ref, "ref_source": src, "tif": tif,
+            intent_row = {"symbol": sym, "side": side, "qty": qty, "limit_price": lim, "ref_price": ref, "ref_source": src, "tif": tif,
                             "tier": t["tier"], "weight_target": t["weight"], "thesis_id": t["thesis_id"], "rank": t.get("rank"),
                             "signal_ref": t["signal_ref"], "asset_class": "crypto" if crypto else "us_equity",
                             "fractionable": bool(fractionable), "held_qty": held, "pending_buy": pb, "pending_sell": ps,
                             "order_type": "limit", "stop_price": t.get("stop_price"), "session_close": bool(t.get("session_close")),
                             "tranche": tranche, "pre_debate_p": t.get("pre_debate_p"), "post_debate_p": t.get("post_debate_p"),
-                            "sizing_p": t.get("sizing_p"), "anti_escalation": t.get("anti_escalation")})
+                            "sizing_p": t.get("sizing_p"), "anti_escalation": t.get("anti_escalation")}
+            if t.get("fresh_price") is not None:
+                intent_row["fresh_price"] = t["fresh_price"]
+                intent_row["fresh_price_at"] = t.get("fresh_price_at")
+                intent_row["fresh_price_note"] = t.get("fresh_price_note")
+            intents.append(intent_row)
         if self.protocol_id == "002" and self.phase != "close":
             planned_sell = {norm(i["symbol"]) for i in intents if i["side"] == "sell"}
             open_sell = {norm(o["symbol"]) for o in opn if o["side"] == "sell"}
@@ -709,7 +729,9 @@ class Cycle:
                    "day_dd": day_dd, "week_dd": week_dd, "loss_streak": loss_streak}
             o = {**it, "type": it.get("order_type") or "limit", "tier": it["tier"] if it["tier"] != "exit" else "exploratory",
                  "tier_weight_after": tier_after if it["tier"] == "dev_supported" else per_pos_after}
-            viol = risk.check_order(o, ctx, self.L) if it["tier"] != "exit" or it["side"] == "buy" else risk.check_order({**o, "side": "sell"}, ctx, self.L)
+            now = self.now()
+            viol = (risk.check_order(o, ctx, self.L, now=now) if it["tier"] != "exit" or it["side"] == "buy"
+                    else risk.check_order({**o, "side": "sell"}, ctx, self.L, now=now))
             if viol:
                 self.blocked.append({"symbol": it["symbol"], "side": it["side"], "qty": it["qty"], "reason": "; ".join(viol)})
                 continue
@@ -724,7 +746,9 @@ class Cycle:
                                      "reason": "risk pass does not match this order fingerprint"})
                 continue
             intent = {"record_type": "intent", "portfolio_id": PORTFOLIO_ID, "trading_date": sess["trading_date"], "phase": sess["phase"],
-                      "seq": seq, **it, "modelled_cost_bps": COST_BPS[it["asset_class"]],
+                      "seq": seq, **it, "modelled_cost_bps": modelled_cost_bps(
+                          it["symbol"], price=it.get("limit_price") or it.get("fresh_price"),
+                          bid=it.get("bid"), ask=it.get("ask"), asset_class=it["asset_class"]),
                       "limits_version": "D-113" if self.protocol_id == "002" else "D-101"}
             intent["cid"] = cid_for(intent)
             intent["risk_fingerprint"] = risk_fp
@@ -881,7 +905,14 @@ def summary_pt(c: Cycle, out: dict) -> str:
     res = out["results"] or [{"symbol": p["symbol"], "side": p["side"], "qty": p["qty"], "limit": p["limit_price"], "tif": p["tif"],
                               "status": "planeada (dry-run)", "id": None} for p in out["plan"]]
     if res:
-        L.append(f"- **Ordens ({len(res)}):** " + "; ".join(f"{r['side']} {r['qty']:g} {r['symbol']} lim {r['limit']:g} ({r['status']})" for r in res[:40]))
+        def _ord(r):
+            stop = r.get("stop_price") or (next((p.get("stop_price") for p in out["plan"]
+                   if p["symbol"] == r["symbol"] and p["side"] == r["side"]), None) if out.get("plan") else None)
+            base = f"{r['side']} {r['qty']:g} {r['symbol']} lim {r['limit']:g}"
+            if stop:
+                base += f" stop {stop:g}"
+            return f"{base} ({r['status']})"
+        L.append(f"- **Ordens ({len(res)}):** " + "; ".join(_ord(r) for r in res[:40]))
     else:
         L.append("- **Ordens:** nenhuma (carteira já dentro das bandas).")
     if out.get("close_stop_cancels"):

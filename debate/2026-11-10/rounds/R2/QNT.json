@@ -1,0 +1,169 @@
+{
+ "role": "QNT",
+ "round": 2,
+ "doctrine": "2026-11-09-f881049929ac",
+ "read": [
+  "rounds/_to_QNT_R2.json"
+ ],
+ "defences": [
+  {
+   "attack_id": "MAC-R1-A1",
+   "concede": true,
+   "rebuttal": "Conceded: Resolution changed to fill-to-close with the stop inside the rule (new thesis_id)."
+  },
+  {
+   "attack_id": "ADV-R1-Q2",
+   "concede": true,
+   "rebuttal": "Conceded: Same fix as MAC-R1-A1."
+  },
+  {
+   "attack_id": "RSK-R1-A5",
+   "concede": true,
+   "rebuttal": "Conceded: Same fix as MAC-R1-A1."
+  },
+  {
+   "attack_id": "JUI-R1-A2",
+   "concede": true,
+   "rebuttal": "Conceded: Single resolution now includes the stop; scored y = trade outcome."
+  },
+  {
+   "attack_id": "MAC-R1-A2",
+   "concede": true,
+   "rebuttal": "Conceded: expected_move_bps now the edge (~3.0 bp gross, ~+1.0 net of assumed cost)."
+  },
+  {
+   "attack_id": "MAC-R1-A3",
+   "concede": true,
+   "rebuttal": "Conceded: Void if 14:30 UTC open outside [91.61, 91.97]."
+  },
+  {
+   "attack_id": "MAC-R1-A4",
+   "concede": true,
+   "rebuttal": "Conceded: Shrink dropped; p = printed proxy base 0.5393."
+  },
+  {
+   "attack_id": "JUI-R1-N1",
+   "concede": true,
+   "rebuttal": "Conceded: No move away from the printed proxy base now."
+  },
+  {
+   "attack_id": "ADV-R1-Q1",
+   "concede": false,
+   "rebuttal": "PARTIAL: Agree 0.53 had no tool line (dropped). Disagree that p must be 0.5: D-144 says the printed base rate, and 0.5393 = 1 - printed p_use(mq:ust10y_dir_5d) is the only printed PIT rate for this rates direction; it is a proxy and flagged. If JUI rules the proxy inadmissible, I accept p 0.5 and size 0.",
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-09"
+   ]
+  },
+  {
+   "attack_id": "ADV-R1-Q3",
+   "concede": false,
+   "rebuttal": "PARTIAL: Cost is an assumption (conceded). Net edge at 0.5393 is ~+1 bp, within cost uncertainty; I do not claim usefulness beyond the always-bet minimum and accept a no-trade outcome in the head-to-head/RSK."
+  },
+  {
+   "attack_id": "RSK-R1-A4",
+   "concede": false,
+   "rebuttal": "PARTIAL: Payoff formula now matches the bracket resolution. RSK rule 2 veto is RSK's call; I accept size 0 if net edge is not demonstrably positive."
+  },
+  {
+   "attack_id": "RSK-R1-A6",
+   "concede": true,
+   "rebuttal": "Conceded: Size from the 91.43 stop with p_stop_hit ~0.3, not from p(close up); vol regime is a reason for minimal size."
+  },
+  {
+   "attack_id": "ADV-R1-Q4",
+   "concede": true,
+   "rebuttal": "Conceded: Non-material; caveats kept in key_risks."
+  }
+ ],
+ "revisions": [
+  {
+   "replaces": "QNT-2026-11-10-R0-IEF-long",
+   "thesis": {
+    "role": "QNT",
+    "thesis_id": "QNT-2026-11-10-R2-IEF-long",
+    "kind": "trade",
+    "symbol": "IEF",
+    "direction": "long",
+    "question": "Entered at the IEF 14:30 UTC open on 2026-11-10 (only if the open is in [91.61, 91.97]), does the bracket trade close in profit: take-profit 92.15 hit, or IEX close > fill, without first trading at or below 91.43?",
+    "mechanism": "Outside view only, no tilt. The nearest printed PIT base rate is yield-not-up over 5 obs = 1 - p_use(mq:ust10y_dir_5d) = 0.5393 (dir model verdict worse, so p_use = climatology). No qualified channel for IEF direction: cpi_mm_accel_cle scores the print not the bond move, cpi_mm_above_nowcast is not_demonstrated (0.5613, hawkish side). The CPI print (13:30 UTC) is in the pre-open gap and is NOT claimed. This is the always-bet minimal directional thesis on the base-rate side; it should be sized at the minimum or vetoed by RSK if edge after cost is not positive.",
+    "resolution": "YES if, after a fill at the 14:30 UTC open on 2026-11-10, IEF trades at >= 92.15 before trading at <= 91.43, or the 21:00 UTC IEX close is > fill without having traded at <= 91.43. NO otherwise. VOID (not scored, no order) if the 14:30 UTC open is < 91.61 or > 91.97.",
+    "horizon": "intraday 2026-11-10, entry 14:30 UTC open, flat by 21:00 Lisbon",
+    "p": 0.5393,
+    "pre_debate_p": 0.5393,
+    "baseline": 0.5393,
+    "baseline_note": "Proxy: printed 5-obs climatology (no 1-session base rate printed). Not shrunk: D-144 says printed base rate, not an interpolation. If JUI rules the proxy inadmissible, p = 0.5 and size 0.",
+    "evidence_ids": [
+     "mq:ust10y_dir_5d:2026-11-09",
+     "mqml:ust10y_dir_5d:rf:2026-11-09",
+     "mq:cpi_mm_above_nowcast:2026-11-09",
+     "mq:cpi_mm_accel_cle:2026-11-09",
+     "mq:ust10y_vol_5d:2026-11-09",
+     "mq:ust2y_vol_5d:2026-11-09",
+     "T:price:validated:iex:IEF:2026-11-09",
+     "T:price:rvol20:iex:IEF",
+     "T:price:atr20:iex:IEF"
+    ],
+    "expected_move_bps": 3.0,
+    "expected_move_note": "Edge, not range: (2*0.5393-1) x IEF daily sd 38.4 bp (T:price:rvol20:iex:IEF 0.003838) = ~3.0 bp gross. Net ~+1.0 bp after the 2 bp cost ASSUMPTION (no printed cost line). Near zero: minimal size; RSK veto accepted if RSK rules net edge not demonstrably positive.",
+    "cost_bps": 2,
+    "cost_basis": "ASSUMPTION; no cost line in the packet (conceded ADV-R1-Q3 evidence_real).",
+    "range_note": "Daily range for stop placement: ATR20 pct_of_close 0.005199 (52 bp); vol regime elevated (ust10y_vol_5d p_use 0.6697, ust2y_vol_5d 0.6361, both better). Void band guarantees fill - stop >= 0.18 (~0.38 x ATR20) and target - fill >= 0.18.",
+    "target": {
+     "price": 92.15,
+     "horizon": "2026-11-10 21:00 UTC session close"
+    },
+    "invalidation": 91.43,
+    "catalysts": [
+     "BLS CPI Oct-2026 2026-11-10T13:30Z (pre-open; its gap is not claimed)",
+     "Post-print session repricing 14:30-21:00 UTC"
+    ],
+    "key_risks": [
+     "Stop-touch before close in elevated vol: zero-drift touch ~0.3 at ~1 daily sd (RSK-R1-A6 estimate)",
+     "Hot print vs nowcast (climatology 0.5613) extends the sell-off after the open",
+     "Proxy base rate horizon mismatch (5 obs vs one session)",
+     "Cost line not printed; net edge ~+1 bp is within the cost uncertainty",
+     "Polymarket Dec hike 0.84 vs model 0.1435 (context only)"
+    ],
+    "refutation": "Wrong if NO per the resolution rule (stop hit first, or close <= fill without target).",
+    "exit": "Bracket: take-profit 92.15, stop 91.43 (RSK stop_price = 91.43), else market-on-close before 21:00 Lisbon.",
+    "abstain": false
+   },
+   "change_reason": "Concede scoreability (MAC-R1-A1, ADV-R1-Q2, RSK-R1-A5, JUI-R1-A2): resolution now fill-to-close, stop included. Concede the ad-hoc shrink (MAC-R1-A4, JUI-R1-N1): p = printed proxy base 0.5393 with no tilt. Concede the gap risk (MAC-R1-A3): void band added. Concede expected_move field (MAC-R1-A2): now the edge, not the ATR."
+  }
+ ],
+ "withdraw": [],
+ "attacks": [
+  {
+   "attack_id": "QNT-R2-A4",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "lens": "evidence_real",
+   "material": true,
+   "claim": "cost_bps 1.5 has no printed cost line in the packet and no basis field; it is lower than any cited number and inflates the net edge (3.5 - 1.5). Every number must come from the packet, a board or a tool line.",
+   "evidence_ids": [
+    "T:price:atr20:iex:IEF",
+    "T:price:rvol20:iex:IEF"
+   ],
+   "p_materializes": 0.85,
+   "resolution": "Upheld by JUI if no packet/board/tool line prints a cost of 1.5 bp for IEF; then MAC must mark it as an assumption and recompute net edge at the RSK-ruled cost.",
+   "remedy": "Label cost as assumption or cite the line; recompute net edge."
+  },
+  {
+   "attack_id": "QNT-R2-A5",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "Refutation includes an intraday stop at 91.55 but resolution scores only close > fill: a stop-out followed by a close above the fill scores YES while the trade lost (same defect JUI-R1-A2 found in my R0, now fixed there).",
+   "evidence_ids": [
+    "T:price:validated:iex:IEF:2026-11-09"
+   ],
+   "p_materializes": 0.2,
+   "resolution": "Materializes if on 2026-11-10 IEF trades at <= 91.55 after the fill and the 21:00 UTC close is > fill.",
+   "remedy": "Put the stop inside the resolution rule."
+  }
+ ],
+ "prior_attacks_still_open": [
+  "QNT-R1-A1",
+  "QNT-R1-A2",
+  "QNT-R1-A3"
+ ]
+}

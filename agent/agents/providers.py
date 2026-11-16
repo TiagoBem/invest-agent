@@ -79,11 +79,14 @@ class ReplayProvider(LLMProvider):
 class HostSessionProvider(LLMProvider):
     name = "grok-bot-host-session"
 
-    def __init__(self, queue_dir: Path, wait_seconds: float = 0.0, poll: float = 1.0):
+    def __init__(self, queue_dir: Path, wait_seconds: float = 0.0, poll: float = 1.0, hold_max_seconds: float = 0.0):
         self.q = Path(queue_dir)
         (self.q / "requests").mkdir(parents=True, exist_ok=True)
         (self.q / "responses").mkdir(parents=True, exist_ok=True)
         self.wait, self.poll = wait_seconds, poll
+        # D-152: a responder may park one request (requests/<id>.hold) while a slower answer is produced (key-day
+        # DAC debate). The wait then extends up to hold_max_seconds from the call; 0 keeps the old behaviour.
+        self.hold_max = float(hold_max_seconds or 0.0)
 
     def complete(self, req):
         rid = request_id(req)
@@ -93,7 +96,9 @@ class HostSessionProvider(LLMProvider):
             t = now_utc()
             reqf.write_text(json.dumps(dict(req, request_id=rid, written_at_utc=iso_utc(t), written_at_lisbon=iso_lisbon(t),
                                             answer_to=str(resp)), indent=2, sort_keys=True))
-        deadline = time.monotonic() + self.wait
+        t0 = time.monotonic()
+        deadline = t0 + self.wait
+        hold = self.q / "requests" / f"{rid}.hold"
         while True:
             if resp.exists():
                 r = json.loads(resp.read_text())
@@ -102,6 +107,9 @@ class HostSessionProvider(LLMProvider):
                 pv.setdefault("model", "unreported")
                 return r
             if time.monotonic() >= deadline:
+                if self.hold_max > 0 and hold.exists() and time.monotonic() < t0 + self.hold_max:
+                    time.sleep(self.poll)
+                    continue
                 if self.wait > 0:
                     raise ProviderTimeout(f"no host response for {rid} within {self.wait}s")
                 raise ProviderPending(rid)

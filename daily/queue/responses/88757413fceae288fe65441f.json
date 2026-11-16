@@ -1,0 +1,83 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "PRT-1",
+        "claim_type": "model_derived_estimate",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:portfolio:holdings"
+        ],
+        "statement": "The Alpaca paper account holds open positions and a cash balance as recorded in the packet; marks are not stored, so only quantities and average entry prices are known.",
+        "value_refs": [
+          "T:portfolio:positions:count",
+          "T:portfolio:cash"
+        ]
+      },
+      {
+        "claim_id": "PRT-2",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [
+          "PRT-1"
+        ],
+        "source_refs": [
+          "E:portfolio:holdings"
+        ],
+        "statement": "At cost, the two index funds SPY and QQQ dominate the invested book; each is far larger at cost than any single-stock line, which are small and of similar size, plus a residual ETHUSD dust position.",
+        "value_refs": [
+          "T:portfolio:qty:SPY",
+          "T:portfolio:avg_cost:SPY",
+          "T:portfolio:qty:QQQ",
+          "T:portfolio:avg_cost:QQQ",
+          "T:portfolio:qty:ADBE",
+          "T:portfolio:avg_cost:ADBE",
+          "T:portfolio:qty:ETHUSD"
+        ]
+      },
+      {
+        "claim_id": "PRT-3",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "PRT-2"
+        ],
+        "source_refs": [
+          "E:portfolio:holdings"
+        ],
+        "statement": "Concentration risk is mainly broad US large-cap equity beta through SPY and QQQ, which overlap heavily; the single-stock sleeve is diversified by count but tilted to software and technology names such as ADBE, APP, TEAM, DBX, PEGA, MANH and FICO.",
+        "value_refs": [
+          "T:portfolio:qty:SPY",
+          "T:portfolio:qty:QQQ"
+        ]
+      },
+      {
+        "claim_id": "PRT-4",
+        "claim_type": "unknown",
+        "confidence": "low",
+        "derived_from": [
+          "PRT-1"
+        ],
+        "source_refs": [
+          "E:portfolio:holdings",
+          "E:missing:nulls"
+        ],
+        "statement": "Current market value, unrealised profit or loss, weights at market and any constraint breach cannot be computed from this packet.",
+        "unknown_reason": "The holdings record states that live marks are not stored; no marks are joined to positions here.",
+        "value_refs": []
+      }
+    ],
+    "role": "portfolio_analyst",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-03T07:57:01+00:00",
+    "produced_by": "unattended routine turn (Relat\u00f3rio di\u00e1rio invest-agent)",
+    "provider": "grok-bot-host-session",
+    "request_id": "88757413fceae288fe65441f"
+  }
+}

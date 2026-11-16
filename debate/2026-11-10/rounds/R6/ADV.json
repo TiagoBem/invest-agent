@@ -1,0 +1,25 @@
+{
+ "role": "ADV",
+ "round": 6,
+ "attacks": [
+  {
+   "attack_id": "ADV-R6-Q10",
+   "target_thesis_id": "QNT-2026-11-10-R5-IEF-close",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "The R5 thesis contradicts itself on what is scored and whether anything trades. The resolution is closes only (IEX close > 91.79, no fill, no VOID). But refutation still reads 'stop hit first, or close <= fill without target', range_note still cites the void band, exit still specifies a bracket TP 92.15 / stop 91.43, and kind is still 'trade' with target and invalidation. Two scoring rules disagree whenever IEF touches 91.43 and then closes > 91.79. If this thesis wins the head-to-head, finalize copies target.price 92.15 into orders_intent.target_price while sizing says 'no order', which leaves an ambiguous order intent. A size-0 forecast should be kind non-trade (or the trade fields should be removed), and refutation should match resolution.",
+   "p_materializes": 0.85,
+   "resolution": "The attack holds if QNT's live thesis at the close of the debate still has a refutation or exit clause that references a fill, a stop touch or a bracket while resolution is closes-only, or still has kind 'trade' with sizing 'no order'. It fails if QNT aligns these fields."
+  },
+  {
+   "attack_id": "ADV-R6-M8p",
+   "target_thesis_id": "MAC-20261110-IEF-R4-BASE",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "Pointer, not a new attack: ADV-R5-M8 (a fixed TP/stop with a floating fill in [91.55, 92.03] makes the constant p 0.5 miscalibrated, zero-drift P(YES) ~0.25-0.75) targets this live id. The R5 delta has no MAC defence, concession or revision. Under D-156 rule 3 it stands unanswered. MAC's refutation field also still says 'Forecast wrong if IEX close <= 91.79', which is the superseded R2 question."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": []
+}

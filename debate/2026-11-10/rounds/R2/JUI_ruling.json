@@ -1,0 +1,133 @@
+{
+ "role": "JUI",
+ "round": 2,
+ "kind": "ruling",
+ "doctrine_version": "2026-11-09-f881049929ac",
+ "rulings": [
+  {
+   "attack_id": "ADV-R1-M1",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R2."
+  },
+  {
+   "attack_id": "ADV-R1-M2",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R2."
+  },
+  {
+   "attack_id": "ADV-R1-M3",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R2."
+  },
+  {
+   "attack_id": "ADV-R1-M4",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R2."
+  },
+  {
+   "attack_id": "ADV-R1-Q1",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "upheld": true,
+   "reason": "QNT concedes 0.53 had no tool line. On the proxy: the R2 question is a bracket outcome (TP 92.15 before stop 91.43, else close > fill) from the 14:30 UTC open. 0.5393 = 1 - p_use(mq:ust10y_dir_5d) is the PIT base for a 5-obs 10y-yield rise, a different event and horizon; the packet prints no base for this event. Under D-144 the honest p with no printed base for the scored event and no qualified direction channel is 0.5. Proxy inadmissible as baseline; p = 0.5 (same standard MAC conceded under ADV-R1-M2). Upheld."
+  },
+  {
+   "attack_id": "ADV-R1-Q2",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R2."
+  },
+  {
+   "attack_id": "ADV-R1-Q3",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "upheld": true,
+   "reason": "QNT concedes the 2 bp cost is an assumption with no printed line. At the ruled p 0.5 the gross edge is 0 and the net is -2 bp. Upheld."
+  },
+  {
+   "attack_id": "JUI-R1-A1",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R2."
+  },
+  {
+   "attack_id": "JUI-R1-A2",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R2."
+  },
+  {
+   "attack_id": "MAC-R1-A1",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R2."
+  },
+  {
+   "attack_id": "MAC-R1-A2",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R2."
+  },
+  {
+   "attack_id": "MAC-R1-A3",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R2."
+  },
+  {
+   "attack_id": "QNT-R1-A1",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R2."
+  },
+  {
+   "attack_id": "QNT-R1-A2",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R2."
+  },
+  {
+   "attack_id": "QNT-R1-A3",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R2."
+  },
+  {
+   "attack_id": "RSK-R1-A1",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R2."
+  },
+  {
+   "attack_id": "RSK-R1-A2",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R2."
+  },
+  {
+   "attack_id": "RSK-R1-A4",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "upheld": true,
+   "reason": "QNT concedes the payoff formula and that p described P(close > 91.79), not the bracket. The resolution clause 'no printed cost line and no qualified 1-session direction channel cited by R2' is met: R2 cites neither. Upheld (sizing consequence is RSK's call)."
+  },
+  {
+   "attack_id": "RSK-R1-A5",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R2."
+  },
+  {
+   "attack_id": "RSK-R1-A6",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R2."
+  }
+ ],
+ "schema_flags": [
+  "R2/QNT.json uses keys 'defenses' (with 'response' strings) and 'revised_theses'; agent.debate.tournament reads 'defences' (concede: bool, rebuttal) and 'revisions' (replaces, thesis, change_reason). As filed, the engine sees no QNT defence and no revision, so every material attack on QNT-2026-11-10-R0-IEF-long counts as 'not answered' and QNT-2026-11-10-R2-IEF-long is not registered. JUI does not override this gate; the rulings above are given on substance so they stand if QNT re-files in the engine schema.",
+  "QNT-2026-11-10-R2-IEF-long, if registered, keeps baseline/p 0.5393 that ADV-R1-Q1 rules inadmissible; it would need p = 0.5."
+ ],
+ "notes": "All material R1 attacks on MAC-20261110-IEF-CPIDECEL were conceded and MAC revised to MAC-20261110-IEF-R2-BASE (p 0.5, baseline 0.5, single-source close-to-close resolution independent of the fill). No rebuttal was offered by MAC, so no substantive ruling was needed there."
+}

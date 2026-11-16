@@ -1,0 +1,10 @@
+{
+ "role": "MAC",
+ "round": 8,
+ "doctrine": "2026-11-09-f881049929ac",
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "note": "MAC has no live thesis. QNT-2026-11-10-R7-IEF-close (non_trade, close-only, p 0.5, size 0) is scoreable and conformant; no new material attack."
+}

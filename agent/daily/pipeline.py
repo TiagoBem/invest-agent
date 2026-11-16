@@ -73,14 +73,16 @@ def run_daily(base: Path, as_of: str, provider, queue_dir=None, n_universe=25, f
     history = json.loads(mp.read_text()).get("invocations", []) if mp.exists() else []
     t0, c0 = time.perf_counter(), _cpu()
     started = iso_lisbon(now_utc())
-    m = {}
+    # Shared with _run so an exception after bundle/packet still keeps cutoff, stages and free_evidence
+    # (D-165). `code, m = _run(...)` does not assign when _run raises, which used to replace `m` with {}.
+    m = {"schema": "daily_manifest/2", "run_id": f"daily-{as_of}", "as_of": as_of, "stages": [], "errors": []}
     try:
-        code, m = _run(base, as_of, provider, queue_dir, n_universe, fetcher, refresh, parallel, cutoff, free_evidence)
+        code, m = _run(base, as_of, provider, queue_dir, n_universe, fetcher, refresh, parallel, cutoff, free_evidence,
+                       progress=m)
         err = None
     except Exception as e:                       # record, never hide
         fr = traceback.extract_tb(e.__traceback__)[-1]
         code, err = 2, [f"{type(e).__name__}: {e}", f"at {Path(fr.filename).name}:{fr.lineno} in {fr.name}"]
-        m = m or {"schema": "daily_manifest/2", "run_id": f"daily-{as_of}", "as_of": as_of, "stages": []}
         m.update(status="failed", errors=err)
     m.pop("_mark", None)
     inv = {"n": len(history) + 1, "label": invocation_label or os.environ.get("INVEST_AGENT_INVOCATION_LABEL"),
@@ -94,6 +96,22 @@ def run_daily(base: Path, as_of: str, provider, queue_dir=None, n_universe=25, f
     m["resource_note"] = ("wall/CPU/peak RSS are measured by this process; token usage is NOT measurable from the box; "
                           "Grok Bot Usage % is readable only by Tiago in his account")
     mp.write_text(json.dumps(m, indent=2, sort_keys=True, default=str))
+    # D-161: always leave report.md when the run did not finish the full render (exit 10 = waiting
+    # on host answers; exit 2 = failed). A later complete run overwrites report.md.
+    if code != 0:
+        try:
+            from .report_pending import write_if_missing
+            write_if_missing(base, as_of)
+        except Exception as e:  # pragma: no cover - last-resort stub so the file exists
+            stub = rd / "report.md"
+            if not stub.exists():
+                stub.write_text(
+                    f"# Relatório diário {as_of} (publicado com secções pendentes)\n\n"
+                    f"Estado do pipeline: {m.get('status', 'desconhecido')}. "
+                    f"O relatório completo não foi gerado ({type(e).__name__}). "
+                    f"Nenhuma secção de papel foi inventada.\n",
+                    encoding="utf-8",
+                )
     lock.close()
     return code, m
 
@@ -116,11 +134,27 @@ def _sources(inputs) -> list:
     return sorted(out.values(), key=lambda x: x["source_id"])
 
 
-def _run(base, as_of, provider, queue_dir, n_universe, fetcher, refresh, parallel, cutoff, free_evidence=None) -> tuple[int, dict]:
+def _model_questions(base, as_of):
+    """D-148: live model-only questions (Fed hike/cut 20d, 5d vol, 5d direction at climatology) registered before
+    the debate and settled when their labels exist. Box runs only (INVEST_AGENT_DAILY_BOX_ENV=1); opt out with
+    INVEST_AGENT_MODEL_QUESTIONS=0. Never fails the day."""
+    if os.environ.get("INVEST_AGENT_DAILY_BOX_ENV") != "1" or os.environ.get("INVEST_AGENT_MODEL_QUESTIONS") == "0":
+        return None
+    try:
+        from ..evaluation.model_questions import run_day
+        return run_day(Path(base), as_of)
+    except Exception as e:  # pragma: no cover - defensive
+        return {"block": {"id": "mq:live", "status": "unavailable", "as_of": as_of, "questions": {},
+                          "reason": f"{type(e).__name__}: {e}"[:200]}}
+
+
+def _run(base, as_of, provider, queue_dir, n_universe, fetcher, refresh, parallel, cutoff, free_evidence=None,
+         progress=None) -> tuple[int, dict]:
     rd = I.run_dir(base, as_of)
-    m = {"schema": "daily_manifest/2", "run_id": f"daily-{as_of}", "as_of": as_of, "provider": provider.name,
-         "started_at_lisbon": iso_lisbon(now_utc()), "stages": [], "errors": [], **git_state(REPO_ROOT),
-         "_mark": (time.perf_counter(), _cpu())}
+    m = progress if progress is not None else {}
+    m.update({"schema": "daily_manifest/2", "run_id": f"daily-{as_of}", "as_of": as_of, "provider": provider.name,
+              "started_at_lisbon": iso_lisbon(now_utc()), "stages": [], "errors": [], **git_state(REPO_ROOT),
+              "_mark": (time.perf_counter(), _cpu())})
     kw = {"fetcher": fetcher} if fetcher else {}
     inputs = I.fetch_inputs(base, as_of, n_universe, refresh=refresh, cutoff=cutoff, free_evidence=free_evidence, **kw)
     cutoff = inputs["information_cutoff"]
@@ -134,6 +168,12 @@ def _run(base, as_of, provider, queue_dir, n_universe, fetcher, refresh, paralle
     bundle, aux = B.build(base, inputs)
     (rd / "bundle.json").write_text(json.dumps(bundle, indent=2, sort_keys=True))
     m["bundle_sha256"] = sha256_hex(canonical_json(bundle))
+    mq = _model_questions(base, as_of)
+    if mq is not None:
+        inputs["free_evidence"] = {**(inputs.get("free_evidence") or {}), "model_questions": mq["block"]}
+        m["model_questions"] = {"status": mq["block"].get("status"), "register": mq.get("register"),
+                                "settle": mq.get("settle"), "portfolio": mq.get("portfolio"),
+                                "gaps": mq["block"].get("gaps")}
     write_day_packet(base, inputs, bundle, m["bundle_sha256"])
     fe = inputs.get("free_evidence") or {}
     m["dac_packet"] = f"debate/{as_of}/00_pacote.json"

@@ -1,0 +1,17 @@
+{
+ "role": "JUI",
+ "round": 8,
+ "attacks": [
+  {
+   "attack_id": "JUI-R8-N1",
+   "target_thesis_id": "QNT-2026-11-10-R7-IEF-close",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "Scoreable as written: closes-only event, single cited source T:price:series:iex:IEF (now in evidence_ids), refutation equals resolution, no trade fields. Record for the owner: p = baseline = 0.5, so its BSS against the 0.5 base is 0 by construction (Brier 0.25 whatever y is); it is a registered, scoreable no-edge forecast, not a bare 'none', and it adds no skill to the board."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "note": "No new material attack. JUI-R7-N1 (IEX HIST close must be ingested by the 21:20 settle, else recorded unresolved) still applies and is not repeated."
+}

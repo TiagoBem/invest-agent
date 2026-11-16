@@ -1,0 +1,144 @@
+{
+ "attacks_on_you": [
+  {
+   "attack_id": "QNT-R5-A7",
+   "by": "QNT",
+   "claim": "Both MAC branches need data the named source does not carry. The main branch needs the 14:30 UTC open (band [91.55, 92.03]), the fill and the touch order of 92.27 vs 91.31. The fallback needs the 'session open from the same IEX feed'. T:price:series:iex:IEF is IEX HIST closes only per the packet, so neither branch has an open or an intraday path from a cited source. The fallback does not remove the unresolved-y risk it was added for.",
+   "evidence_ids": [
+    "T:price:series:iex:IEF"
+   ],
+   "lens": "scoreability",
+   "material": true,
+   "p_materializes": 0.6,
+   "resolution": "Right if at the 2026-11-10 settle MAC-20261110-IEF-R4-BASE is recorded unresolved/void for lack of an open or intraday path, or is settled from a source not named in the thesis. Wrong if y is computed from a cited id carrying the open (and, for the main branch, the touch order).",
+   "target_thesis_id": "MAC-20261110-IEF-R4-BASE"
+  },
+  {
+   "attack_id": "QNT-R5-A8",
+   "by": "QNT",
+   "claim": "MAC's scored y is now the bracket from the fill, with a fixed TP 92.27 and stop 91.31 and a fill floating in [91.55, 92.03]. The zero-drift P(YES) ~ d_stop/(d_stop+d_tp) runs from 0.24/0.96 = 0.25 (fill 91.55) to 0.72/0.96 = 0.75 (fill 92.03). A constant p 0.5 is not the base rate of the scored event at most fills, so Brier measures where the open landed.",
+   "evidence_ids": [
+    "T:price:atr20:iex:IEF",
+    "T:price:validated:iex:IEF:2026-11-09"
+   ],
+   "lens": "base_rate",
+   "material": true,
+   "p_materializes": 0.5,
+   "resolution": "Using the actual 14:30 UTC fill, compute d_stop/(d_stop+d_tp) with d_stop = fill-91.31 and d_tp = 92.27-fill. Holds if it differs from 0.5 by more than 0.10, i.e. the fill is outside ~[91.69, 91.89]. N/A if no fill and the fallback branch is used.",
+   "target_thesis_id": "MAC-20261110-IEF-R4-BASE"
+  },
+  {
+   "attack_id": "ADV-R5-M8",
+   "by": "ADV",
+   "claim": "The R4 revision creates the fill-dependent-bracket defect that ADV-R3-Q8 raised against QNT. TP 92.27 and stop 91.31 are fixed while the fill floats in the band [91.55, 92.03]. Zero-drift P(TP before stop) ~ d_stop/(d_stop+d_tp) runs from 0.24/0.96 = 0.25 at a 91.55 fill to 0.72/0.96 = 0.75 at a 92.03 fill. The constant p 0.5 is therefore miscalibrated for most fills, and the Brier score on the scored y measures where the open landed. Payoff and P(YES) also move in opposite directions: at a 92.03 fill the win is +0.24 and the loss -0.72. Fix: express p as a function of the fill, or anchor TP and stop symmetrically to the fill.",
+   "lens": "scoreability",
+   "material": true,
+   "p_materializes": 0.5,
+   "resolution": "Using the actual 14:30 UTC fill, compute the zero-drift d_stop/(d_stop+d_tp) with d_stop = fill-91.31 and d_tp = 92.27-fill. The attack holds if it differs from 0.5 by more than 0.10, i.e. the fill is outside ~[91.69, 91.89].",
+   "target_thesis_id": "MAC-20261110-IEF-R4-BASE"
+  },
+  {
+   "attack_id": "ADV-R5-M9n",
+   "by": "ADV",
+   "claim": "The fallback y (IEX close > IEX 14:30 open when no order is placed) is a different event from the trade y, scored under the same p 0.5. That is acceptable at zero drift (both ~0.5), but JUI should record which branch scored. Not decision-changing.",
+   "lens": "scoreability",
+   "material": false,
+   "target_thesis_id": "MAC-20261110-IEF-R4-BASE"
+  },
+  {
+   "attack_id": "JUI-R5-A1",
+   "by": "JUI",
+   "claim": "Both branches of the R4 resolution need data the named source does not carry. The main branch (92.27 before 91.31, else close > fill) needs the intraday path and a fill; the void band [91.55, 92.03] and the fallback (IEX close > IEX 14:30 UTC open) need the session open. The fallback names 'T:price:series:iex:IEF plus the session open from the same IEX feed', but the packet describes that feed as 'IEX HIST venue closes only. Alpaca series are not stored.', and resolution_source is null. So the void test and the fallback cannot be computed from a cited source, and without an order (loses head-to-head or RSK veto) y is unresolved, the failure JUI-R1-A1 was meant to prevent. Fix: name one source that prints the 2026-11-10 open (and path for the main branch), or score a close-only event.",
+   "evidence_ids": [
+    "T:price:series:iex:IEF"
+   ],
+   "lens": "scoreability",
+   "material": true,
+   "p_materializes": 0.6,
+   "resolution": "Right if at the 2026-11-10 settle this forecast is recorded unresolved/void for lack of an open or intraday path, or is settled from a source not cited in the thesis. Wrong if it settles with y from a cited source that carries the open (and the touch order when the main branch applies).",
+   "target_thesis_id": "MAC-20261110-IEF-R4-BASE"
+  }
+ ],
+ "history_since_last": [
+  {
+   "event": "revised",
+   "new": "QNT-2026-11-10-R5-IEF-close",
+   "p_change": false,
+   "reason": "Concede ADV-R4-Q8c and JUI-R4-A1: drop the fill/bracket/void resolution and score only the IEX close vs 91.79 at p 0.5 with size 0 (forecast, no trade). Remove the stale +1 bp key_risk (MAC-R4-A1, ADV-R4-Q9n).",
+   "round": 5,
+   "thesis_id": "QNT-2026-11-10-R3-IEF-long",
+   "upheld": [
+    {
+     "attack_id": "ADV-R4-Q8c",
+     "by": "ADV",
+     "lens": "scoreability",
+     "why": "conceded"
+    },
+    {
+     "attack_id": "JUI-R4-A1",
+     "by": "JUI",
+     "lens": "scoreability",
+     "why": "conceded"
+    }
+   ]
+  }
+ ],
+ "live_theses_of_others": {
+  "QNT-2026-11-10-R5-IEF-close": {
+   "abstain": false,
+   "baseline": 0.5,
+   "catalysts": [
+    "BLS CPI Oct-2026 2026-11-10T13:30Z (pre-open; its gap is not claimed)",
+    "Post-print session repricing 14:30-21:00 UTC"
+   ],
+   "cost_basis": "ASSUMPTION; no cost line in the packet (conceded ADV-R1-Q3 evidence_real).",
+   "cost_bps": 2,
+   "direction": "long",
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-09",
+    "mqml:ust10y_dir_5d:rf:2026-11-09",
+    "mq:cpi_mm_above_nowcast:2026-11-09",
+    "mq:cpi_mm_accel_cle:2026-11-09",
+    "mq:ust10y_vol_5d:2026-11-09",
+    "mq:ust2y_vol_5d:2026-11-09",
+    "T:price:validated:iex:IEF:2026-11-09",
+    "T:price:rvol20:iex:IEF",
+    "T:price:atr20:iex:IEF"
+   ],
+   "exit": "Bracket: take-profit 92.15, stop 91.43 (RSK stop_price = 91.43), else market-on-close before 21:00 Lisbon.",
+   "expected_move_bps": 0.0,
+   "expected_move_note": "Gross 0 at p 0.5; net = -cost (cost is an assumption, no printed line), hence size 0.",
+   "horizon": "intraday 2026-11-10, entry 14:30 UTC open, flat by 21:00 Lisbon",
+   "invalidation": 91.43,
+   "invalidation_note": "Reference stop if RSK ever sizes > 0; not part of y.",
+   "key_risks": [
+    "CPI 13:30 UTC gap dominates the session (rvol20 38.4 bp/day); p 0.5 claims no direction",
+    "Any size > 0 has negative EV at p 0.5 net of cost"
+   ],
+   "kind": "trade",
+   "mechanism": "Outside view only, p = 0.5 (D-144: no printed base rate for 1-session IEF close direction; no qualified direction channel: mq:ust10y_dir_5d worse; CPI channels score the print, not the bond move). The CPI gap is inside y and is not claimed either way.",
+   "p": 0.5,
+   "pre_debate_p": 0.5,
+   "question": "Is the IEF IEX close for session 2026-11-10 > 91.79 (IEX close 2026-11-09)? Single source: T:price:series:iex:IEF (closes only).",
+   "range_note": "Daily range for stop placement: ATR20 pct_of_close 0.005199 (52 bp); vol regime elevated (ust10y_vol_5d p_use 0.6697, ust2y_vol_5d 0.6361, both better). Void band guarantees fill - stop >= 0.18 (~0.38 x ATR20) and target - fill >= 0.18.",
+   "refutation": "Wrong if NO per the resolution rule (stop hit first, or close <= fill without target).",
+   "resolution": "YES if T:price:series:iex:IEF close for 2026-11-10 > 91.79; equal or lower = NO. Closes only: no open, intraday path or fill needed; no VOID branch.",
+   "resolution_source": "T:price:series:iex:IEF",
+   "role": "QNT",
+   "sizing": "Forecast only, size 0 (RSK veto accepted: net EV = -cost at p 0.5). There is no trade, so the scored event and the traded event cannot diverge (the QNT-R3-A6 defect does not apply).",
+   "symbol": "IEF",
+   "target": {
+    "basis": "reference only; not part of y (no order)",
+    "horizon": "2026-11-10 21:00 UTC (session close)",
+    "price": 92.15
+   },
+   "thesis_id": "QNT-2026-11-10-R5-IEF-close"
+  }
+ },
+ "phase": "R6",
+ "role": "MAC",
+ "rule": "Defend each attack on your theses (rebut with evidence, concede, or revise with a new thesis_id); attack the others' live theses as hard as possible (lenses: lookahead, base_rate, evidence_real, horizon, sizing, costs, scoreability, mechanism). A material attack carries p_materializes and a resolution rule. Repeated attacks do not count. Write R<n>/<ROLE>.json.",
+ "your_live_theses": [
+  "MAC-20261110-IEF-R4-BASE"
+ ]
+}

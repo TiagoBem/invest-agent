@@ -1,0 +1,16 @@
+{
+ "role": "ADV",
+ "round": 7,
+ "attacks": [
+  {
+   "attack_id": "ADV-R7-Q10p",
+   "target_thesis_id": "QNT-2026-11-10-R5-IEF-close",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "Pointer, not a new attack: ADV-R6-Q10 is still unanswered on this live id. The R6 delta has no QNT defence, concession or revision, and the fields are unchanged: kind 'trade', a bracket exit, a refutation citing stop/fill, and a range_note citing the void band, all against a closes-only resolution with size 0. Under D-156 rule 3 it stands. ADV has no new material objection this round. MAC-20261110-IEF-R4-BASE was withdrawn, so ADV-R5-M8 is moot."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": []
+}

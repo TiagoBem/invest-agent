@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 
 INDEX_URL = "https://iextrading.com/api/1.0/hist"
 CACHE = Path(os.environ.get("IEX_CACHE", "/workspace/data-cache/iex"))
+PUBLISH_NOTE = "T+1 upload, seen 04:50-09:48 Lisbon; re-run before the DAC"
 SRC_C = Path(__file__).resolve().parent / "native" / "iex_tops_daily.c"
 LICENCE = {"source": "IEX HIST", "terms_url": "https://www.iex.io/legal/hist-data-terms", "storage": True,
            "derived": True, "ai_use": True, "redistribution": "attribution required", "decision": "D-095"}
@@ -172,6 +173,30 @@ def forward_gap(through: str, have: list[str] | None = None, *, max_new: int = 6
     return out
 
 
+def ensure_day(d: str, *, fetch: bool = False) -> dict:
+    """Ensure one session's bars are in the cache.
+
+    Does not start a download unless `fetch` is true *and* the day is already in the IEX HIST
+    index (T+1 upload). Used by settlement so a thesis can resolve once the pcap is published
+    without waiting for the next 07:30 forward-fill (D-163).
+    """
+    if bar_path(d).exists():
+        return {"status": "cached", "day": d}
+    if not fetch:
+        return {"status": "missing", "day": d}
+    try:
+        idx = index(refresh=True)
+    except Exception as exc:
+        return {"status": "error", "day": d, "error": f"{type(exc).__name__}: {exc}"[:200]}
+    if d not in set(available_days(idx)):
+        return {"status": "pending", "day": d, "note": PUBLISH_NOTE}
+    try:
+        build_day(d, idx)
+        return {"status": "built", "day": d}
+    except Exception as exc:
+        return {"status": "error", "day": d, "error": f"{type(exc).__name__}: {exc}"[:200]}
+
+
 def ensure_recent(through: str, *, fetch: bool = False, max_new: int = 6) -> dict:
     """Build missing IEX HIST daily bars after the last cached session.
 
@@ -179,7 +204,7 @@ def ensure_recent(through: str, *, fetch: bool = False, max_new: int = 6) -> dic
     Alpaca bars are not involved (D-102).
     """
     missing = forward_gap(through, max_new=max_new)
-    doc = {"through": last_completed_session(through), "missing": missing, "built": [], "errors": [],
+    doc = {"through": last_completed_session(through), "missing": missing, "built": [], "errors": [], "pending": [],
            "cached_last": (cached_days() or [None])[-1]}
     if not missing:
         if not cached_days():
@@ -195,7 +220,12 @@ def ensure_recent(through: str, *, fetch: bool = False, max_new: int = 6) -> dic
     published = set(available_days(idx))
     for day in missing:
         if day not in published:
-            doc["errors"].append(f"{day}: not in the IEX HIST index yet")
+            # D-149: IEX uploads a session's TOPS pcap on T+1 at a variable hour (observed 04:50-09:48 Lisbon), so the
+            # newest session missing at the 07:30 run is a publication lag, not a failure. Older days still count as errors.
+            if day == doc["through"]:
+                doc["pending"].append(f"{day}: not in the IEX HIST index yet ({PUBLISH_NOTE})")
+            else:
+                doc["errors"].append(f"{day}: not in the IEX HIST index yet")
             continue
         try:
             build_day(day, idx)

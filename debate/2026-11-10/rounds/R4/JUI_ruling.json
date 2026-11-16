@@ -1,0 +1,21 @@
+{
+ "role": "JUI",
+ "round": 4,
+ "kind": "ruling",
+ "doctrine_version": "2026-11-09-f881049929ac",
+ "rulings": [
+  {
+   "attack_id": "ADV-R3-M6",
+   "target_thesis_id": "MAC-20261110-IEF-R2-BASE",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R4; MAC revised to MAC-20261110-IEF-R4-BASE."
+  },
+  {
+   "attack_id": "QNT-R3-A6",
+   "target_thesis_id": "MAC-20261110-IEF-R2-BASE",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R4; MAC revised to MAC-20261110-IEF-R4-BASE."
+  }
+ ],
+ "notes": "Only two material R3 attacks targeted a thesis live at R4 (both on MAC-20261110-IEF-R2-BASE, both conceded). All other material R3 attacks targeted QNT-2026-11-10-R2-IEF-long, which QNT revised in R3 to QNT-2026-11-10-R3-IEF-long, so they lapse with that version and need no ruling. ADV-R3-M7, RSK-R3-N1 are non-material. JUI observation for the next round (not a ruling): MAC-20261110-IEF-R4-BASE now resolves fill-to-exit with stop-first and an open-to-close fallback; both need the 14:30 UTC open and/or the intraday path, which T:price:series:iex:IEF ('IEX HIST venue closes only') does not carry."
+}

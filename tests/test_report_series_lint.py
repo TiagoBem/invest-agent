@@ -21,6 +21,16 @@ class HorizonAndSeriesLint(unittest.TestCase):
         self.assertIn("5d", cited_line)
         self.assertIn("3m", cited_line)
 
+    def test_forward_tenor_pair_labels_are_exempt(self):
+        # D-149: 2026-11-03 report failed on "simple forward 3m6m" / "6m12m" / "1y2y" inside Values blocks.
+        refs = {"[T1]": {"id": "x", "description": "x"}}
+        line = cite_numbers("H.15 simple forward 3m6m minus midpoint: 46.5; 6m12m: 59.5; 1y2y: 88.5; 1y-EFFR: -8.0", "[T1]")
+        self.assertEqual(lint(line, refs), [], line)
+        self.assertNotIn("3m6m [T1]", line)
+        self.assertIn("46.5 [T1]", line)
+        # a bare number glued to a letter is still not exempt
+        self.assertTrue(lint("forward 3x6 print", refs))
+
     def test_series_summary_does_not_dump_the_path(self):
         rows = [{"session": f"2026-09-{d:02d}", "close": 400 + d} for d in range(1, 29)]
         text = fmt_series(rows)
@@ -37,6 +47,26 @@ class HorizonAndSeriesLint(unittest.TestCase):
         self.assertEqual(lint(line + "\n", state.refs), [], line)
         self.assertNotIn("401", line)
         self.assertIn("[T1]", line)
+
+    def test_unpublished_newest_session_is_pending_not_error(self):
+        # D-149: on 2026-11-03 at 07:34 Lisbon IEX had not uploaded 2026-11-02 yet; that is a lag, not a failure.
+        from unittest import mock
+        from agent.prices import iex_hist as IH
+        with mock.patch.object(IH, "cached_days", return_value=["2026-10-29"]), \
+             mock.patch.object(IH, "index", return_value={}), \
+             mock.patch.object(IH, "available_days", return_value=["2026-10-29", "2026-10-30"]), \
+             mock.patch.object(IH, "build_day", return_value=None):
+            doc = IH.ensure_recent("2026-11-03", fetch=True)
+        self.assertEqual(doc["built"], ["2026-10-30"])
+        self.assertEqual(doc["errors"], [])
+        self.assertEqual(len(doc["pending"]), 1)
+        self.assertTrue(doc["pending"][0].startswith("2026-11-02"))
+        with mock.patch.object(IH, "cached_days", return_value=["2026-10-28"]), \
+             mock.patch.object(IH, "index", return_value={}), \
+             mock.patch.object(IH, "available_days", return_value=["2026-10-28", "2026-10-30"]), \
+             mock.patch.object(IH, "build_day", return_value=None):
+            doc = IH.ensure_recent("2026-11-03", fetch=True)
+        self.assertTrue(any(e.startswith("2026-10-29") for e in doc["errors"]))
 
     def test_forward_gap_stops_at_the_last_weekday_and_does_not_backfill(self):
         self.assertEqual(forward_gap("2026-11-02", ["2026-10-27"]), ["2026-10-28", "2026-10-29", "2026-10-30"])

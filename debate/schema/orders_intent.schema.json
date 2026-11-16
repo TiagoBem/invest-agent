@@ -5,34 +5,106 @@
   "description": "Read by the paper cycle from debate/<Lisbon date>/orders_intent.json. Absence means no tactical orders. The cycle does not ask a model to interpret this file.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["protocol", "trading_date", "verdict", "rsk_ok", "orders"],
+  "required": [
+    "protocol",
+    "trading_date",
+    "verdict",
+    "rsk_ok",
+    "orders"
+  ],
   "properties": {
-    "protocol": {"const": "ALPACA-PAPER-002"},
-    "trading_date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
-    "verdict": {"enum": ["approved", "aprova"]},
-    "rsk_ok": {"const": true},
+    "protocol": {
+      "const": "ALPACA-PAPER-002"
+    },
+    "trading_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "verdict": {
+      "enum": [
+        "approved",
+        "aprova"
+      ]
+    },
+    "rsk_ok": {
+      "const": true
+    },
     "orders": {
       "type": "array",
-      "items": {"$ref": "#/$defs/order"}
+      "items": {
+        "$ref": "#/$defs/order"
+      }
     }
   },
   "$defs": {
     "order": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["symbol", "side", "weight", "stop_price", "thesis_id", "day_trade", "exit", "pre_debate_p", "post_debate_p", "change_reason", "new_evidence"],
+      "required": [
+        "symbol",
+        "side",
+        "weight",
+        "stop_price",
+        "thesis_id",
+        "day_trade",
+        "exit",
+        "pre_debate_p",
+        "post_debate_p",
+        "change_reason",
+        "new_evidence"
+      ],
       "properties": {
-        "symbol": {"type": "string", "minLength": 1},
-        "side": {"const": "buy"},
-        "weight": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.05},
-        "stop_price": {"type": "number", "exclusiveMinimum": 0},
-        "thesis_id": {"type": "string", "minLength": 1},
-        "day_trade": {"const": true},
-        "exit": {"const": "stop_limit"},
-        "pre_debate_p": {"type": "number", "minimum": 0, "maximum": 1},
-        "post_debate_p": {"type": "number", "minimum": 0, "maximum": 1},
-        "change_reason": {"type": "string"},
-        "new_evidence": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "side": {
+          "const": "buy"
+        },
+        "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 0.05
+        },
+        "stop_price": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "thesis_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "day_trade": {
+          "const": true
+        },
+        "exit": {
+          "const": "stop_limit"
+        },
+        "pre_debate_p": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "post_debate_p": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "change_reason": {
+          "type": "string"
+        },
+        "new_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "target_price": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "D-160 take-profit level from the winning thesis target.price; EXE may rest a limit exit when the cycle supports it. Stop remains invalidation/stop_price."
+        }
       }
     }
   }

@@ -1,0 +1,33 @@
+{
+ "role": "JUI",
+ "round": 6,
+ "kind": "ruling",
+ "doctrine_version": "2026-11-09-f881049929ac",
+ "rulings": [
+  {
+   "attack_id": "ADV-R5-M8",
+   "target_thesis_id": "MAC-20261110-IEF-R4-BASE",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R6; MAC withdrew MAC-20261110-IEF-R4-BASE."
+  },
+  {
+   "attack_id": "JUI-R5-A1",
+   "target_thesis_id": "MAC-20261110-IEF-R4-BASE",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R6; MAC withdrew MAC-20261110-IEF-R4-BASE. (JUI's own attack; conceded, so no JUI judgement on the merits.)"
+  },
+  {
+   "attack_id": "QNT-R5-A7",
+   "target_thesis_id": "MAC-20261110-IEF-R4-BASE",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R6; MAC withdrew MAC-20261110-IEF-R4-BASE."
+  },
+  {
+   "attack_id": "QNT-R5-A8",
+   "target_thesis_id": "MAC-20261110-IEF-R4-BASE",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R6; MAC withdrew MAC-20261110-IEF-R4-BASE."
+  }
+ ],
+ "notes": "All four material R5 attacks on live theses targeted MAC-20261110-IEF-R4-BASE; all conceded and the thesis is withdrawn. No material R5 attack targeted QNT-2026-11-10-R5-IEF-close (ADV-R5-Q8p hit the superseded R3 id and is non-material). The remaining live thesis, QNT-2026-11-10-R5-IEF-close, is scoreable: closes-only event (IEX close 2026-11-10 > 91.79), single source T:price:series:iex:IEF, p = baseline = 0.5, size 0."
+}

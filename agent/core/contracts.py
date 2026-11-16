@@ -471,3 +471,25 @@ register(SourceContract(
     notes="D-122. Aggregate post counts and story id/title/url/updated_at only; no post text, user data or story "
           "summaries. Attention only, never odds or prices. Owner authorisation t162u. Adapter: agent/adapters/x_narrative.py.",
     timestamps={"observation": "count bucket end", "publication": "retrieval time", "effective": "retrieval time"}))
+
+
+# ------------------------------------------------------------------ 9 Nov 2026 (D-153)
+register(SourceContract(
+    "frb_atlanta_gdpnow", "Federal Reserve Bank of Atlanta GDPNow (GDPTrackingModelDataAndForecasts.xlsx)",
+    ("macro",), "https://www.atlantafed.org/terms-of-use", "read", "2026-11-09", True, False, True,
+    attribution="Source: Federal Reserve Bank of Atlanta, GDPNow. Not an official Atlanta Fed forecast.",
+    notes="D-153. Terms of Use: the Bank grants permission to reproduce Bank-owned content not for commercial gain or "
+          "monetary profit, with attribution; GDPNow page: 'Permission is granted to reproduce for personal and "
+          "educational use only.' Personal non-commercial paper research; derived vintages in the git-ignored cache; "
+          "no redistribution. Terms silent on AI use; AI use under the owner's D-153 authorisation (t280u, 9 Nov 2026). "
+          "Vintages dated by forecast date (TrackingArchives) -> PIT.",
+    timestamps={"observation": "forecast date", "publication": "forecast date (~16:00 UTC)", "effective": "forecast date"}))
+register(SourceContract(
+    "frb_cleveland_nowcast", "Federal Reserve Bank of Cleveland Inflation Nowcasting (nowcast_month.json chart feed)",
+    ("macro",), "https://www.clevelandfed.org/privacy", "read", "2026-11-09", True, False, True,
+    attribution="Source: Federal Reserve Bank of Cleveland, Inflation Nowcasting, doi:10.26509/frbc-inflationnowcast",
+    notes="D-153. 'Use of the Bank's Content': reproduction allowed for noncommercial, personal or educational purposes "
+          "with credit to the Bank. Experimental model output, not an official indicator. Derived vintages stored in the "
+          "git-ignored cache; no redistribution. AI use under the owner's D-153 authorisation (t280u); terms silent. "
+          "PIT: daily vintages by date; the 'Actual' value is assumed to be the first print (unverified).",
+    timestamps={"observation": "nowcast date", "publication": "nowcast date (~15:00 UTC)", "effective": "nowcast date"}))

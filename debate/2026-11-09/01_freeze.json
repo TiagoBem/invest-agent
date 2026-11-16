@@ -1,0 +1,38 @@
+{
+  "frozen": true,
+  "frozen_at_lisbon": "2026-11-09T09:50:00+00:00",
+  "packet_sha256": "ded48ebe34d053f9542463348d67e3445942f5747ba038a219a8522b030372fb",
+  "bundle_sha256": "a8b9a6f7681ee7f51ed2b4df992eed4f5d3fea216c98d8c0c1393ce63526afee",
+  "information_cutoff": "2026-11-09T09:10:21+00:00",
+  "refresh_done": false,
+  "refresh_reason": "none needed: every wired family present and same-day where a same-day vintage exists",
+  "families_ok": [
+    "prices_iex (IEX 2026-11-06, SIP cross-check pass)",
+    "rates_ust (2026-11-06)",
+    "fx_ecb (2026-11-06)",
+    "fed_policy/H.15 (session 2026-11-05)",
+    "nyfed (SOFR/EFFR 2026-11-05; averages 11-06)",
+    "ecb_policy (press 2026-10-29)",
+    "bls (Oct payrolls/UR, Sep CPI)",
+    "calendar (BLS/BEA/ECB/Fed/Eurostat; CPI 2026-11-10 13:30 UTC)",
+    "cftc_tff (as of 2026-11-03)",
+    "polymarket (retrieved 09:10:21Z, 7 meetings)",
+    "x_narrative (drop_20261109T090930Z, stale_days 0)",
+    "news (GDELT live 25 articles + Benzinga batch)",
+    "holdings",
+    "model_questions mq:* status ok (6) + mqml channels (8)",
+    "sec_ex99 (0 rows, empty window: honest)"
+  ],
+  "gaps_honest": [
+    "prices: universe CIKs unresolved after the SEC ticker map and the 10-Q/10-K cover-page fallback: 1618921 (no current ticker; e.g. no 10-Q/10-K within 400 d = delisted or private); series covers the names that resolved",
+    "vehicles: FXE has 58 of 60 IEX sessions (no IEX trade in FXE on the missing days: 2026-10-16,2026-10-21; SIP bars are in-memory only under D-102, so not back-filled; rvol/ATR use the 58 IEX sessions)",
+    "fed: CME/futures-implied odds unavailable (licence); Polymarket prediction-market odds present (D-120)",
+    "fed_path: latest H.15 session 2026-11-05 is stale vs the cutoff",
+    "bls: studies seed has no prior vintage for CES0500000003, CUSR0000SA0L1E; revisions for those start now"
+  ],
+  "gap_notes": {
+    "fed_path/nyfed 2026-11-05": "publication lag: H.15 and NY Fed print 2026-11-06 values later on 2026-11-09 (after the cutoff); not fixable pre-open",
+    "FXE 58/60 IEX sessions": "no IEX trade on two days; SIP not stored (D-102)",
+    "CME FedWatch": "licence; Polymarket proxy used"
+  }
+}

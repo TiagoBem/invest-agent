@@ -1,0 +1,200 @@
+{
+ "attacks_on_you": [
+  {
+   "attack_id": "QNT-R1-A1",
+   "by": "QNT",
+   "claim": "The +0.006 tilt over base (0.545 vs 0.539) is not licensed. D-149: a channel cannot justify a DAC tilt unless promoted for that exact question. mq:cpi_mm_accel_cle (better) scores 'Oct m/m > Sep m/m 0.6485', not IEF/10y direction; the question that maps to the bond reaction, mq:cpi_mm_above_nowcast:2026-11-09, is not_demonstrated with climatology 0.5613 leaning to a print ABOVE the 0.242 nowcast, i.e. the yields-up side. The tilt reason itself admits the print->bond transmission is not scored. Honest p is at or below baseline 0.539, not above it.",
+   "evidence_ids": [
+    "mq:cpi_mm_accel_cle:2026-11-09",
+    "mq:cpi_mm_above_nowcast:2026-11-09",
+    "mq:ust10y_dir_5d:2026-11-09"
+   ],
+   "lens": "base_rate",
+   "material": true,
+   "p_materializes": 0.75,
+   "remedy": "Revise p to baseline 0.539 (or below) with a new thesis_id.",
+   "resolution": "JUI rules on doctrine text (D-149 'promoted=true for that exact question' + DAC_DOCTRINE 'qualified second channel'): upheld if cpi_mm_accel_cle is not a qualified channel for the IEF intraday direction question, in which case MAC p must return to <= 0.539.",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL"
+  },
+  {
+   "attack_id": "QNT-R1-A2",
+   "by": "QNT",
+   "claim": "Stop/void geometry is anchored to the prior close 91.79, not to the entry. The void band [91.55, 92.27] allows an open fill as low as 91.56, one cent above the 91.55 stop: risk per share then ~0, so any RSK sizing from (entry - stop) explodes, and the R:R is undefined. Even at an entry of 91.79 the stop is 24c = ~26bp, about 0.68 of IEF daily sd 38.4bp (T:price:rvol20:iex:IEF 0.003838), on a CPI day in an elevated vol regime (mq:ust10y_vol_5d p_use 0.6697 vs climatology 0.4922). A barrier at 0.68 sd is touched in roughly half of sessions, so P(win) for the trade as executed is well below the 0.545 quoted for close>entry.",
+   "evidence_ids": [
+    "T:price:rvol20:iex:IEF",
+    "T:price:atr20:iex:IEF",
+    "T:price:validated:iex:IEF:2026-11-09",
+    "mq:ust10y_vol_5d:2026-11-09"
+   ],
+   "lens": "sizing",
+   "material": true,
+   "p_materializes": 0.45,
+   "remedy": "Anchor stop and target to the fill (e.g. entry - 1 x daily sd) and narrow the void band so entry - stop >= 0.5 x ATR20; restate p for the stop-inclusive outcome.",
+   "resolution": "Materializes if, after an entry fill on 2026-11-10, the IEF session low (IEX/SIP) is <= 91.55 before 21:00 UTC. Sizing part upheld by RSK/JUI if the void band permits an entry with (entry - stop) < 0.25 x ATR20 (0.119).",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL"
+  },
+  {
+   "attack_id": "QNT-R1-A3",
+   "by": "QNT",
+   "claim": "Mechanism and resolution are disconnected: the CPI prints 13:30 UTC, entry is the 14:30 UTC open, so the print's information is in the gap the trade does not own. The thesis scores open->close drift after a known print, for which the packet prints no base rate and no channel. The deceleration channel cannot move the open->close p at all.",
+   "evidence_ids": [
+    "mq:cpi_mm_accel_cle:2026-11-09",
+    "T:nowcast:cle:cpi_mm:2026-10"
+   ],
+   "lens": "mechanism",
+   "material": true,
+   "p_materializes": 0.6,
+   "remedy": "Either drop the CPI tilt (p = baseline) or change resolution to include the gap (prior close 91.79 -> close), which the paper day-trade cannot capture.",
+   "resolution": "Upheld by JUI if MAC cannot cite a printed packet id that scores post-release open->close direction for IEF/ust10y; otherwise rejected.",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL"
+  },
+  {
+   "attack_id": "ADV-R1-M1",
+   "by": "ADV",
+   "claim": "Mechanism and entry timing do not match. CPI prints at 13:30 UTC and entry is the 14:30 UTC open, so the CPI outcome (deceleration P~0.78 per mq:cpi_mm_accel_cle) is public and in the entry price before the position exists. The scored question (close > 14:30 entry) depends only on the post-open path, and nothing in the packet ties that path to the print. MAC's own key_risks concede this ('the open already reflects the 13:30 print'). The +0.006 tilt is credited to a channel that scores the print, not the open-to-close bond path, so it has no qualified second channel for this question.",
+   "lens": "mechanism",
+   "material": true,
+   "p_materializes": 0.75,
+   "resolution": "JUI checks the R0 packet's qualified-channel list. The attack holds if no printed channel with verdict better scores IEF (or 10y yield) open-to-close direction after a CPI release; then p must revert to the base rate.",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL"
+  },
+  {
+   "attack_id": "ADV-R1-M2",
+   "by": "ADV",
+   "claim": "Wrong baseline. 0.539 is 1 - p_use(ust10y_dir_5d), the base rate for the 10y yield over 5 observations. The thesis resolves on a single 6.5-hour session (open to close), and MAC's baseline_note admits 'no 1d base rate is printed'. Under D-144, when no base rate is printed for the question, p stays at 0.5 and size stays minimal. Using the 5-obs rate puts an unearned +0.039 above 0.5 before any tilt.",
+   "lens": "base_rate",
+   "material": true,
+   "p_materializes": 0.8,
+   "resolution": "The attack holds if the packet prints no base rate for IEF (or 10y) one-session/open-to-close direction. JUI then resets MAC baseline/p to 0.5.",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL"
+  },
+  {
+   "attack_id": "ADV-R1-M3",
+   "by": "ADV",
+   "claim": "The stop is too tight for the regime and horizon. Invalidation 91.55 is 0.24 (0.5 x ATR20 0.477) below the prior close 91.79, about 0.69 of the daily stdev (38.4bp, about 0.35). That is on a CPI-release session flagged high-vol (ust10y_vol_5d p_use 0.6697 vs climatology ~0.49, verdict better). A reflection-principle estimate of P(touch) over the session is roughly 0.4-0.5. The trade can lose on a stop-out even when the scored close>entry question resolves YES, so p does not describe the P&L.",
+   "lens": "sizing",
+   "material": true,
+   "p_materializes": 0.4,
+   "resolution": "The attack holds if IEF trades at or below 91.55 on IEX between 14:30 and 21:00 UTC on 2026-11-10, after entry is filled.",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL"
+  },
+  {
+   "attack_id": "ADV-R1-M4",
+   "by": "ADV",
+   "claim": "The edge does not survive costs once the tilt is removed. expected_move_bps 3.5 = (2p-1) x 38.4bp uses p 0.545. At the D-144-correct p 0.5 (see M2) the gross edge is 0 and the net edge is -1.5bp. Even at the 0.539 baseline the net is about 1.5bp, inside the error of an unprinted cost line. The owner-usefulness ranking should prefer no trade over a negative-expectancy long.",
+   "lens": "costs",
+   "material": true,
+   "p_materializes": 0.7,
+   "resolution": "The attack holds if JUI, recomputing expected_move_bps - cost_bps from printed numbers with p at the ruled baseline, gets <= 0.",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL"
+  },
+  {
+   "attack_id": "ADV-R1-X1",
+   "by": "ADV",
+   "claim": "Both live theses are the same exposure (IEF long, same session, same CPI catalyst, the same mq evidence), so they are not two independent confirmations. In the head-to-head, being repeated must not be read as more conviction (D-151: do not extremize roles that share a packet). Noted for F ranking; it does not change MAC's p on its own.",
+   "lens": "horizon",
+   "material": false,
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL"
+  },
+  {
+   "attack_id": "RSK-R1-A1",
+   "by": "RSK",
+   "claim": "Stop 91.55 is 0.24 below the 91.79 reference (~26 bp, ~0.68 x the thesis's own daily stdev 38.4 bp from T:price:rvol20:iex:IEF) in a high-vol regime (mq:ust10y_vol_5d p_use 0.6697, better) on a CPI day. A zero-drift reflection estimate gives touch probability ~2*Phi(-0.68) ~ 0.50 over a full day; the session is shorter but the 13:30 print plus elevated vol push it back up. The p=0.545 is P(close > entry), not P(target before stop), so the sized bet's win probability is materially below 0.545 and the edge per unit risk the size would rest on is overstated. RSK will size on p_stop_hit, not on p(close>entry).",
+   "lens": "sizing",
+   "material": true,
+   "p_materializes": 0.45,
+   "resolution": "Right if IEF trades at or below 91.55 (IEX/SIP) at any time between the 14:30 UTC entry fill and 21:00 UTC on 2026-11-10; wrong if it never trades at or below 91.55 in that window. Void if no entry (open outside [91.55, 92.27]).",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL"
+  },
+  {
+   "attack_id": "RSK-R1-A2",
+   "by": "RSK",
+   "claim": "Edge after costs is not shown positive. expected_move_bps 3.5 = (2p-1) x 38.4 uses the full distance from 0.5, but under D-144 the edge is the tilt over the base rate: +0.006 (tilt_reason), i.e. ~0.5 bp gross vs cost_bps 1.5. The base rate 0.539 itself is a 5-day 10y-yield proxy (baseline_note), not a printed 1-session IEF open-to-close rate, so it cannot be counted as edge for this horizon. With the tilt channel (mq:cpi_mm_accel_cle) scoring the print and not the bond reaction, and cpi_mm_above_nowcast at climatology 0.5613 leaning against, net expected P&L after the 1.5 bp cost is <= 0. Per RSK profile rule 2, size 0 (veto) if this stands.",
+   "lens": "costs",
+   "material": true,
+   "p_materializes": 0.6,
+   "resolution": "Right if the realised paper P&L of this trade on 2026-11-10 (fill to exit, net of the modelled 1.5 bp cost) is <= 0, or if no qualified channel scoring IEF 1-session direction is cited by R2; wrong if realised net P&L > 0.",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL"
+  },
+  {
+   "attack_id": "RSK-R1-A3",
+   "by": "RSK",
+   "claim": "Resolution (win iff close > fill) and refutation (also refuted if it trades at/below 91.55) disagree: a stop-out followed by a close above entry scores a win while the trade lost. Align resolution with the stop (stopped = loss) before sizing; D-160 ties RSK stop_price to 91.55.",
+   "lens": "scoreability",
+   "material": false,
+   "resolution": "Fixed if R2 states that a touch of 91.55 before the close resolves as a loss.",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL"
+  },
+  {
+   "attack_id": "JUI-R1-A1",
+   "by": "JUI",
+   "claim": "Resolution keys on 'fill price of the entry at/after 14:30 UTC'. That y exists only if this thesis wins the head-to-head, RSK does not veto and EXE fills. If not, the forecast is unresolvable, which is the same failure that left 4 IEF forecasts unresolved on 2026-11-09 (ledger kind=unresolved: no IEF trade, IEX HIST cache empty). The price source 'IEX/SIP' is also two sources, not one. Fix: score against a print that exists whether or not you trade (e.g. the T:price:series:iex:IEF 14:30 UTC open vs the regular-session close), from one named source, with the fill used only for P&L.",
+   "lens": "scoreability",
+   "material": true,
+   "p_materializes": 0.55,
+   "resolution": "Right if at the 2026-11-10 settle this thesis's forecast has no y (recorded unresolved or void for lack of a fill or price), or is settled from a different source than the one named. Wrong if it settles with a y from a single named source.",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL"
+  }
+ ],
+ "history_since_last": [],
+ "live_theses_of_others": {
+  "QNT-2026-11-10-R0-IEF-long": {
+   "abstain": false,
+   "baseline": 0.5393,
+   "catalysts": [
+    "BLS CPI Oct-2026 release 2026-11-10T13:30Z (vehicles.next_events)",
+    "BLS Real Earnings 2026-11-10T13:30Z"
+   ],
+   "cost_basis": "ASSUMPTION, no cost line in the packet: liquid Treasury ETF round-trip on paper; RSK/ADV may replace with a printed cost.",
+   "cost_bps": 2,
+   "direction": "long",
+   "edge_after_cost_bps_note": "Symmetric 39 bps target/stop with p 0.53 gives (2p-1)*39 = ~2.3 bps gross, ~0 after the 2 bps assumed cost: near-baseline bet, size minimal.",
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-09",
+    "mqml:ust10y_dir_5d:rf:2026-11-09",
+    "mq:ust10y_vol_5d:2026-11-09",
+    "mqml:ust10y_vol_5d:rf:2026-11-09",
+    "mqml:ust10y_vol_5d:xgb:2026-11-09",
+    "mq:ust2y_vol_5d:2026-11-09",
+    "mq:cpi_mm_accel_cle:2026-11-09",
+    "mq:cpi_mm_above_nowcast:2026-11-09",
+    "mq:fed_hike_20d_pool:2026-11-06",
+    "T:price:series:iex:IEF",
+    "T:price:atr20:iex:IEF",
+    "T:price:rvol20:iex:IEF"
+   ],
+   "exit": "Take profit at 92.15, stop at 91.43 (RSK stop_price must equal), else flat at session close before 21:00 Lisbon.",
+   "expected_move_basis": "IEF ATR20 pct_of_close 0.005199 (T:price:atr20:iex:IEF); vol regime elevated: ust10y_vol_5d p_use 0.6697 and ust2y_vol_5d 0.6361 vs climatology ~0.49/0.48 (both better).",
+   "expected_move_bps": 52,
+   "horizon": "1 session (day-trade, flat by 21:00 Lisbon)",
+   "invalidation": 91.43,
+   "key_risks": [
+    "CPI m/m above the Cleveland nowcast (0.242) is slightly more likely than not at climatology 0.5613 (mq:cpi_mm_above_nowcast) -> yields up, IEF down",
+    "Hawkish path: mq:fed_hike_20d_pool p_use 0.1435 above climatology 0.1156; Polymarket Dec-2026 hike 0.84 vs model 0.1435 in policy_odds_disagreement (context only, not a channel) - if the market is right, duration sells off",
+    "Horizon mismatch: base rate printed for 5 obs, thesis resolves on 1 session; no intraday base rate printed in this packet",
+    "Elevated vol regime (ust10y/ust2y vol_5d better > climatology) makes a stop-out at 91.43 more likely than in a calm regime",
+    "IEX venue close vs consolidated; H.15 session 2026-11-06 stale vs cutoff"
+   ],
+   "kind": "trade",
+   "mechanism": "Outside view only. Printed PIT base rate for US10y yield higher in 5 obs is 0.4607 (mq:ust10y_dir_5d:2026-11-09, verdict worse for the model, so p_use = climatology), i.e. yield-not-up 0.5393: a duration long carries the base-rate side. No qualified direction channel (ust10y_dir_5d rf/xgb promoted=false). CPI today: promoted mq:cpi_mm_accel_cle p_use 0.2249 (better) says the Oct m/m print is likely below the prior 0.649, but the surprise-sign question mq:cpi_mm_above_nowcast is at climatology 0.5613 (not_demonstrated), so the deceleration is already in the nowcast and gives no direction tilt. No momentum used (D-155). p shrunk from 0.539 toward 0.5 because the printed rate is 5-obs, not one session.",
+   "p": 0.53,
+   "pre_debate_p": 0.53,
+   "question": "IEF IEX close 2026-11-10 > IEF IEX close 2026-11-09 (91.79)?",
+   "refutation": "Wrong if IEF closes 2026-11-10 at or below 91.79, or touches 91.43 intraday (stop).",
+   "resolution": "Scored YES if T:price:series:iex:IEF close for session 2026-11-10 > 91.79; flat (equal print) = NO.",
+   "role": "QNT",
+   "symbol": "IEF",
+   "target": {
+    "horizon": "close 2026-11-10 (by 21:00 Lisbon)",
+    "price": 92.15
+   },
+   "thesis_id": "QNT-2026-11-10-R0-IEF-long"
+  }
+ },
+ "phase": "R2",
+ "role": "MAC",
+ "rule": "Defend each attack on your theses (rebut with evidence, concede, or revise with a new thesis_id); attack the others' live theses as hard as possible (lenses: lookahead, base_rate, evidence_real, horizon, sizing, costs, scoreability, mechanism). A material attack carries p_materializes and a resolution rule. Repeated attacks do not count. Write R<n>/<ROLE>.json.",
+ "your_live_theses": [
+  "MAC-20261110-IEF-CPIDECEL"
+ ]
+}

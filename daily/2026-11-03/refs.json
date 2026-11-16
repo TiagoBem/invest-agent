@@ -1,0 +1,2238 @@
+{
+  "[E10]": {
+    "description": "E:company:1652044",
+    "id": "E:company:1652044"
+  },
+  "[E11]": {
+    "description": "E:company:1618921",
+    "id": "E:company:1618921"
+  },
+  "[E12]": {
+    "description": "E:company:104169",
+    "id": "E:company:104169"
+  },
+  "[E13]": {
+    "description": "E:company:909832",
+    "id": "E:company:909832"
+  },
+  "[E14]": {
+    "description": "E:company:789019",
+    "id": "E:company:789019"
+  },
+  "[E15]": {
+    "description": "E:company:927653",
+    "id": "E:company:927653"
+  },
+  "[E16]": {
+    "description": "E:news:benzinga:batch",
+    "id": "E:news:benzinga:batch"
+  },
+  "[E17]": {
+    "description": "E:portfolio:holdings",
+    "id": "E:portfolio:holdings"
+  },
+  "[E18]": {
+    "description": "E:company:1549802",
+    "id": "E:company:1549802"
+  },
+  "[E19]": {
+    "description": "E:source_status:iex_hist",
+    "id": "E:source_status:iex_hist"
+  },
+  "[E1]": {
+    "description": "E:source_status:us_treasury",
+    "id": "E:source_status:us_treasury"
+  },
+  "[E20]": {
+    "description": "E:source_status:alpaca_benzinga_meta",
+    "id": "E:source_status:alpaca_benzinga_meta"
+  },
+  "[E21]": {
+    "description": "E:source_status:sec_edgar",
+    "id": "E:source_status:sec_edgar"
+  },
+  "[E22]": {
+    "description": "E:source_status:fred",
+    "id": "E:source_status:fred"
+  },
+  "[E23]": {
+    "description": "E:source_status:yahoo_chart",
+    "id": "E:source_status:yahoo_chart"
+  },
+  "[E24]": {
+    "description": "E:source_status:stooq",
+    "id": "E:source_status:stooq"
+  },
+  "[E25]": {
+    "description": "E:gate:forecast",
+    "id": "E:gate:forecast"
+  },
+  "[E2]": {
+    "description": "E:source_status:nyfed_markets",
+    "id": "E:source_status:nyfed_markets"
+  },
+  "[E3]": {
+    "description": "E:source_status:fed_ddp",
+    "id": "E:source_status:fed_ddp"
+  },
+  "[E4]": {
+    "description": "E:source_status:ecb_eurofxref",
+    "id": "E:source_status:ecb_eurofxref"
+  },
+  "[E5]": {
+    "description": "E:missing:nulls",
+    "id": "E:missing:nulls"
+  },
+  "[E6]": {
+    "description": "E:ranking:rule",
+    "id": "E:ranking:rule"
+  },
+  "[E7]": {
+    "description": "E:company:1467858",
+    "id": "E:company:1467858"
+  },
+  "[E8]": {
+    "description": "E:universe:rule",
+    "id": "E:universe:rule"
+  },
+  "[E9]": {
+    "description": "E:company:1326801",
+    "id": "E:company:1326801"
+  },
+  "[T100]": {
+    "description": "SPY absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:SPY:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:SPY:rel_diff"
+  },
+  "[T101]": {
+    "description": "SPY IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:SPY:2026-10-30"
+  },
+  "[T102]": {
+    "description": "TEAM absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:TEAM:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:TEAM:rel_diff"
+  },
+  "[T103]": {
+    "description": "TEAM IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:TEAM:2026-10-30"
+  },
+  "[T104]": {
+    "description": "TLT absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:TLT:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:TLT:rel_diff"
+  },
+  "[T105]": {
+    "description": "TLT IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:TLT:2026-10-30"
+  },
+  "[T106]": {
+    "description": "UNH absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:UNH:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:UNH:rel_diff"
+  },
+  "[T107]": {
+    "description": "UNH IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:UNH:2026-10-30"
+  },
+  "[T108]": {
+    "description": "UUP absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:UUP:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:UUP:rel_diff"
+  },
+  "[T109]": {
+    "description": "UUP IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:UUP:2026-10-30"
+  },
+  "[T10]": {
+    "description": "ADBE absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:ADBE:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:ADBE:rel_diff"
+  },
+  "[T110]": {
+    "description": "WING absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:WING:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:WING:rel_diff"
+  },
+  "[T111]": {
+    "description": "WING IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:WING:2026-10-30"
+  },
+  "[T112]": {
+    "description": "WMT absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:WMT:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:WMT:rel_diff"
+  },
+  "[T113]": {
+    "description": "WMT IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:WMT:2026-10-30"
+  },
+  "[T114]": {
+    "description": "XOM absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:XOM:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:XOM:rel_diff"
+  },
+  "[T115]": {
+    "description": "XOM IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:XOM:2026-10-30"
+  },
+  "[T116]": {
+    "description": "YELP absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:YELP:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:YELP:rel_diff"
+  },
+  "[T117]": {
+    "description": "YELP IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:YELP:2026-10-30"
+  },
+  "[T118]": {
+    "description": "AAPL IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:AAPL"
+  },
+  "[T119]": {
+    "description": "ADBE IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:ADBE"
+  },
+  "[T11]": {
+    "description": "ADBE IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:ADBE:2026-10-30"
+  },
+  "[T120]": {
+    "description": "AMZN IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:AMZN"
+  },
+  "[T121]": {
+    "description": "APP IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:APP"
+  },
+  "[T122]": {
+    "description": "BRK.B IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:BRK.B"
+  },
+  "[T123]": {
+    "description": "CAH IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:CAH"
+  },
+  "[T124]": {
+    "description": "CARG IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:CARG"
+  },
+  "[T125]": {
+    "description": "CART IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:CART"
+  },
+  "[T126]": {
+    "description": "CHE IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:CHE"
+  },
+  "[T127]": {
+    "description": "CI IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:CI"
+  },
+  "[T128]": {
+    "description": "CNC IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:CNC"
+  },
+  "[T129]": {
+    "description": "COKE IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:COKE"
+  },
+  "[T12]": {
+    "description": "AMZN absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:AMZN:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:AMZN:rel_diff"
+  },
+  "[T130]": {
+    "description": "COR IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:COR"
+  },
+  "[T131]": {
+    "description": "COST IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:COST"
+  },
+  "[T132]": {
+    "description": "CVS IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:CVS"
+  },
+  "[T133]": {
+    "description": "CVX IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:CVX"
+  },
+  "[T134]": {
+    "description": "DBX IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:DBX"
+  },
+  "[T135]": {
+    "description": "DECK IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:DECK"
+  },
+  "[T136]": {
+    "description": "DOCS IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:DOCS"
+  },
+  "[T137]": {
+    "description": "ELV IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:ELV"
+  },
+  "[T138]": {
+    "description": "EXEL IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:EXEL"
+  },
+  "[T139]": {
+    "description": "F IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:F"
+  },
+  "[T13]": {
+    "description": "AMZN IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:AMZN:2026-10-30"
+  },
+  "[T140]": {
+    "description": "FICO IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:FICO"
+  },
+  "[T141]": {
+    "description": "FXE IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:FXE"
+  },
+  "[T142]": {
+    "description": "GM IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:GM"
+  },
+  "[T143]": {
+    "description": "GOOGL IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:GOOGL"
+  },
+  "[T144]": {
+    "description": "GRND IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:GRND"
+  },
+  "[T145]": {
+    "description": "HD IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:HD"
+  },
+  "[T146]": {
+    "description": "IBTA IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:IBTA"
+  },
+  "[T147]": {
+    "description": "IDXX IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:IDXX"
+  },
+  "[T148]": {
+    "description": "IEF IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:IEF"
+  },
+  "[T149]": {
+    "description": "INTA IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:INTA"
+  },
+  "[T14]": {
+    "description": "APP absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:APP:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:APP:rel_diff"
+  },
+  "[T150]": {
+    "description": "JD IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:JD"
+  },
+  "[T151]": {
+    "description": "JPM IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:JPM"
+  },
+  "[T152]": {
+    "description": "KR IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:KR"
+  },
+  "[T153]": {
+    "description": "KROS IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:KROS"
+  },
+  "[T154]": {
+    "description": "MANH IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:MANH"
+  },
+  "[T155]": {
+    "description": "MCK IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:MCK"
+  },
+  "[T156]": {
+    "description": "MEDP IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:MEDP"
+  },
+  "[T157]": {
+    "description": "META IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:META"
+  },
+  "[T158]": {
+    "description": "MSCI IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:MSCI"
+  },
+  "[T159]": {
+    "description": "MSFT IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:MSFT"
+  },
+  "[T15]": {
+    "description": "APP IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:APP:2026-10-30"
+  },
+  "[T160]": {
+    "description": "NVR IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:NVR"
+  },
+  "[T161]": {
+    "description": "PEGA IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:PEGA"
+  },
+  "[T162]": {
+    "description": "QQQ IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:QQQ"
+  },
+  "[T163]": {
+    "description": "RUM IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:RUM"
+  },
+  "[T164]": {
+    "description": "SPY IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:SPY"
+  },
+  "[T165]": {
+    "description": "TEAM IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:TEAM"
+  },
+  "[T166]": {
+    "description": "TLT IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:TLT"
+  },
+  "[T167]": {
+    "description": "UNH IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:UNH"
+  },
+  "[T168]": {
+    "description": "UUP IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:UUP"
+  },
+  "[T169]": {
+    "description": "WING IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:WING"
+  },
+  "[T16]": {
+    "description": "BRK.B absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:BRK.B:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:BRK.B:rel_diff"
+  },
+  "[T170]": {
+    "description": "WMT IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:WMT"
+  },
+  "[T171]": {
+    "description": "XOM IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:XOM"
+  },
+  "[T172]": {
+    "description": "YELP IEX daily close series | inputs:  | sources: iex_hist",
+    "id": "T:price:series:iex:YELP"
+  },
+  "[T173]": {
+    "description": "Benzinga metadata items in the packet | inputs:  | sources: alpaca_benzinga_meta",
+    "id": "T:news:items:benzinga"
+  },
+  "[T174]": {
+    "description": "US Treasury par yield, one-month tenor (2026-11-02) | inputs: UST:PAR:1Mo@2026-11-02 | sources: us_treasury",
+    "id": "T:rates:obs:1Mo:2026-11-02"
+  },
+  "[T175]": {
+    "description": "Change in one-month par yield over one week (to 2026-11-02, from 2026-10-26) | formula: yield_end - yield_start | inputs: UST:PAR:1Mo@2026-11-02, UST:PAR:1Mo@2026-10-26 | sources: us_treasury",
+    "id": "T:rates:chg:1Mo:1w"
+  },
+  "[T176]": {
+    "description": "Change in one-month par yield over one month (to 2026-11-02, from 2026-10-02) | formula: yield_end - yield_start | inputs: UST:PAR:1Mo@2026-11-02, UST:PAR:1Mo@2026-10-02 | sources: us_treasury",
+    "id": "T:rates:chg:1Mo:1m"
+  },
+  "[T177]": {
+    "description": "US Treasury par yield, three-month tenor (2026-11-02) | inputs: UST:PAR:3Mo@2026-11-02 | sources: us_treasury",
+    "id": "T:rates:obs:3Mo:2026-11-02"
+  },
+  "[T178]": {
+    "description": "Change in three-month par yield over one week (to 2026-11-02, from 2026-10-26) | formula: yield_end - yield_start | inputs: UST:PAR:3Mo@2026-11-02, UST:PAR:3Mo@2026-10-26 | sources: us_treasury",
+    "id": "T:rates:chg:3Mo:1w"
+  },
+  "[T179]": {
+    "description": "Change in three-month par yield over one month (to 2026-11-02, from 2026-10-02) | formula: yield_end - yield_start | inputs: UST:PAR:3Mo@2026-11-02, UST:PAR:3Mo@2026-10-02 | sources: us_treasury",
+    "id": "T:rates:chg:3Mo:1m"
+  },
+  "[T17]": {
+    "description": "BRK.B IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:BRK.B:2026-10-30"
+  },
+  "[T180]": {
+    "description": "US Treasury par yield, six-month tenor (2026-11-02) | inputs: UST:PAR:6Mo@2026-11-02 | sources: us_treasury",
+    "id": "T:rates:obs:6Mo:2026-11-02"
+  },
+  "[T181]": {
+    "description": "Change in six-month par yield over one week (to 2026-11-02, from 2026-10-26) | formula: yield_end - yield_start | inputs: UST:PAR:6Mo@2026-11-02, UST:PAR:6Mo@2026-10-26 | sources: us_treasury",
+    "id": "T:rates:chg:6Mo:1w"
+  },
+  "[T182]": {
+    "description": "Change in six-month par yield over one month (to 2026-11-02, from 2026-10-02) | formula: yield_end - yield_start | inputs: UST:PAR:6Mo@2026-11-02, UST:PAR:6Mo@2026-10-02 | sources: us_treasury",
+    "id": "T:rates:chg:6Mo:1m"
+  },
+  "[T183]": {
+    "description": "US Treasury par yield, one-year tenor (2026-11-02) | inputs: UST:PAR:1Yr@2026-11-02 | sources: us_treasury",
+    "id": "T:rates:obs:1Yr:2026-11-02"
+  },
+  "[T184]": {
+    "description": "Change in one-year par yield over one week (to 2026-11-02, from 2026-10-26) | formula: yield_end - yield_start | inputs: UST:PAR:1Yr@2026-11-02, UST:PAR:1Yr@2026-10-26 | sources: us_treasury",
+    "id": "T:rates:chg:1Yr:1w"
+  },
+  "[T185]": {
+    "description": "Change in one-year par yield over one month (to 2026-11-02, from 2026-10-02) | formula: yield_end - yield_start | inputs: UST:PAR:1Yr@2026-11-02, UST:PAR:1Yr@2026-10-02 | sources: us_treasury",
+    "id": "T:rates:chg:1Yr:1m"
+  },
+  "[T186]": {
+    "description": "US Treasury par yield, two-year tenor (2026-11-02) | inputs: UST:PAR:2Yr@2026-11-02 | sources: us_treasury",
+    "id": "T:rates:obs:2Yr:2026-11-02"
+  },
+  "[T187]": {
+    "description": "Change in two-year par yield over one week (to 2026-11-02, from 2026-10-26) | formula: yield_end - yield_start | inputs: UST:PAR:2Yr@2026-11-02, UST:PAR:2Yr@2026-10-26 | sources: us_treasury",
+    "id": "T:rates:chg:2Yr:1w"
+  },
+  "[T188]": {
+    "description": "Change in two-year par yield over one month (to 2026-11-02, from 2026-10-02) | formula: yield_end - yield_start | inputs: UST:PAR:2Yr@2026-11-02, UST:PAR:2Yr@2026-10-02 | sources: us_treasury",
+    "id": "T:rates:chg:2Yr:1m"
+  },
+  "[T189]": {
+    "description": "US Treasury par yield, five-year tenor (2026-11-02) | inputs: UST:PAR:5Yr@2026-11-02 | sources: us_treasury",
+    "id": "T:rates:obs:5Yr:2026-11-02"
+  },
+  "[T18]": {
+    "description": "CAH absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:CAH:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:CAH:rel_diff"
+  },
+  "[T190]": {
+    "description": "Change in five-year par yield over one week (to 2026-11-02, from 2026-10-26) | formula: yield_end - yield_start | inputs: UST:PAR:5Yr@2026-11-02, UST:PAR:5Yr@2026-10-26 | sources: us_treasury",
+    "id": "T:rates:chg:5Yr:1w"
+  },
+  "[T191]": {
+    "description": "Change in five-year par yield over one month (to 2026-11-02, from 2026-10-02) | formula: yield_end - yield_start | inputs: UST:PAR:5Yr@2026-11-02, UST:PAR:5Yr@2026-10-02 | sources: us_treasury",
+    "id": "T:rates:chg:5Yr:1m"
+  },
+  "[T192]": {
+    "description": "US Treasury par yield, ten-year tenor (2026-11-02) | inputs: UST:PAR:10Yr@2026-11-02 | sources: us_treasury",
+    "id": "T:rates:obs:10Yr:2026-11-02"
+  },
+  "[T193]": {
+    "description": "Change in ten-year par yield over one week (to 2026-11-02, from 2026-10-26) | formula: yield_end - yield_start | inputs: UST:PAR:10Yr@2026-11-02, UST:PAR:10Yr@2026-10-26 | sources: us_treasury",
+    "id": "T:rates:chg:10Yr:1w"
+  },
+  "[T194]": {
+    "description": "Change in ten-year par yield over one month (to 2026-11-02, from 2026-10-02) | formula: yield_end - yield_start | inputs: UST:PAR:10Yr@2026-11-02, UST:PAR:10Yr@2026-10-02 | sources: us_treasury",
+    "id": "T:rates:chg:10Yr:1m"
+  },
+  "[T195]": {
+    "description": "US Treasury par yield, thirty-year tenor (2026-11-02) | inputs: UST:PAR:30Yr@2026-11-02 | sources: us_treasury",
+    "id": "T:rates:obs:30Yr:2026-11-02"
+  },
+  "[T196]": {
+    "description": "Change in thirty-year par yield over one week (to 2026-11-02, from 2026-10-26) | formula: yield_end - yield_start | inputs: UST:PAR:30Yr@2026-11-02, UST:PAR:30Yr@2026-10-26 | sources: us_treasury",
+    "id": "T:rates:chg:30Yr:1w"
+  },
+  "[T197]": {
+    "description": "Change in thirty-year par yield over one month (to 2026-11-02, from 2026-10-02) | formula: yield_end - yield_start | inputs: UST:PAR:30Yr@2026-11-02, UST:PAR:30Yr@2026-10-02 | sources: us_treasury",
+    "id": "T:rates:chg:30Yr:1m"
+  },
+  "[T198]": {
+    "description": "Curve spread, ten-year minus two-year (2026-11-02) | formula: 10 Yr - 2 Yr | inputs: UST:PAR:10Yr@2026-11-02, UST:PAR:2Yr@2026-11-02 | sources: us_treasury",
+    "id": "T:rates:spread:10y2y:2026-11-02"
+  },
+  "[T199]": {
+    "description": "Curve spread, ten-year minus three-month (2026-11-02) | formula: 10 Yr - 3 Mo | inputs: UST:PAR:10Yr@2026-11-02, UST:PAR:3Mo@2026-11-02 | sources: us_treasury",
+    "id": "T:rates:spread:10y3m:2026-11-02"
+  },
+  "[T19]": {
+    "description": "CAH IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:CAH:2026-10-30"
+  },
+  "[T1]": {
+    "description": "Symbols with an IEX validated close | inputs:  | sources: internal",
+    "id": "T:dq:prices:symbols"
+  },
+  "[T200]": {
+    "description": "Fed H15 RIFLGFCM01 | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:RIFLGFCM01:2026-10-30"
+  },
+  "[T201]": {
+    "description": "Fed H15 RIFLGFCM03 | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:RIFLGFCM03:2026-10-30"
+  },
+  "[T202]": {
+    "description": "Fed H15 RIFLGFCM06 | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:RIFLGFCM06:2026-10-30"
+  },
+  "[T203]": {
+    "description": "Fed H15 RIFLGFCY01 | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:RIFLGFCY01:2026-10-30"
+  },
+  "[T204]": {
+    "description": "Fed H15 RIFLGFCY02 | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:RIFLGFCY02:2026-10-30"
+  },
+  "[T205]": {
+    "description": "Fed H15 RIFLGFCY03 | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:RIFLGFCY03:2026-10-30"
+  },
+  "[T206]": {
+    "description": "Fed H15 RIFLGFCY05 | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:RIFLGFCY05:2026-10-30"
+  },
+  "[T207]": {
+    "description": "Fed H15 RIFLGFCY07 | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:RIFLGFCY07:2026-10-30"
+  },
+  "[T208]": {
+    "description": "Fed H15 RIFLGFCY10 | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:RIFLGFCY10:2026-10-30"
+  },
+  "[T209]": {
+    "description": "Fed H15 RIFLGFCY20 | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:RIFLGFCY20:2026-10-30"
+  },
+  "[T20]": {
+    "description": "CARG absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:CARG:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:CARG:rel_diff"
+  },
+  "[T210]": {
+    "description": "Fed H15 RIFLGFCY30 | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:RIFLGFCY30:2026-10-30"
+  },
+  "[T211]": {
+    "description": "Fed H15 RIFSPFF | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:RIFSPFF:2026-10-30"
+  },
+  "[T212]": {
+    "description": "Fed H15 RIFLGFCM01 series | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:series:RIFLGFCM01"
+  },
+  "[T213]": {
+    "description": "Fed H15 RIFLGFCM03 series | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:series:RIFLGFCM03"
+  },
+  "[T214]": {
+    "description": "Fed H15 RIFLGFCM06 series | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:series:RIFLGFCM06"
+  },
+  "[T215]": {
+    "description": "Fed H15 RIFLGFCY01 series | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:series:RIFLGFCY01"
+  },
+  "[T216]": {
+    "description": "Fed H15 RIFLGFCY02 series | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:series:RIFLGFCY02"
+  },
+  "[T217]": {
+    "description": "Fed H15 RIFLGFCY03 series | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:series:RIFLGFCY03"
+  },
+  "[T218]": {
+    "description": "Fed H15 RIFLGFCY05 series | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:series:RIFLGFCY05"
+  },
+  "[T219]": {
+    "description": "Fed H15 RIFLGFCY07 series | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:series:RIFLGFCY07"
+  },
+  "[T21]": {
+    "description": "CARG IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:CARG:2026-10-30"
+  },
+  "[T220]": {
+    "description": "Fed H15 RIFLGFCY10 series | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:series:RIFLGFCY10"
+  },
+  "[T221]": {
+    "description": "Fed H15 RIFLGFCY20 series | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:series:RIFLGFCY20"
+  },
+  "[T222]": {
+    "description": "Fed H15 RIFLGFCY30 series | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:series:RIFLGFCY30"
+  },
+  "[T223]": {
+    "description": "Fed H15 RIFSPFF series | inputs:  | sources: fed_ddp",
+    "id": "T:rates:fed_h15:series:RIFSPFF"
+  },
+  "[T224]": {
+    "description": "ECB Interest Rates: December 2026 25 bps decrease (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2026-12:cut25"
+  },
+  "[T225]": {
+    "description": "ECB Interest Rates: December 2026 50+ bps decrease (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2026-12:cut50p"
+  },
+  "[T226]": {
+    "description": "ECB Interest Rates: December 2026 expected_change_bp (Polymarket, derived) | inputs: T:odds:polymarket:ecb:2026-12:cut50p, T:odds:polymarket:ecb:2026-12:cut25, T:odds:polymarket:ecb:2026-12:hold, T:odds:polymarket:ecb:2026-12:hike25, T:odds:polymarket:ecb:2026-12:hike50p | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2026-12:expected_change_bp"
+  },
+  "[T227]": {
+    "description": "ECB Interest Rates: December 2026 25 bps increase (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2026-12:hike25"
+  },
+  "[T228]": {
+    "description": "ECB Interest Rates: December 2026 50+ bps increase (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2026-12:hike50p"
+  },
+  "[T229]": {
+    "description": "ECB Interest Rates: December 2026 No change (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2026-12:hold"
+  },
+  "[T22]": {
+    "description": "CART absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:CART:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:CART:rel_diff"
+  },
+  "[T230]": {
+    "description": "ECB Interest Rates: December 2026 sum_of_mids (Polymarket, derived) | inputs: T:odds:polymarket:ecb:2026-12:cut50p, T:odds:polymarket:ecb:2026-12:cut25, T:odds:polymarket:ecb:2026-12:hold, T:odds:polymarket:ecb:2026-12:hike25, T:odds:polymarket:ecb:2026-12:hike50p, T:odds:polymarket:ecb:2026-12:expected_change_bp | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2026-12:sum_of_mids"
+  },
+  "[T231]": {
+    "description": "ECB Interest Rates: February 2027 25 bps decrease (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2027-02:cut25"
+  },
+  "[T232]": {
+    "description": "ECB Interest Rates: February 2027 50+ bps decrease (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2027-02:cut50p"
+  },
+  "[T233]": {
+    "description": "ECB Interest Rates: February 2027 expected_change_bp (Polymarket, derived) | inputs: T:odds:polymarket:ecb:2027-02:cut50p, T:odds:polymarket:ecb:2027-02:cut25, T:odds:polymarket:ecb:2027-02:hold, T:odds:polymarket:ecb:2027-02:hike25, T:odds:polymarket:ecb:2027-02:hike50p | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2027-02:expected_change_bp"
+  },
+  "[T234]": {
+    "description": "ECB Interest Rates: February 2027 25 bps increase (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2027-02:hike25"
+  },
+  "[T235]": {
+    "description": "ECB Interest Rates: February 2027 50+ bps increase (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2027-02:hike50p"
+  },
+  "[T236]": {
+    "description": "ECB Interest Rates: February 2027 No Change (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2027-02:hold"
+  },
+  "[T237]": {
+    "description": "ECB Interest Rates: February 2027 sum_of_mids (Polymarket, derived) | inputs: T:odds:polymarket:ecb:2027-02:cut50p, T:odds:polymarket:ecb:2027-02:cut25, T:odds:polymarket:ecb:2027-02:hold, T:odds:polymarket:ecb:2027-02:hike25, T:odds:polymarket:ecb:2027-02:hike50p, T:odds:polymarket:ecb:2027-02:expected_change_bp | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2027-02:sum_of_mids"
+  },
+  "[T238]": {
+    "description": "ECB Interest Rates: March 2027 25 bps decrease (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2027-03:cut25"
+  },
+  "[T239]": {
+    "description": "ECB Interest Rates: March 2027 50+ bps decrease (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2027-03:cut50p"
+  },
+  "[T23]": {
+    "description": "CART IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:CART:2026-10-30"
+  },
+  "[T240]": {
+    "description": "ECB Interest Rates: March 2027 expected_change_bp (Polymarket, derived) | inputs: T:odds:polymarket:ecb:2027-03:cut50p, T:odds:polymarket:ecb:2027-03:cut25, T:odds:polymarket:ecb:2027-03:hold, T:odds:polymarket:ecb:2027-03:hike25, T:odds:polymarket:ecb:2027-03:hike50p | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2027-03:expected_change_bp"
+  },
+  "[T241]": {
+    "description": "ECB Interest Rates: March 2027 25 bps increase (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2027-03:hike25"
+  },
+  "[T242]": {
+    "description": "ECB Interest Rates: March 2027 50+ bps increase (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2027-03:hike50p"
+  },
+  "[T243]": {
+    "description": "ECB Interest Rates: March 2027 No Change (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2027-03:hold"
+  },
+  "[T244]": {
+    "description": "ECB Interest Rates: March 2027 sum_of_mids (Polymarket, derived) | inputs: T:odds:polymarket:ecb:2027-03:cut50p, T:odds:polymarket:ecb:2027-03:cut25, T:odds:polymarket:ecb:2027-03:hold, T:odds:polymarket:ecb:2027-03:hike25, T:odds:polymarket:ecb:2027-03:hike50p, T:odds:polymarket:ecb:2027-03:expected_change_bp | sources: polymarket",
+    "id": "T:odds:polymarket:ecb:2027-03:sum_of_mids"
+  },
+  "[T245]": {
+    "description": "Fed Decision in December? 25 bps decrease (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2026-12:cut25"
+  },
+  "[T246]": {
+    "description": "Fed Decision in December? 50+ bps decrease (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2026-12:cut50p"
+  },
+  "[T247]": {
+    "description": "Fed Decision in December? expected_change_bp (Polymarket, derived) | inputs: T:odds:polymarket:fed:2026-12:cut50p, T:odds:polymarket:fed:2026-12:cut25, T:odds:polymarket:fed:2026-12:hold, T:odds:polymarket:fed:2026-12:hike25, T:odds:polymarket:fed:2026-12:hike50p | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2026-12:expected_change_bp"
+  },
+  "[T248]": {
+    "description": "Fed Decision in December? 25 bps increase (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2026-12:hike25"
+  },
+  "[T249]": {
+    "description": "Fed Decision in December? 50+ bps increase (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2026-12:hike50p"
+  },
+  "[T24]": {
+    "description": "CHE absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:CHE:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:CHE:rel_diff"
+  },
+  "[T250]": {
+    "description": "Fed Decision in December? No change (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2026-12:hold"
+  },
+  "[T251]": {
+    "description": "Fed Decision in December? sum_of_mids (Polymarket, derived) | inputs: T:odds:polymarket:fed:2026-12:cut50p, T:odds:polymarket:fed:2026-12:cut25, T:odds:polymarket:fed:2026-12:hold, T:odds:polymarket:fed:2026-12:hike25, T:odds:polymarket:fed:2026-12:hike50p, T:odds:polymarket:fed:2026-12:expected_change_bp | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2026-12:sum_of_mids"
+  },
+  "[T252]": {
+    "description": "Fed Decision in January? 25 bps decrease (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-01:cut25"
+  },
+  "[T253]": {
+    "description": "Fed Decision in January? 50+ bps decrease (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-01:cut50p"
+  },
+  "[T254]": {
+    "description": "Fed Decision in January? expected_change_bp (Polymarket, derived) | inputs: T:odds:polymarket:fed:2027-01:cut50p, T:odds:polymarket:fed:2027-01:cut25, T:odds:polymarket:fed:2027-01:hold, T:odds:polymarket:fed:2027-01:hike25, T:odds:polymarket:fed:2027-01:hike50p | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-01:expected_change_bp"
+  },
+  "[T255]": {
+    "description": "Fed Decision in January? 25 bps increase (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-01:hike25"
+  },
+  "[T256]": {
+    "description": "Fed Decision in January? 50+ bps increase (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-01:hike50p"
+  },
+  "[T257]": {
+    "description": "Fed Decision in January? No change (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-01:hold"
+  },
+  "[T258]": {
+    "description": "Fed Decision in January? sum_of_mids (Polymarket, derived) | inputs: T:odds:polymarket:fed:2027-01:cut50p, T:odds:polymarket:fed:2027-01:cut25, T:odds:polymarket:fed:2027-01:hold, T:odds:polymarket:fed:2027-01:hike25, T:odds:polymarket:fed:2027-01:hike50p, T:odds:polymarket:fed:2027-01:expected_change_bp | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-01:sum_of_mids"
+  },
+  "[T259]": {
+    "description": "Fed Decision in March? 25 bps decrease (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-03:cut25"
+  },
+  "[T25]": {
+    "description": "CHE IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:CHE:2026-10-30"
+  },
+  "[T260]": {
+    "description": "Fed Decision in March? 50+ bps decrease (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-03:cut50p"
+  },
+  "[T261]": {
+    "description": "Fed Decision in March? expected_change_bp (Polymarket, derived) | inputs: T:odds:polymarket:fed:2027-03:cut50p, T:odds:polymarket:fed:2027-03:cut25, T:odds:polymarket:fed:2027-03:hold, T:odds:polymarket:fed:2027-03:hike25, T:odds:polymarket:fed:2027-03:hike50p | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-03:expected_change_bp"
+  },
+  "[T262]": {
+    "description": "Fed Decision in March? 25 bps increase (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-03:hike25"
+  },
+  "[T263]": {
+    "description": "Fed Decision in March? 50+ bps increase (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-03:hike50p"
+  },
+  "[T264]": {
+    "description": "Fed Decision in March? No change (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-03:hold"
+  },
+  "[T265]": {
+    "description": "Fed Decision in March? sum_of_mids (Polymarket, derived) | inputs: T:odds:polymarket:fed:2027-03:cut50p, T:odds:polymarket:fed:2027-03:cut25, T:odds:polymarket:fed:2027-03:hold, T:odds:polymarket:fed:2027-03:hike25, T:odds:polymarket:fed:2027-03:hike50p, T:odds:polymarket:fed:2027-03:expected_change_bp | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-03:sum_of_mids"
+  },
+  "[T266]": {
+    "description": "Fed Decision in April? 25 bps decrease (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-04:cut25"
+  },
+  "[T267]": {
+    "description": "Fed Decision in April? 50+ bps decrease (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-04:cut50p"
+  },
+  "[T268]": {
+    "description": "Fed Decision in April? expected_change_bp (Polymarket, derived) | inputs: T:odds:polymarket:fed:2027-04:cut50p, T:odds:polymarket:fed:2027-04:cut25, T:odds:polymarket:fed:2027-04:hold, T:odds:polymarket:fed:2027-04:hike25, T:odds:polymarket:fed:2027-04:hike50p | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-04:expected_change_bp"
+  },
+  "[T269]": {
+    "description": "Fed Decision in April? 25 bps increase (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-04:hike25"
+  },
+  "[T26]": {
+    "description": "CI absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:CI:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:CI:rel_diff"
+  },
+  "[T270]": {
+    "description": "Fed Decision in April? 50+ bps increase (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-04:hike50p"
+  },
+  "[T271]": {
+    "description": "Fed Decision in April? No change (Polymarket) | inputs:  | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-04:hold"
+  },
+  "[T272]": {
+    "description": "Fed Decision in April? sum_of_mids (Polymarket, derived) | inputs: T:odds:polymarket:fed:2027-04:cut50p, T:odds:polymarket:fed:2027-04:cut25, T:odds:polymarket:fed:2027-04:hold, T:odds:polymarket:fed:2027-04:hike25, T:odds:polymarket:fed:2027-04:hike50p, T:odds:polymarket:fed:2027-04:expected_change_bp | sources: polymarket",
+    "id": "T:odds:polymarket:fed:2027-04:sum_of_mids"
+  },
+  "[T273]": {
+    "description": "E-mini S&P 500 (CME) asset managers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:es:am_net:2026-10-27"
+  },
+  "[T274]": {
+    "description": "E-mini S&P 500 (CME) asset managers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:es:am_net_chg1w:2026-10-27"
+  },
+  "[T275]": {
+    "description": "E-mini S&P 500 (CME) asset managers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:es:am_net_pct_oi:2026-10-27"
+  },
+  "[T276]": {
+    "description": "E-mini S&P 500 (CME) asset managers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:es:am_net_z52w:2026-10-27"
+  },
+  "[T277]": {
+    "description": "E-mini S&P 500 (CME) dealers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:es:dealer_net:2026-10-27"
+  },
+  "[T278]": {
+    "description": "E-mini S&P 500 (CME) dealers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:es:dealer_net_chg1w:2026-10-27"
+  },
+  "[T279]": {
+    "description": "E-mini S&P 500 (CME) dealers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:es:dealer_net_pct_oi:2026-10-27"
+  },
+  "[T27]": {
+    "description": "CI IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:CI:2026-10-30"
+  },
+  "[T280]": {
+    "description": "E-mini S&P 500 (CME) dealers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:es:dealer_net_z52w:2026-10-27"
+  },
+  "[T281]": {
+    "description": "E-mini S&P 500 (CME) leveraged funds net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:es:lev_net:2026-10-27"
+  },
+  "[T282]": {
+    "description": "E-mini S&P 500 (CME) leveraged funds net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:es:lev_net_chg1w:2026-10-27"
+  },
+  "[T283]": {
+    "description": "E-mini S&P 500 (CME) leveraged funds net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:es:lev_net_pct_oi:2026-10-27"
+  },
+  "[T284]": {
+    "description": "E-mini S&P 500 (CME) leveraged funds net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:es:lev_net_z52w:2026-10-27"
+  },
+  "[T285]": {
+    "description": "Euro FX (CME) asset managers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:euro_fx:am_net:2026-10-27"
+  },
+  "[T286]": {
+    "description": "Euro FX (CME) asset managers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:euro_fx:am_net_chg1w:2026-10-27"
+  },
+  "[T287]": {
+    "description": "Euro FX (CME) asset managers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:euro_fx:am_net_pct_oi:2026-10-27"
+  },
+  "[T288]": {
+    "description": "Euro FX (CME) asset managers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:euro_fx:am_net_z52w:2026-10-27"
+  },
+  "[T289]": {
+    "description": "Euro FX (CME) dealers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:euro_fx:dealer_net:2026-10-27"
+  },
+  "[T28]": {
+    "description": "CNC absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:CNC:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:CNC:rel_diff"
+  },
+  "[T290]": {
+    "description": "Euro FX (CME) dealers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:euro_fx:dealer_net_chg1w:2026-10-27"
+  },
+  "[T291]": {
+    "description": "Euro FX (CME) dealers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:euro_fx:dealer_net_pct_oi:2026-10-27"
+  },
+  "[T292]": {
+    "description": "Euro FX (CME) dealers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:euro_fx:dealer_net_z52w:2026-10-27"
+  },
+  "[T293]": {
+    "description": "Euro FX (CME) leveraged funds net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:euro_fx:lev_net:2026-10-27"
+  },
+  "[T294]": {
+    "description": "Euro FX (CME) leveraged funds net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:euro_fx:lev_net_chg1w:2026-10-27"
+  },
+  "[T295]": {
+    "description": "Euro FX (CME) leveraged funds net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:euro_fx:lev_net_pct_oi:2026-10-27"
+  },
+  "[T296]": {
+    "description": "Euro FX (CME) leveraged funds net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:euro_fx:lev_net_z52w:2026-10-27"
+  },
+  "[T297]": {
+    "description": "30-day Fed funds (CBOT) asset managers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:fed_funds:am_net:2026-10-27"
+  },
+  "[T298]": {
+    "description": "30-day Fed funds (CBOT) asset managers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:fed_funds:am_net_chg1w:2026-10-27"
+  },
+  "[T299]": {
+    "description": "30-day Fed funds (CBOT) asset managers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:fed_funds:am_net_pct_oi:2026-10-27"
+  },
+  "[T29]": {
+    "description": "CNC IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:CNC:2026-10-30"
+  },
+  "[T2]": {
+    "description": "Open paper positions | inputs: E:portfolio:holdings | sources: internal",
+    "id": "T:portfolio:positions:count"
+  },
+  "[T300]": {
+    "description": "30-day Fed funds (CBOT) asset managers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:fed_funds:am_net_z52w:2026-10-27"
+  },
+  "[T301]": {
+    "description": "30-day Fed funds (CBOT) dealers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:fed_funds:dealer_net:2026-10-27"
+  },
+  "[T302]": {
+    "description": "30-day Fed funds (CBOT) dealers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:fed_funds:dealer_net_chg1w:2026-10-27"
+  },
+  "[T303]": {
+    "description": "30-day Fed funds (CBOT) dealers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:fed_funds:dealer_net_pct_oi:2026-10-27"
+  },
+  "[T304]": {
+    "description": "30-day Fed funds (CBOT) dealers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:fed_funds:dealer_net_z52w:2026-10-27"
+  },
+  "[T305]": {
+    "description": "30-day Fed funds (CBOT) leveraged funds net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:fed_funds:lev_net:2026-10-27"
+  },
+  "[T306]": {
+    "description": "30-day Fed funds (CBOT) leveraged funds net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:fed_funds:lev_net_chg1w:2026-10-27"
+  },
+  "[T307]": {
+    "description": "30-day Fed funds (CBOT) leveraged funds net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:fed_funds:lev_net_pct_oi:2026-10-27"
+  },
+  "[T308]": {
+    "description": "30-day Fed funds (CBOT) leveraged funds net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:fed_funds:lev_net_z52w:2026-10-27"
+  },
+  "[T309]": {
+    "description": "Nasdaq mini (CME) asset managers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:nq:am_net:2026-10-27"
+  },
+  "[T30]": {
+    "description": "COKE absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:COKE:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:COKE:rel_diff"
+  },
+  "[T310]": {
+    "description": "Nasdaq mini (CME) asset managers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:nq:am_net_chg1w:2026-10-27"
+  },
+  "[T311]": {
+    "description": "Nasdaq mini (CME) asset managers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:nq:am_net_pct_oi:2026-10-27"
+  },
+  "[T312]": {
+    "description": "Nasdaq mini (CME) asset managers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:nq:am_net_z52w:2026-10-27"
+  },
+  "[T313]": {
+    "description": "Nasdaq mini (CME) dealers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:nq:dealer_net:2026-10-27"
+  },
+  "[T314]": {
+    "description": "Nasdaq mini (CME) dealers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:nq:dealer_net_chg1w:2026-10-27"
+  },
+  "[T315]": {
+    "description": "Nasdaq mini (CME) dealers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:nq:dealer_net_pct_oi:2026-10-27"
+  },
+  "[T316]": {
+    "description": "Nasdaq mini (CME) dealers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:nq:dealer_net_z52w:2026-10-27"
+  },
+  "[T317]": {
+    "description": "Nasdaq mini (CME) leveraged funds net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:nq:lev_net:2026-10-27"
+  },
+  "[T318]": {
+    "description": "Nasdaq mini (CME) leveraged funds net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:nq:lev_net_chg1w:2026-10-27"
+  },
+  "[T319]": {
+    "description": "Nasdaq mini (CME) leveraged funds net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:nq:lev_net_pct_oi:2026-10-27"
+  },
+  "[T31]": {
+    "description": "COKE IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:COKE:2026-10-30"
+  },
+  "[T320]": {
+    "description": "Nasdaq mini (CME) leveraged funds net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:nq:lev_net_z52w:2026-10-27"
+  },
+  "[T321]": {
+    "description": "SOFR-3M (CME) asset managers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:sofr_3m:am_net:2026-10-27"
+  },
+  "[T322]": {
+    "description": "SOFR-3M (CME) asset managers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:sofr_3m:am_net_chg1w:2026-10-27"
+  },
+  "[T323]": {
+    "description": "SOFR-3M (CME) asset managers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:sofr_3m:am_net_pct_oi:2026-10-27"
+  },
+  "[T324]": {
+    "description": "SOFR-3M (CME) asset managers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:sofr_3m:am_net_z52w:2026-10-27"
+  },
+  "[T325]": {
+    "description": "SOFR-3M (CME) dealers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:sofr_3m:dealer_net:2026-10-27"
+  },
+  "[T326]": {
+    "description": "SOFR-3M (CME) dealers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:sofr_3m:dealer_net_chg1w:2026-10-27"
+  },
+  "[T327]": {
+    "description": "SOFR-3M (CME) dealers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:sofr_3m:dealer_net_pct_oi:2026-10-27"
+  },
+  "[T328]": {
+    "description": "SOFR-3M (CME) dealers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:sofr_3m:dealer_net_z52w:2026-10-27"
+  },
+  "[T329]": {
+    "description": "SOFR-3M (CME) leveraged funds net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:sofr_3m:lev_net:2026-10-27"
+  },
+  "[T32]": {
+    "description": "COR absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:COR:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:COR:rel_diff"
+  },
+  "[T330]": {
+    "description": "SOFR-3M (CME) leveraged funds net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:sofr_3m:lev_net_chg1w:2026-10-27"
+  },
+  "[T331]": {
+    "description": "SOFR-3M (CME) leveraged funds net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:sofr_3m:lev_net_pct_oi:2026-10-27"
+  },
+  "[T332]": {
+    "description": "SOFR-3M (CME) leveraged funds net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:sofr_3m:lev_net_z52w:2026-10-27"
+  },
+  "[T333]": {
+    "description": "USD index (ICE US) asset managers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:usd_index:am_net:2026-10-27"
+  },
+  "[T334]": {
+    "description": "USD index (ICE US) asset managers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:usd_index:am_net_chg1w:2026-10-27"
+  },
+  "[T335]": {
+    "description": "USD index (ICE US) asset managers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:usd_index:am_net_pct_oi:2026-10-27"
+  },
+  "[T336]": {
+    "description": "USD index (ICE US) asset managers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:usd_index:am_net_z52w:2026-10-27"
+  },
+  "[T337]": {
+    "description": "USD index (ICE US) dealers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:usd_index:dealer_net:2026-10-27"
+  },
+  "[T338]": {
+    "description": "USD index (ICE US) dealers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:usd_index:dealer_net_chg1w:2026-10-27"
+  },
+  "[T339]": {
+    "description": "USD index (ICE US) dealers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:usd_index:dealer_net_pct_oi:2026-10-27"
+  },
+  "[T33]": {
+    "description": "COR IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:COR:2026-10-30"
+  },
+  "[T340]": {
+    "description": "USD index (ICE US) dealers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:usd_index:dealer_net_z52w:2026-10-27"
+  },
+  "[T341]": {
+    "description": "USD index (ICE US) leveraged funds net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:usd_index:lev_net:2026-10-27"
+  },
+  "[T342]": {
+    "description": "USD index (ICE US) leveraged funds net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:usd_index:lev_net_chg1w:2026-10-27"
+  },
+  "[T343]": {
+    "description": "USD index (ICE US) leveraged funds net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:usd_index:lev_net_pct_oi:2026-10-27"
+  },
+  "[T344]": {
+    "description": "USD index (ICE US) leveraged funds net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:usd_index:lev_net_z52w:2026-10-27"
+  },
+  "[T345]": {
+    "description": "UST 10y note (CBOT) asset managers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_10y:am_net:2026-10-27"
+  },
+  "[T346]": {
+    "description": "UST 10y note (CBOT) asset managers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_10y:am_net_chg1w:2026-10-27"
+  },
+  "[T347]": {
+    "description": "UST 10y note (CBOT) asset managers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_10y:am_net_pct_oi:2026-10-27"
+  },
+  "[T348]": {
+    "description": "UST 10y note (CBOT) asset managers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_10y:am_net_z52w:2026-10-27"
+  },
+  "[T349]": {
+    "description": "UST 10y note (CBOT) dealers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_10y:dealer_net:2026-10-27"
+  },
+  "[T34]": {
+    "description": "COST absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:COST:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:COST:rel_diff"
+  },
+  "[T350]": {
+    "description": "UST 10y note (CBOT) dealers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_10y:dealer_net_chg1w:2026-10-27"
+  },
+  "[T351]": {
+    "description": "UST 10y note (CBOT) dealers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_10y:dealer_net_pct_oi:2026-10-27"
+  },
+  "[T352]": {
+    "description": "UST 10y note (CBOT) dealers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_10y:dealer_net_z52w:2026-10-27"
+  },
+  "[T353]": {
+    "description": "UST 10y note (CBOT) leveraged funds net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_10y:lev_net:2026-10-27"
+  },
+  "[T354]": {
+    "description": "UST 10y note (CBOT) leveraged funds net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_10y:lev_net_chg1w:2026-10-27"
+  },
+  "[T355]": {
+    "description": "UST 10y note (CBOT) leveraged funds net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_10y:lev_net_pct_oi:2026-10-27"
+  },
+  "[T356]": {
+    "description": "UST 10y note (CBOT) leveraged funds net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_10y:lev_net_z52w:2026-10-27"
+  },
+  "[T357]": {
+    "description": "UST 2y note (CBOT) asset managers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_2y:am_net:2026-10-27"
+  },
+  "[T358]": {
+    "description": "UST 2y note (CBOT) asset managers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_2y:am_net_chg1w:2026-10-27"
+  },
+  "[T359]": {
+    "description": "UST 2y note (CBOT) asset managers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_2y:am_net_pct_oi:2026-10-27"
+  },
+  "[T35]": {
+    "description": "COST IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:COST:2026-10-30"
+  },
+  "[T360]": {
+    "description": "UST 2y note (CBOT) asset managers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_2y:am_net_z52w:2026-10-27"
+  },
+  "[T361]": {
+    "description": "UST 2y note (CBOT) dealers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_2y:dealer_net:2026-10-27"
+  },
+  "[T362]": {
+    "description": "UST 2y note (CBOT) dealers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_2y:dealer_net_chg1w:2026-10-27"
+  },
+  "[T363]": {
+    "description": "UST 2y note (CBOT) dealers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_2y:dealer_net_pct_oi:2026-10-27"
+  },
+  "[T364]": {
+    "description": "UST 2y note (CBOT) dealers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_2y:dealer_net_z52w:2026-10-27"
+  },
+  "[T365]": {
+    "description": "UST 2y note (CBOT) leveraged funds net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_2y:lev_net:2026-10-27"
+  },
+  "[T366]": {
+    "description": "UST 2y note (CBOT) leveraged funds net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_2y:lev_net_chg1w:2026-10-27"
+  },
+  "[T367]": {
+    "description": "UST 2y note (CBOT) leveraged funds net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_2y:lev_net_pct_oi:2026-10-27"
+  },
+  "[T368]": {
+    "description": "UST 2y note (CBOT) leveraged funds net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_2y:lev_net_z52w:2026-10-27"
+  },
+  "[T369]": {
+    "description": "UST 5y note (CBOT) asset managers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_5y:am_net:2026-10-27"
+  },
+  "[T36]": {
+    "description": "CVS absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:CVS:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:CVS:rel_diff"
+  },
+  "[T370]": {
+    "description": "UST 5y note (CBOT) asset managers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_5y:am_net_chg1w:2026-10-27"
+  },
+  "[T371]": {
+    "description": "UST 5y note (CBOT) asset managers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_5y:am_net_pct_oi:2026-10-27"
+  },
+  "[T372]": {
+    "description": "UST 5y note (CBOT) asset managers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_5y:am_net_z52w:2026-10-27"
+  },
+  "[T373]": {
+    "description": "UST 5y note (CBOT) dealers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_5y:dealer_net:2026-10-27"
+  },
+  "[T374]": {
+    "description": "UST 5y note (CBOT) dealers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_5y:dealer_net_chg1w:2026-10-27"
+  },
+  "[T375]": {
+    "description": "UST 5y note (CBOT) dealers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_5y:dealer_net_pct_oi:2026-10-27"
+  },
+  "[T376]": {
+    "description": "UST 5y note (CBOT) dealers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_5y:dealer_net_z52w:2026-10-27"
+  },
+  "[T377]": {
+    "description": "UST 5y note (CBOT) leveraged funds net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_5y:lev_net:2026-10-27"
+  },
+  "[T378]": {
+    "description": "UST 5y note (CBOT) leveraged funds net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_5y:lev_net_chg1w:2026-10-27"
+  },
+  "[T379]": {
+    "description": "UST 5y note (CBOT) leveraged funds net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_5y:lev_net_pct_oi:2026-10-27"
+  },
+  "[T37]": {
+    "description": "CVS IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:CVS:2026-10-30"
+  },
+  "[T380]": {
+    "description": "UST 5y note (CBOT) leveraged funds net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_5y:lev_net_z52w:2026-10-27"
+  },
+  "[T381]": {
+    "description": "UST bond (CBOT) asset managers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_bond:am_net:2026-10-27"
+  },
+  "[T382]": {
+    "description": "UST bond (CBOT) asset managers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_bond:am_net_chg1w:2026-10-27"
+  },
+  "[T383]": {
+    "description": "UST bond (CBOT) asset managers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_bond:am_net_pct_oi:2026-10-27"
+  },
+  "[T384]": {
+    "description": "UST bond (CBOT) asset managers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_bond:am_net_z52w:2026-10-27"
+  },
+  "[T385]": {
+    "description": "UST bond (CBOT) dealers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_bond:dealer_net:2026-10-27"
+  },
+  "[T386]": {
+    "description": "UST bond (CBOT) dealers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_bond:dealer_net_chg1w:2026-10-27"
+  },
+  "[T387]": {
+    "description": "UST bond (CBOT) dealers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_bond:dealer_net_pct_oi:2026-10-27"
+  },
+  "[T388]": {
+    "description": "UST bond (CBOT) dealers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_bond:dealer_net_z52w:2026-10-27"
+  },
+  "[T389]": {
+    "description": "UST bond (CBOT) leveraged funds net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_bond:lev_net:2026-10-27"
+  },
+  "[T38]": {
+    "description": "CVX absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:CVX:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:CVX:rel_diff"
+  },
+  "[T390]": {
+    "description": "UST bond (CBOT) leveraged funds net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_bond:lev_net_chg1w:2026-10-27"
+  },
+  "[T391]": {
+    "description": "UST bond (CBOT) leveraged funds net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_bond:lev_net_pct_oi:2026-10-27"
+  },
+  "[T392]": {
+    "description": "UST bond (CBOT) leveraged funds net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_bond:lev_net_z52w:2026-10-27"
+  },
+  "[T393]": {
+    "description": "Ultra UST bond (CBOT) asset managers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_ultra_bond:am_net:2026-10-27"
+  },
+  "[T394]": {
+    "description": "Ultra UST bond (CBOT) asset managers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_ultra_bond:am_net_chg1w:2026-10-27"
+  },
+  "[T395]": {
+    "description": "Ultra UST bond (CBOT) asset managers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_ultra_bond:am_net_pct_oi:2026-10-27"
+  },
+  "[T396]": {
+    "description": "Ultra UST bond (CBOT) asset managers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_ultra_bond:am_net_z52w:2026-10-27"
+  },
+  "[T397]": {
+    "description": "Ultra UST bond (CBOT) dealers net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_ultra_bond:dealer_net:2026-10-27"
+  },
+  "[T398]": {
+    "description": "Ultra UST bond (CBOT) dealers net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_ultra_bond:dealer_net_chg1w:2026-10-27"
+  },
+  "[T399]": {
+    "description": "Ultra UST bond (CBOT) dealers net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_ultra_bond:dealer_net_pct_oi:2026-10-27"
+  },
+  "[T39]": {
+    "description": "CVX IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:CVX:2026-10-30"
+  },
+  "[T3]": {
+    "description": "Paper cash balance | inputs: E:portfolio:holdings | sources: internal",
+    "id": "T:portfolio:cash"
+  },
+  "[T400]": {
+    "description": "Ultra UST bond (CBOT) dealers net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_ultra_bond:dealer_net_z52w:2026-10-27"
+  },
+  "[T401]": {
+    "description": "Ultra UST bond (CBOT) leveraged funds net (contracts) | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_ultra_bond:lev_net:2026-10-27"
+  },
+  "[T402]": {
+    "description": "Ultra UST bond (CBOT) leveraged funds net 1w change | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_ultra_bond:lev_net_chg1w:2026-10-27"
+  },
+  "[T403]": {
+    "description": "Ultra UST bond (CBOT) leveraged funds net % of OI | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_ultra_bond:lev_net_pct_oi:2026-10-27"
+  },
+  "[T404]": {
+    "description": "Ultra UST bond (CBOT) leveraged funds net z vs trailing 52 reports | inputs:  | sources: cftc_cot",
+    "id": "T:positioning:cftc_tff:ust_ultra_bond:lev_net_z52w:2026-10-27"
+  },
+  "[T405]": {
+    "description": "ECB euro reference rate, USD per EUR (2026-11-02) | inputs: FX:EURUSD@2026-11-02 | sources: ecb_eurofxref",
+    "id": "T:fx:obs:USD:2026-11-02"
+  },
+  "[T406]": {
+    "description": "Relative change of USD per EUR over one week (to 2026-11-02) | formula: rate_end / rate_start - 1 | inputs: FX:EURUSD@2026-11-02, FX:EURUSD@2026-10-26 | sources: ecb_eurofxref",
+    "id": "T:fx:chg:USD:1w"
+  },
+  "[T407]": {
+    "description": "Relative change of USD per EUR over one month (to 2026-11-02) | formula: rate_end / rate_start - 1 | inputs: FX:EURUSD@2026-11-02, FX:EURUSD@2026-10-02 | sources: ecb_eurofxref",
+    "id": "T:fx:chg:USD:1m"
+  },
+  "[T408]": {
+    "description": "ECB euro reference rate, GBP per EUR (2026-11-02) | inputs: FX:EURGBP@2026-11-02 | sources: ecb_eurofxref",
+    "id": "T:fx:obs:GBP:2026-11-02"
+  },
+  "[T409]": {
+    "description": "Relative change of GBP per EUR over one week (to 2026-11-02) | formula: rate_end / rate_start - 1 | inputs: FX:EURGBP@2026-11-02, FX:EURGBP@2026-10-26 | sources: ecb_eurofxref",
+    "id": "T:fx:chg:GBP:1w"
+  },
+  "[T40]": {
+    "description": "DBX absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:DBX:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:DBX:rel_diff"
+  },
+  "[T410]": {
+    "description": "Relative change of GBP per EUR over one month (to 2026-11-02) | formula: rate_end / rate_start - 1 | inputs: FX:EURGBP@2026-11-02, FX:EURGBP@2026-10-02 | sources: ecb_eurofxref",
+    "id": "T:fx:chg:GBP:1m"
+  },
+  "[T411]": {
+    "description": "ECB euro reference rate, JPY per EUR (2026-11-02) | inputs: FX:EURJPY@2026-11-02 | sources: ecb_eurofxref",
+    "id": "T:fx:obs:JPY:2026-11-02"
+  },
+  "[T412]": {
+    "description": "Relative change of JPY per EUR over one week (to 2026-11-02) | formula: rate_end / rate_start - 1 | inputs: FX:EURJPY@2026-11-02, FX:EURJPY@2026-10-26 | sources: ecb_eurofxref",
+    "id": "T:fx:chg:JPY:1w"
+  },
+  "[T413]": {
+    "description": "Relative change of JPY per EUR over one month (to 2026-11-02) | formula: rate_end / rate_start - 1 | inputs: FX:EURJPY@2026-11-02, FX:EURJPY@2026-10-02 | sources: ecb_eurofxref",
+    "id": "T:fx:chg:JPY:1m"
+  },
+  "[T414]": {
+    "description": "ECB euro reference rate, CHF per EUR (2026-11-02) | inputs: FX:EURCHF@2026-11-02 | sources: ecb_eurofxref",
+    "id": "T:fx:obs:CHF:2026-11-02"
+  },
+  "[T415]": {
+    "description": "Relative change of CHF per EUR over one week (to 2026-11-02) | formula: rate_end / rate_start - 1 | inputs: FX:EURCHF@2026-11-02, FX:EURCHF@2026-10-26 | sources: ecb_eurofxref",
+    "id": "T:fx:chg:CHF:1w"
+  },
+  "[T416]": {
+    "description": "Relative change of CHF per EUR over one month (to 2026-11-02) | formula: rate_end / rate_start - 1 | inputs: FX:EURCHF@2026-11-02, FX:EURCHF@2026-10-02 | sources: ecb_eurofxref",
+    "id": "T:fx:chg:CHF:1m"
+  },
+  "[T417]": {
+    "description": "GENERAL MOTORS COMPANY: position in the fundamental ranking | inputs: T:rank:1467858:composite | sources: sec_edgar",
+    "id": "T:rank:1467858:position"
+  },
+  "[T418]": {
+    "description": "GENERAL MOTORS COMPANY: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:1467858:fcf_margin, T:screen:1467858:operating_margin, T:screen:1467858:revenue_cagr_3y, T:screen:1467858:fcf_cagr_3y, T:screen:1467858:fcf_conversion, T:screen:1467858:share_change_yoy, T:screen:1467858:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:1467858:composite"
+  },
+  "[T419]": {
+    "description": "GENERAL MOTORS COMPANY: free-cash-flow margin, fiscal year ending 2025-12-31 | formula: fcf / revenue | inputs: F:CIK1467858:operating_cash_flow:2025-12-31, F:CIK1467858:capex:2025-12-31, F:CIK1467858:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1467858:fcf_margin"
+  },
+  "[T41]": {
+    "description": "DBX IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:DBX:2026-10-30"
+  },
+  "[T420]": {
+    "description": "GENERAL MOTORS COMPANY: operating margin, fiscal year ending 2025-12-31 | formula: operating_income / revenue | inputs: F:CIK1467858:operating_income:2025-12-31, F:CIK1467858:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1467858:operating_margin"
+  },
+  "[T421]": {
+    "description": "GENERAL MOTORS COMPANY: three-year revenue growth rate, fiscal year ending 2025-12-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK1467858:revenue:2022-12-31, F:CIK1467858:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1467858:revenue_cagr_3y"
+  },
+  "[T422]": {
+    "description": "Meta Platforms, Inc.: position in the fundamental ranking | inputs: T:rank:1326801:composite | sources: sec_edgar",
+    "id": "T:rank:1326801:position"
+  },
+  "[T423]": {
+    "description": "Meta Platforms, Inc.: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:1326801:fcf_margin, T:screen:1326801:operating_margin, T:screen:1326801:roic_approx, T:screen:1326801:revenue_cagr_3y, T:screen:1326801:fcf_cagr_3y, T:screen:1326801:fcf_conversion, T:screen:1326801:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:1326801:composite"
+  },
+  "[T424]": {
+    "description": "Meta Platforms, Inc.: free-cash-flow margin, fiscal year ending 2025-12-31 | formula: fcf / revenue | inputs: F:CIK1326801:operating_cash_flow:2025-12-31, F:CIK1326801:capex:2025-12-31, F:CIK1326801:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1326801:fcf_margin"
+  },
+  "[T425]": {
+    "description": "Meta Platforms, Inc.: operating margin, fiscal year ending 2025-12-31 | formula: operating_income / revenue | inputs: F:CIK1326801:operating_income:2025-12-31, F:CIK1326801:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1326801:operating_margin"
+  },
+  "[T426]": {
+    "description": "Meta Platforms, Inc.: return on invested capital (approximation), fiscal year ending 2025-12-31 | formula: operating_income*(1-effective_tax_rate) / avg(invested_capital); IC = equity + total_debt - cash - securities_current | inputs: F:CIK1326801:operating_income:2025-12-31, F:CIK1326801:income_tax:2025-12-31, F:CIK1326801:pretax_income:2025-12-31, F:CIK1326801:lt_debt_total:2024-12-31, F:CIK1326801:equity:2024-12-31, F:CIK1326801:cash:2024-12-31, F:CIK1326801:securities_current:2024-12-31, F:CIK1326801:lt_debt_total:2025-12-31, F:CIK1326801:equity:2025-12-31, F:CIK1326801:cash:2025-12-31, F:CIK1326801:securities_current:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1326801:roic_approx"
+  },
+  "[T427]": {
+    "description": "Meta Platforms, Inc.: three-year revenue growth rate, fiscal year ending 2025-12-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK1326801:revenue:2022-12-31, F:CIK1326801:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1326801:revenue_cagr_3y"
+  },
+  "[T428]": {
+    "description": "Alphabet Inc.: position in the fundamental ranking | inputs: T:rank:1652044:composite | sources: sec_edgar",
+    "id": "T:rank:1652044:position"
+  },
+  "[T429]": {
+    "description": "Alphabet Inc.: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:1652044:fcf_margin, T:screen:1652044:operating_margin, T:screen:1652044:roic_approx, T:screen:1652044:revenue_cagr_3y, T:screen:1652044:fcf_cagr_3y, T:screen:1652044:fcf_conversion, T:screen:1652044:share_change_yoy, T:screen:1652044:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:1652044:composite"
+  },
+  "[T42]": {
+    "description": "DECK absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:DECK:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:DECK:rel_diff"
+  },
+  "[T430]": {
+    "description": "Alphabet Inc.: free-cash-flow margin, fiscal year ending 2025-12-31 | formula: fcf / revenue | inputs: F:CIK1652044:operating_cash_flow:2025-12-31, F:CIK1652044:capex:2025-12-31, F:CIK1652044:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1652044:fcf_margin"
+  },
+  "[T431]": {
+    "description": "Alphabet Inc.: operating margin, fiscal year ending 2025-12-31 | formula: operating_income / revenue | inputs: F:CIK1652044:operating_income:2025-12-31, F:CIK1652044:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1652044:operating_margin"
+  },
+  "[T432]": {
+    "description": "Alphabet Inc.: return on invested capital (approximation), fiscal year ending 2025-12-31 | formula: operating_income*(1-effective_tax_rate) / avg(invested_capital); IC = equity + total_debt - cash - securities_current | inputs: F:CIK1652044:operating_income:2025-12-31, F:CIK1652044:income_tax:2025-12-31, F:CIK1652044:pretax_income:2025-12-31, F:CIK1652044:lt_debt_total:2024-12-31, F:CIK1652044:commercial_paper:2024-12-31, F:CIK1652044:equity:2024-12-31, F:CIK1652044:cash:2024-12-31, F:CIK1652044:securities_current:2024-12-31, F:CIK1652044:lt_debt_total:2025-12-31, F:CIK1652044:commercial_paper:2025-12-31, F:CIK1652044:equity:2025-12-31, F:CIK1652044:cash:2025-12-31, F:CIK1652044:securities_current:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1652044:roic_approx"
+  },
+  "[T433]": {
+    "description": "Alphabet Inc.: three-year revenue growth rate, fiscal year ending 2025-12-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK1652044:revenue:2022-12-31, F:CIK1652044:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1652044:revenue_cagr_3y"
+  },
+  "[T434]": {
+    "description": "Apple Inc.: position in the fundamental ranking | inputs: T:rank:320193:composite | sources: sec_edgar",
+    "id": "T:rank:320193:position"
+  },
+  "[T435]": {
+    "description": "Apple Inc.: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:320193:fcf_margin, T:screen:320193:operating_margin, T:screen:320193:roic_approx, T:screen:320193:revenue_cagr_3y, T:screen:320193:fcf_cagr_3y, T:screen:320193:fcf_conversion, T:screen:320193:share_change_yoy, T:screen:320193:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:320193:composite"
+  },
+  "[T436]": {
+    "description": "Apple Inc.: free-cash-flow margin, fiscal year ending 2025-09-27 | formula: fcf / revenue | inputs: F:CIK320193:operating_cash_flow:2025-09-27, F:CIK320193:capex:2025-09-27, F:CIK320193:revenue:2025-09-27 | sources: sec_edgar",
+    "id": "T:screen:320193:fcf_margin"
+  },
+  "[T437]": {
+    "description": "Apple Inc.: operating margin, fiscal year ending 2025-09-27 | formula: operating_income / revenue | inputs: F:CIK320193:operating_income:2025-09-27, F:CIK320193:revenue:2025-09-27 | sources: sec_edgar",
+    "id": "T:screen:320193:operating_margin"
+  },
+  "[T438]": {
+    "description": "Apple Inc.: return on invested capital (approximation), fiscal year ending 2025-09-27 | formula: operating_income*(1-effective_tax_rate) / avg(invested_capital); IC = equity + total_debt - cash - securities_current | inputs: F:CIK320193:operating_income:2025-09-27, F:CIK320193:income_tax:2025-09-27, F:CIK320193:pretax_income:2025-09-27, F:CIK320193:lt_debt_total:2024-09-28, F:CIK320193:commercial_paper:2024-09-28, F:CIK320193:equity:2024-09-28, F:CIK320193:cash:2024-09-28, F:CIK320193:securities_current:2024-09-28, F:CIK320193:lt_debt_total:2025-09-27, F:CIK320193:commercial_paper:2025-09-27, F:CIK320193:equity:2025-09-27, F:CIK320193:cash:2025-09-27, F:CIK320193:securities_current:2025-09-27 | sources: sec_edgar",
+    "id": "T:screen:320193:roic_approx"
+  },
+  "[T439]": {
+    "description": "Apple Inc.: three-year revenue growth rate, fiscal year ending 2025-09-27 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK320193:revenue:2022-09-24, F:CIK320193:revenue:2025-09-27 | sources: sec_edgar",
+    "id": "T:screen:320193:revenue_cagr_3y"
+  },
+  "[T43]": {
+    "description": "DECK IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:DECK:2026-10-30"
+  },
+  "[T440]": {
+    "description": "McKESSON CORPORATION: position in the fundamental ranking | inputs: T:rank:927653:composite | sources: sec_edgar",
+    "id": "T:rank:927653:position"
+  },
+  "[T441]": {
+    "description": "McKESSON CORPORATION: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:927653:fcf_margin, T:screen:927653:operating_margin, T:screen:927653:revenue_cagr_3y, T:screen:927653:fcf_cagr_3y, T:screen:927653:fcf_conversion, T:screen:927653:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:927653:composite"
+  },
+  "[T442]": {
+    "description": "McKESSON CORPORATION: free-cash-flow margin, fiscal year ending 2026-03-31 | formula: fcf / revenue | inputs: F:CIK927653:operating_cash_flow:2026-03-31, F:CIK927653:capex:2026-03-31, F:CIK927653:revenue:2026-03-31 | sources: sec_edgar",
+    "id": "T:screen:927653:fcf_margin"
+  },
+  "[T443]": {
+    "description": "McKESSON CORPORATION: operating margin, fiscal year ending 2026-03-31 | formula: operating_income / revenue | inputs: F:CIK927653:operating_income:2026-03-31, F:CIK927653:revenue:2026-03-31 | sources: sec_edgar",
+    "id": "T:screen:927653:operating_margin"
+  },
+  "[T444]": {
+    "description": "McKESSON CORPORATION: three-year revenue growth rate, fiscal year ending 2026-03-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK927653:revenue:2023-03-31, F:CIK927653:revenue:2026-03-31 | sources: sec_edgar",
+    "id": "T:screen:927653:revenue_cagr_3y"
+  },
+  "[T445]": {
+    "description": "UnitedHealth Group Incorporated: position in the fundamental ranking | inputs: T:rank:731766:composite | sources: sec_edgar",
+    "id": "T:rank:731766:position"
+  },
+  "[T446]": {
+    "description": "UnitedHealth Group Incorporated: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:731766:fcf_margin, T:screen:731766:operating_margin, T:screen:731766:revenue_cagr_3y, T:screen:731766:fcf_cagr_3y, T:screen:731766:fcf_conversion, T:screen:731766:share_change_yoy, T:screen:731766:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:731766:composite"
+  },
+  "[T447]": {
+    "description": "UnitedHealth Group Incorporated: free-cash-flow margin, fiscal year ending 2025-12-31 | formula: fcf / revenue | inputs: F:CIK731766:operating_cash_flow:2025-12-31, F:CIK731766:capex:2025-12-31, F:CIK731766:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:731766:fcf_margin"
+  },
+  "[T448]": {
+    "description": "UnitedHealth Group Incorporated: operating margin, fiscal year ending 2025-12-31 | formula: operating_income / revenue | inputs: F:CIK731766:operating_income:2025-12-31, F:CIK731766:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:731766:operating_margin"
+  },
+  "[T449]": {
+    "description": "UnitedHealth Group Incorporated: three-year revenue growth rate, fiscal year ending 2025-12-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK731766:revenue:2022-12-31, F:CIK731766:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:731766:revenue_cagr_3y"
+  },
+  "[T44]": {
+    "description": "DOCS absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:DOCS:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:DOCS:rel_diff"
+  },
+  "[T450]": {
+    "description": "Cencora, Inc.: position in the fundamental ranking | inputs: T:rank:1140859:composite | sources: sec_edgar",
+    "id": "T:rank:1140859:position"
+  },
+  "[T451]": {
+    "description": "Cencora, Inc.: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:1140859:fcf_margin, T:screen:1140859:operating_margin, T:screen:1140859:revenue_cagr_3y, T:screen:1140859:fcf_cagr_3y, T:screen:1140859:fcf_conversion, T:screen:1140859:share_change_yoy, T:screen:1140859:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:1140859:composite"
+  },
+  "[T452]": {
+    "description": "Cencora, Inc.: free-cash-flow margin, fiscal year ending 2025-09-30 | formula: fcf / revenue | inputs: F:CIK1140859:operating_cash_flow:2025-09-30, F:CIK1140859:capex:2025-09-30, F:CIK1140859:revenue:2025-09-30 | sources: sec_edgar",
+    "id": "T:screen:1140859:fcf_margin"
+  },
+  "[T453]": {
+    "description": "Cencora, Inc.: operating margin, fiscal year ending 2025-09-30 | formula: operating_income / revenue | inputs: F:CIK1140859:operating_income:2025-09-30, F:CIK1140859:revenue:2025-09-30 | sources: sec_edgar",
+    "id": "T:screen:1140859:operating_margin"
+  },
+  "[T454]": {
+    "description": "Cencora, Inc.: three-year revenue growth rate, fiscal year ending 2025-09-30 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK1140859:revenue:2022-09-30, F:CIK1140859:revenue:2025-09-30 | sources: sec_edgar",
+    "id": "T:screen:1140859:revenue_cagr_3y"
+  },
+  "[T455]": {
+    "description": "MICROSOFT CORPORATION: position in the fundamental ranking | inputs: T:rank:789019:composite | sources: sec_edgar",
+    "id": "T:rank:789019:position"
+  },
+  "[T456]": {
+    "description": "MICROSOFT CORPORATION: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:789019:fcf_margin, T:screen:789019:operating_margin, T:screen:789019:revenue_cagr_3y, T:screen:789019:fcf_cagr_3y, T:screen:789019:fcf_conversion, T:screen:789019:share_change_yoy, T:screen:789019:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:789019:composite"
+  },
+  "[T457]": {
+    "description": "MICROSOFT CORPORATION: free-cash-flow margin, fiscal year ending 2026-06-30 | formula: fcf / revenue | inputs: F:CIK789019:operating_cash_flow:2026-06-30, F:CIK789019:capex:2026-06-30, F:CIK789019:revenue:2026-06-30 | sources: sec_edgar",
+    "id": "T:screen:789019:fcf_margin"
+  },
+  "[T458]": {
+    "description": "MICROSOFT CORPORATION: operating margin, fiscal year ending 2026-06-30 | formula: operating_income / revenue | inputs: F:CIK789019:operating_income:2026-06-30, F:CIK789019:revenue:2026-06-30 | sources: sec_edgar",
+    "id": "T:screen:789019:operating_margin"
+  },
+  "[T459]": {
+    "description": "MICROSOFT CORPORATION: three-year revenue growth rate, fiscal year ending 2026-06-30 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK789019:revenue:2023-06-30, F:CIK789019:revenue:2026-06-30 | sources: sec_edgar",
+    "id": "T:screen:789019:revenue_cagr_3y"
+  },
+  "[T45]": {
+    "description": "DOCS IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:DOCS:2026-10-30"
+  },
+  "[T460]": {
+    "description": "Cardinal Health, Inc.: position in the fundamental ranking | inputs: T:rank:721371:composite | sources: sec_edgar",
+    "id": "T:rank:721371:position"
+  },
+  "[T461]": {
+    "description": "Cardinal Health, Inc.: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:721371:fcf_margin, T:screen:721371:operating_margin, T:screen:721371:revenue_cagr_3y, T:screen:721371:fcf_cagr_3y, T:screen:721371:fcf_conversion, T:screen:721371:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:721371:composite"
+  },
+  "[T462]": {
+    "description": "Cardinal Health, Inc.: free-cash-flow margin, fiscal year ending 2026-06-30 | formula: fcf / revenue | inputs: F:CIK721371:operating_cash_flow:2026-06-30, F:CIK721371:capex:2026-06-30, F:CIK721371:revenue:2026-06-30 | sources: sec_edgar",
+    "id": "T:screen:721371:fcf_margin"
+  },
+  "[T463]": {
+    "description": "Cardinal Health, Inc.: operating margin, fiscal year ending 2026-06-30 | formula: operating_income / revenue | inputs: F:CIK721371:operating_income:2026-06-30, F:CIK721371:revenue:2026-06-30 | sources: sec_edgar",
+    "id": "T:screen:721371:operating_margin"
+  },
+  "[T464]": {
+    "description": "Cardinal Health, Inc.: three-year revenue growth rate, fiscal year ending 2026-06-30 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK721371:revenue:2023-06-30, F:CIK721371:revenue:2026-06-30 | sources: sec_edgar",
+    "id": "T:screen:721371:revenue_cagr_3y"
+  },
+  "[T465]": {
+    "description": "COSTCO WHOLESALE CORP /NEW: position in the fundamental ranking | inputs: T:rank:909832:composite | sources: sec_edgar",
+    "id": "T:rank:909832:position"
+  },
+  "[T466]": {
+    "description": "COSTCO WHOLESALE CORP /NEW: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:909832:fcf_margin, T:screen:909832:operating_margin, T:screen:909832:revenue_cagr_3y, T:screen:909832:fcf_cagr_3y, T:screen:909832:fcf_conversion, T:screen:909832:share_change_yoy, T:screen:909832:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:909832:composite"
+  },
+  "[T467]": {
+    "description": "COSTCO WHOLESALE CORP /NEW: free-cash-flow margin, fiscal year ending 2026-08-30 | formula: fcf / revenue | inputs: F:CIK909832:operating_cash_flow:2026-08-30, F:CIK909832:capex:2026-08-30, F:CIK909832:revenue:2026-08-30 | sources: sec_edgar",
+    "id": "T:screen:909832:fcf_margin"
+  },
+  "[T468]": {
+    "description": "COSTCO WHOLESALE CORP /NEW: operating margin, fiscal year ending 2026-08-30 | formula: operating_income / revenue | inputs: F:CIK909832:operating_income:2026-08-30, F:CIK909832:revenue:2026-08-30 | sources: sec_edgar",
+    "id": "T:screen:909832:operating_margin"
+  },
+  "[T469]": {
+    "description": "COSTCO WHOLESALE CORP /NEW: three-year revenue growth rate, fiscal year ending 2026-08-30 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK909832:revenue:2023-09-03, F:CIK909832:revenue:2026-08-30 | sources: sec_edgar",
+    "id": "T:screen:909832:revenue_cagr_3y"
+  },
+  "[T46]": {
+    "description": "ELV absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:ELV:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:ELV:rel_diff"
+  },
+  "[T470]": {
+    "description": "CVS HEALTH CORPORATION: position in the fundamental ranking | inputs: T:rank:64803:composite | sources: sec_edgar",
+    "id": "T:rank:64803:position"
+  },
+  "[T471]": {
+    "description": "CVS HEALTH CORPORATION: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:64803:fcf_margin, T:screen:64803:operating_margin, T:screen:64803:revenue_cagr_3y, T:screen:64803:fcf_cagr_3y, T:screen:64803:fcf_conversion, T:screen:64803:share_change_yoy, T:screen:64803:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:64803:composite"
+  },
+  "[T472]": {
+    "description": "CVS HEALTH CORPORATION: free-cash-flow margin, fiscal year ending 2025-12-31 | formula: fcf / revenue | inputs: F:CIK64803:operating_cash_flow:2025-12-31, F:CIK64803:capex:2025-12-31, F:CIK64803:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:64803:fcf_margin"
+  },
+  "[T473]": {
+    "description": "CVS HEALTH CORPORATION: operating margin, fiscal year ending 2025-12-31 | formula: operating_income / revenue | inputs: F:CIK64803:operating_income:2025-12-31, F:CIK64803:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:64803:operating_margin"
+  },
+  "[T474]": {
+    "description": "CVS HEALTH CORPORATION: three-year revenue growth rate, fiscal year ending 2025-12-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK64803:revenue:2022-12-31, F:CIK64803:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:64803:revenue_cagr_3y"
+  },
+  "[T475]": {
+    "description": "Exxon Mobil Corporation: position in the fundamental ranking | inputs: T:rank:34088:composite | sources: sec_edgar",
+    "id": "T:rank:34088:position"
+  },
+  "[T476]": {
+    "description": "Exxon Mobil Corporation: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:34088:fcf_margin, T:screen:34088:revenue_cagr_3y, T:screen:34088:fcf_cagr_3y, T:screen:34088:fcf_conversion, T:screen:34088:share_change_yoy | sources: sec_edgar",
+    "id": "T:rank:34088:composite"
+  },
+  "[T477]": {
+    "description": "Exxon Mobil Corporation: free-cash-flow margin, fiscal year ending 2025-12-31 | formula: fcf / revenue | inputs: F:CIK34088:operating_cash_flow:2025-12-31, F:CIK34088:capex:2025-12-31, F:CIK34088:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:34088:fcf_margin"
+  },
+  "[T478]": {
+    "description": "Exxon Mobil Corporation: three-year revenue growth rate, fiscal year ending 2025-12-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK34088:revenue:2022-12-31, F:CIK34088:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:34088:revenue_cagr_3y"
+  },
+  "[T479]": {
+    "description": "ELEVANCE HEALTH, INC.: position in the fundamental ranking | inputs: T:rank:1156039:composite | sources: sec_edgar",
+    "id": "T:rank:1156039:position"
+  },
+  "[T47]": {
+    "description": "ELV IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:ELV:2026-10-30"
+  },
+  "[T480]": {
+    "description": "ELEVANCE HEALTH, INC.: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:1156039:fcf_margin, T:screen:1156039:operating_margin, T:screen:1156039:roic_approx, T:screen:1156039:revenue_cagr_3y, T:screen:1156039:fcf_cagr_3y, T:screen:1156039:fcf_conversion, T:screen:1156039:share_change_yoy, T:screen:1156039:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:1156039:composite"
+  },
+  "[T481]": {
+    "description": "ELEVANCE HEALTH, INC.: free-cash-flow margin, fiscal year ending 2025-12-31 | formula: fcf / revenue | inputs: F:CIK1156039:operating_cash_flow:2025-12-31, F:CIK1156039:capex:2025-12-31, F:CIK1156039:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1156039:fcf_margin"
+  },
+  "[T482]": {
+    "description": "ELEVANCE HEALTH, INC.: operating margin, fiscal year ending 2025-12-31 | formula: operating_income / revenue | inputs: F:CIK1156039:operating_income:2025-12-31, F:CIK1156039:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1156039:operating_margin"
+  },
+  "[T483]": {
+    "description": "ELEVANCE HEALTH, INC.: return on invested capital (approximation), fiscal year ending 2025-12-31 | formula: operating_income*(1-effective_tax_rate) / avg(invested_capital); IC = equity + total_debt - cash - securities_current | inputs: F:CIK1156039:operating_income:2025-12-31, F:CIK1156039:income_tax:2025-12-31, F:CIK1156039:pretax_income:2025-12-31, F:CIK1156039:lt_debt_total:2024-12-31, F:CIK1156039:short_term_borrowings:2024-12-31, F:CIK1156039:equity:2024-12-31, F:CIK1156039:cash:2024-12-31, F:CIK1156039:securities_current:2024-12-31, F:CIK1156039:lt_debt_total:2025-12-31, F:CIK1156039:short_term_borrowings:2025-12-31, F:CIK1156039:equity:2025-12-31, F:CIK1156039:cash:2025-12-31, F:CIK1156039:securities_current:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1156039:roic_approx"
+  },
+  "[T484]": {
+    "description": "ELEVANCE HEALTH, INC.: three-year revenue growth rate, fiscal year ending 2025-12-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK1156039:revenue:2022-12-31, F:CIK1156039:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1156039:revenue_cagr_3y"
+  },
+  "[T485]": {
+    "description": "Centene Corporation: position in the fundamental ranking | inputs: T:rank:1071739:composite | sources: sec_edgar",
+    "id": "T:rank:1071739:position"
+  },
+  "[T486]": {
+    "description": "Centene Corporation: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:1071739:fcf_margin, T:screen:1071739:operating_margin, T:screen:1071739:revenue_cagr_3y, T:screen:1071739:fcf_cagr_3y, T:screen:1071739:fcf_conversion, T:screen:1071739:share_change_yoy, T:screen:1071739:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:1071739:composite"
+  },
+  "[T487]": {
+    "description": "Centene Corporation: free-cash-flow margin, fiscal year ending 2025-12-31 | formula: fcf / revenue | inputs: F:CIK1071739:operating_cash_flow:2025-12-31, F:CIK1071739:capex:2025-12-31, F:CIK1071739:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1071739:fcf_margin"
+  },
+  "[T488]": {
+    "description": "Centene Corporation: operating margin, fiscal year ending 2025-12-31 | formula: operating_income / revenue | inputs: F:CIK1071739:operating_income:2025-12-31, F:CIK1071739:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1071739:operating_margin"
+  },
+  "[T489]": {
+    "description": "Centene Corporation: three-year revenue growth rate, fiscal year ending 2025-12-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK1071739:revenue:2022-12-31, F:CIK1071739:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1071739:revenue_cagr_3y"
+  },
+  "[T48]": {
+    "description": "EXEL absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:EXEL:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:EXEL:rel_diff"
+  },
+  "[T490]": {
+    "description": "WALGREENS BOOTS ALLIANCE, INC.: position in the fundamental ranking | inputs: T:rank:1618921:composite | sources: sec_edgar",
+    "id": "T:rank:1618921:position"
+  },
+  "[T491]": {
+    "description": "WALGREENS BOOTS ALLIANCE, INC.: fundamental composite score (mean direction-aware percentile) | inputs: T:screen:1618921:fcf_margin, T:screen:1618921:operating_margin, T:screen:1618921:roic_approx, T:screen:1618921:revenue_cagr_3y, T:screen:1618921:fcf_conversion, T:screen:1618921:sbc_to_revenue | sources: sec_edgar",
+    "id": "T:rank:1618921:composite"
+  },
+  "[T492]": {
+    "description": "WALGREENS BOOTS ALLIANCE, INC.: free-cash-flow margin, fiscal year ending 2024-08-31 | formula: fcf / revenue | inputs: F:CIK1618921:operating_cash_flow:2024-08-31, F:CIK1618921:capex:2024-08-31, F:CIK1618921:revenue:2024-08-31 | sources: sec_edgar",
+    "id": "T:screen:1618921:fcf_margin"
+  },
+  "[T493]": {
+    "description": "WALGREENS BOOTS ALLIANCE, INC.: operating margin, fiscal year ending 2024-08-31 | formula: operating_income / revenue | inputs: F:CIK1618921:operating_income:2024-08-31, F:CIK1618921:revenue:2024-08-31 | sources: sec_edgar",
+    "id": "T:screen:1618921:operating_margin"
+  },
+  "[T494]": {
+    "description": "WALGREENS BOOTS ALLIANCE, INC.: return on invested capital (approximation), fiscal year ending 2024-08-31 | formula: operating_income*(1-effective_tax_rate) / avg(invested_capital); IC = equity + total_debt - cash - securities_current | inputs: F:CIK1618921:operating_income:2024-08-31, F:CIK1618921:income_tax:2024-08-31, F:CIK1618921:pretax_income:2024-08-31, F:CIK1618921:lt_debt_total:2023-08-31, F:CIK1618921:short_term_borrowings:2023-08-31, F:CIK1618921:equity:2023-08-31, F:CIK1618921:cash:2023-08-31, F:CIK1618921:securities_current:2023-08-31, F:CIK1618921:lt_debt_total:2024-08-31, F:CIK1618921:short_term_borrowings:2024-08-31, F:CIK1618921:equity:2024-08-31, F:CIK1618921:cash:2024-08-31, F:CIK1618921:securities_current:2024-08-31 | sources: sec_edgar",
+    "id": "T:screen:1618921:roic_approx"
+  },
+  "[T495]": {
+    "description": "WALGREENS BOOTS ALLIANCE, INC.: three-year revenue growth rate, fiscal year ending 2024-08-31 | formula: (revenue_end/revenue_start)^(1/3)-1 | inputs: F:CIK1618921:revenue:2021-08-31, F:CIK1618921:revenue:2024-08-31 | sources: sec_edgar",
+    "id": "T:screen:1618921:revenue_cagr_3y"
+  },
+  "[T496]": {
+    "description": "NY Fed EFFR (published rate) | inputs:  | sources: nyfed_markets",
+    "id": "T:rates:nyfed:effr:2026-10-30"
+  },
+  "[T497]": {
+    "description": "FOMC target range midpoint (NY Fed EFFR row) | inputs: T:rates:nyfed:effr:2026-10-30 | sources: nyfed_markets",
+    "id": "T:rates:nyfed:target_range:2026-10-30"
+  },
+  "[T498]": {
+    "description": "EFFR change over 5d | inputs: T:rates:nyfed:series:effr | sources: nyfed_markets",
+    "id": "T:rates:nyfed:chg5d:effr:2026-10-30"
+  },
+  "[T499]": {
+    "description": "NY Fed SOFR (published rate) | inputs:  | sources: nyfed_markets",
+    "id": "T:rates:nyfed:sofr:2026-10-30"
+  },
+  "[T49]": {
+    "description": "EXEL IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:EXEL:2026-10-30"
+  },
+  "[T4]": {
+    "description": "Companies in the screening universe | inputs:  | sources: internal",
+    "id": "T:dq:universe:size"
+  },
+  "[T500]": {
+    "description": "SOFR minus EFFR (secured vs unsecured overnight) | inputs: T:rates:nyfed:sofr:2026-10-30, T:rates:nyfed:effr:2026-10-30 | sources: nyfed_markets",
+    "id": "T:rates:nyfed:spread:sofr_effr:2026-10-30"
+  },
+  "[T501]": {
+    "description": "EFFR minus target-range floor | inputs: T:rates:nyfed:effr:2026-10-30 | sources: nyfed_markets",
+    "id": "T:rates:nyfed:effr_minus_floor:2026-10-30"
+  },
+  "[T502]": {
+    "description": "H.15 3m CMT minus target-range midpoint | inputs: T:rates:fed_h15:series:RIFLGFCM03, T:rates:fed_h15:series:RIFLGFCM06, T:rates:fed_h15:series:RIFLGFCY01, T:rates:nyfed:series:target_range | sources: nyfed_markets, fed_ddp",
+    "id": "T:fed:implied:nyfed_h15:spread:3m_mid:2026-10-30"
+  },
+  "[T503]": {
+    "description": "H.15 simple forward 3m6m minus target-range midpoint | inputs: T:rates:fed_h15:series:RIFLGFCM03, T:rates:fed_h15:series:RIFLGFCM06, T:rates:fed_h15:series:RIFLGFCY01, T:rates:nyfed:series:target_range | sources: nyfed_markets, fed_ddp",
+    "id": "T:fed:implied:nyfed_h15:fwd_minus_mid:3m6m:2026-10-30"
+  },
+  "[T504]": {
+    "description": "H.15 simple forward 6m12m minus target-range midpoint | inputs: T:rates:fed_h15:series:RIFLGFCM03, T:rates:fed_h15:series:RIFLGFCM06, T:rates:fed_h15:series:RIFLGFCY01, T:rates:nyfed:series:target_range | sources: nyfed_markets, fed_ddp",
+    "id": "T:fed:implied:nyfed_h15:fwd_minus_mid:6m12m:2026-10-30"
+  },
+  "[T505]": {
+    "description": "H.15 1y-EFFR change over 5d | inputs: T:rates:fed_h15:series:RIFSPFF, T:rates:fed_h15:series:RIFLGFCM03, T:rates:fed_h15:series:RIFLGFCM06, T:rates:fed_h15:series:RIFLGFCY01 | sources: fed_ddp",
+    "id": "T:fed:implied:h15:chg5d:1y_effr:2026-10-30"
+  },
+  "[T506]": {
+    "description": "H.15 2y-EFFR change over 5d | inputs: T:rates:fed_h15:series:RIFSPFF, T:rates:fed_h15:series:RIFLGFCM03, T:rates:fed_h15:series:RIFLGFCM06, T:rates:fed_h15:series:RIFLGFCY01 | sources: fed_ddp",
+    "id": "T:fed:implied:h15:chg5d:2y_effr:2026-10-30"
+  },
+  "[T507]": {
+    "description": "Fed H10 JRXWTFB | inputs:  | sources: fed_ddp",
+    "id": "T:fx:fed_h10:JRXWTFB:2026-10-30"
+  },
+  "[T508]": {
+    "description": "GENERAL MOTORS COMPANY: free cash flow relative to net income, fiscal year ending 2025-12-31 | formula: fcf / net_income | inputs: F:CIK1467858:operating_cash_flow:2025-12-31, F:CIK1467858:capex:2025-12-31, F:CIK1467858:net_income:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1467858:fcf_conversion"
+  },
+  "[T509]": {
+    "description": "GENERAL MOTORS COMPANY: three-year free-cash-flow growth rate, fiscal year ending 2025-12-31 | formula: (fcf_end/fcf_start)^(1/3)-1 | inputs: F:CIK1467858:operating_cash_flow:2022-12-31, F:CIK1467858:capex:2022-12-31, F:CIK1467858:operating_cash_flow:2025-12-31, F:CIK1467858:capex:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1467858:fcf_cagr_3y"
+  },
+  "[T50]": {
+    "description": "F absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:F:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:F:rel_diff"
+  },
+  "[T510]": {
+    "description": "GENERAL MOTORS COMPANY: year-on-year change in share count (lower = less dilution), fiscal year ending 2025-12-31 | formula: shares_t / shares_{t-1} - 1 | inputs: F:CIK1467858:shares_outstanding:2024-12-31, F:CIK1467858:shares_outstanding:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1467858:share_change_yoy"
+  },
+  "[T511]": {
+    "description": "Meta Platforms, Inc.: share-based compensation relative to revenue, fiscal year ending 2025-12-31 | formula: sbc / revenue | inputs: F:CIK1326801:sbc:2025-12-31, F:CIK1326801:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1326801:sbc_to_revenue"
+  },
+  "[T512]": {
+    "description": "Alphabet Inc.: share-based compensation relative to revenue, fiscal year ending 2025-12-31 | formula: sbc / revenue | inputs: F:CIK1652044:sbc:2025-12-31, F:CIK1652044:revenue:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1652044:sbc_to_revenue"
+  },
+  "[T513]": {
+    "description": "TLT 20-session realised vol (daily log returns) | inputs: T:price:series:iex:TLT | sources: iex_hist",
+    "id": "T:price:rvol20:iex:TLT"
+  },
+  "[T514]": {
+    "description": "IEF 20-session realised vol (daily log returns) | inputs: T:price:series:iex:IEF | sources: iex_hist",
+    "id": "T:price:rvol20:iex:IEF"
+  },
+  "[T515]": {
+    "description": "UUP 20-session realised vol (daily log returns) | inputs: T:price:series:iex:UUP | sources: iex_hist",
+    "id": "T:price:rvol20:iex:UUP"
+  },
+  "[T516]": {
+    "description": "FXE 20-session realised vol (daily log returns) | inputs: T:price:series:iex:FXE | sources: iex_hist",
+    "id": "T:price:rvol20:iex:FXE"
+  },
+  "[T517]": {
+    "description": "TLT 20-session ATR (IEX high/low/close) | inputs: T:price:series:iex:TLT | sources: iex_hist",
+    "id": "T:price:atr20:iex:TLT"
+  },
+  "[T518]": {
+    "description": "UUP 20-session ATR (IEX high/low/close) | inputs: T:price:series:iex:UUP | sources: iex_hist",
+    "id": "T:price:atr20:iex:UUP"
+  },
+  "[T519]": {
+    "description": "SPY paper quantity | inputs: E:portfolio:holdings | sources: internal",
+    "id": "T:portfolio:qty:SPY"
+  },
+  "[T51]": {
+    "description": "F IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:F:2026-10-30"
+  },
+  "[T520]": {
+    "description": "SPY average entry | inputs: E:portfolio:holdings | sources: internal",
+    "id": "T:portfolio:avg_cost:SPY"
+  },
+  "[T521]": {
+    "description": "QQQ paper quantity | inputs: E:portfolio:holdings | sources: internal",
+    "id": "T:portfolio:qty:QQQ"
+  },
+  "[T522]": {
+    "description": "QQQ average entry | inputs: E:portfolio:holdings | sources: internal",
+    "id": "T:portfolio:avg_cost:QQQ"
+  },
+  "[T523]": {
+    "description": "ADBE paper quantity | inputs: E:portfolio:holdings | sources: internal",
+    "id": "T:portfolio:qty:ADBE"
+  },
+  "[T524]": {
+    "description": "ADBE average entry | inputs: E:portfolio:holdings | sources: internal",
+    "id": "T:portfolio:avg_cost:ADBE"
+  },
+  "[T525]": {
+    "description": "ETHUSD paper quantity | inputs: E:portfolio:holdings | sources: internal",
+    "id": "T:portfolio:qty:ETHUSD"
+  },
+  "[T526]": {
+    "description": "H.15 simple forward 1y2y minus target-range midpoint | inputs: T:rates:fed_h15:series:RIFLGFCM03, T:rates:fed_h15:series:RIFLGFCM06, T:rates:fed_h15:series:RIFLGFCY01, T:rates:nyfed:series:target_range | sources: nyfed_markets, fed_ddp",
+    "id": "T:fed:implied:nyfed_h15:fwd_minus_mid:1y2y:2026-10-30"
+  },
+  "[T527]": {
+    "description": "Meta Platforms, Inc.: three-year free-cash-flow growth rate, fiscal year ending 2025-12-31 | formula: (fcf_end/fcf_start)^(1/3)-1 | inputs: F:CIK1326801:operating_cash_flow:2022-12-31, F:CIK1326801:capex:2022-12-31, F:CIK1326801:operating_cash_flow:2025-12-31, F:CIK1326801:capex:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1326801:fcf_cagr_3y"
+  },
+  "[T528]": {
+    "description": "Alphabet Inc.: three-year free-cash-flow growth rate, fiscal year ending 2025-12-31 | formula: (fcf_end/fcf_start)^(1/3)-1 | inputs: F:CIK1652044:operating_cash_flow:2022-12-31, F:CIK1652044:capex:2022-12-31, F:CIK1652044:operating_cash_flow:2025-12-31, F:CIK1652044:capex:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1652044:fcf_cagr_3y"
+  },
+  "[T529]": {
+    "description": "CVS HEALTH CORPORATION: free cash flow relative to net income, fiscal year ending 2025-12-31 | formula: fcf / net_income | inputs: F:CIK64803:operating_cash_flow:2025-12-31, F:CIK64803:capex:2025-12-31, F:CIK64803:net_income:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:64803:fcf_conversion"
+  },
+  "[T52]": {
+    "description": "FICO absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:FICO:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:FICO:rel_diff"
+  },
+  "[T530]": {
+    "description": "Cardinal Health, Inc.: free cash flow relative to net income, fiscal year ending 2026-06-30 | formula: fcf / net_income | inputs: F:CIK721371:operating_cash_flow:2026-06-30, F:CIK721371:capex:2026-06-30, F:CIK721371:net_income:2026-06-30 | sources: sec_edgar",
+    "id": "T:screen:721371:fcf_conversion"
+  },
+  "[T531]": {
+    "description": "Cencora, Inc.: free cash flow relative to net income, fiscal year ending 2025-09-30 | formula: fcf / net_income | inputs: F:CIK1140859:operating_cash_flow:2025-09-30, F:CIK1140859:capex:2025-09-30, F:CIK1140859:net_income:2025-09-30 | sources: sec_edgar",
+    "id": "T:screen:1140859:fcf_conversion"
+  },
+  "[T532]": {
+    "description": "Centene Corporation: free cash flow relative to net income, fiscal year ending 2025-12-31 | formula: fcf / net_income | inputs: F:CIK1071739:operating_cash_flow:2025-12-31, F:CIK1071739:capex:2025-12-31, F:CIK1071739:net_income:2025-12-31 | sources: sec_edgar",
+    "id": "T:screen:1071739:fcf_conversion"
+  },
+  "[T533]": {
+    "description": "DF-RATES/1 forecast; registry record FC:UST10Y:above_latest:2026-11-03:v1; baseline random walk: p = 0.5; method {'positive_changes': 138, 'windows': 189, 'horizon_rows': 21, 'smoothing': 'Laplace (k+1)/(n+2)', 'caveat': 'overlapping windows; heuristic with no evidence of skill; exercises the learning loop'}",
+    "id": "forecast:rates_10y_above"
+  },
+  "[T534]": {
+    "description": "DF-FX/1 forecast; registry record FC:EURUSD:interval80:2026-11-03:v1; baseline min-max range of the pinned 90-day ECB window; method {'daily_log_change_stdev': 0.002823635348179471, 'observations': 64, 'horizon_rows': 21, 'z': 1.2815515655446004, 'caveat': 'zero-drift lognormal from short realised volatility; no evidence of skill'}",
+    "id": "forecast:fx_eurusd_interval80"
+  },
+  "[T53]": {
+    "description": "FICO IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:FICO:2026-10-30"
+  },
+  "[T54]": {
+    "description": "FXE absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:FXE:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:FXE:rel_diff"
+  },
+  "[T55]": {
+    "description": "FXE IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:FXE:2026-10-30"
+  },
+  "[T56]": {
+    "description": "GM absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:GM:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:GM:rel_diff"
+  },
+  "[T57]": {
+    "description": "GM IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:GM:2026-10-30"
+  },
+  "[T58]": {
+    "description": "GOOGL absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:GOOGL:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:GOOGL:rel_diff"
+  },
+  "[T59]": {
+    "description": "GOOGL IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:GOOGL:2026-10-30"
+  },
+  "[T5]": {
+    "description": "Companies ranked (enough screen metrics) | inputs:  | sources: internal",
+    "id": "T:dq:rank:ranked"
+  },
+  "[T60]": {
+    "description": "GRND absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:GRND:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:GRND:rel_diff"
+  },
+  "[T61]": {
+    "description": "GRND IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:GRND:2026-10-30"
+  },
+  "[T62]": {
+    "description": "HD absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:HD:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:HD:rel_diff"
+  },
+  "[T63]": {
+    "description": "HD IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:HD:2026-10-30"
+  },
+  "[T64]": {
+    "description": "IBTA absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:IBTA:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:IBTA:rel_diff"
+  },
+  "[T65]": {
+    "description": "IBTA IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:IBTA:2026-10-30"
+  },
+  "[T66]": {
+    "description": "IDXX absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:IDXX:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:IDXX:rel_diff"
+  },
+  "[T67]": {
+    "description": "IDXX IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:IDXX:2026-10-30"
+  },
+  "[T68]": {
+    "description": "IEF absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:IEF:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:IEF:rel_diff"
+  },
+  "[T69]": {
+    "description": "IEF IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:IEF:2026-10-30"
+  },
+  "[T6]": {
+    "description": "Companies excluded from the ranking | inputs:  | sources: internal",
+    "id": "T:dq:rank:excluded"
+  },
+  "[T70]": {
+    "description": "INTA absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:INTA:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:INTA:rel_diff"
+  },
+  "[T71]": {
+    "description": "INTA IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:INTA:2026-10-30"
+  },
+  "[T72]": {
+    "description": "JD absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:JD:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:JD:rel_diff"
+  },
+  "[T73]": {
+    "description": "JD IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:JD:2026-10-30"
+  },
+  "[T74]": {
+    "description": "JPM absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:JPM:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:JPM:rel_diff"
+  },
+  "[T75]": {
+    "description": "JPM IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:JPM:2026-10-30"
+  },
+  "[T76]": {
+    "description": "KR absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:KR:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:KR:rel_diff"
+  },
+  "[T77]": {
+    "description": "KR IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:KR:2026-10-30"
+  },
+  "[T78]": {
+    "description": "KROS absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:KROS:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:KROS:rel_diff"
+  },
+  "[T79]": {
+    "description": "KROS IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:KROS:2026-10-30"
+  },
+  "[T7]": {
+    "description": "Input fetch failures in this run | inputs:  | sources: internal",
+    "id": "T:dq:fetch:failures"
+  },
+  "[T80]": {
+    "description": "MANH absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:MANH:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:MANH:rel_diff"
+  },
+  "[T81]": {
+    "description": "MANH IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:MANH:2026-10-30"
+  },
+  "[T82]": {
+    "description": "MCK absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:MCK:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:MCK:rel_diff"
+  },
+  "[T83]": {
+    "description": "MCK IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:MCK:2026-10-30"
+  },
+  "[T84]": {
+    "description": "MEDP absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:MEDP:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:MEDP:rel_diff"
+  },
+  "[T85]": {
+    "description": "MEDP IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:MEDP:2026-10-30"
+  },
+  "[T86]": {
+    "description": "META absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:META:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:META:rel_diff"
+  },
+  "[T87]": {
+    "description": "META IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:META:2026-10-30"
+  },
+  "[T88]": {
+    "description": "MSCI absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:MSCI:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:MSCI:rel_diff"
+  },
+  "[T89]": {
+    "description": "MSCI IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:MSCI:2026-10-30"
+  },
+  "[T8]": {
+    "description": "AAPL absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:AAPL:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:AAPL:rel_diff"
+  },
+  "[T90]": {
+    "description": "MSFT absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:MSFT:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:MSFT:rel_diff"
+  },
+  "[T91]": {
+    "description": "MSFT IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:MSFT:2026-10-30"
+  },
+  "[T92]": {
+    "description": "NVR absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:NVR:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:NVR:rel_diff"
+  },
+  "[T93]": {
+    "description": "NVR IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:NVR:2026-10-30"
+  },
+  "[T94]": {
+    "description": "PEGA absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:PEGA:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:PEGA:rel_diff"
+  },
+  "[T95]": {
+    "description": "PEGA IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:PEGA:2026-10-30"
+  },
+  "[T96]": {
+    "description": "QQQ absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:QQQ:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:QQQ:rel_diff"
+  },
+  "[T97]": {
+    "description": "QQQ IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:QQQ:2026-10-30"
+  },
+  "[T98]": {
+    "description": "RUM absolute relative difference of the in-memory SIP cross-check | inputs: T:price:validated:iex:RUM:2026-10-30 | sources: internal",
+    "id": "T:price:validated:iex:RUM:rel_diff"
+  },
+  "[T99]": {
+    "description": "RUM IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:RUM:2026-10-30"
+  },
+  "[T9]": {
+    "description": "AAPL IEX session close | inputs:  | sources: iex_hist",
+    "id": "T:price:validated:iex:AAPL:2026-10-30"
+  }
+}

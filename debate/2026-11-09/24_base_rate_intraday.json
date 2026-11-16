@@ -1,0 +1,61 @@
+{
+ "tool": "scratch/dac_2026-11-09/base_rate_intraday.py",
+ "source": "IEX HIST daily cache (D-095), sessions<=2026-11-06, trades>=20",
+ "question": "IEX close > IEX open (same session)",
+ "rates": {
+  "TLT": {
+   "n": 184,
+   "first": "2016-12-30",
+   "last": "2026-11-06",
+   "p_close_gt_open": 0.4891,
+   "se": 0.0369,
+   "n_1y": 77,
+   "p_1y": 0.3766
+  },
+  "IEF": {
+   "n": 184,
+   "first": "2016-12-30",
+   "last": "2026-11-06",
+   "p_close_gt_open": 0.5054,
+   "se": 0.0369,
+   "n_1y": 77,
+   "p_1y": 0.3896
+  },
+  "UUP": {
+   "n": 139,
+   "first": "2016-12-30",
+   "last": "2026-11-06",
+   "p_close_gt_open": 0.5108,
+   "se": 0.0424,
+   "n_1y": 75,
+   "p_1y": 0.5333
+  },
+  "FXE": {
+   "n": 34,
+   "first": "2016-12-30",
+   "last": "2026-10-29",
+   "p_close_gt_open": 0.5,
+   "se": 0.0857,
+   "n_1y": 19,
+   "p_1y": 0.4737
+  },
+  "SPY": {
+   "n": 184,
+   "first": "2016-12-30",
+   "last": "2026-11-06",
+   "p_close_gt_open": 0.4728,
+   "se": 0.0368,
+   "n_1y": 77,
+   "p_1y": 0.4545
+  },
+  "QQQ": {
+   "n": 184,
+   "first": "2016-12-30",
+   "last": "2026-11-06",
+   "p_close_gt_open": 0.4783,
+   "se": 0.0368,
+   "n_1y": 77,
+   "p_1y": 0.4805
+  }
+ }
+}

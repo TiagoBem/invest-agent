@@ -1,0 +1,193 @@
+{
+ "chain": {
+  "entries": 44,
+  "head": "66bf06965e0523a9ecee826a20417e8d4faa0ec9f854323b73420c77d398eb00",
+  "ok": true
+ },
+ "contexts": {
+  "live": {
+   "MAC": {
+    "thesis_post": {
+     "brier": 0.26421,
+     "brier_half": 0.25,
+     "brier_ref": 0.25728,
+     "bss_vs_ref": -0.0269,
+     "ece": 0.1869,
+     "log_loss": 0.72162,
+     "n": 3,
+     "open": 0,
+     "promotion_eligible": false,
+     "ref_kind": "baseline",
+     "t_hac_vs_ref": 0.71,
+     "verdict": "not_demonstrated"
+    },
+    "thesis_pre": {
+     "brier": 0.27443,
+     "brier_half": 0.25,
+     "brier_ref": 0.25728,
+     "bss_vs_ref": -0.0667,
+     "ece": 0.1967,
+     "log_loss": 0.74213,
+     "n": 3,
+     "open": 0,
+     "promotion_eligible": false,
+     "ref_kind": "baseline",
+     "t_hac_vs_ref": 1.7,
+     "verdict": "not_demonstrated"
+    }
+   },
+   "QNT": {
+    "thesis_post": {
+     "brier": 0.26181,
+     "brier_half": 0.25,
+     "brier_ref": 0.25544,
+     "bss_vs_ref": -0.0249,
+     "ece": 0.2615,
+     "log_loss": 0.71679,
+     "n": 4,
+     "open": 0,
+     "promotion_eligible": false,
+     "ref_kind": "baseline",
+     "t_hac_vs_ref": 1.51,
+     "verdict": "not_demonstrated"
+    },
+    "thesis_pre": {
+     "brier": 0.27318,
+     "brier_half": 0.25,
+     "brier_ref": 0.25544,
+     "bss_vs_ref": -0.0694,
+     "ece": 0.2725,
+     "log_loss": 0.73955,
+     "n": 4,
+     "open": 0,
+     "promotion_eligible": false,
+     "ref_kind": "baseline",
+     "t_hac_vs_ref": 3.25,
+     "verdict": "not_demonstrated"
+    }
+   },
+   "TEAM": {
+    "team_post": {
+     "brier": 0.25297,
+     "brier_half": 0.25,
+     "brier_ref": 0.25391,
+     "bss_vs_ref": 0.0037,
+     "ece": 0.0079,
+     "log_loss": 0.69909,
+     "n": 2,
+     "open": 0,
+     "promotion_eligible": false,
+     "ref_kind": "pre_debate",
+     "t_hac_vs_ref": null,
+     "verdict": "not_demonstrated"
+    }
+   }
+  },
+  "westworld_keyday": {
+   "MAC": {
+    "keyday:eurusd": {
+     "brier": 0.23727,
+     "brier_half": 0.25,
+     "brier_ref": 0.23722,
+     "bss_vs_ref": -0.0002,
+     "ece": 0.4871,
+     "log_loss": 0.66767,
+     "n": 1,
+     "open": 0,
+     "promotion_eligible": false,
+     "ref_kind": "scripted_host_shadow",
+     "t_hac_vs_ref": null,
+     "verdict": "not_demonstrated"
+    },
+    "keyday:ust10y": {
+     "brier": 0.22629,
+     "brier_half": 0.25,
+     "brier_ref": 0.22633,
+     "bss_vs_ref": 0.0002,
+     "ece": 0.4757,
+     "log_loss": 0.64569,
+     "n": 1,
+     "open": 0,
+     "promotion_eligible": false,
+     "ref_kind": "scripted_host_shadow",
+     "t_hac_vs_ref": null,
+     "verdict": "not_demonstrated"
+    }
+   },
+   "QNT": {
+    "keyday:eurusd": {
+     "brier": 0.23727,
+     "brier_half": 0.25,
+     "brier_ref": 0.23722,
+     "bss_vs_ref": -0.0002,
+     "ece": 0.4871,
+     "log_loss": 0.66767,
+     "n": 1,
+     "open": 0,
+     "promotion_eligible": false,
+     "ref_kind": "scripted_host_shadow",
+     "t_hac_vs_ref": null,
+     "verdict": "not_demonstrated"
+    },
+    "keyday:ust10y": {
+     "brier": 0.22629,
+     "brier_half": 0.25,
+     "brier_ref": 0.22633,
+     "bss_vs_ref": 0.0002,
+     "ece": 0.4757,
+     "log_loss": 0.64569,
+     "n": 1,
+     "open": 0,
+     "promotion_eligible": false,
+     "ref_kind": "scripted_host_shadow",
+     "t_hac_vs_ref": null,
+     "verdict": "not_demonstrated"
+    }
+   }
+  }
+ },
+ "generated_utc": "2026-11-10T07:58:46+00:00",
+ "h_dac_1": {
+  "ci95": [
+   0.002855,
+   0.020427
+  ],
+  "hypothesis": "H-DAC-1",
+  "mean_brier_gain": 0.010877,
+  "n": 7,
+  "n_required": 60,
+  "registered": true,
+  "status": "accumulating"
+ },
+ "herding_live": {
+  "2026-11-02": {
+   "auto": 0.5,
+   "identical": false,
+   "near_auto": false,
+   "p": {
+    "MAC": 0.51,
+    "QNT": 0.5
+   },
+   "same_vehicle_and_direction": true,
+   "status": "ok"
+  },
+  "2026-11-09": {
+   "auto": 0.5108,
+   "identical": false,
+   "near_auto": false,
+   "p": {
+    "MAC": 0.54,
+    "QNT": 0.53
+   },
+   "same_vehicle_and_direction": true,
+   "status": "ok"
+  }
+ },
+ "rules": [
+  "Families are never pooled; each cell is one question family for one bot in one context.",
+  "Promotion / weight needs context live, BSS > 0 vs the reference, HAC verdict better, n >= 30.",
+  "westworld_keyday days were chosen with hindsight: scored for learning, never for promotion.",
+  "ref_kind: thesis = printed baseline; mq = model p_use; ADV = 0.5; keyday = scripted-host shadow."
+ ],
+ "schema": "dac_bot_board/1"
+}

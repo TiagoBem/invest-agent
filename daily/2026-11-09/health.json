@@ -1,0 +1,61 @@
+{
+  "checks": {
+    "chains": [
+      {
+        "detail": {
+          "entries": 28,
+          "first_broken_index": null,
+          "head_hash": "d30ffcc55218eec15415d6817ece7851e62bd25942ef4edccf067df4168c76ee",
+          "ok": true,
+          "reason": null
+        },
+        "ok": true,
+        "path": "/workspace/invest-agent/registry/registry.jsonl"
+      },
+      {
+        "detail": {
+          "entries": 8,
+          "first_broken_index": null,
+          "head_hash": "3bb0d3f9b51024709596d20231a0daf1d84ec75b997e6a87e4a087e55eb32067",
+          "ok": true,
+          "reason": null
+        },
+        "ok": true,
+        "path": "/workspace/invest-agent/learning/learning.jsonl"
+      },
+      {
+        "detail": {
+          "entries": 169,
+          "first_broken_index": null,
+          "head_hash": "0ee7bdef794ec884d5af61271e6fda5e81bb3808bbefcf0f66bed4e50a89dec2",
+          "ok": true,
+          "reason": null
+        },
+        "ok": true,
+        "path": "/workspace/invest-agent/data/snapshots/manifest.jsonl"
+      }
+    ],
+    "fetch_failures": [],
+    "queue": {
+      "pending": [
+        "d7538d137f7117ae9fa98b52",
+        "990ba5cc2fb70d496ba7d15d",
+        "0a8d91ec94331c8de4487489",
+        "067bf27e7d68f4cf0643effc",
+        "25248ae05a15577f6e8b9cb1",
+        "ab0c9dbf1a04873968ec305a"
+      ],
+      "unanswered": [
+        "d7538d137f7117ae9fa98b52",
+        "990ba5cc2fb70d496ba7d15d",
+        "0a8d91ec94331c8de4487489",
+        "067bf27e7d68f4cf0643effc",
+        "25248ae05a15577f6e8b9cb1",
+        "ab0c9dbf1a04873968ec305a"
+      ]
+    },
+    "report_lint": [],
+    "stale": {}
+  },
+  "status": "degraded"
+}

@@ -20,13 +20,15 @@ FAMILIES: dict[str, tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]] = 
     "news": (("news",), ("news:",), ("E:news:", "T:news:")),
     "fed_policy": (("fed_policy", "fed", "fed_policy_path"), ("fed:", "fed_policy:", "fed_path:"),
                    ("E:fed:", "T:fed:", "T:rates:fed_h15:")),
-    "ecb_policy": (("ecb_policy",), ("ecb:", "ecb_policy:"), ("E:ecb:", "T:ecb:")),
+    # D-155: the ECB block carries Polymarket ECB odds keys and press titles but no E:ecb: id; citing an ECB odds key
+    # is ECB-policy coverage (9 Nov: JUI had to explain a warning the packet could not satisfy).
+    "ecb_policy": (("ecb_policy",), ("ecb:", "ecb_policy:"), ("E:ecb:", "T:ecb:", "T:odds:polymarket:ecb:")),
     "nyfed": (("nyfed_rates",), ("nyfed:",), ("T:rates:nyfed:", "T:fed:implied:nyfed")),
     "polymarket": (("policy_odds_market",), ("polymarket:",), ("T:odds:polymarket:",)),
     "cftc_tff": (("cot_tff",), ("cftc_tff:", "cot:"), ("T:positioning:cftc_tff:",)),
     "x_narrative": (("x_narrative",), ("x_narrative:",), ("T:narrative:x:",)),
     "bls": (("bls_prints",), ("bls:",), ("T:macro:bls:",)),
-    "sec_ex99": (("sec_ex99", "sec_ex99_outputs", "ex99_baseline"), ("sec:", "ex99:", "earnings:"),
+    "sec_ex99": (("sec_ex99", "sec_ex99_outputs"), ("sec:", "ex99:", "earnings:"),
                  ("T:sec:", "E:sec:")),
     "holdings": (("holdings",), ("holdings:", "portfolio:"), ("E:portfolio:", "T:portfolio:")),
 }
@@ -40,12 +42,22 @@ def _present(value) -> bool:
     return True
 
 
+def _ex99_rows(packet: dict) -> bool:
+    base = packet.get("ex99_baseline") if isinstance(packet.get("ex99_baseline"), dict) else {}
+    return bool(packet.get("sec_ex99") or packet.get("sec_ex99_outputs") or base.get("next_window_outputs")
+                or base.get("rows") or base.get("outputs"))
+
+
 def derive_drops(packet: dict) -> list[dict]:
     gaps = [str(g) for g in packet.get("gaps") or []]
     drops = []
     for fam, (keys, gap_prefixes, _) in FAMILIES.items():
         hits = [g for g in gaps if g.startswith(gap_prefixes)]
-        if any(_present(packet.get(k)) for k in keys):
+        if fam == "sec_ex99" and "ex99_baseline" in packet and not _ex99_rows(packet):
+            # D-155: a baseline header with 0 EX-99 rows is not citable evidence; it is an explicit gap, not "ok"
+            status = "explicit_gap"
+            hits = hits or ["ex99: 0 EX-99 rows and an empty earnings window"]
+        elif any(_present(packet.get(k)) for k in keys):
             status = "ok"
         elif hits:
             status = "explicit_gap"

@@ -1,0 +1,165 @@
+{
+ "role": "MAC",
+ "round": 2,
+ "doctrine": "2026-11-09-f881049929ac",
+ "revisions": [
+  {
+   "replaces": "MAC-20261110-IEF-CPIDECEL",
+   "thesis": {
+    "role": "MAC",
+    "thesis_id": "MAC-20261110-IEF-R2-BASE",
+    "supersedes": "MAC-20261110-IEF-CPIDECEL",
+    "kind": "trade",
+    "symbol": "IEF",
+    "direction": "long",
+    "question": "Is the IEF IEX close for session 2026-11-10 > 91.79 (IEX close 2026-11-09)? Single source: T:price:series:iex:IEF.",
+    "mechanism": "Outside view only, no tilt. The CPI-deceleration channel (mq:cpi_mm_accel_cle, better) scores the print, not the bond reaction, and the surprise question mq:cpi_mm_above_nowcast is not_demonstrated (climatology 0.5613 leans hawkish), so it is context, not a channel. No base rate is printed for 1-session IEF/10y direction (only ust10y_dir_5d, 5 obs), so under D-144 p = 0.5 and size stays minimal. Long side is kept only to meet the always-bet duty with correct geometry; MAC accepts an RSK veto / no-trade if net EV <= 0.",
+    "resolution": "YES if the T:price:series:iex:IEF close for session 2026-11-10 > 91.79; equal or lower = NO. Exists whether or not a fill happens (JUI-R1-A1). Trade P&L is recorded separately from fill to exit and counts a touch of the stop as a loss (RSK-R1-A3).",
+    "horizon": "1 session 2026-11-10; entry at/after 14:30 UTC open, flat by 21:00 UTC",
+    "p": 0.5,
+    "pre_debate_p": 0.545,
+    "baseline": 0.5,
+    "baseline_note": "D-144: no printed 1-session base rate -> 0.5 (conceding ADV-R1-M2).",
+    "change_reason": "Conceded QNT-R1-A1, QNT-R1-A3, ADV-R1-M1 (CPI tilt not a qualified channel for this question; info is in the gap), ADV-R1-M2 (5-obs base rate not valid for 1 session), QNT-R1-A2/ADV-R1-M3/RSK-R1-A1 (stop too tight; now 1 ATR20, anchored to an entry band), RSK-R1-A3 and JUI-R1-A1 (resolution on a single named print independent of the fill). ADV-R1-M4 / RSK-R1-A2 accepted: net EV at p 0.5 is negative by the cost.",
+    "evidence_ids": [
+     "mq:ust10y_dir_5d:2026-11-09",
+     "mq:cpi_mm_accel_cle:2026-11-09",
+     "mq:cpi_mm_above_nowcast:2026-11-09",
+     "mq:ust10y_vol_5d:2026-11-09",
+     "T:price:series:iex:IEF",
+     "T:price:validated:iex:IEF:2026-11-09",
+     "T:price:atr20:iex:IEF",
+     "T:price:rvol20:iex:IEF"
+    ],
+    "expected_move_bps": 0.0,
+    "cost_bps": 1.5,
+    "expected_net_bps": -1.5,
+    "p_stop_touch_est": 0.2,
+    "p_stop_touch_basis": "stop 1.0 x ATR20 (0.477) ~ 1.24 daily sd (38.4 bp x 91.79 = 0.35); zero-drift reflection 2*Phi(-1.24) ~ 0.21 over a full day; session shorter, vol regime high -> ~0.2",
+    "entry_band": [
+     91.55,
+     92.03
+    ],
+    "entry_band_note": "No entry if the 14:30 UTC open is outside 91.79 +/- 0.5 x ATR20; guarantees entry - stop >= 0.24 (0.5 x ATR20).",
+    "target": {
+     "price": 92.27,
+     "horizon": "2026-11-10 21:00 UTC (session close)",
+     "basis": "91.79 + 1.0 x ATR20"
+    },
+    "invalidation": 91.31,
+    "invalidation_basis": "91.79 - 1.0 x ATR20 (0.477); RSK stop_price must equal 91.31",
+    "catalysts": [
+     "BLS CPI Oct-2026 13:30 UTC",
+     "BLS Real Earnings 13:30 UTC"
+    ],
+    "key_risks": [
+     "Net EV after cost <= 0 at p 0.5: RSK veto expected and accepted",
+     "Hot-vs-nowcast CPI (climatology 0.5613) reprices Dec hike (Polymarket context ~0.84 vs model 0.1435) and sells duration",
+     "Gap outside entry band voids the trade",
+     "Same exposure as QNT-2026-11-10-R0-IEF-long: not an independent confirmation (ADV-R1-X1 accepted)"
+    ],
+    "refutation": "Forecast wrong if IEX close 2026-11-10 <= 91.79. Trade loses if IEF trades <= 91.31 after entry or closes below the fill.",
+    "exit": "Stop 91.31; take-profit 92.27; else flat by 21:00 UTC.",
+    "abstain": false,
+    "replaces": "MAC-20261110-IEF-CPIDECEL"
+   },
+   "change_reason": "Conceded QNT-R1-A1, QNT-R1-A3, ADV-R1-M1 (CPI tilt not a qualified channel for this question; info is in the gap), ADV-R1-M2 (5-obs base rate not valid for 1 session), QNT-R1-A2/ADV-R1-M3/RSK-R1-A1 (stop too tight; now 1 ATR20, anchored to an entry band), RSK-R1-A3 and JUI-R1-A1 (resolution on a single named print independent of the fill). ADV-R1-M4 / RSK-R1-A2 accepted: net EV at p 0.5 is negative by the cost."
+  }
+ ],
+ "probability_changes": [
+  {
+   "thesis_id": "MAC-20261110-IEF-R2-BASE",
+   "from": 0.545,
+   "to": 0.5
+  }
+ ],
+ "attacks": [
+  {
+   "attack_id": "MAC-R2-A1",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "lens": "base_rate",
+   "material": true,
+   "claim": "Horizon/base-rate mismatch (distinct from MAC-R1-A4 on the shrink): QNT's baseline 0.5393 is 1 - p_use(ust10y_dir_5d), a 5-observation 10y-yield rate, used for a 1-session IEF close-to-close question. The packet prints no 1-session base rate, so D-144 sets baseline and p to 0.5, not 0.5393/0.53. MAC conceded the same point on its own thesis.",
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-09",
+    "T:price:series:iex:IEF"
+   ],
+   "p_materializes": 0.8,
+   "resolution": "Upheld if JUI finds no printed base rate for 1-session IEF (or 10y) direction in 00_pacote.json; then QNT baseline/p must be 0.5."
+  },
+  {
+   "attack_id": "MAC-R2-A2",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "Resolution (YES iff IEX close > 91.79) and refutation ('or touches 91.43 intraday') disagree: a stop-out followed by a close above 91.79 scores YES while the trade lost. The packet IEF series is closes only (meta basis 'IEX HIST venue closes only'), so the intraday touch in the refutation cannot be resolved from the named source at all.",
+   "evidence_ids": [
+    "T:price:series:iex:IEF"
+   ],
+   "p_materializes": 0.15,
+   "resolution": "Materializes if on 2026-11-10 IEF trades <= 91.43 after entry and the IEX close is > 91.79 (forecast YES, trade loss); the source part is upheld by JUI if the named series carries no intraday low."
+  }
+ ],
+ "defences": [
+  {
+   "attack_id": "QNT-R1-A1",
+   "concede": true,
+   "note": "conceded; revised to MAC-20261110-IEF-R2-BASE"
+  },
+  {
+   "attack_id": "QNT-R1-A2",
+   "concede": true,
+   "note": "conceded; revised to MAC-20261110-IEF-R2-BASE"
+  },
+  {
+   "attack_id": "QNT-R1-A3",
+   "concede": true,
+   "note": "conceded; revised to MAC-20261110-IEF-R2-BASE"
+  },
+  {
+   "attack_id": "ADV-R1-M1",
+   "concede": true,
+   "note": "conceded; revised to MAC-20261110-IEF-R2-BASE"
+  },
+  {
+   "attack_id": "ADV-R1-M2",
+   "concede": true,
+   "note": "conceded; revised to MAC-20261110-IEF-R2-BASE"
+  },
+  {
+   "attack_id": "ADV-R1-M3",
+   "concede": true,
+   "note": "conceded; revised to MAC-20261110-IEF-R2-BASE"
+  },
+  {
+   "attack_id": "ADV-R1-M4",
+   "concede": true,
+   "note": "conceded; revised to MAC-20261110-IEF-R2-BASE"
+  },
+  {
+   "attack_id": "RSK-R1-A1",
+   "concede": true,
+   "note": "conceded; revised to MAC-20261110-IEF-R2-BASE"
+  },
+  {
+   "attack_id": "RSK-R1-A2",
+   "concede": true,
+   "note": "conceded; revised to MAC-20261110-IEF-R2-BASE"
+  },
+  {
+   "attack_id": "RSK-R1-A3",
+   "concede": true,
+   "note": "conceded; revised to MAC-20261110-IEF-R2-BASE"
+  },
+  {
+   "attack_id": "JUI-R1-A1",
+   "concede": true,
+   "note": "conceded; revised to MAC-20261110-IEF-R2-BASE"
+  },
+  {
+   "attack_id": "ADV-R1-X1",
+   "concede": true,
+   "note": "Both IEF longs are one exposure; rank once."
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "role": "MAC",
+ "round": 3,
+ "doctrine": "2026-11-09-f881049929ac",
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "note": "No attacks on MAC-20261110-IEF-R2-BASE this round; unchanged (p 0.5, stop 91.31, target 92.27).",
+ "attacks": [
+  {
+   "attack_id": "MAC-R3-A1",
+   "target_thesis_id": "QNT-2026-11-10-R2-IEF-long",
+   "lens": "base_rate",
+   "material": true,
+   "claim": "The R2 revision keeps p = baseline = 0.5393 although the R2 adjudication upheld ADV-R1-Q1 with the explicit reason that the 5-obs proxy is inadmissible for the bracket event and p = 0.5. A revision that re-asserts a number already ruled out does not cure the upheld attack; QNT's own baseline_note says 'If JUI rules the proxy inadmissible, p = 0.5 and size 0', and JUI did.",
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-09"
+   ],
+   "p_materializes": 0.85,
+   "resolution": "Upheld if JUI confirms its R2 reasoning on ADV-R1-Q1 (proxy inadmissible, p = 0.5) applies to QNT-2026-11-10-R2-IEF-long, whose p and baseline are still 0.5393."
+  },
+  {
+   "attack_id": "MAC-R3-A2",
+   "target_thesis_id": "QNT-2026-11-10-R2-IEF-long",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "The bracket resolution needs the 14:30 UTC open (for the void band [91.61, 91.97]), a fill, and the intraday order of a 92.15 touch versus a 91.43 touch. The packet's IEF source is closes only (T:price:series:iex:IEF meta: 'IEX HIST venue closes only'), and no single named intraday source is given. If the thesis loses the head-to-head or RSK vetoes, there is no fill and the forecast has no y: the same failure as JUI-R1-A1 that left IEF forecasts unresolved on 2026-11-09.",
+   "evidence_ids": [
+    "T:price:series:iex:IEF"
+   ],
+   "p_materializes": 0.55,
+   "resolution": "Right if at the 2026-11-10 settle this thesis has no y (unresolved, or void for lack of a fill or an intraday print), or is settled from a source not named in the thesis. Wrong if it settles with a y from one named source."
+  },
+  {
+   "attack_id": "MAC-R3-A3",
+   "target_thesis_id": "QNT-2026-11-10-R2-IEF-long",
+   "lens": "sizing",
+   "material": true,
+   "claim": "p is quoted for the bracket event, but the void band lets the fill sit only 0.18 above the stop (0.38 x ATR20, about 0.51 x the daily sd of 0.35). A zero-drift reflection estimate of a touch at 0.51 sd over a full session is 2*Phi(-0.51), about 0.6; QNT's own key_risk quotes about 0.3 only for a stop near 1 sd. With stop-first counted as NO, P(YES) for the bracket is below 0.5 at zero drift, not 0.5393, so the bet's sized win probability is overstated.",
+   "evidence_ids": [
+    "T:price:rvol20:iex:IEF",
+    "T:price:atr20:iex:IEF",
+    "mq:ust10y_vol_5d:2026-11-09"
+   ],
+   "p_materializes": 0.4,
+   "resolution": "Materializes if, after a fill on 2026-11-10, IEF trades at or below 91.43 before 21:00 UTC (stop hit), from the intraday source RSK or EXE uses for the fill."
+  }
+ ]
+}

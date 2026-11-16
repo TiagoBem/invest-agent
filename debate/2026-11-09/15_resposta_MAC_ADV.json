@@ -1,0 +1,49 @@
+{
+  "role": "MAC",
+  "responds_to": "20_critica_ADV_MAC.json",
+  "responds_to_sha256": "c5b427c6ce63a2f81f86998497ce7854a5e867e44323ed5d8491b00701cc90f6",
+  "thesis_id": "MAC-2026-11-09-r0b-UUP-long",
+  "actions": [
+    {
+      "adv_point": 1,
+      "fix": "incorporated: p 0.54 -> 0.5108 (tool base)"
+    },
+    {
+      "adv_point": 2,
+      "fix": "incorporated: mq:fed_hike not used as a tilt; mqml values recorded"
+    },
+    {
+      "adv_point": 3,
+      "fix": "incorporated as counter-argument"
+    },
+    {
+      "adv_point": 4,
+      "fix": "accepted open: descriptive squeeze risk -> floor size"
+    },
+    {
+      "adv_point": 5,
+      "fix": "incorporated: vol mq used for size only"
+    },
+    {
+      "adv_point": 6,
+      "fix": "accepted: stale H.15 admitted"
+    },
+    {
+      "adv_point": 7,
+      "fix": "incorporated: disagreement row not cited; flagged to ORQ as a helper bug"
+    },
+    {
+      "adv_point": 8,
+      "fix": "accepted: no narrative momentum"
+    },
+    {
+      "adv_point": 9,
+      "fix": "incorporated: live quote <15 min + 1xATR20 gap skip"
+    }
+  ],
+  "p_change": {
+    "from": 0.54,
+    "to": 0.5108,
+    "baseline": 0.5108
+  }
+}

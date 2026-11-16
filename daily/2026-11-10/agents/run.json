@@ -1,0 +1,211 @@
+{
+  "abstentions": [],
+  "as_of": "2026-11-10",
+  "conflicts": [],
+  "dag": {
+    "deps": {
+      "challenger": [
+        "macro_analyst",
+        "quant_analyst"
+      ],
+      "executive_synthesis": [
+        "macro_analyst",
+        "quant_analyst",
+        "technical_analyst",
+        "geopolitical_analyst",
+        "news_verifier",
+        "portfolio_analyst",
+        "challenger",
+        "risk_officer",
+        "forecast_auditor"
+      ],
+      "forecast_auditor": [
+        "risk_officer"
+      ],
+      "geopolitical_analyst": [],
+      "macro_analyst": [],
+      "news_verifier": [],
+      "portfolio_analyst": [],
+      "quant_analyst": [],
+      "risk_officer": [
+        "macro_analyst",
+        "quant_analyst"
+      ],
+      "technical_analyst": []
+    },
+    "layers": [
+      [
+        "macro_analyst",
+        "quant_analyst",
+        "technical_analyst",
+        "geopolitical_analyst",
+        "news_verifier",
+        "portfolio_analyst"
+      ],
+      [
+        "challenger",
+        "risk_officer"
+      ],
+      [
+        "forecast_auditor"
+      ],
+      [
+        "executive_synthesis"
+      ]
+    ],
+    "parallel": true,
+    "roles": [
+      "macro_analyst",
+      "quant_analyst",
+      "technical_analyst",
+      "geopolitical_analyst",
+      "news_verifier",
+      "portfolio_analyst",
+      "challenger",
+      "risk_officer",
+      "forecast_auditor",
+      "executive_synthesis"
+    ]
+  },
+  "dependencies": null,
+  "finished_at_lisbon": "2026-11-10T08:07:19+00:00",
+  "finished_at_utc": "2026-11-10T08:07:19Z",
+  "forecast_gate": {
+    "checks": {},
+    "decision": "per_proposal",
+    "items": [
+      {
+        "checks": {
+          "baseline_defined": true,
+          "benchmark_defined": true,
+          "evaluation_date_defined": true,
+          "horizon_defined": true,
+          "outcome_definition_defined": true,
+          "outcome_source_id_defined": true,
+          "outcome_source_validated": true,
+          "question_defined": true,
+          "scoring_method_defined": true
+        },
+        "decision": "register",
+        "key": "rates_10y_above",
+        "reasons": []
+      },
+      {
+        "checks": {
+          "baseline_defined": true,
+          "benchmark_defined": true,
+          "evaluation_date_defined": true,
+          "horizon_defined": true,
+          "outcome_definition_defined": true,
+          "outcome_source_id_defined": true,
+          "outcome_source_validated": true,
+          "question_defined": true,
+          "scoring_method_defined": true
+        },
+        "decision": "register",
+        "key": "fx_eurusd_interval80",
+        "reasons": []
+      }
+    ],
+    "reasons": [
+      "rates_10y_above: register",
+      "fx_eurusd_interval80: register"
+    ]
+  },
+  "information_cutoff": "2026-11-10T07:42:51+00:00",
+  "outputs": [],
+  "pending_request_id": "64d40c219e410ed7c5748cdd",
+  "pending_request_ids": [
+    "64d40c219e410ed7c5748cdd",
+    "22a674820d623b50af6d616d",
+    "7bef84bf187e052255565afc",
+    "0deaa56055d5ca86267ea849",
+    "757ed3fb74bf72964617ae4e",
+    "42765be897ebabd492a0e8c9"
+  ],
+  "provider": "grok-bot-host-session",
+  "question": "Daily intelligence: describe today's official macro data and the SEC-based fundamental screen; state explicitly what cannot be concluded without validated prices, news and holdings.",
+  "schema": "research_run/1",
+  "status": "awaiting_host_response",
+  "steps": [
+    {
+      "attempts": [
+        {
+          "request_id": "64d40c219e410ed7c5748cdd",
+          "result": "pending"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "f0e8bbf1cddd6acac08d6cd5b704227af29d7a5e7a541a9d22c5ae37dcb02a17",
+      "prompt_version": "p1",
+      "role": "macro_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "request_id": "22a674820d623b50af6d616d",
+          "result": "pending"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "91a3463497527c6162201dffc3a91fd1568d3bd4c3760433bc5a20ebfc264576",
+      "prompt_version": "p1",
+      "role": "quant_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "request_id": "7bef84bf187e052255565afc",
+          "result": "pending"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "49b57089be57ec631273a0ff170afc9c4b5c9597bf17950939589a520922fa70",
+      "prompt_version": "p1",
+      "role": "technical_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "request_id": "0deaa56055d5ca86267ea849",
+          "result": "pending"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "32a39baf9ada45e362f8fd9be6c1e632a59bb4021649f31f95d953fc5c895741",
+      "prompt_version": "p1",
+      "role": "geopolitical_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "request_id": "757ed3fb74bf72964617ae4e",
+          "result": "pending"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "8aa700a4db1740e800d3a1f2baed5d5434edc4b0d3e0b3b889de4ec95cf1a6cd",
+      "prompt_version": "p1",
+      "role": "news_verifier",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "request_id": "42765be897ebabd492a0e8c9",
+          "result": "pending"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "e01b1a8c0423e112c3038cf87b23447d65dbcfaf113e4f88eb74c7ff3591d8aa",
+      "prompt_version": "p1",
+      "role": "portfolio_analyst",
+      "spec_version": "1.0.0"
+    }
+  ],
+  "ticker": "DAILY"
+}

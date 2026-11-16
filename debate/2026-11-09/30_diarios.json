@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-09",
+  "note": "lesson diaries (snowball learning); priors, not evidence",
+  "roles": {
+    "QNT": [
+      "Blind IEF long used a 5d yield climatology for a same-session price question: horizon mismatch (ADV R1). Lesson: quote the same-question base rate first.",
+      "Recent same-session base for IEF/TLT is < 0.5 (0.3896/0.3766, n 77): check the 1y window before picking a buy-only duration vehicle."
+    ],
+    "MAC": [
+      "mq:fed_hike_20d window from 11-05 excludes the 2026-12 FOMC: an inter-meeting probability is not a USD tilt.",
+      "Promoted ML hike channels (0.014/0.017) disagree with the pool (0.1326): treat as a hypothesis to watch at settlement (~1 Dec)."
+    ],
+    "ADV": [
+      "Strongest attack today was the same-question base rate split (full vs 1y), not narrative.",
+      "policy_odds_disagreement row sums buckets across banks/meetings: flag source_real whenever a helper output exceeds the per-meeting bucket sum."
+    ],
+    "RSK": [
+      "Direction at base rate -> floor tier; half-Kelly on the shrunk edge (k 0.061) allows 64 USD risk; floor uses 0.63 USD.",
+      "High-vol week (ust10y/eurusd vol_5d better) -> no size above floor."
+    ],
+    "JUI": [
+      "Score the UUP sleeve vs baseline 0.5108 (BSS), separately from mq:*; never pooled.",
+      "First 5d mq labels (made 11-02) settle on/after the 2026-11-09 observation."
+    ],
+    "ORQ": [
+      "All roles were written by ORQ in one context (no SendToAgent available): independence is weak; ADV used only thesis JSON + packet facts by construction.",
+      "Fix candidate: odds_pool.polymarket_model_disagreement restrict to Fed buckets of meetings inside the 20-obs window."
+    ]
+  }
+}

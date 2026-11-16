@@ -1,0 +1,84 @@
+{
+ "qnt_momentum_recal": {
+  "alternative": "QNT_MOMENTUM_RECAL",
+  "offline_only": true,
+  "series": {
+   "eurusd": {
+    "n": 2631,
+    "fitted": 2601,
+    "brier": 0.25122,
+    "bss_vs_half": -0.00488,
+    "brier_actual": 0.2511,
+    "brier_base_recal": 0.25064,
+    "t_hac_vs_actual": 0.15,
+    "t_hac_vs_base_recal": 0.67,
+    "pnl_minus_actual": -0.00088,
+    "t_hac_pnl": -0.17,
+    "verdict_vs_base_recal": "not_demonstrated"
+   },
+   "us_mkt": {
+    "n": 125,
+    "fitted": 95,
+    "brier": 0.24748,
+    "bss_vs_half": 0.01008,
+    "brier_actual": 0.25232,
+    "brier_base_recal": 0.24941,
+    "t_hac_vs_actual": -0.73,
+    "t_hac_vs_base_recal": -0.27,
+    "pnl_minus_actual": 0.01461,
+    "t_hac_pnl": 1.15,
+    "verdict_vs_base_recal": "not_demonstrated"
+   },
+   "ust10y": {
+    "n": 2429,
+    "fitted": 2399,
+    "brier": 0.25084,
+    "bss_vs_half": -0.00337,
+    "brier_actual": 0.25046,
+    "brier_base_recal": 0.25043,
+    "t_hac_vs_actual": 0.6,
+    "t_hac_vs_base_recal": 0.74,
+    "pnl_minus_actual": -0.00206,
+    "t_hac_pnl": -0.91,
+    "verdict_vs_base_recal": "not_demonstrated"
+   }
+  },
+  "multiple_testing_note": "at least 13 alternatives have been scored on this run; a single |t|>=2 is not promotion evidence without a Holm/BH correction"
+ },
+ "costs": {
+  "cutover": "2016-03-15",
+  "rule": "net = gross - |w| x round-trip cost, only for made-days after the cutover; lived days up to the cutover stay gross and are never rewritten",
+  "round_trip_bps": {
+   "eurusd": 3.0,
+   "ust10y": 2.0,
+   "us_mkt": 1.5,
+   "default": 3.0
+  },
+  "series": {
+   "eurusd": {
+    "pre_n": 2631,
+    "pre_gross": 0.000395,
+    "post_n": 0,
+    "post_gross": 0.0,
+    "post_cost": 0.0,
+    "post_net": 0.0
+   },
+   "us_mkt": {
+    "pre_n": 125,
+    "pre_gross": 0.000705,
+    "post_n": 0,
+    "post_gross": 0.0,
+    "post_cost": 0.0,
+    "post_net": 0.0
+   },
+   "ust10y": {
+    "pre_n": 2429,
+    "pre_gross": -3e-05,
+    "post_n": 0,
+    "post_gross": 0.0,
+    "post_cost": 0.0,
+    "post_net": 0.0
+   }
+  }
+ }
+}

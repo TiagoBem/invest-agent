@@ -730,7 +730,7 @@ def collect_live(base: Path, as_of: str, fetcher, cutoff: str, *,
             from ..prices import iex_hist
             if iex_days is None and os.environ.get("INVEST_AGENT_DAILY_BOX_ENV") == "1":
                 refresh = iex_hist.ensure_recent(as_of, fetch=True)
-                for err in refresh.get("errors") or []:
+                for err in (refresh.get("errors") or []) + (refresh.get("pending") or []):
                     _gap(gaps, "prices: IEX HIST " + err)
             days = list(iex_days() if iex_days else iex_hist.cached_days())
             load = iex_load or iex_hist.load_day
@@ -1033,6 +1033,16 @@ def _extras(base, as_of, cutoff, fetcher, calendar, fed_outputs, by, vehicles, c
             res["extra_outputs"] += xouts
     except Exception:
         _gap(gaps, "x_narrative: block failed")
+    # D-153: official nowcasts (Atlanta Fed GDPNow, Cleveland Fed inflation) and SEC Form 4 purchase breadth (cache)
+    try:
+        from ..adapters import nowcasts_d153 as NC
+        nb, nouts, ng = NC.build(cutoff)
+        res["nowcasts"] = nb
+        res["extra_outputs"] += nouts
+        for x in ng:
+            _gap(gaps, x)
+    except Exception:
+        _gap(gaps, "nowcasts: block failed")
     try:
         res["learning_meta"] = X.learning_meta(base, as_of)
     except Exception:

@@ -1,0 +1,65 @@
+{
+ "role": "MAC",
+ "round": 1,
+ "doctrine": "2026-11-09-f881049929ac",
+ "defenses": [],
+ "defense_note": "No attacks received on MAC-20261110-IEF-CPIDECEL; thesis stands unchanged (p 0.545, target 92.27, invalidation 91.55).",
+ "revisions": [],
+ "probability_changes": [],
+ "attacks": [
+  {
+   "attack_id": "MAC-R1-A1",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "The scored question (IEF close 2026-11-10 > prior close 91.79) is not the trade. A day-trade cannot be entered before the 14:30 UTC open, i.e. after the 13:30 UTC CPI print, so the CPI gap (the largest part of today's move; ust10y_vol_5d p_use 0.6697) is scored but not earned. The ledger can record a YES on a trade that lost (gap up, then fade below entry) or a NO on a trade that won.",
+   "evidence_ids": [
+    "T:price:validated:iex:IEF:2026-11-09",
+    "mq:ust10y_vol_5d:2026-11-09",
+    "T:price:rvol20:iex:IEF"
+   ],
+   "fix": "Resolve on fill-to-close (entry at/after 14:30 UTC open), as in MAC-20261110-IEF-CPIDECEL.",
+   "p_materializes": 0.25,
+   "resolution": "Materializes if sign(IEF close 2026-11-10 - 91.79) != sign(IEF close 2026-11-10 - IEF 14:30 UTC open fill). Checked from IEX/SIP session data after close."
+  },
+  {
+   "attack_id": "MAC-R1-A2",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "lens": "costs",
+   "material": true,
+   "claim": "By its own note the edge is (2p-1)*39 = ~2.3 bps gross vs 2 bps assumed cost, i.e. ~0 net, while expected_move_bps is stated as 52 (an ATR, not an expected edge). A thesis whose printed EV after cost is <= 0 fails the head-to-head on expected P&L after costs; the 52 bps field overstates usefulness.",
+   "evidence_ids": [
+    "T:price:atr20:iex:IEF",
+    "T:price:rvol20:iex:IEF"
+   ],
+   "fix": "Report expected_move_bps as the edge ((2p-1) x daily sd 38.4 bps = ~2.3 bps) and show net-of-cost; or raise p only with a qualified channel.",
+   "p_materializes": 0.8,
+   "resolution": "Materializes if (2*p_final-1) * 38.4 bps - cost_bps <= 0 using the thesis's final p and cost line at seal (pure arithmetic, checkable by JUI)."
+  },
+  {
+   "attack_id": "MAC-R1-A3",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "lens": "horizon",
+   "material": true,
+   "claim": "No void rule for a CPI gap through the levels. Stop 91.43 and target 92.15 sit only ~-39/+39 bps from the prior close; with daily sd 38.4 bps and the CPI print before the open, the open can be already beyond the stop (fill far below 91.43, max_loss larger than RSK sized) or beyond the target (entry at a price the thesis treats as already won).",
+   "evidence_ids": [
+    "T:price:rvol20:iex:IEF",
+    "T:price:atr20:iex:IEF",
+    "mq:ust10y_vol_5d:2026-11-09"
+   ],
+   "fix": "Add: no entry if the 14:30 UTC open is outside [91.43, 92.15].",
+   "p_materializes": 0.3,
+   "resolution": "Materializes if the IEF 14:30 UTC open on 2026-11-10 is < 91.43 or > 92.15."
+  },
+  {
+   "attack_id": "MAC-R1-A4",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "lens": "base_rate",
+   "material": false,
+   "claim": "Shrinking 0.5393 toward 0.5 (p 0.53) is an ad-hoc tilt toward 0.5 without a printed 1-session base rate; D-144 says without a channel p is the printed base rate, not 0.5. Minor: it lowers Brier risk but is not doctrine-conformant.",
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-09"
+   ]
+  }
+ ]
+}

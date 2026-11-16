@@ -38,13 +38,13 @@ Bot ids and creation times are in `TEAM_ADVERSARIAL_DEBATE.md` ("Equipa (bots cr
 | **Nenhum** | Marks, data refresh, syncs, technical fixes with no decision effect | — | 0 |
 
 ### 2.2 Flow of one thesis
-1. **Round 0, blind, in parallel.** QNT and MAC each write at least one directional, scorable tactical thesis (D-125, §2.8) without seeing the other (`agent/debate/orchestrate.py` gives them empty `depends_on`). The thesis is JSON (`debate/schema/thesis.schema.json`): asset, direction, **mechanism** (why the market is wrong and who is on the other side), evidence ids, horizon, `pre_debate_p`, baseline, refutation, exit. Abstain only with `abstain_reason` `no_capital_under_brakes:<brake>` or `hold_thesis:<id>`. "No edge" is not an abstention. A probability near the baseline is allowed and is sized small.
+1. **Round 0, blind, in parallel.** QNT and MAC each write at least one directional, scorable tactical thesis (D-125, §2.8) without seeing the other (`agent/debate/orchestrate.py` gives them empty `depends_on`). The thesis is JSON (`debate/schema/thesis.schema.json`): asset, direction, **mechanism** (why the market is wrong and who is on the other side), evidence ids, horizon, `pre_debate_p`, baseline, refutation, exit, and (D-160) **`target` `{price, horizon}`**, **`invalidation`** (price; RSK `stop_price` must match), **`catalysts`** and **`key_risks`** (short lists). Tournament seal rejects a trade thesis missing levels; lived historical files are not rewritten. Abstain only with `abstain_reason` `no_capital_under_brakes:<brake>` or `hold_thesis:<id>`. "No edge" is not an abstention. A probability near the baseline is allowed and is sized small.
 2. **Scorability (JUI).** Not scorable → back to the author. Nothing unmeasurable is debated.
 3. **Critique (ADV + RSK).** ADV attacks from a fresh context that contains only the thesis JSON and the packet facts (`agent/debate/contracts.py` `adv_context`). QNT and MAC transcripts are not in that context (OBJ-002). The critique has three lenses, `correct`, `current` and `source_real`; JUI uses the majority. RSK size and JUI score are tool-printed lines and are quoted unchanged.
 4. **Revision.** For each objection the author must incorporate it, refute it with data, or accept it as open (which reduces size or tier). Ignoring one counts as open.
 5. **Rounds 2…n.** ADV may only bring new objections or show that a reply is insufficient. Repeated objections are marked by JUI and do not count. There is no fixed round cap (D-124).
 6. **Gate and vote.** Approved for paper only when: no material objection is unanswered; ADV declares no new material objections (or the stop rule was reached with the remainder written down); RSK OK with no veto; JUI confirms the forecast is registered **before** the order with hash, baseline and Brier/calibration metric; QNT, MAC, ADV and RSK vote `aprova` / `aprova-com-reserva` / `rejeita` with a one-line reason, passing with zero RSK `rejeita` and a majority of the rest. JUI does not vote.
-7. **Decisão do dia (ORQ)** in `debate/<date>/90_veredicto.md`, dissent recorded. Approved tactical bets go to `debate/<date>/orders_intent.json` (schema `debate/schema/orders_intent.schema.json`).
+7. **Decisão do dia (ORQ)** in `debate/<date>/90_veredicto.md`, dissent recorded. Approved tactical bets go to `debate/<date>/orders_intent.json` (schema `debate/schema/orders_intent.schema.json`); D-160 adds optional `target_price` from the winner's target (take-profit when EXE supports a limit exit; stop stays at invalidation).
 
 ### 2.3 Stopping rules and defaults
 - **No fixed round cap (D-124, owner t164u, 28 Oct 2026).** Completo runs as many rounds as needed to reach the best feasible, near-irrefutable result: a round is followed by another while it produced a new material objection, a new piece of packet evidence, or a revised probability. The debate stops at convergence: one full round with no new material objection, no new evidence and no probability change. Leve stays at 1 round. The former ≤ 3 cap is withdrawn.
@@ -224,6 +224,14 @@ Standing rule for every role (`agent/debate/role_rules.py`, so also `STANDING_RU
 
 Every `INJECT_<ROLE>.md` ends with `## Brier levers (D-146)`: per-question BSS of the model-only questions (FOMC hike / cut 20d, 5-day volatility, 80% band, CPI YoY, momentum direction) and whether any direction combiner is promotable. Roles cite `bt:levers` p_use only where the tool verdict is `better`; momentum direction is `worse` and is not a sizing input. JUI scores live forecasts with `agent/evaluation/metrics.brier_skill(ps, outcomes, ref_ps)` (BSS vs the printed base rate + Murphy REL / RES / UNC), one question at a time.
 
+### 6.9 Live model questions (D-148)
+
+Every live day carries `model_questions` in `00_pacote.json`: Fed cut / hike within 20 observations (`fed_*_20d_pool`), 5-day realized variance above its trailing median (`ust10y_vol_5d`, `eurusd_vol_5d`) and 5-day direction (`*_dir_5d`, held at the PIT climatology while its verdict is not `better`). Evidence ids `mq:<question>:<made>`. Each forecast is appended once to `debate/model_questions/ledger.jsonl` before the debate (sha256; only when `made` is the newest observation, so the label cannot be known), settled from the refreshed cache and scored in `debate/model_questions/scoreboard.json`.
+
+- MAC copies `mq:fed_*` p_use as its probability for a Fed move within 20 observations and deviates only with a cited evidence id newer than `made`; QNT and RSK read `mq:*_vol_5d` for the expected-move regime; ADV attacks deviations without newer evidence.
+- JUI checks the ledger rows exist before the verdict, quotes `scoreboard.json` per question, and reports portfolio BSS (1 − Σ Brier_q / Σ Brier_ref_q, each question once). The raw pooled Brier is never reported as skill: the lopsided Fed questions lower it without skill.
+- These questions are model-only (no host tokens). They are not DAC theses and are never pooled with the theses' Brier.
+
 ## 7. Phase status
 | Phase | Status |
 |---|---|
@@ -284,7 +292,9 @@ The 2 Nov report (D-133) showed why a day can look complete in the packet and st
    unknown topics) then `--check --as-of $D`: exit 0 ok, 4 degraded (stale or a topic without a full UTC day), 5 missing.
 4. `.venv/bin/python scripts/gdelt_prefetch.py --window-minutes 15` (one backoff cycle, 90 s pause, until a cache is
    written or the window closes; exit 3 = GDELT still HTTP 429 from the box egress).
-5. `.venv/bin/python scripts/dac_repack.py --as-of $D --write` and read the printed `gaps`.
+5. `.venv/bin/python scripts/dac_repack.py --as-of $D --write` and read the printed `gaps`. From D-148 it also refreshes the
+   free PIT cache (Treasury, ECB, NY Fed target), registers the `mq:*` live model questions and settles matured ones; the
+   printed `model_questions` shows status, p_use per question and the portfolio BSS so far.
 
 ### 10.2 What the freeze does when a source is late
 | Source | Same day | Fallback | Gap line |
@@ -300,6 +310,8 @@ A stale source is still evidence with its age printed; a thesis may cite it and 
 back-filled by hand and no source is invented.
 
 ### 10.3 Day close
+D-148: before the fan-in, `.venv/bin/python -m agent.evaluation.model_questions --as-of <date> --refresh` settles matured
+`mq:*` forecasts and rewrites `debate/model_questions/scoreboard.json` (append-only ledger; idempotent).
 `python3 -m agent.debate.fan_in --root debate/<date> --close` accepts the layout the live DAC writes (one ADV critique per
 thesis and revision: `20_critica_ADV_<ROLE>[_r0b].json`; JUI per thesis: `22_pontuavel_JUI_<thesis_id>.json`; RSK
 re-sizes `21_risco_RSK_<stamp>.json`) as well as the single canonical files. When the packet has no `drops` manifest
@@ -308,3 +320,20 @@ re-sizes `21_risco_RSK_<stamp>.json`) as well as the single canonical files. Whe
 as ALPACA-PAPER-002 (the only protocol that reads it); another protocol value is refused. 2 Nov 2026 closed COMPLETE
 with two coverage warnings (ECB block and EX-99 baselines cited by no thesis). 28 Oct predates the JSON schemas
 (markdown rounds under `archive_r*`) and is left unclosed.
+
+## 14. D-155/D-156 operations (9 Nov 2026)
+
+- **Tournament (D-156).** From the day the owner pastes `docs/routines_proposed/ROUTINES_D156.md` §1, the 09:30
+  debate runs as a tournament under `debate/<date>/rounds/`. ORQ only relays what
+  `python3 -m agent.debate.tournament next --root debate/<date>/rounds` prints. `fan_in` validates tournament days
+  through the round ledger. Rules: `docs/doctrine/DAC_DOCTRINE.md` (regenerate with
+  `python3 -m agent.debate.doctrine --write`; bots keep only the version pointer; INJECT_<ROLE>.md is retired).
+- **Question ownership.** MAC and QNT write `12_mq_<ROLE>.json` daily (`agent.debate.ownership`).
+- **Scoreboard.** `python3 -m agent.evaluation.bot_board --refresh` after the 20:30 close (JUI); manual settles only
+  with `--settle-manual FID Y SOURCE`.
+- **Quota reserve.** `python3 -m agent.ops.quota_reserve --usage-pct X` before discretionary work; the key-day gate
+  checks the flag before holding.
+- **Health.** `python3 -m agent.ops.routine_health` at 08:25, 14:05, 21:10; `python3 -m agent.broker.exec_quality`
+  after each broker cycle.
+- **ML overnight.** `scripts/ml_nightly.py` at 23:30 Sun–Thu; the 07:30 routine runs without RF/XGB when the
+  precompute is absent and publishes a "pendente" report on exit 10.

@@ -10,9 +10,14 @@ rule baseline stays comparable across the v1/v2 boundary.
 """
 from __future__ import annotations
 
+import json
+import os
 import statistics
 from bisect import bisect_left
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+from functools import lru_cache
+from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from agent.core.pit import LeakageError
 
@@ -29,7 +34,11 @@ OUT_OF_SCOPE = {
     "bea_bls_release_calendar": "historical release calendars not on disk; CPI uses the conservative month+2 publication rule",
     "sec_8k_tags": "EDGAR full-index not loaded for the lived window",
     "cfee_settlement": "broker fee settlement is a live paper-ledger mechanic, not a market channel",
+    "fomc_statement_text": "FOMC statement text/outcome not in the corpus; the realised target is visible only from the "
+                           "NY Fed series (next business day), never filled from memory (D-154)",
 }
+FOMC_CALENDAR = Path(os.environ.get("HIST_SIM_FOMC_CALENDAR", str(Path(__file__).resolve().parents[2]
+                                                                     / "data-cache/historical_sim/agg/fomc_calendar.json")))
 FRESH_DAYS = {"curve": 7, "fx_cross": 7, "policy_effr": 7, "cftc_tff": 14, "gdelt": 3}
 COT_SLUGS = ("ust_10y", "ust_2y", "ust_bond", "fed_funds", "euro_fx", "es")
 
@@ -166,6 +175,40 @@ def _news(corpus, as_of):
     return blk, status
 
 
+@lru_cache(maxsize=4)
+def _scheduled_fomc(path: str) -> dict:
+    """{decision_day: label} for SCHEDULED meetings only (the Board publishes the schedule before the year starts)."""
+    try:
+        cal = json.loads(Path(path).read_text())
+    except (OSError, ValueError):
+        return {}
+    return {str(r["decision"])[:10]: str(r.get("label") or "FOMC meeting") for r in cal.get("scheduled") or []
+            if r.get("decision")}
+
+
+def fomc_release_utc(day: str) -> datetime:
+    """Approximate statement release: 14:15 ET before 2013, 14:00 ET from 2013 (always before the 21:00 UTC cutoff)."""
+    hm = (14, 15) if day < "2013-01-01" else (14, 0)
+    t = datetime.fromisoformat(f"{day}T{hm[0]:02d}:{hm[1]:02d}:00").replace(tzinfo=ZoneInfo("America/New_York"))
+    return t.astimezone(timezone.utc)
+
+
+def fomc_scheduled_event(day: str, as_of: datetime, path: Path | str | None = None) -> dict | None:
+    """D-154: PIT event for a scheduled FOMC decision on ``day`` (schedule known in advance). Only the fact that a
+    decision is scheduled and its approximate release time; the outcome/statement is not in the corpus."""
+    label = _scheduled_fomc(str(path or FOMC_CALENDAR)).get(day)
+    if label is None:
+        return None
+    rel = fomc_release_utc(day)
+    return {"id": f"evt:fomc_scheduled_decision:{day}", "kind": "fomc_scheduled_decision", "obs": day,
+            "meeting": label, "release_utc_approx": rel.isoformat(),
+            "released_before_cutoff": rel <= as_of, "statement_in_corpus": False,
+            "note": "Scheduled FOMC decision today (Board published calendar). Statement text and decision are NOT in "
+                    "the packet; the target series shows the realised range only from the next business day. "
+                    "Do not fill the outcome from memory.",
+            "source": "Board of Governors FOMC calendar (fomccalendars.htm / fomchistorical)"}
+
+
 def _events(corpus, as_of, prev, cpi, mkt, changes):
     """Releases that became visible in (prev, as_of]. Derived from publication times only."""
     if prev is None:
@@ -187,6 +230,9 @@ def _events(corpus, as_of, prev, cpi, mkt, changes):
     cot = corpus.visible_ext("cot_ust_10y_lev_pct_oi", as_of)
     if cot and new(cot[-1]):
         ev.append({"id": f"evt:cot_release:{cot[-1].obs}", "kind": "cot_release", "obs": cot[-1].obs})
+    fe = fomc_scheduled_event(as_of.date().isoformat(), as_of)  # D-154 (live from the next runner start)
+    if fe is not None:
+        ev.append(fe)
     return ev
 
 

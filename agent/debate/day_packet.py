@@ -173,6 +173,16 @@ def calendar_block(as_of: str, records: dict | None = None, *, past_days: int = 
         events = builders[source_id](rows, lo, hi) if rows else []
         block[name] = _section(rows, events)
     meetings = [dict(m) for m in STATIC_MEETINGS if _in_window(m["start"], lo, hi)]
+    # D-153: scheduled FOMC decisions from the Board's published calendar (cache, static fallback). Those in the
+    # window are listed; when none is, the next one is added with beyond_window=true so the packet always names it.
+    seen = {m["start"][:10] for m in meetings if m["source_id"] == "fomc_public_schedule"}
+    fomc = [d for d in _fomc_decisions() if d >= as_of]
+    inwin = [d for d in fomc if _in_window(d, lo, hi)]
+    for d in (inwin or fomc[:1]):
+        if d not in seen:
+            meetings.append({"source_id": "fomc_public_schedule", "summary": "FOMC policy decision (scheduled)",
+                             "start": _fomc_start_utc(d), "beyond_window": d not in inwin,
+                             "attribution": "Board of Governors published FOMC calendar (fomccalendars.htm)"})
     block["meetings"] = meetings
     block["window"] = {"from": lo, "to": hi}
     # Legacy key kept for packets and prompts that read `bea_ics` (D-139: the adapter now exists).
@@ -182,6 +192,27 @@ def calendar_block(as_of: str, records: dict | None = None, *, past_days: int = 
         block["bea_ics"] = {"status": "unavailable", "events": [],
                             "reason": "bea_release_calendar not collected yet (python -m agent.collectors run bea_release_calendar)"}
     return block
+
+
+# Published FOMC decision days (Board fomccalendars.htm, read 2 Nov 2026 for D-148); used when the cache is absent.
+_FOMC_FALLBACK = ("2026-10-28", "2026-12-09", "2027-01-27", "2027-03-17", "2027-04-28", "2027-06-09")
+
+
+def _fomc_decisions() -> list[str]:
+    env = os.environ.get("INVEST_AGENT_HIST_CACHE")
+    root = Path(env) if env else Path(__file__).resolve().parents[2] / "data-cache" / "historical_sim"
+    try:
+        cal = json.loads((root / "agg" / "fomc_calendar.json").read_text(encoding="utf-8"))
+        days = sorted(r["decision"] for r in cal["scheduled"])
+        return sorted(set(days) | set(_FOMC_FALLBACK))
+    except (OSError, ValueError, KeyError):
+        return list(_FOMC_FALLBACK)
+
+
+def _fomc_start_utc(day: str) -> str:
+    from zoneinfo import ZoneInfo
+    t = datetime.fromisoformat(day + "T14:00:00").replace(tzinfo=ZoneInfo("America/New_York"))
+    return t.astimezone(ZoneInfo("UTC")).isoformat()
 
 
 def calendar_for(base: Path, as_of: str) -> dict:
@@ -221,6 +252,13 @@ def _evidence_ids(bundle: dict, prefix: str) -> list[str]:
     return [e["evidence_id"] for e in bundle.get("evidence") or [] if str(e.get("evidence_id", "")).startswith(prefix)]
 
 
+
+def _policy_odds_disagreement(odds, model_questions):
+    """Polymarket vs printed model p_use; hypothesis only (D-151)."""
+    from agent.evaluation.odds_pool import polymarket_model_disagreement
+    return polymarket_model_disagreement(odds, model_questions)
+
+
 def build_day_packet(inputs: dict, bundle: dict, bundle_sha256: str | None = None) -> dict:
     fe = inputs.get("free_evidence") or {}
     cal = fe.get("calendar") or calendar_block(inputs["as_of"], {})
@@ -238,6 +276,7 @@ def build_day_packet(inputs: dict, bundle: dict, bundle_sha256: str | None = Non
     odds = _select(bundle, lambda i: i.startswith("T:odds:polymarket:"))
     cot = _select(bundle, lambda i: i.startswith("T:positioning:cftc_tff:"))
     xn = _select(bundle, lambda i: i.startswith("T:narrative:x:"))
+    ncast = _select(bundle, lambda i: i.startswith(("T:nowcast:", "T:insider:")))
     positioning = cot                                   # PR #6 key alias (D-133)
     return {"schema": "dac_packet/1", "as_of": inputs["as_of"], "information_cutoff": inputs.get("information_cutoff"),
             "bundle_sha256": bundle_sha256,
@@ -257,8 +296,14 @@ def build_day_packet(inputs: dict, bundle: dict, bundle_sha256: str | None = Non
                               "policy_odds_market": [r["output_id"] for r in odds],
                               "cot_tff": [r["output_id"] for r in cot],
                               "x_narrative": [r["output_id"] for r in xn],
+                              "nowcasts": [r["output_id"] for r in ncast],
                               "policy_odds": [r["output_id"] for r in odds],
-                              "positioning": [r["output_id"] for r in positioning]},
+                              "positioning": [r["output_id"] for r in positioning],
+                              "model_questions": [v["evidence_id"] for v in
+                                                  ((fe.get("model_questions") or {}).get("questions") or {}).values()],
+                              "model_channels": [v["evidence_id"] for candidates in
+                                      (((fe.get("model_questions") or {}).get("channels") or {}).get("questions") or {}).values()
+                                      for v in candidates.values() if v.get("promoted")]},
             "prices": prices,
             "price_series": series,
             "rates": rates,
@@ -284,7 +329,12 @@ def build_day_packet(inputs: dict, bundle: dict, bundle_sha256: str | None = Non
             if fe.get("policy_odds_market") else None,
             "cot_tff": {**(fe.get("cot_tff") or {}), "outputs": cot} if fe.get("cot_tff") else None,
             "x_narrative": {**(fe.get("x_narrative") or {}), "outputs": xn} if fe.get("x_narrative") else None,
+            # D-153: GDPNow / Cleveland Fed nowcasts and SEC Form 4 purchase breadth (descriptive evidence)
+            "nowcasts": {**(fe.get("nowcasts") or {}), "outputs": ncast} if fe.get("nowcasts") else None,
             "learning_meta": fe.get("learning_meta"),
+            # D-148: live model-only questions (mq:<question>:<made>); registered in debate/model_questions/ledger.jsonl
+            "model_questions": fe.get("model_questions"),
+            "policy_odds_disagreement": _policy_odds_disagreement(odds, fe.get("model_questions")),
             "gaps": list(fe.get("gaps") or []),
             "note": "IEX HIST closes and multi-day series may be stored (D-095). Alpaca SIP is an in-memory cross-check "
                     "of the latest session only; Alpaca series are not stored. Benzinga titles are not stored. "
@@ -305,8 +355,19 @@ def build_day_packet(inputs: dict, bundle: dict, bundle_sha256: str | None = Non
                     "BLS no-consensus z: T:macro:bls:surp:*. "
                     "Policy odds PROXY (D-120): T:odds:polymarket:<fed|ecb>:<YYYY-MM>:<bucket> = Polymarket prediction-market "
                     "mid, normalised over the meeting's buckets (is_probability, NOT CME FedWatch, thin books flagged). "
+                    "policy_odds_disagreement (D-151) compares those side probabilities with printed model p_use as a "
+                    "hypothesis (geo-odds pool shown); it does not overwrite DAC p. "
                     "Positioning (D-121): T:positioning:cftc_tff:* = CFTC COT TFF, descriptive only (COT signals rejected "
                     "D-051/D-058). Narrative (D-122): T:narrative:x:* = X post-count attention, never odds. "
+                    "Model-only questions (D-148): mq:<question>:<made> = PIT learner probability for Fed hike/cut within 20 obs, "
+                    "5-day realized-vol-above-median and 5-day direction; cite p_use (climatology where the learner is not "
+                    "`better`), each scored by its own BSS. "
+                    "Nowcasts (D-153): T:nowcast:gdpnow:<YYYYqN> (Atlanta Fed GDPNow, % SAAR), "
+                    "T:nowcast:cle:<cpi_mm|core_cpi_mm>:<YYYY-MM> (Cleveland Fed, % m/m SA), T:insider:sec_form4:* (SEC "
+                    "Form 4 open-market purchase breadth, quarterly data sets, flagged stale); model nowcasts, not "
+                    "probabilities. D-153 scored questions (mq:effr_move_5d, mq:cpi_mm_accel_cle, mq:cpicore_mm_accel_cle, "
+                    "mq:cpi_mm_above_nowcast, mq:<ust2y|us2s10s|usdjpy>_vol_5d) follow the same p_use gate. "
+                    "Kalshi and Cboe VIX: not used (terms). "
                     "learning_meta is NOT evidence. CME/futures-implied odds: none (licence). Still not free: pre-2016 history, dividends, non-US single stocks. "
                     "Blocked vendors are not used."}
 

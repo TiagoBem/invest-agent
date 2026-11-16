@@ -1,0 +1,64 @@
+{
+ "role": "QNT",
+ "round": 0,
+ "blind": true,
+ "doctrine": "2026-11-09-f881049929ac",
+ "read": [
+  "00_pacote.json"
+ ],
+ "packet_bundle_sha256": "cfed21ba35212ebbdbddc61f7e9e48e5e96a299dec5f4a6aec629d2e1d07731f",
+ "theses": [
+  {
+   "role": "QNT",
+   "thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "kind": "trade",
+   "symbol": "IEF",
+   "direction": "long",
+   "question": "IEF IEX close 2026-11-10 > IEF IEX close 2026-11-09 (91.79)?",
+   "mechanism": "Outside view only. Printed PIT base rate for US10y yield higher in 5 obs is 0.4607 (mq:ust10y_dir_5d:2026-11-09, verdict worse for the model, so p_use = climatology), i.e. yield-not-up 0.5393: a duration long carries the base-rate side. No qualified direction channel (ust10y_dir_5d rf/xgb promoted=false). CPI today: promoted mq:cpi_mm_accel_cle p_use 0.2249 (better) says the Oct m/m print is likely below the prior 0.649, but the surprise-sign question mq:cpi_mm_above_nowcast is at climatology 0.5613 (not_demonstrated), so the deceleration is already in the nowcast and gives no direction tilt. No momentum used (D-155). p shrunk from 0.539 toward 0.5 because the printed rate is 5-obs, not one session.",
+   "resolution": "Scored YES if T:price:series:iex:IEF close for session 2026-11-10 > 91.79; flat (equal print) = NO.",
+   "horizon": "1 session (day-trade, flat by 21:00 Lisbon)",
+   "p": 0.53,
+   "pre_debate_p": 0.53,
+   "baseline": 0.5393,
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-09",
+    "mqml:ust10y_dir_5d:rf:2026-11-09",
+    "mq:ust10y_vol_5d:2026-11-09",
+    "mqml:ust10y_vol_5d:rf:2026-11-09",
+    "mqml:ust10y_vol_5d:xgb:2026-11-09",
+    "mq:ust2y_vol_5d:2026-11-09",
+    "mq:cpi_mm_accel_cle:2026-11-09",
+    "mq:cpi_mm_above_nowcast:2026-11-09",
+    "mq:fed_hike_20d_pool:2026-11-06",
+    "T:price:series:iex:IEF",
+    "T:price:atr20:iex:IEF",
+    "T:price:rvol20:iex:IEF"
+   ],
+   "expected_move_bps": 52,
+   "expected_move_basis": "IEF ATR20 pct_of_close 0.005199 (T:price:atr20:iex:IEF); vol regime elevated: ust10y_vol_5d p_use 0.6697 and ust2y_vol_5d 0.6361 vs climatology ~0.49/0.48 (both better).",
+   "cost_bps": 2,
+   "cost_basis": "ASSUMPTION, no cost line in the packet: liquid Treasury ETF round-trip on paper; RSK/ADV may replace with a printed cost.",
+   "edge_after_cost_bps_note": "Symmetric 39 bps target/stop with p 0.53 gives (2p-1)*39 = ~2.3 bps gross, ~0 after the 2 bps assumed cost: near-baseline bet, size minimal.",
+   "target": {
+    "price": 92.15,
+    "horizon": "close 2026-11-10 (by 21:00 Lisbon)"
+   },
+   "invalidation": 91.43,
+   "catalysts": [
+    "BLS CPI Oct-2026 release 2026-11-10T13:30Z (vehicles.next_events)",
+    "BLS Real Earnings 2026-11-10T13:30Z"
+   ],
+   "key_risks": [
+    "CPI m/m above the Cleveland nowcast (0.242) is slightly more likely than not at climatology 0.5613 (mq:cpi_mm_above_nowcast) -> yields up, IEF down",
+    "Hawkish path: mq:fed_hike_20d_pool p_use 0.1435 above climatology 0.1156; Polymarket Dec-2026 hike 0.84 vs model 0.1435 in policy_odds_disagreement (context only, not a channel) - if the market is right, duration sells off",
+    "Horizon mismatch: base rate printed for 5 obs, thesis resolves on 1 session; no intraday base rate printed in this packet",
+    "Elevated vol regime (ust10y/ust2y vol_5d better > climatology) makes a stop-out at 91.43 more likely than in a calm regime",
+    "IEX venue close vs consolidated; H.15 session 2026-11-06 stale vs cutoff"
+   ],
+   "refutation": "Wrong if IEF closes 2026-11-10 at or below 91.79, or touches 91.43 intraday (stop).",
+   "exit": "Take profit at 92.15, stop at 91.43 (RSK stop_price must equal), else flat at session close before 21:00 Lisbon.",
+   "abstain": false
+  }
+ ]
+}

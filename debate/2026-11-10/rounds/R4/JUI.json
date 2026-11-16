@@ -1,0 +1,22 @@
+{
+ "role": "JUI",
+ "round": 4,
+ "attacks": [
+  {
+   "attack_id": "JUI-R4-A1",
+   "target_thesis_id": "QNT-2026-11-10-R3-IEF-long",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "Carried to the new version because JUI-R3-A1 targeted QNT-2026-11-10-R2-IEF-long, which was revised in the same round, and the R3 change touched only p, baseline and edge. The resolution still needs the 14:30 UTC open (void band [91.61, 91.97] and fill), the intraday order of a touch of 92.15 versus 91.43, and the close. The only price source cited, T:price:series:iex:IEF, is 'IEX HIST venue closes only. Alpaca series are not stored.' per the packet, and resolution_source is null. No cited id carries an open, a high/low or their order, so y cannot be computed from the named sources except via a broker fill log that exists only if this thesis wins and fills (on 2026-11-09 four IEF forecasts ended unresolved this way). Fix: name one source that prints the 2026-11-10 open and intraday path, or resolve on closes only.",
+   "evidence_ids": [
+    "T:price:series:iex:IEF"
+   ],
+   "p_materializes": 0.6,
+   "resolution": "Right if at the 2026-11-10 settle this forecast is recorded unresolved/void for lack of an open or intraday path, or is settled from a source not named in the thesis. Wrong if it settles with y from a cited source that carries the open and the touch order."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "note": "QNT-2026-11-10-R3-IEF-long now sits at p = baseline = 0.5, which resolves JUI-R3-A2; no further base-rate attack. MAC-20261110-IEF-R2-BASE unchanged since R3; no new attack (its cost_basis gap was raised by QNT-R2-A4 and is not repeated here)."
+}

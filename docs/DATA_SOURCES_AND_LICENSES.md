@@ -32,3 +32,21 @@ The full per-source record lives in **`DATA_SOURCES.md`**. It is not renamed bec
 ## Gaps that need Tiago
 - Decide whether to send the EODHD, Sharadar and Ken French questions. They are drafts only.
 - Owner policy on open licences: CC BY / public domain sources keep `ai_use = None` until set (D-025).
+
+## D-148 additions (2 Nov 2026)
+
+- **FOMC meeting schedule** (Federal Reserve Board, `fomchistorical<YYYY>.htm`, `fomccalendars.htm`; same terms as the Board pages already in use, `https://www.federalreserve.gov/disclaimer.htm`): meeting dates only, stored as a derived calendar in the git-ignored cache. Scheduled meetings are a PIT feature because the schedule is published before the year starts.
+- **GDELT 1.0 reduced master file** (`GDELT.MASTERREDUCEDV2.1979-2013.zip`, HTTPS): aggregated daily counts and Goldstein / QuadClass shares only (metadata-only use, as approved). Research status: retrospective 2013 coding without DATEADDED; publication assumed at event date + 1 day. Not wired live.
+- **Cboe VIX** stays blocked (checked before use; not fetched into the cache).
+
+## D-153 additions (9 Nov 2026)
+
+| Source | Terms as read (9 Nov 2026) | Use | Status |
+|---|---|---|---|
+| **FRB Cleveland Inflation Nowcasting** (`frb_cleveland_nowcast`) | clevelandfed.org/privacy, "Use of the Bank's Content": reproduction for noncommercial, personal or educational purposes, credited to the Bank | Daily CPI/core CPI m/m vintages + actual print (cache `agg/cle_nowcast.json`); questions `cpi_mm_accel_cle`, `cpicore_mm_accel_cle`, `cpi_mm_above_nowcast`; keys `T:nowcast:cle:*` | Approved for personal paper research; no redistribution; AI use under t280u (terms silent); "Actual" assumed first print |
+| **FRB Atlanta GDPNow** (`frb_atlanta_gdpnow`) | atlantafed.org/terms-of-use: reproduction of Bank-owned content not for commercial gain, with attribution; GDPNow page "personal and educational use only" | Dated vintages (cache `agg/gdpnow.json`); key `T:nowcast:gdpnow:<q>` (descriptive) | Approved, personal non-commercial; not an official Atlanta Fed forecast |
+| **SEC Insider Transactions Data Sets** (`sec_edgar`) | public; SEC fair-access UA/rate rules (existing fetcher) | Form 4 open-market purchase breadth by filing date (`agg/sec_insider.json`); keys `T:insider:sec_form4:*` | Approved; quarterly lag flagged |
+| **Kalshi public API** | Developer Agreement v1.1 §3: API use limited to facilitating the member's own Kalshi trading; caching/aggregating/storing forbidden otherwise; Data Terms: personal non-commercial only, no AI/ML use | none | **Blocked** (terms) |
+| **Cboe VIX family CSV** | unchanged: storage/derivative works need Cboe consent | none | **Blocked** (unchanged) |
+| **NY Fed Staff Nowcast** | — | none | Skipped: no stable machine-readable vintage file found |
+| **FRED / ALFRED** | unchanged (ADR-0001); no API key on the box | none | Blocked |

@@ -1,0 +1,100 @@
+{
+ "role": "MAC",
+ "round": 4,
+ "doctrine": "2026-11-09-f881049929ac",
+ "defences": [
+  {
+   "attack_id": "QNT-R3-A6",
+   "concede": true,
+   "note": "revised to MAC-20261110-IEF-R4-BASE"
+  },
+  {
+   "attack_id": "ADV-R3-M6",
+   "concede": true,
+   "note": "revised to MAC-20261110-IEF-R4-BASE"
+  },
+  {
+   "attack_id": "ADV-R3-M7",
+   "concede": true,
+   "note": "non-material; accepted for F ranking"
+  },
+  {
+   "attack_id": "RSK-R3-N1",
+   "concede": true,
+   "note": "non-material notice; veto accepted"
+  }
+ ],
+ "revisions": [
+  {
+   "replaces": "MAC-20261110-IEF-R2-BASE",
+   "thesis": {
+    "role": "MAC",
+    "thesis_id": "MAC-20261110-IEF-R4-BASE",
+    "kind": "trade",
+    "symbol": "IEF",
+    "direction": "long",
+    "question": "Trade event: entered at the IEF 14:30 UTC open on 2026-11-10 (only if the open is in [91.55, 92.03]), does the trade exit in profit, i.e. 92.27 is hit before 91.31, or the 21:00 UTC IEX close is > fill without having traded at or below 91.31?",
+    "mechanism": "Outside view only, no tilt. The CPI-deceleration channel (mq:cpi_mm_accel_cle, better) scores the print, not the bond reaction, and the surprise question mq:cpi_mm_above_nowcast is not_demonstrated (climatology 0.5613 leans hawkish), so it is context, not a channel. No base rate is printed for 1-session IEF/10y direction (only ust10y_dir_5d, 5 obs), so under D-144 p = 0.5 and size stays minimal. Long side is kept only to meet the always-bet duty with correct geometry; MAC accepts an RSK veto / no-trade if net EV <= 0.",
+    "resolution": "Scored y = trade event: YES if after the fill IEF trades >= 92.27 before <= 91.31, or the IEX close is > fill without a prior touch of 91.31; NO otherwise; stop-first = NO. VOID (no order, not scored) if the 14:30 UTC open is outside [91.55, 92.03]. Fallback, to avoid an unresolved y when the band holds but no order is placed (loses head-to-head / RSK veto): y = IEX close 2026-11-10 > IEX 14:30 UTC open, one named source T:price:series:iex:IEF plus the session open from the same IEX feed; the gap from 91.79 is not scored in either branch.",
+    "horizon": "1 session 2026-11-10; entry at/after 14:30 UTC open, flat by 21:00 UTC",
+    "p": 0.5,
+    "pre_debate_p": 0.5,
+    "baseline": 0.5,
+    "baseline_note": "D-144: no printed 1-session base rate -> 0.5 (conceding ADV-R1-M2).",
+    "evidence_ids": [
+     "mq:ust10y_dir_5d:2026-11-09",
+     "mq:cpi_mm_accel_cle:2026-11-09",
+     "mq:cpi_mm_above_nowcast:2026-11-09",
+     "mq:ust10y_vol_5d:2026-11-09",
+     "T:price:series:iex:IEF",
+     "T:price:validated:iex:IEF:2026-11-09",
+     "T:price:atr20:iex:IEF",
+     "T:price:rvol20:iex:IEF"
+    ],
+    "expected_move_bps": 0.0,
+    "cost_bps": 1.5,
+    "expected_net_bps": -1.5,
+    "p_stop_touch_est": 0.2,
+    "p_stop_touch_basis": "stop 1.0 x ATR20 (0.477) ~ 1.24 daily sd (38.4 bp x 91.79 = 0.35); zero-drift reflection 2*Phi(-1.24) ~ 0.21 over a full day; session shorter, vol regime high -> ~0.2",
+    "entry_band": [
+     91.55,
+     92.03
+    ],
+    "entry_band_note": "No entry if the 14:30 UTC open is outside 91.79 +/- 0.5 x ATR20; guarantees entry - stop >= 0.24 (0.5 x ATR20).",
+    "target": {
+     "price": 92.27,
+     "horizon": "2026-11-10 21:00 UTC (session close)",
+     "basis": "91.79 + 1.0 x ATR20"
+    },
+    "invalidation": 91.31,
+    "invalidation_basis": "91.79 - 1.0 x ATR20 (0.477); RSK stop_price must equal 91.31",
+    "catalysts": [
+     "BLS CPI Oct-2026 13:30 UTC",
+     "BLS Real Earnings 13:30 UTC"
+    ],
+    "key_risks": [
+     "Net EV after cost <= 0 at p 0.5: RSK veto expected and accepted",
+     "Hot-vs-nowcast CPI (climatology 0.5613) reprices Dec hike (Polymarket context ~0.84 vs model 0.1435) and sells duration",
+     "Gap outside entry band voids the trade",
+     "Same exposure as QNT-2026-11-10-R0-IEF-long: not an independent confirmation (ADV-R1-X1 accepted)"
+    ],
+    "refutation": "Forecast wrong if IEX close 2026-11-10 <= 91.79. Trade loses if IEF trades <= 91.31 after entry or closes below the fill.",
+    "exit": "Stop 91.31; take-profit 92.27; else flat by 21:00 UTC.",
+    "abstain": false,
+    "replaces": "MAC-20261110-IEF-R2-BASE",
+    "p_note": "p 0.5 applies to the scored trade event (and to the fallback); zero drift, no qualified channel, no printed base for this event (D-144)."
+   },
+   "change_reason": "Concede QNT-R3-A6 and ADV-R3-M6: R2 scored close vs 91.79 (includes the CPI gap the trade cannot earn; stop outside the rule). Now the scored y equals the sized trade (fill-to-exit, stop-first = NO), with a fill-independent open-to-close fallback so JUI-R1-A1 (no unresolved y) stays satisfied. Levels unchanged: target 92.27, invalidation 91.31, band [91.55, 92.03]. Net EV still -1.5 bp at p 0.5; RSK veto accepted (RSK-R3-N1, ADV-R3-M7 noted)."
+  }
+ ],
+ "withdraw": [],
+ "attacks": [
+  {
+   "attack_id": "MAC-R4-A1",
+   "target_thesis_id": "QNT-2026-11-10-R3-IEF-long",
+   "lens": "evidence_real",
+   "material": false,
+   "claim": "Internal inconsistency left from R2: key_risks still says 'net edge ~+1 bp' while the R3 expected_move_note states gross 0 and net = -cost. Clean-up only; the number that counts is the note."
+  }
+ ]
+}

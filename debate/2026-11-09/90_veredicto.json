@@ -1,0 +1,102 @@
+{
+  "trading_date": "2026-11-09",
+  "decision": "approved",
+  "tactical_orders": true,
+  "mode": "completo",
+  "dissent": "ADV residuals kept open (not decision-changing): base se 0.042 = protocol bet at the base rate, not skill; ECB hike 0.849 vs Fed 0.757 relative-policy offset; CFTC EUR-short crowding (squeeze risk). QNT's blind IEF thesis was withdrawn in R2 (1y same-session base 0.3896).",
+  "packet": {
+    "path": "debate/2026-11-09/00_pacote.json",
+    "sha256": "ded48ebe34d053f9542463348d67e3445942f5747ba038a219a8522b030372fb",
+    "bundle_sha256": "a8b9a6f7681ee7f51ed2b4df992eed4f5d3fea216c98d8c0c1393ce63526afee",
+    "information_cutoff": "2026-11-09T09:10:21+00:00",
+    "frozen": true
+  },
+  "rounds": {
+    "run": 3,
+    "converged": true,
+    "stop_rule": "D-124: R3 had no new material objection, no new evidence, no probability change"
+  },
+  "sleeve": {
+    "thesis_id": "SLEEVE-2026-11-09-UUP-long",
+    "symbol": "UUP",
+    "direction": "long",
+    "covers": [
+      "MAC-2026-11-09-r0b-UUP-long",
+      "QNT-2026-11-09-r0c-UUP-long"
+    ],
+    "post_p": {
+      "MAC": 0.5108,
+      "QNT": 0.5108
+    },
+    "pre_p": {
+      "MAC": 0.54,
+      "QNT_blind_IEF": 0.53
+    }
+  },
+  "withdrawn": [
+    {
+      "thesis_id": "QNT-2026-11-09-r0b-IEF-long",
+      "reason": "ADV R2: IEF same-session base 1y 0.3896 (n 77) < 0.5; arena moved QNT to UUP"
+    }
+  ],
+  "rsk": {
+    "path": "debate/2026-11-09/21_risco_RSK.json",
+    "sha256": "205d7898855b8d36511ba28e3ebfd5dac5aa432ad87e2885872e66a6298bf44d",
+    "printed": "RSK qty 6 stop 29.04 max_loss_usd 0.63 daily_loss_used_usd 0.63",
+    "veto": false,
+    "qty": 6,
+    "stop_price": 29.04
+  },
+  "jui": {
+    "MAC-2026-11-09-r0-UUP-long": {
+      "printed": "JUI scoreable=true pre=0.5400 post=0.5400 baseline=0.5108",
+      "sha256": "cbc34002c8ba218f7658ca94b8ef588b286da38b0af4bb2d69a405a5583948ae"
+    },
+    "MAC-2026-11-09-r0b-UUP-long": {
+      "printed": "JUI scoreable=true pre=0.5400 post=0.5108 baseline=0.5108",
+      "sha256": "dbc47e9e3dbfef35fc6c8771d162c2c2b8163a822a4fb39b89a0fa165ab33c28"
+    },
+    "QNT-2026-11-09-r0-IEF-long": {
+      "printed": "JUI scoreable=true pre=0.5300 post=0.5300 baseline=0.5054",
+      "sha256": "8b5fe5f1140862c36de115d7af0e746b2803ccaa5bfbbbbc00f1aeecbdba9a42"
+    },
+    "QNT-2026-11-09-r0b-IEF-long": {
+      "printed": "JUI scoreable=true pre=0.5300 post=0.5054 baseline=0.5054",
+      "sha256": "d81caa3a34d71143f7c64c90a06000f1d6a07e405a0a569298e7b4c44df68726"
+    },
+    "QNT-2026-11-09-r0c-UUP-long": {
+      "printed": "JUI scoreable=true pre=0.5300 post=0.5108 baseline=0.5108",
+      "sha256": "c16642f7385a4cc2778c5006bb39da329601ad61533e38f978372ce0ba4333ac"
+    }
+  },
+  "m0": {
+    "pre_debate_p": 0.54,
+    "post_debate_p": 0.5108,
+    "sizing_p": 0.5108,
+    "anti_escalation": false,
+    "new_evidence": []
+  },
+  "votes": {
+    "QNT": "aprova-com-reserva: IEF dropped on the tool base; UUP at base is the most resilient vehicle",
+    "MAC": "aprova-com-reserva: base-rate bet, ECB offset open",
+    "ADV": "aprova-com-reserva: no new material objection in R3; residuals R-USD concentration, se 0.042, EUR-short squeeze",
+    "RSK": "aprova: floor tier, RSK qty 6 stop 29.04 max_loss_usd 0.63 daily_loss_used_usd 0.63"
+  },
+  "vote_result": "pass (0 RSK rejeita; 4/4 aprova or aprova-com-reserva)",
+  "model_questions_cited": [
+    "mq:fed_hike_20d_pool:2026-11-05",
+    "mq:fed_cut_20d_pool:2026-11-05",
+    "mq:ust10y_vol_5d:2026-11-06",
+    "mq:eurusd_vol_5d:2026-11-06",
+    "mq:ust10y_dir_5d:2026-11-06",
+    "mq:eurusd_dir_5d:2026-11-06"
+  ],
+  "orq_findings": [
+    "policy_odds_disagreement (agent/evaluation/odds_pool.py polymarket_model_disagreement) sums cut buckets across every Fed AND ECB meeting in the snapshot -> market_p 0.383654 is not a probability; not cited today; fix proposal for ORQ (restrict to Fed meetings inside the 20-obs window)",
+    "IEX intraday base rates now printed by scratch tool into 24_base_rate_intraday.json (mixed sampling: monthly files before ~Nov 2025, daily after)"
+  ],
+  "next": {
+    "action": "EXE 15:00 Lisbon (open+30): dry-run -> submit protocol 002; entry gates in 21_risco_RSK.json; 17:45 midday exits; 20:30 close flatten"
+  },
+  "decisao_do_dia": "Aposta única: UUP long intradiário (dólar), p=0.5108 = taxa-base PIT (sem canal com skill demonstrado), tamanho mínimo: 6 ações ≈ 174.87 USD (0.18% do património), stop 29.04, perda máx. 0.63 USD. IEF retirado: base recente 0.39."
+}

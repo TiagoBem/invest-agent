@@ -1,0 +1,73 @@
+{
+  "role": "RSK",
+  "thesis_id": "SLEEVE-2026-11-09-UUP-long",
+  "covers": [
+    "MAC-2026-11-09-r0b-UUP-long",
+    "QNT-2026-11-09-r0c-UUP-long"
+  ],
+  "rsk_instruction": "net_single_usd_long_sleeve",
+  "mac_additive_notional": false,
+  "qnt_additive_notional": false,
+  "veto": false,
+  "veto_reason": null,
+  "qty": 6,
+  "stop_price": 29.04,
+  "max_loss_usd": 0.63,
+  "daily_loss_used_usd": 0.63,
+  "weight": 0.00179,
+  "notional_usd": 174.87,
+  "equity": 97545.93,
+  "equity_basis": "ledger state (studies/paper/broker_ALPACA-PAPER-001.jsonl) cash + positions marked at packet IEX closes 2026-11-06; live marks at EXE",
+  "risk_entry": 29.145,
+  "atr20": 0.1038,
+  "stop_rule": "stop = ref 29.145 - 1.0xATR20 0.1038 rounded down = 29.04",
+  "kelly": {
+    "p_base": 0.5108,
+    "se": 0.0424,
+    "shrink_k": 0.0609,
+    "p_shrunk": 0.50066,
+    "half_kelly_risk_frac": 0.000658,
+    "half_kelly_risk_usd": 64.19,
+    "used_risk_usd": 0.63,
+    "used_risk_frac": 6.5e-06,
+    "check": "used risk <= half-Kelly shrunk risk; <= 0.5% equity per bet; weight <= 5%"
+  },
+  "caps": {
+    "max_risk_per_bet": 0.005,
+    "max_weight": 0.05,
+    "tier": "floor (direction at base rate, D-144)",
+    "pass": true
+  },
+  "brakes": {
+    "BROKER_KILL": "absent",
+    "drawdown_vs_peak": -0.0245,
+    "day_dd": "0 pre-open",
+    "week_dd": "0 (new ISO week)",
+    "loss_streak": 0,
+    "postmortem_required": false,
+    "tactical_sleeve_used": 0.0
+  },
+  "vol_regime": "mq:ust10y_vol_5d 0.6856 and mq:eurusd_vol_5d 0.6021 (both better): high-vol week -> no size above floor",
+  "entry_gates": [
+    "live IEX quote age < 15 min at open+30 (15:00 Lisbon)",
+    "skip (void) if live UUP <= 29.145 - 1.0xATR20 = 29.04 (open gap against >= 1xATR20)",
+    "limit within +-0.5% of the live IEX reference",
+    "re-check stop < live entry; if not, skip"
+  ],
+  "evidence_ids": [
+    "T:price:validated:iex:UUP:2026-11-06",
+    "T:price:atr20:iex:UUP",
+    "T:price:rvol20:iex:UUP",
+    "mq:ust10y_vol_5d:2026-11-06",
+    "mq:eurusd_vol_5d:2026-11-06",
+    "E:portfolio:holdings"
+  ],
+  "inputs": {
+    "10_tese_MAC.json": "c631a19021d281ec506cebc0b516868074dac9b468f60cdde3f9f1bbf97ff493",
+    "10_tese_QNT.json": "b7c756eece3872069c2d136d29eb052703c2458f725e3d088b64c8367391a8f4",
+    "00_pacote.json": "ded48ebe34d053f9542463348d67e3445942f5747ba038a219a8522b030372fb"
+  },
+  "paper_only": true,
+  "limits_changed": false,
+  "printed": "RSK qty 6 stop 29.04 max_loss_usd 0.63 daily_loss_used_usd 0.63"
+}

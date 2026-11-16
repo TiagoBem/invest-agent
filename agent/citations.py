@@ -5,7 +5,8 @@ cell / line segment, before any other number) by a reference token like [F12],
 and every reference token must exist in the report's reference index.
 Exempt from the rule: content in `code spans` / fenced blocks, URLs, ISO dates
 and timestamps, fiscal-year labels (FY2025), horizon labels (3y, 10y, 5d, 3m, 1w), and
-heading numbers. These exemptions are deliberately narrow. A series name such as
+heading numbers. Forward-tenor pair labels (3m6m, 6m12m, 1y2y, 5y5y) are horizon
+labels too; the renderer already leaves them uncited (D-149). These exemptions are deliberately narrow. A series name such as
 H.15 is not a horizon label; the renderer cites it."""
 import re
 
@@ -19,6 +20,7 @@ EXEMPT = [
     re.compile(r"\b(?:10-K|10-Q|8-K|20-F|40-F)(?:/A)?\b"),
     re.compile(r"\bItem \d+[A-Z]?\b"),
     re.compile(r"\bsections? \d+(?:\s*(?:and|to|-)\s*\d+)?\b"),
+    re.compile(r"\b\d+[dDwWmMyY]\d+[dDwWmMyY]\b"),  # forward-tenor pairs: 3m6m, 6m12m, 1y2y (D-149)
     re.compile(r"\b\d+y\b"),
     re.compile(r"\b\d+[dDwWmM]\b"),
     re.compile(r"^#+\s+(?:[A-Z]|\d+)\.?", re.M),

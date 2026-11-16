@@ -103,6 +103,8 @@ def assess(debate_dir: Path) -> dict:
         packet = None
     else:
         reasons.extend(_drop_reasons(packet))
+    if (debate_dir / "rounds" / "ledger.jsonl").exists():
+        return _assess_tournament(debate_dir, packet, reasons)
     qnt_path = debate_dir / "10_tese_QNT.json"
     mac_path = debate_dir / "10_tese_MAC.json"
     qnt = _check(qnt_path, validate_thesis, "QNT thesis", reasons)
@@ -136,6 +138,44 @@ def assess(debate_dir: Path) -> dict:
         "decision": "D-126",
         "theses": {"QNT": qnt is not None, "MAC": mac is not None},
     }
+
+
+def _assess_tournament(debate_dir: Path, packet, reasons: list[str]) -> dict:
+    """D-156: a tournament day is COMPLETE when the round ledger chain is intact, round 0 was sealed, the attack
+    phase converged, one winner exists, RSK signed its size, and the veredicto was assembled by code from them."""
+    from .tournament import TournamentError, compute, verify_ledger
+    root = debate_dir / "rounds"
+    st = {}
+    if not verify_ledger(root):
+        reasons.append("tournament ledger chain broken")
+    try:
+        st = compute(root)
+    except TournamentError as exc:
+        reasons.append(f"tournament: {exc}")
+    if st and st.get("phase") != "DONE":
+        reasons.append(f"tournament not done: phase {st.get('phase')} (waiting on {sorted(st.get('wake') or {})})")
+    ver = _check(debate_dir / "90_veredicto.json", validate_veredicto, "veredicto", reasons)
+    if ver is not None:
+        if ver.get("assembled_by", "").split(" ")[0] != "agent.debate.tournament.finalize":
+            reasons.append("veredicto was not assembled by tournament.finalize (ORQ writes no content)")
+        if st.get("winner") and ver.get("winner") != st.get("winner"):
+            reasons.append(f"veredicto winner {ver.get('winner')} != tournament winner {st.get('winner')}")
+        if orders_required(ver):
+            _check(debate_dir / "orders_intent.json", validate_orders_intent, "orders_intent", reasons)
+    cov = None
+    if isinstance(packet, dict) and st.get("theses"):
+        try:
+            by_owner = {}
+            for tid, t in st["theses"].items():
+                by_owner.setdefault(st["owner"][tid], {"evidence_ids": []})["evidence_ids"] += list(t.get("evidence_ids") or [])
+            cov = packet_coverage(packet, by_owner)
+        except Exception as exc:
+            cov = {"error": f"{type(exc).__name__}: {exc}"}
+    return {"coverage": cov, "schema": SCHEMA, "status": "COMPLETE" if not reasons else "DEGRADED",
+            "reasons": reasons, "trading_date": (ver or {}).get("trading_date") or debate_dir.name,
+            "decision": "D-156", "mode": "torneio", "winner": st.get("winner"),
+            "eliminated": [h for h in st.get("history", []) if h.get("event") == "eliminated"],
+            "rounds": len([r for r in st.get("rounds", []) if r.get("complete")])}
 
 
 def close_day(debate_dir: Path, *, write: bool = True) -> dict:

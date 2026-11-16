@@ -10,7 +10,6 @@
 # not owned by user TiagoBem, or if the push would not be a fast-forward. Never force-pushes. Never prints tokens.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-PY=.venv/bin/python
 # D-110: every commit (private + GitHub export) is authored by Tiago Bem with an explanatory subject.
 # Prefer an already-configured identity; default email is the GitHub noreply form (no personal inbox in scripts).
 export GIT_AUTHOR_NAME="${GIT_AUTHOR_NAME:-$(git config user.name 2>/dev/null || true)}"
@@ -34,6 +33,13 @@ while [ $# -gt 0 ]; do
   esac
 done
 die() { echo "sync_github: REFUSED: $*" >&2; exit 1; }
+if [ -x .venv/bin/python ]; then
+  PY=.venv/bin/python
+elif [ -x .venv/bin/python3 ]; then
+  PY=.venv/bin/python3
+else
+  die "no Python interpreter at .venv/bin/python or .venv/bin/python3"
+fi
 
 # 1. quiet window (Europe/Lisbon)
 now=$(TZ=Europe/Lisbon date +%H%M)
@@ -42,14 +48,21 @@ if [ "$now" -ge 0715 ] && [ "$now" -lt 0930 ]; then die "quiet window 07:15-09:3
 # 2. no daily run in progress (flock held on daily/<date>/.lock, or wrapper process alive)
 for lock in daily/*/.lock; do
   [ -e "$lock" ] || continue
-  $PY - "$lock" <<'P' || die "daily run lock held: $lock"
+  rc=0
+  $PY - "$lock" <<'P' || rc=$?
 import fcntl, sys
-f = open(sys.argv[1])
 try:
+    f = open(sys.argv[1])
     fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
 except BlockingIOError:
     sys.exit(1)
+except Exception as e:
+    print(e, file=sys.stderr)
+    sys.exit(2)
 P
+  if [ "$rc" -eq 1 ]; then die "daily run lock held: $lock"
+  elif [ "$rc" -ne 0 ]; then die "could not check daily run lock $lock (python exit $rc)"
+  fi
 done
 if pgrep -f "scripts/daily_routine.sh" >/dev/null 2>&1; then die "daily_routine.sh is running"; fi
 

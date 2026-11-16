@@ -4,6 +4,15 @@
 
 **Every new agent, chat or model starts here, before touching anything.** Then read `CURRENT_STATE.md` and `KNOWN_FAILURES_AND_LESSONS.md`. The full vision is in `PROJECT_MASTER_PLAN.md`. Reading order: `docs/README.md`. Updated 27 Oct 2026 evening (Lisbon) for the 28 Oct paper open.
 
+## 3 Nov 2026 morning: first live day of the Brier questions (D-148)
+
+- **Pré-DAC 09:00 Lisbon:** steps in `DAC_OPERATIONS.md` §10.1. Step 5 `.venv/bin/python scripts/dac_repack.py --as-of $D --write` now refreshes the free PIT cache (Treasury, ECB, NY Fed target), writes `model_questions` into `00_pacote.json` (ids `mq:<question>:<made>`), appends new forecasts to `debate/model_questions/ledger.jsonl` and settles matured ones. Check the printed `model_questions.status` = `ok` and `p_use` per question. `scripts/daily_routine.sh` and the daily pipeline do the same on box runs.
+- **Already registered (2 Nov 21:13 Lisbon, as_of 2026-11-03):** fed_cut_20d_pool p_use 0.037 (climatology 0.097; no scheduled FOMC decision within 20 weekdays of 30 Oct; next 9 Dec), fed_hike_20d_pool 0.147, ust10y_vol_5d 0.711, eurusd_vol_5d 0.459, ust10y_dir_5d 0.461 and eurusd_dir_5d 0.503 (both climatology). The morning refresh adds rows for newer observations; the ledger is idempotent per question and made-day.
+- **DAC:** MAC / QNT / RSK / ADV / JUI use the packet block as in `DAC_OPERATIONS.md` §6.9 (INJECT briefs regenerated with `## Live model questions (D-148)`; deliver them to the six bots). JUI reports per-question BSS and the portfolio BSS from `debate/model_questions/scoreboard.json`, never a pooled Brier. The first 5-observation labels settle about 9-10 Nov, the 20-observation Fed labels about 1 Dec.
+- **Close:** `.venv/bin/python -m agent.evaluation.model_questions --as-of $D --refresh` before `fan_in --close`. EXE close phase uses D-147 (protective stops cancelled before the tactical flatten).
+- **Unchanged:** hist-sim `paused_quota` at 1618 days (last 2006-03-15) until Tiago's reset on 8 Nov; `state/BROKER_KILL` rules; GitHub push only through the 21:00 sync.
+- Suite: 629 OK (7 skipped) on 2 Nov evening.
+
 ## 2 Nov 2026 evening (state after D-134..D-140)
 
 - Private `main` carries PR #3 (D-134). GitHub `main` = `1fb6de5` plus later exports; the 21:00 sync is unblocked. Never force-push.

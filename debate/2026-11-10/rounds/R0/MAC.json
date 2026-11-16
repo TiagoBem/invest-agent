@@ -1,0 +1,65 @@
+{
+ "role": "MAC",
+ "round": 0,
+ "blind": true,
+ "as_of": "2026-11-10",
+ "doctrine": "2026-11-09-f881049929ac",
+ "packet_bundle_sha256": "cfed21ba35212ebbdbddc61f7e9e48e5e96a299dec5f4a6aec629d2e1d07731f",
+ "theses": [
+  {
+   "role": "MAC",
+   "thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "kind": "trade",
+   "symbol": "IEF",
+   "direction": "long",
+   "question": "Will IEF close the 2026-11-10 regular session (21:00 UTC) above its entry price at the 14:30 UTC open?",
+   "mechanism": "The Oct-2026 CPI prints at 13:30 UTC today. The Sep print was hot (headline 0.6485% m/m, core 0.3348%; T:macro:bls:*:2026-09). Cleveland nowcasts for Oct are 0.242 headline / 0.211 core. The qualified model question cpi_mm_accel_cle (verdict better, BSS 0.228, t_hac -7.66, n=155) gives P(headline accelerates)=0.2249, so P(deceleration)~0.78; core accel p_use 0.4397 (better). A decelerating print after a hot month lowers near-term inflation pressure on a curve where 10y is 4.88%, which leans 10y yields down and IEF (7-10y) up over the session. Rates/bonds shape, not the blocked 'rates up -> USD up' shape. Honest limit: the 5d direction question ust10y_dir_5d is NOT promoted (verdict worse) and the CPI accel channel scores the print, not the bond reaction; a public nowcast is partly priced, and the intraday reaction follows the surprise vs expectations, for which cpi_mm_above_nowcast is not_demonstrated (climatology 0.5613 leans to prints ABOVE nowcast). Hence only a small tilt over the base rate.",
+   "resolution": "Win if the IEF regular-session close on 2026-11-10 (IEX/SIP) > fill price of the entry at/after 14:30 UTC; loss otherwise. Void (no entry) if the 14:30 UTC open is outside [91.55, 92.27].",
+   "horizon": "intraday 2026-11-10, entry 14:30 UTC open, flat by 21:00 UTC (day-trade, Protocol 002)",
+   "p": 0.545,
+   "pre_debate_p": 0.545,
+   "baseline": 0.539,
+   "baseline_note": "1 - p_use(ust10y_dir_5d)=1-0.4607 (PIT climatology of 10y yield up over 5d; used as proxy for bond-up since no 1d base rate is printed).",
+   "tilt_reason": "+0.006 over base from qualified channel mq:cpi_mm_accel_cle (better); small because transmission print->bond move is not itself scored.",
+   "evidence_ids": [
+    "mq:cpi_mm_accel_cle:2026-11-09",
+    "mq:cpicore_mm_accel_cle:2026-11-09",
+    "mq:cpi_mm_above_nowcast:2026-11-09",
+    "mq:ust10y_dir_5d:2026-11-09",
+    "mq:ust10y_vol_5d:2026-11-09",
+    "T:nowcast:cle:cpi_mm:2026-10",
+    "T:nowcast:cle:core_cpi_mm:2026-10",
+    "T:macro:bls:CUSR0000SA0:2026-09",
+    "T:macro:bls:CUSR0000SA0L1E:2026-09",
+    "T:price:validated:iex:IEF:2026-11-09",
+    "T:price:atr20:iex:IEF",
+    "T:price:rvol20:iex:IEF",
+    "T:rates:ust:10Yr:2026-11-09"
+   ],
+   "expected_move_bps": 3.5,
+   "expected_move_note": "(2p-1) x IEF daily stdev 38.4bp (T:price:rvol20:iex:IEF 0.003838) ~ 3.5bp",
+   "cost_bps": 1.5,
+   "target": {
+    "price": 92.27,
+    "horizon": "2026-11-10 21:00 UTC (session close)",
+    "basis": "last close 91.79 + 1.0 x ATR20 0.477"
+   },
+   "invalidation": 91.55,
+   "invalidation_basis": "91.79 - 0.5 x ATR20 (0.24); RSK stop_price must equal 91.55",
+   "catalysts": [
+    "BLS CPI Oct-2026 at 13:30 UTC (headline/core m/m vs Sep 0.6485/0.3348 and vs nowcast 0.242/0.211)",
+    "BLS Real Earnings 13:30 UTC (same release slot)"
+   ],
+   "key_risks": [
+    "Print above the nowcast: cpi_mm_above_nowcast climatology 0.5613 means upside surprises are the more frequent outcome; a hot-vs-nowcast print reprices the Dec hike (Polymarket hike context ~0.84 vs model 0.1435) and sells IEF",
+    "Deceleration already priced: the Cleveland nowcast is public; the open at 14:30 UTC already reflects the 13:30 print, so the edge may be in the gap, not the session",
+    "Direction skill not promoted: ust10y_dir_5d verdict worse, so p is near base rate",
+    "Gap through levels: open outside [91.55, 92.27] voids entry",
+    "ust10y_vol_5d p_use 0.6697 (high vol regime): a 0.5 ATR stop can be hit by noise"
+   ],
+   "refutation": "Refuted if IEF closes 2026-11-10 at or below entry, or trades at/below 91.55; mechanism refuted specifically if Oct headline CPI m/m >= 0.6485 (acceleration) or prints above 0.242 nowcast with IEF down.",
+   "exit": "Stop 91.55; take-profit 92.27; otherwise market-on-close / flat by 21:00 UTC.",
+   "abstain": false
+  }
+ ]
+}

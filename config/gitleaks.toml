@@ -4,4 +4,8 @@ useDefault = true
 
 [allowlist]
 description = "Deterministic forecast-family identifiers stored under a JSON 'key' field (not secrets)"
-regexes = ['''^(rates_10y_above|fx_eurusd_interval80)$''']
+regexes = [
+  '''^(rates_10y_above|fx_eurusd_interval80)$''',
+  # D-156 tournament thesis ids, e.g. QNT-2026-11-10-R7-IEF-close (role-date-tag, not secrets)
+  '''^(QNT|MAC|ADV|JUI|RSK|EXE)-[0-9]{4}-?[0-9]{2}-?[0-9]{2}-[A-Za-z0-9-]+$''',
+]

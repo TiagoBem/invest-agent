@@ -92,6 +92,12 @@ def _apply_free(fe: dict, cutoff: str):
     if any(str(o.get("output_id", "")).startswith("T:positioning:cftc_tff:") for o in outs):
         cat["positioning"] = ("CFTC COT Traders in Financial Futures net positions, % of OI, 1w change, 52w z (public "
                               "domain; D-121). Descriptive only: COT signals rejected in D-051/D-058")
+    if any(str(o.get("output_id", "")).startswith("T:nowcast:") for o in outs):
+        cat["nowcast"] = ("Official model nowcasts: Atlanta Fed GDPNow, Cleveland Fed CPI/core CPI m/m (D-153). "
+                          "Descriptive, not probabilities")
+    if any(str(o.get("output_id", "")).startswith("T:insider:") for o in outs):
+        cat["insider"] = ("SEC Form 4 open-market purchase breadth from the quarterly Insider Transactions "
+                          "Data Sets (D-153). Descriptive counts, not probabilities")
     if any(str(o.get("output_id", "")).startswith("T:narrative:x:") for o in outs):
         cat["narrative"] = ("X public-read post counts per topic and story headlines (D-122). Attention only; never "
                             "odds or prices")
@@ -295,7 +301,8 @@ def build(base, inputs: dict) -> tuple[dict, dict]:
     if any(str(o.get("output_id", "")).startswith(("T:rates:nyfed:", "T:fed:implied:nyfed_h15:")) for o in free_outs):
         sids.append("nyfed_markets")
     for pre, sid in (("T:odds:polymarket:", "polymarket"), ("T:positioning:cftc_tff:", "cftc_cot"),
-                     ("T:narrative:x:", "x_public_read")):          # D-120..D-122
+                     ("T:narrative:x:", "x_public_read"),            # D-120..D-122
+                     ("T:nowcast:gdpnow:", "frb_atlanta_gdpnow"), ("T:nowcast:cle:", "frb_cleveland_nowcast")):  # D-153
         if any(str(o.get("output_id", "")).startswith(pre) for o in macro_extra + free_outs):
             sids.append(sid)
     for sid in sids:

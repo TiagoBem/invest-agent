@@ -10,11 +10,13 @@ Record types (D-100 §4.6):
   reject     {cid, http_status, message}
   fill       {cid, broker_order_id, symbol, side, qty, price, modelled_cost_usd}   (incremental, from filled_qty deltas)
   fee_adjust {symbol, qty<0}                           (crypto fee deducted in the coin, booked at reconciliation)
-  cash_fee   {kind, amount_usd<0, symbol, ...}          (USD-side fee; D-117)
+  cash_fee   {kind, amount_usd, symbol, ...}            (USD cash from broker activity; D-117 fees, D-158 DIV/INT)
                kind=estimate: {cid, fill_date, rate, source}  USD-quoted crypto sell (fee taken in USD at fill;
                               Alpaca posts the CFEE activity end of day). Open until a posted activity settles it.
-               kind=activity: {activity_id, activity_type, activity_date, settles:[cid]}  posted CFEE/FEE with a
-                              non-zero net_amount; reverses the estimates it settles and books the broker amount.
+                              amount_usd < 0.
+               kind=activity: {activity_id, activity_type, activity_date, settles:[cid]}  posted CFEE/FEE/DIV/INT
+                              with a non-zero net_amount; reverses the estimates it settles and books the broker
+                              amount (fees debit; DIV/INT credit).
   order_end  {cid, status}                              (canceled / expired / done)
   mark       {equity, cash, long_market_value, peak_equity, drawdown, shadow_equity, cum_modelled_cost}
   reconcile  {ok, diffs}

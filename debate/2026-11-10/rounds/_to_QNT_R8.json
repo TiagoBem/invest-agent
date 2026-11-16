@@ -1,0 +1,28 @@
+{
+ "attacks_on_you": [],
+ "history_since_last": [
+  {
+   "event": "revised",
+   "new": "QNT-2026-11-10-R7-IEF-close",
+   "p_change": false,
+   "reason": "Field alignment only (ADV-R6-Q10, MAC-R6-A1, JUI-R6-N1): kind non_trade, no trade fields, refutation = resolution, settle source cited. p, question and resolution unchanged.",
+   "round": 7,
+   "thesis_id": "QNT-2026-11-10-R5-IEF-close",
+   "upheld": [
+    {
+     "attack_id": "ADV-R6-Q10",
+     "by": "ADV",
+     "lens": "scoreability",
+     "why": "conceded"
+    }
+   ]
+  }
+ ],
+ "live_theses_of_others": {},
+ "phase": "R8",
+ "role": "QNT",
+ "rule": "Defend each attack on your theses (rebut with evidence, concede, or revise with a new thesis_id); attack the others' live theses as hard as possible (lenses: lookahead, base_rate, evidence_real, horizon, sizing, costs, scoreability, mechanism). A material attack carries p_materializes and a resolution rule. Repeated attacks do not count. Write R<n>/<ROLE>.json.",
+ "your_live_theses": [
+  "QNT-2026-11-10-R7-IEF-close"
+ ]
+}

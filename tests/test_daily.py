@@ -216,6 +216,8 @@ class Daily(unittest.TestCase):
                 if code == 0:
                     break
                 self.assertEqual(code, 10)
+                self.assertTrue((base / "daily" / AS_OF / "report.md").exists(),
+                                "D-161: awaiting host answers must still write report.md")
                 for rid in m["stages"][-1]["pending"]:
                     req = json.loads((q / "requests" / f"{rid}.json").read_text())
                     seen.append(req["role"])
@@ -371,3 +373,28 @@ class FailureRecorded(unittest.TestCase):
             mf = json.loads((base / "daily" / AS_OF / "manifest.json").read_text())
             self.assertEqual(mf["invocations"][-1]["exit_code"], 2)
             self.assertEqual(mf["invocations"][-1]["errors"][0], "RuntimeError: boom")
+
+    def test_exception_preserves_partial_manifest_and_writes_report(self):
+        from unittest import mock
+
+        def boom(*_a, progress=None, **_k):
+            if progress is not None:
+                progress.update({
+                    "information_cutoff": "2026-11-10T07:42:51+00:00",
+                    "dac_packet": "debate/2026-11-10/00_pacote.json",
+                    "free_evidence": {"prices": 55, "news": 2, "gaps": ["example gap"]},
+                    "stages": [{"stage": "bundle", "status": "ok", "wall_s": 1}],
+                })
+            raise ValueError("tool insider not in catalog")
+
+        with TempBase() as base, mock.patch.object(P, "_run", side_effect=boom):
+            code, m = P.run_daily(base, AS_OF, NullProvider())
+            self.assertEqual(code, 2)
+            self.assertEqual(m["information_cutoff"], "2026-11-10T07:42:51+00:00")
+            self.assertEqual(m["dac_packet"], "debate/2026-11-10/00_pacote.json")
+            self.assertEqual(m["free_evidence"]["prices"], 55)
+            self.assertEqual(m["status"], "failed")
+            text = (base / "daily" / AS_OF / "report.md").read_text(encoding="utf-8")
+            self.assertIn("2026-11-10T07:42:51+00:00", text)
+            self.assertIn("prices: 55", text)
+            self.assertIn("tool insider not in catalog", text)

@@ -1,0 +1,8 @@
+{
+ "phase": "R0",
+ "read": [
+  "00_pacote.json"
+ ],
+ "role": "MAC",
+ "rule": "Blind: write R0/<ROLE>.json from the packet only. Do not read other R0 files, the host answer or any rule draft. QNT and MAC must propose >= 1 thesis; ADV, RSK, JUI may propose alternatives or write theses: []. Each trade thesis requires target {price, horizon}, invalidation (price; RSK stop must match), catalysts[] and key_risks[] (D-160)."
+}

@@ -1,0 +1,13 @@
+{
+ "role": "QNT",
+ "round": 8,
+ "doctrine": "2026-11-09-f881049929ac",
+ "read": [
+  "rounds/_to_QNT_R8.json"
+ ],
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "note": "No attacks on QNT-2026-11-10-R7-IEF-close; it stands unchanged (non_trade, p 0.5, closes-only, size 0). No live theses of other bots to attack."
+}

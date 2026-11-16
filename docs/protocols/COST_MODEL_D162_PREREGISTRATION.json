@@ -1,0 +1,28 @@
+{
+  "id": "COST-MODEL-D162",
+  "registered_utc": "2026-11-09T22:45:00+00:00",
+  "registered_by": "ORQ executor, owner approval t300u (9 Nov 2026): calibrate per-symbol cost from realised fills / liquidity",
+  "hypothesis": "A liquidity-aware one-way cost (half-spread + 5 bp impact, with published fallbacks) predicts paper slippage better than a flat 10 bp US-equity assumption, without fitting a coefficient per symbol.",
+  "unit": "one paper fill vs its decision reference (intent ref_price or limit), slippage in bps, compared with modelled_cost_bps from agent.broker.cost_model",
+  "formula": {
+    "impact_bps": 5.0,
+    "floor_bps": 5.0,
+    "cap_bps": 80.0,
+    "crypto_bps": 15.0,
+    "liquid_etf_bps": 10.0,
+    "single_name_prior_bps": 25.0,
+    "priority": ["live_quote_half_spread + impact", "ADV bucket half-spread + impact", "liquid ETF list -> 10 bps", "unnamed single-name prior 25 bps"],
+    "adv_half_spread_bps": [
+      [1000000000, 2.0],
+      [100000000, 5.0],
+      [20000000, 10.0],
+      [5000000, 20.0],
+      [0, 30.0]
+    ]
+  },
+  "not_done": "No per-symbol OLS or shrinkage toward the sample mean of the 53 paper fills (overfit). Price is not used as a spread proxy (FICO/NVR printed wide slippage).",
+  "uses": ["shadow P&L modelled_cost_usd", "intent modelled_cost_bps", "exec_quality alerts (slip > 2x this expected cost)", "optional RSK/tournament default when a thesis omits cost_bps"],
+  "alert_rule": "New alert when slippage_bps > 2 * expected_cost_bps for that fill. Historical breaches are summarised, not re-listed as fresh alerts each day.",
+  "promotion": "Not an edge channel. No BSS gate. Does not change p or extremize.",
+  "analysis_code": "agent/broker/cost_model.py and agent/broker/exec_quality.py (frozen at the commit that adds this file)"
+}

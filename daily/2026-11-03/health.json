@@ -1,0 +1,51 @@
+{
+  "checks": {
+    "chains": [
+      {
+        "detail": {
+          "entries": 27,
+          "first_broken_index": null,
+          "head_hash": "f51af5e14c3c73081aa424eea14e70b23f586d93bba293c3a2be81a5c06b7bcc",
+          "ok": true,
+          "reason": null
+        },
+        "ok": true,
+        "path": "/workspace/invest-agent/registry/registry.jsonl"
+      },
+      {
+        "detail": {
+          "entries": 8,
+          "first_broken_index": null,
+          "head_hash": "3bb0d3f9b51024709596d20231a0daf1d84ec75b997e6a87e4a087e55eb32067",
+          "ok": true,
+          "reason": null
+        },
+        "ok": true,
+        "path": "/workspace/invest-agent/learning/learning.jsonl"
+      },
+      {
+        "detail": {
+          "entries": 140,
+          "first_broken_index": null,
+          "head_hash": "0aca3cccbca4c00bb7d78385f772de235b0ceae21905d6945971bf978c5bffb2",
+          "ok": true,
+          "reason": null
+        },
+        "ok": true,
+        "path": "/workspace/invest-agent/data/snapshots/manifest.jsonl"
+      }
+    ],
+    "fetch_failures": [],
+    "queue": {
+      "pending": [],
+      "unanswered": []
+    },
+    "report_lint": [
+      "line 451: number '3' has no reference before next number",
+      "line 451: number '6' has no reference before next number",
+      "line 497: number '1' has no reference before next number"
+    ],
+    "stale": {}
+  },
+  "status": "failed"
+}

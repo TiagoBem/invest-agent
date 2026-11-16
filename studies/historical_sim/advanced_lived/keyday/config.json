@@ -1,0 +1,12 @@
+{
+ "enabled": true,
+ "max_debates": 22,
+ "timeout_hours": 3.0,
+ "cost_pct_per_debate": 2.5,
+ "budget_pct": 59.0,
+ "note": "max_debates ~= budget_pct / cost_pct_per_debate (conservative) | D-157 9 Nov 12:05: restored to 22 (was cut to 6 at 10:30 under quota pressure). Remaining key days after 2016-03-16 are deferred_until_reset while QUOTA_RESERVE_PAUSE is on; debates resume after Sunday 15 Nov 16:40 Lisbon reset, one-by-one under the reserve.",
+ "approved_by": "Tiago 9 Nov 2026 (key-day debates only; t290u restore all 22 + defer until reset)",
+ "runner_hold_max_seconds": 21600,
+ "defer_when_quota_paused": true,
+ "decision": "D-157"
+}

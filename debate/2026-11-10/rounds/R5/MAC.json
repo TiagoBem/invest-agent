@@ -1,0 +1,10 @@
+{
+ "role": "MAC",
+ "round": 5,
+ "doctrine": "2026-11-09-f881049929ac",
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "note": "No attacks on MAC-20261110-IEF-R4-BASE; unchanged (p 0.5, stop 91.31, target 92.27). No new material attack on QNT-2026-11-10-R3-IEF-long: my open points (MAC-R3-A2 scoreability, MAC-R3-A3 sizing) stand for ruling; re-raising them would be a repeat. Both live theses are the same IEF long at p 0.5 with net EV < 0; for F ranking MAC expects no-trade/RSK veto to dominate."
+}

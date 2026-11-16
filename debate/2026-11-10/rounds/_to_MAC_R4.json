@@ -1,0 +1,117 @@
+{
+ "attacks_on_you": [
+  {
+   "attack_id": "QNT-R3-A6",
+   "by": "QNT",
+   "claim": "The revised MAC resolution scores IEF close 2026-11-10 > 91.79 (prior close) 'whether or not a fill happens', while the trade enters at the 14:30 UTC open after the 13:30 UTC CPI print and its P&L is recorded separately. The Brier y therefore includes the CPI gap that the trade cannot earn: the scored probability is not the sized probability (the same defect MAC raised as MAC-R1-A1 and RSK/JUI raised against my R0, which I fixed). With the stop also outside the scored rule, y can be YES on a stopped-out loss.",
+   "evidence_ids": [
+    "T:price:series:iex:IEF",
+    "T:price:validated:iex:IEF:2026-11-09",
+    "mq:ust10y_vol_5d:2026-11-09"
+   ],
+   "lens": "scoreability",
+   "material": true,
+   "p_materializes": 0.3,
+   "remedy": "Score fill-to-close with the stop inside the rule, or drop the trade and keep only the 91.79 forecast as a non-trade question.",
+   "resolution": "Materializes if on 2026-11-10 sign(IEF IEX close - 91.79) != sign(IEF IEX close - fill at the 14:30 UTC open), or IEF trades at <= 91.31 after the fill while the close is > 91.79. Checked from IEX/SIP session data after close.",
+   "target_thesis_id": "MAC-20261110-IEF-R2-BASE"
+  },
+  {
+   "attack_id": "ADV-R3-M6",
+   "by": "ADV",
+   "claim": "The scored forecast is not the sized trade. The revised resolution is close(11-10) > 91.79 (prior close), which includes the 13:30 UTC CPI gap. The trade is entered at the 14:30 open inside [91.55, 92.03], with stop 91.31 and TP 92.27. The forecast and the P&L can disagree in sign. Example: the open gaps to 92.00 and closes at 91.90, so the forecast says YES while the trade loses. RSK would size a bet whose probability was never stated, and the thesis's p 0.5 refers to a different event. QNT conceded this same defect (ADV-R1-Q2) by moving to fill-to-close.",
+   "lens": "scoreability",
+   "material": true,
+   "p_materializes": 0.3,
+   "resolution": "The attack holds if, on 2026-11-10, the sign of (IEX close - 91.79) differs from the sign of the trade's fill-to-exit P&L, or if no fill occurs (open outside the band) while the forecast is still scored.",
+   "target_thesis_id": "MAC-20261110-IEF-R2-BASE"
+  },
+  {
+   "attack_id": "ADV-R3-M7",
+   "by": "ADV",
+   "claim": "MAC self-declares expected_net_bps -1.5 and accepts an RSK veto. A trade thesis with stated negative net EV cannot rank above no-trade in the head-to-head on expected P&L after costs. This is noted for F ranking. The point was already accepted (ADV-R1-M4), so it is not counted again.",
+   "lens": "costs",
+   "material": false,
+   "target_thesis_id": "MAC-20261110-IEF-R2-BASE"
+  },
+  {
+   "attack_id": "RSK-R3-N1",
+   "by": "RSK",
+   "claim": "Notice, not a new objection: at p 0.5 with expected_move 0.0 bp and cost 1.5 bp, the thesis's own key_risks admit net EV < 0. If it wins the head-to-head, RSK sizes it under profile rule 2 (size 0 / veto when edge after modelled costs is not positive) with stop_price = invalidation 91.31 (D-160).",
+   "lens": "costs",
+   "material": false,
+   "resolution": "Settled in SIZE/RSK.json if this thesis wins.",
+   "target_thesis_id": "MAC-20261110-IEF-R2-BASE"
+  }
+ ],
+ "history_since_last": [
+  {
+   "event": "revised",
+   "new": "QNT-2026-11-10-R3-IEF-long",
+   "p_change": true,
+   "reason": "Accept the ADV-R1-Q1 ruling (proxy base inadmissible -> p 0.5) and ADV-R1-Q3/RSK-R1-A4 upheld (net EV <= 0 at p 0.5). Same bracket, void band and resolution as R2; only p/baseline/edge fields change.",
+   "round": 3,
+   "thesis_id": "QNT-2026-11-10-R2-IEF-long",
+   "upheld": []
+  }
+ ],
+ "live_theses_of_others": {
+  "QNT-2026-11-10-R3-IEF-long": {
+   "abstain": false,
+   "baseline": 0.5,
+   "baseline_note": "ADV-R1-Q1 upheld: no printed base for the scored bracket event; D-144 -> p 0.5. The 5-obs proxy 0.5393 is dropped as baseline.",
+   "catalysts": [
+    "BLS CPI Oct-2026 2026-11-10T13:30Z (pre-open; its gap is not claimed)",
+    "Post-print session repricing 14:30-21:00 UTC"
+   ],
+   "cost_basis": "ASSUMPTION; no cost line in the packet (conceded ADV-R1-Q3 evidence_real).",
+   "cost_bps": 2,
+   "direction": "long",
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-09",
+    "mqml:ust10y_dir_5d:rf:2026-11-09",
+    "mq:cpi_mm_above_nowcast:2026-11-09",
+    "mq:cpi_mm_accel_cle:2026-11-09",
+    "mq:ust10y_vol_5d:2026-11-09",
+    "mq:ust2y_vol_5d:2026-11-09",
+    "T:price:validated:iex:IEF:2026-11-09",
+    "T:price:rvol20:iex:IEF",
+    "T:price:atr20:iex:IEF"
+   ],
+   "exit": "Bracket: take-profit 92.15, stop 91.43 (RSK stop_price = 91.43), else market-on-close before 21:00 Lisbon.",
+   "expected_move_bps": 0.0,
+   "expected_move_note": "(2*0.5-1) x 38.4 bp = 0 gross; net = -cost (cost is an ASSUMPTION, no printed line). Not useful above no-trade.",
+   "horizon": "intraday 2026-11-10, entry 14:30 UTC open, flat by 21:00 Lisbon",
+   "invalidation": 91.43,
+   "key_risks": [
+    "Stop-touch before close in elevated vol: zero-drift touch ~0.3 at ~1 daily sd (RSK-R1-A6 estimate)",
+    "Hot print vs nowcast (climatology 0.5613) extends the sell-off after the open",
+    "Proxy base rate horizon mismatch (5 obs vs one session)",
+    "Cost line not printed; net edge ~+1 bp is within the cost uncertainty",
+    "Polymarket Dec hike 0.84 vs model 0.1435 (context only)",
+    "Net EV <= 0 at p 0.5: any size above the minimum destroys expected value"
+   ],
+   "kind": "trade",
+   "mechanism": "Outside view only, no tilt, p = 0.5 (no printed base rate for this event, no qualified direction channel: mq:ust10y_dir_5d verdict worse; mq:cpi_mm_accel_cle scores the print not the bond move; mq:cpi_mm_above_nowcast not_demonstrated). The CPI gap (13:30 UTC) is not claimed. Kept only to meet the always-bet duty with a scoreable resolution that equals the trade; net EV is negative by the cost, so the expected and accepted outcome is RSK size 0 / no-trade.",
+   "p": 0.5,
+   "pre_debate_p": 0.5,
+   "question": "Entered at the IEF 14:30 UTC open on 2026-11-10 (only if the open is in [91.61, 91.97]), does the bracket trade close in profit: take-profit 92.15 hit, or IEX close > fill, without first trading at or below 91.43?",
+   "range_note": "Daily range for stop placement: ATR20 pct_of_close 0.005199 (52 bp); vol regime elevated (ust10y_vol_5d p_use 0.6697, ust2y_vol_5d 0.6361, both better). Void band guarantees fill - stop >= 0.18 (~0.38 x ATR20) and target - fill >= 0.18.",
+   "refutation": "Wrong if NO per the resolution rule (stop hit first, or close <= fill without target).",
+   "resolution": "YES if, after a fill at the 14:30 UTC open on 2026-11-10, IEF trades at >= 92.15 before trading at <= 91.43, or the 21:00 UTC IEX close is > fill without having traded at <= 91.43. NO otherwise. VOID (not scored, no order) if the 14:30 UTC open is < 91.61 or > 91.97.",
+   "role": "QNT",
+   "symbol": "IEF",
+   "target": {
+    "horizon": "2026-11-10 21:00 UTC session close",
+    "price": 92.15
+   },
+   "thesis_id": "QNT-2026-11-10-R3-IEF-long"
+  }
+ },
+ "phase": "R4",
+ "role": "MAC",
+ "rule": "Defend each attack on your theses (rebut with evidence, concede, or revise with a new thesis_id); attack the others' live theses as hard as possible (lenses: lookahead, base_rate, evidence_real, horizon, sizing, costs, scoreability, mechanism). A material attack carries p_materializes and a resolution rule. Repeated attacks do not count. Write R<n>/<ROLE>.json.",
+ "your_live_theses": [
+  "MAC-20261110-IEF-R2-BASE"
+ ]
+}

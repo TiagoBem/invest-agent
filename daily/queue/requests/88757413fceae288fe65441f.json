@@ -1,0 +1,1274 @@
+{
+  "answer_to": "/workspace/invest-agent/daily/queue/responses/88757413fceae288fe65441f.json",
+  "attempt": 0,
+  "output_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "abstention_detail": {
+        "type": "string"
+      },
+      "abstention_reason": {
+        "enum": [
+          "provider_unavailable",
+          "provider_timeout",
+          "insufficient_evidence",
+          "required_evidence_missing",
+          "licence_excluded_evidence",
+          "out_of_scope",
+          "invalid_output_after_retry"
+        ]
+      },
+      "claims": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "claim_id": {
+              "minLength": 3,
+              "type": "string"
+            },
+            "claim_type": {
+              "enum": [
+                "observed_fact",
+                "source_reported_estimate",
+                "model_derived_estimate",
+                "assumption",
+                "interpretation",
+                "recommendation",
+                "unknown"
+              ]
+            },
+            "confidence": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "contradicts": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "derived_from": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "source_refs": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "statement": {
+              "minLength": 10,
+              "type": "string"
+            },
+            "unknown_reason": {
+              "type": "string"
+            },
+            "value_refs": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "claim_id",
+            "claim_type",
+            "statement",
+            "value_refs",
+            "source_refs",
+            "derived_from",
+            "confidence"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "conflicts_surfaced": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "claim_a": {
+              "type": "string"
+            },
+            "claim_b": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            },
+            "resolution": {
+              "enum": [
+                "unresolved",
+                "a_supported",
+                "b_supported",
+                "both_partially"
+              ]
+            }
+          },
+          "required": [
+            "claim_a",
+            "claim_b",
+            "resolution"
+          ],
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "forecast_decision": {
+        "type": "object"
+      },
+      "role": {
+        "type": "string"
+      },
+      "spec_version": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "ok",
+          "abstain"
+        ]
+      }
+    },
+    "required": [
+      "role",
+      "spec_version",
+      "status",
+      "claims"
+    ],
+    "type": "object"
+  },
+  "packet": {
+    "as_of": "2026-11-03",
+    "evidence": [
+      {
+        "available_at": null,
+        "content": {
+          "cash": 44667.76,
+          "note": "Paper account records. Live marks are not stored.",
+          "portfolio_id": "ALPACA-PAPER-001",
+          "positions": [
+            {
+              "avg_cost": 257.853362,
+              "qty": 1.605265,
+              "symbol": "ADBE"
+            },
+            {
+              "avg_cost": 262.152042,
+              "qty": 1.54511,
+              "symbol": "APP"
+            },
+            {
+              "avg_cost": 31.751026,
+              "qty": 11.805962,
+              "symbol": "CARG"
+            },
+            {
+              "avg_cost": 54.812933,
+              "qty": 6.744471,
+              "symbol": "CART"
+            },
+            {
+              "avg_cost": 531.183965,
+              "qty": 0.720376,
+              "symbol": "CHE"
+            },
+            {
+              "avg_cost": 209.070409,
+              "qty": 1.928107,
+              "symbol": "COKE"
+            },
+            {
+              "avg_cost": 36.746024,
+              "qty": 10.857133,
+              "symbol": "DBX"
+            },
+            {
+              "avg_cost": 82.425135,
+              "qty": 4.684274,
+              "symbol": "DECK"
+            },
+            {
+              "avg_cost": 33.725087,
+              "qty": 11.845316,
+              "symbol": "DOCS"
+            },
+            {
+              "avg_cost": 2490.685,
+              "qty": 7e-09,
+              "symbol": "ETHUSD"
+            },
+            {
+              "avg_cost": 65.31318,
+              "qty": 5.552546,
+              "symbol": "EXEL"
+            },
+            {
+              "avg_cost": 759.32515,
+              "qty": 0.56132,
+              "symbol": "FICO"
+            },
+            {
+              "avg_cost": 13.354525,
+              "qty": 30.805128,
+              "symbol": "GRND"
+            },
+            {
+              "avg_cost": 48.799089,
+              "qty": 8.182316,
+              "symbol": "IBTA"
+            },
+            {
+              "avg_cost": 564.783299,
+              "qty": 0.601823,
+              "symbol": "IDXX"
+            },
+            {
+              "avg_cost": 43.160581,
+              "qty": 8.78929,
+              "symbol": "INTA"
+            },
+            {
+              "avg_cost": 11.205637,
+              "qty": 35.264123,
+              "symbol": "KROS"
+            },
+            {
+              "avg_cost": 240.862131,
+              "qty": 1.628459,
+              "symbol": "MANH"
+            },
+            {
+              "avg_cost": 674.764936,
+              "qty": 0.581584,
+              "symbol": "MEDP"
+            },
+            {
+              "avg_cost": 606.446157,
+              "qty": 0.619723,
+              "symbol": "MSCI"
+            },
+            {
+              "avg_cost": 5858.765746,
+              "qty": 0.063782,
+              "symbol": "NVR"
+            },
+            {
+              "avg_cost": 35.848056,
+              "qty": 11.312075,
+              "symbol": "PEGA"
+            },
+            {
+              "avg_cost": 708.45127,
+              "qty": 32.140156,
+              "symbol": "QQQ"
+            },
+            {
+              "avg_cost": 5.700175,
+              "qty": 69.54613,
+              "symbol": "RUM"
+            },
+            {
+              "avg_cost": 765.468208,
+              "qty": 29.78137,
+              "symbol": "SPY"
+            },
+            {
+              "avg_cost": 224.293974,
+              "qty": 1.800187,
+              "symbol": "TEAM"
+            },
+            {
+              "avg_cost": 127.055097,
+              "qty": 2.40258,
+              "symbol": "WING"
+            },
+            {
+              "avg_cost": 19.351144,
+              "qty": 20.104722,
+              "symbol": "YELP"
+            }
+          ],
+          "source": "alpaca_paper_positions"
+        },
+        "evidence_id": "E:portfolio:holdings",
+        "kind": "portfolio",
+        "sources": [
+          "internal"
+        ]
+      },
+      {
+        "available_at": null,
+        "content": {
+          "rates_fx_nulls": []
+        },
+        "evidence_id": "E:missing:nulls",
+        "kind": "missing_data",
+        "sources": [
+          "internal"
+        ]
+      }
+    ],
+    "excluded": [],
+    "information_cutoff": "2026-11-03T07:54:43+00:00",
+    "licence_decisions": [
+      {
+        "basis": "read",
+        "decision": "allowed",
+        "permission": "ai_use",
+        "source_id": "internal"
+      }
+    ],
+    "missing_required_evidence": [],
+    "packet_sha256": "9e93175ac94860a758fe22ecc1d7f72d690e9d385204239a88f802c9da301d10",
+    "prior_outputs": [],
+    "question": "Daily intelligence: describe today's official macro data and the SEC-based fundamental screen; state explicitly what cannot be concluded without validated prices, news and holdings.",
+    "role": "portfolio_analyst",
+    "schema": "evidence_packet/1",
+    "ticker": "DAILY",
+    "tool_outputs": [
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "Open paper positions",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:positions:count",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "count",
+        "value": 28
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "Paper cash balance",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:cash",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD",
+        "value": 44667.76
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "ADBE paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:ADBE",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 1.605265
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "ADBE average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:ADBE",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 257.853362
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "APP paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:APP",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 1.54511
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "APP average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:APP",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 262.152042
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "CARG paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:CARG",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 11.805962
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "CARG average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:CARG",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 31.751026
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "CART paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:CART",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 6.744471
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "CART average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:CART",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 54.812933
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "CHE paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:CHE",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 0.720376
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "CHE average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:CHE",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 531.183965
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "COKE paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:COKE",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 1.928107
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "COKE average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:COKE",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 209.070409
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "DBX paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:DBX",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 10.857133
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "DBX average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:DBX",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 36.746024
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "DECK paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:DECK",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 4.684274
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "DECK average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:DECK",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 82.425135
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "DOCS paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:DOCS",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 11.845316
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "DOCS average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:DOCS",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 33.725087
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "ETHUSD paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:ETHUSD",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 7e-09
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "ETHUSD average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:ETHUSD",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 2490.685
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "EXEL paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:EXEL",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 5.552546
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "EXEL average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:EXEL",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 65.31318
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "FICO paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:FICO",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 0.56132
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "FICO average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:FICO",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 759.32515
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "GRND paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:GRND",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 30.805128
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "GRND average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:GRND",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 13.354525
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "IBTA paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:IBTA",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 8.182316
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "IBTA average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:IBTA",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 48.799089
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "IDXX paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:IDXX",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 0.601823
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "IDXX average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:IDXX",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 564.783299
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "INTA paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:INTA",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 8.78929
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "INTA average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:INTA",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 43.160581
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "KROS paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:KROS",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 35.264123
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "KROS average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:KROS",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 11.205637
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "MANH paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:MANH",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 1.628459
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "MANH average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:MANH",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 240.862131
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "MEDP paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:MEDP",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 0.581584
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "MEDP average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:MEDP",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 674.764936
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "MSCI paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:MSCI",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 0.619723
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "MSCI average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:MSCI",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 606.446157
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "NVR paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:NVR",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 0.063782
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "NVR average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:NVR",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 5858.765746
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "PEGA paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:PEGA",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 11.312075
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "PEGA average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:PEGA",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 35.848056
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "QQQ paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:QQQ",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 32.140156
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "QQQ average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:QQQ",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 708.45127
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "RUM paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:RUM",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 69.54613
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "RUM average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:RUM",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 5.700175
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "SPY paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:SPY",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 29.78137
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "SPY average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:SPY",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 765.468208
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "TEAM paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:TEAM",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 1.800187
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "TEAM average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:TEAM",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 224.293974
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "WING paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:WING",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 2.40258
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "WING average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:WING",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 127.055097
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "YELP paper quantity",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:qty:YELP",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "quantity",
+        "value": 20.104722
+      },
+      {
+        "available_at": null,
+        "inputs": [
+          "E:portfolio:holdings"
+        ],
+        "label": "YELP average entry",
+        "meta": {},
+        "null_reason": null,
+        "output_id": "T:portfolio:avg_cost:YELP",
+        "sources": [
+          "internal"
+        ],
+        "tool": "portfolio",
+        "unit": "USD/share",
+        "value": 19.351144
+      }
+    ]
+  },
+  "previous_errors": [],
+  "prompt": "You are the portfolio analyst in a research team. Scope: Analyse the owner's actual holdings (exposures, concentration, constraint breaches) using the portfolio research tools. Use ONLY the evidence packet. Every quantity must be a value_ref to a tool output; never write digits in statements (dates and identifiers excepted). Label each claim with its claim type; interpretations are not facts. If the evidence is insufficient, abstain or make an 'unknown' claim with its reason. Never give trade instructions, price targets or position sizes. Without holdings supplied by the owner the system abstains for you. Research only: no orders.",
+  "prompt_version": "p1",
+  "request_id": "88757413fceae288fe65441f",
+  "role": "portfolio_analyst",
+  "spec_version": "1.0.0",
+  "written_at_lisbon": "2026-11-03T07:54:54+00:00",
+  "written_at_utc": "2026-11-03T07:54:54Z"
+}

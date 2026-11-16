@@ -1,0 +1,66 @@
+{
+ "attacks_on_you": [],
+ "history_since_last": [
+  {
+   "event": "withdrawn",
+   "round": 6,
+   "thesis_id": "MAC-20261110-IEF-R4-BASE"
+  }
+ ],
+ "live_theses_of_others": {
+  "QNT-2026-11-10-R5-IEF-close": {
+   "abstain": false,
+   "baseline": 0.5,
+   "catalysts": [
+    "BLS CPI Oct-2026 2026-11-10T13:30Z (pre-open; its gap is not claimed)",
+    "Post-print session repricing 14:30-21:00 UTC"
+   ],
+   "cost_basis": "ASSUMPTION; no cost line in the packet (conceded ADV-R1-Q3 evidence_real).",
+   "cost_bps": 2,
+   "direction": "long",
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-09",
+    "mqml:ust10y_dir_5d:rf:2026-11-09",
+    "mq:cpi_mm_above_nowcast:2026-11-09",
+    "mq:cpi_mm_accel_cle:2026-11-09",
+    "mq:ust10y_vol_5d:2026-11-09",
+    "mq:ust2y_vol_5d:2026-11-09",
+    "T:price:validated:iex:IEF:2026-11-09",
+    "T:price:rvol20:iex:IEF",
+    "T:price:atr20:iex:IEF"
+   ],
+   "exit": "Bracket: take-profit 92.15, stop 91.43 (RSK stop_price = 91.43), else market-on-close before 21:00 Lisbon.",
+   "expected_move_bps": 0.0,
+   "expected_move_note": "Gross 0 at p 0.5; net = -cost (cost is an assumption, no printed line), hence size 0.",
+   "horizon": "intraday 2026-11-10, entry 14:30 UTC open, flat by 21:00 Lisbon",
+   "invalidation": 91.43,
+   "invalidation_note": "Reference stop if RSK ever sizes > 0; not part of y.",
+   "key_risks": [
+    "CPI 13:30 UTC gap dominates the session (rvol20 38.4 bp/day); p 0.5 claims no direction",
+    "Any size > 0 has negative EV at p 0.5 net of cost"
+   ],
+   "kind": "trade",
+   "mechanism": "Outside view only, p = 0.5 (D-144: no printed base rate for 1-session IEF close direction; no qualified direction channel: mq:ust10y_dir_5d worse; CPI channels score the print, not the bond move). The CPI gap is inside y and is not claimed either way.",
+   "p": 0.5,
+   "pre_debate_p": 0.5,
+   "question": "Is the IEF IEX close for session 2026-11-10 > 91.79 (IEX close 2026-11-09)? Single source: T:price:series:iex:IEF (closes only).",
+   "range_note": "Daily range for stop placement: ATR20 pct_of_close 0.005199 (52 bp); vol regime elevated (ust10y_vol_5d p_use 0.6697, ust2y_vol_5d 0.6361, both better). Void band guarantees fill - stop >= 0.18 (~0.38 x ATR20) and target - fill >= 0.18.",
+   "refutation": "Wrong if NO per the resolution rule (stop hit first, or close <= fill without target).",
+   "resolution": "YES if T:price:series:iex:IEF close for 2026-11-10 > 91.79; equal or lower = NO. Closes only: no open, intraday path or fill needed; no VOID branch.",
+   "resolution_source": "T:price:series:iex:IEF",
+   "role": "QNT",
+   "sizing": "Forecast only, size 0 (RSK veto accepted: net EV = -cost at p 0.5). There is no trade, so the scored event and the traded event cannot diverge (the QNT-R3-A6 defect does not apply).",
+   "symbol": "IEF",
+   "target": {
+    "basis": "reference only; not part of y (no order)",
+    "horizon": "2026-11-10 21:00 UTC (session close)",
+    "price": 92.15
+   },
+   "thesis_id": "QNT-2026-11-10-R5-IEF-close"
+  }
+ },
+ "phase": "R7",
+ "role": "MAC",
+ "rule": "Defend each attack on your theses (rebut with evidence, concede, or revise with a new thesis_id); attack the others' live theses as hard as possible (lenses: lookahead, base_rate, evidence_real, horizon, sizing, costs, scoreability, mechanism). A material attack carries p_materializes and a resolution rule. Repeated attacks do not count. Write R<n>/<ROLE>.json.",
+ "your_live_theses": []
+}

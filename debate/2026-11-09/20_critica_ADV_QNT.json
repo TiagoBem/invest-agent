@@ -1,0 +1,22 @@
+{
+  "role": "ADV",
+  "thesis_id": "QNT-2026-11-09-r0-IEF-long",
+  "round": 1,
+  "attacks_sha256": "0762a378e244f94994f3b64bbb1dbf000c07f737922b4e5fdc3e735edc1e72a0",
+  "objection": "R1 QNT IEF long. (1) Horizon mismatch: mq:ust10y_dir_5d climatology 0.4608 is a 5-observation yield question; the scored bet is a same-session IEF close > fill. The tool base for that question is 0.5054 (n=184, se 0.0369), so p=0.53 is a tilt without a channel. (2) Regime: the same tool prints IEF p_1y=0.3896 on n_1y=77 (and TLT 0.3766): in the last year IEF closed above its open far less than half the time; a long day trade on IEF fights that. (3) CFTC TFF UST 10y asset-manager net long z52w +2.42: duration is crowded long (descriptive only). (4) The flight-to-quality leg is stale: IEF already +0.37% on 11-05 and -0.16% on 11-06 after payrolls (payroll surprise z +0.985), with Sep core CPI surprise z +1.125 and CPI due Tuesday. (5) Polymarket Fed 2026-12 hike25 0.757: hawkish front end. (6) mq:ust10y_vol_5d 0.686 (better): a high-vol week makes the 1xATR20 stop (0.4667) more likely to be touched. (7) X Treasury buyback stories are narrative only, not a flow measure.",
+  "fresh_context": true,
+  "lenses": {
+    "correct": {
+      "material": true,
+      "note": "5d yield base used for a same-session price question (1); 1y regime (2)"
+    },
+    "current": {
+      "material": true,
+      "note": "payroll/CPI risk after the flight-to-quality move (4,5)"
+    },
+    "source_real": {
+      "material": false,
+      "note": "every id exists in the packet; X story labelled narrative"
+    }
+  }
+}

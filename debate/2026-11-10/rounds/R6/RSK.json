@@ -1,0 +1,10 @@
+{
+ "role": "RSK",
+ "round": 6,
+ "doctrine": "2026-11-09-f881049929ac",
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "notes": "No attacks on RSK. QNT-2026-11-10-R5-IEF-close is now a forecast only (p 0.5, size 0, no order); that is consistent with RSK profile rule 2 and needs no risk objection. MAC-20261110-IEF-R4-BASE unchanged (p 0.5, net -1.5 bp, veto accepted). No new material attack. Limits unchanged."
+}

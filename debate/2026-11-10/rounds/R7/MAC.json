@@ -1,0 +1,10 @@
+{
+ "role": "MAC",
+ "round": 7,
+ "doctrine": "2026-11-09-f881049929ac",
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "note": "MAC has no live thesis (withdrawn R6). No new material attack on QNT-2026-11-10-R5-IEF-close: close-only resolution from one cited source at p 0.5, size 0, is scoreable and conformant (D-144); stale refutation/exit/range_note text already noted (MAC-R6-A1, non-material)."
+}

@@ -1,0 +1,9 @@
+{
+ "role": "RSK",
+ "round": 2,
+ "doctrine": "2026-11-09-f881049929ac",
+ "defences": [],
+ "revisions": [],
+ "attacks": [],
+ "notes": "No attacks on RSK and no change in the live theses since R1 (history_since_last empty, p unchanged). The R1 risk attacks RSK-R1-A1..A6 stand; repeating them would not count. No new material attack. Limits unchanged."
+}

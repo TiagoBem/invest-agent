@@ -1,0 +1,16 @@
+{
+ "role": "ADV",
+ "round": 8,
+ "attacks": [
+  {
+   "attack_id": "ADV-R8-Q11n",
+   "target_thesis_id": "QNT-2026-11-10-R7-IEF-close",
+   "lens": "base_rate",
+   "material": false,
+   "claim": "Residual note, not material. Ties resolve NO (close == 91.79). At zero drift, with daily sd ~0.35 and a 0.01 tick, P(tie) is ~1%, so a fair p is ~0.495 rather than 0.5. That is below any decision threshold. 'direction: long' at p 0.5 carries no directional claim; this is accepted as a size-0 forecast. ADV-R6-Q10 is resolved by the R7 field alignment. ADV has no new material objection, so the stop condition (D-156 rule 4) is met from ADV's side."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": []
+}

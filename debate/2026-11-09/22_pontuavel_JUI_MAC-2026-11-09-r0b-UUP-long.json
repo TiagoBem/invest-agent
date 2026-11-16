@@ -1,0 +1,30 @@
+{
+  "role": "JUI",
+  "thesis_id": "MAC-2026-11-09-r0b-UUP-long",
+  "source_file": "10_tese_MAC.json",
+  "source_sha256": "c631a19021d281ec506cebc0b516868074dac9b468f60cdde3f9f1bbf97ff493",
+  "packet_sha256": "ded48ebe34d053f9542463348d67e3445942f5747ba038a219a8522b030372fb",
+  "packet_sha256_match": true,
+  "bundle_sha256": "a8b9a6f7681ee7f51ed2b4df992eed4f5d3fea216c98d8c0c1393ce63526afee",
+  "scoreable": true,
+  "thesis_schema_valid": true,
+  "abstain": false,
+  "always_bet_ok": true,
+  "pre_debate_p": 0.54,
+  "post_debate_p": 0.5108,
+  "baseline": 0.5108,
+  "brier_metric": "brier",
+  "lens_majority_material": false,
+  "lens_status": "latest ADV critique on this version",
+  "resolution_rule": "YES if UUP regular-session close 2026-11-09 > entry fill (IEX/Alpaca fill record from EXE); NO otherwise; VOID if the entry gate skips. Scored by BSS vs baseline 0.5108 (tool 24_base_rate_intraday.json), per question, never pooled.",
+  "evidence_check": {
+    "evidence_ids_total": 41,
+    "missing_from_packet": []
+  },
+  "base_rate_rule_D144": "post == baseline (no qualifying second channel)",
+  "uncited_family_reasons": {
+    "ecb_policy": "no E:ecb:/T:ecb: evidence id exists in the packet; ECB odds cited via T:odds:polymarket:ecb:*",
+    "sec_ex99": "packet has 0 EX-99 rows and an empty earnings window; nothing citable"
+  },
+  "printed": "JUI scoreable=true pre=0.5400 post=0.5108 baseline=0.5108"
+}

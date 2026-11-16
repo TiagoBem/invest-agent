@@ -1,0 +1,281 @@
+{
+  "as_of": "2026-11-09",
+  "bundle_sha256": "496c25cc14396411a730eb4aa51f90d9ab3d5077a31e41d5f37ee47d1318f0d9",
+  "code_dirty": true,
+  "code_git_commit": "829d4f6e6d13eb5757a9316f30c88868a93fe2b3",
+  "dac_packet": "debate/2026-11-09/00_pacote.json",
+  "errors": [],
+  "free_evidence": {
+    "fed": 82,
+    "fx_ecb": 16,
+    "gaps": [
+      "prices: universe CIKs unresolved after the SEC ticker map and the 10-Q/10-K cover-page fallback: 1618921 (no current ticker; e.g. no 10-Q/10-K within 400 d = delisted or private); series covers the names that resolved",
+      "news: GDELT HTTP 429 after retries",
+      "vehicles: FXE has 58 of 60 IEX sessions (no IEX trade in FXE on the missing days: 2026-10-16,2026-10-21; SIP bars are in-memory only under D-102, so not back-filled; rvol/ATR use the 58 IEX sessions)",
+      "fed: CME/futures-implied odds unavailable (licence); Polymarket prediction-market odds present (D-120)",
+      "fed_path: latest H.15 session 2026-11-05 is stale vs the cutoff",
+      "ecb: no monetary-policy decision item in the press RSS window (refresh after the scheduled decision)",
+      "bls: studies seed has no prior vintage for CES0500000003, CUSR0000SA0L1E; revisions for those start now",
+      "x_narrative: no drop file for the day or the previous 3 days at or before the cutoff (the Pre-DAC routine writes it with scripts/x_narrative_drop.py after the x connector reads)"
+    ],
+    "holdings": true,
+    "news": 1,
+    "policy_odds": 49,
+    "positioning": 132,
+    "price_series": 55,
+    "prices": 55,
+    "rates_ust": 34
+  },
+  "health": "degraded",
+  "information_cutoff": "2026-11-09T08:17:23+00:00",
+  "invocations": [
+    {
+      "cpu_s": 794.476,
+      "errors": [],
+      "exit_code": 10,
+      "finished_at_lisbon": "2026-11-09T08:26:13+00:00",
+      "label": "routine start",
+      "llm": {
+        "accepted": 0,
+        "answered_by": {},
+        "pending": 6,
+        "provider_error": 0,
+        "rejected": 0,
+        "requests_written": 6,
+        "system_abstentions": 0
+      },
+      "n": 1,
+      "network": {
+        "attempts": 38,
+        "by_host": {
+          "api.gdeltproject.org": 5,
+          "data.sec.gov": 29,
+          "home.treasury.gov": 1,
+          "www.ecb.europa.eu": 1,
+          "www.sec.gov": 2
+        },
+        "bytes": 102662516,
+        "requests": 38
+      },
+      "peak_rss_mb": 349.7,
+      "stages": [
+        {
+          "at_lisbon": "2026-11-09T08:17:23+00:00",
+          "cpu_s": 8.2,
+          "failures": [],
+          "pinned_fallbacks": 0,
+          "reused": false,
+          "stage": "inputs",
+          "status": "ok",
+          "wall_s": 317.736
+        },
+        {
+          "at_lisbon": "2026-11-09T08:26:13+00:00",
+          "cpu_s": 786.216,
+          "dac_packet": "debate/2026-11-09/00_pacote.json",
+          "evidence": 42,
+          "stage": "bundle",
+          "status": "ok",
+          "tool_outputs": 843,
+          "wall_s": 530.138
+        },
+        {
+          "at_lisbon": "2026-11-09T08:26:13+00:00",
+          "cpu_s": 0.047,
+          "layers": [
+            [
+              "macro_analyst",
+              "quant_analyst",
+              "technical_analyst",
+              "geopolitical_analyst",
+              "news_verifier",
+              "portfolio_analyst"
+            ],
+            [
+              "challenger",
+              "risk_officer"
+            ],
+            [
+              "forecast_auditor"
+            ],
+            [
+              "executive_synthesis"
+            ]
+          ],
+          "memories": [
+            "MEM-00006",
+            "MEM-00005",
+            "MEM-00004",
+            "MEM-00003",
+            "MEM-00002",
+            "MEM-00001"
+          ],
+          "pending": [
+            "d7538d137f7117ae9fa98b52",
+            "990ba5cc2fb70d496ba7d15d",
+            "0a8d91ec94331c8de4487489",
+            "067bf27e7d68f4cf0643effc",
+            "25248ae05a15577f6e8b9cb1",
+            "ab0c9dbf1a04873968ec305a"
+          ],
+          "stage": "agents",
+          "status": "awaiting_host_response",
+          "wall_s": 0.046
+        }
+      ],
+      "started_at_lisbon": "2026-11-09T08:12:05+00:00",
+      "status": "awaiting_host_response",
+      "wall_s": 847.933
+    }
+  ],
+  "llm": {
+    "accepted": 0,
+    "answered_by": {},
+    "pending": 6,
+    "provider_error": 0,
+    "rejected": 0,
+    "requests_written": 6,
+    "system_abstentions": 0
+  },
+  "model_questions": {
+    "gaps": [],
+    "portfolio": {
+      "n_questions": 0
+    },
+    "register": {
+      "already": 0,
+      "registered": 18
+    },
+    "settle": {
+      "open": 24,
+      "settled": 0
+    },
+    "status": "ok"
+  },
+  "modules": {
+    "excluded": 8,
+    "forecast_proposals": 2,
+    "forecast_proposals_skipped": [],
+    "fx_outputs": 86,
+    "ranked": 17,
+    "rates_outputs": 133,
+    "roles": {}
+  },
+  "network_this_invocation": {
+    "attempts": 38,
+    "by_host": {
+      "api.gdeltproject.org": 5,
+      "data.sec.gov": 29,
+      "home.treasury.gov": 1,
+      "www.ecb.europa.eu": 1,
+      "www.sec.gov": 2
+    },
+    "bytes": 102662516,
+    "requests": 38
+  },
+  "provider": "grok-bot-host-session",
+  "queue_dir": "/workspace/invest-agent/daily/queue",
+  "resource_note": "wall/CPU/peak RSS are measured by this process; token usage is NOT measurable from the box; Grok Bot Usage % is readable only by Tiago in his account",
+  "run_id": "daily-2026-11-09",
+  "schema": "daily_manifest/2",
+  "sec_status": "configured",
+  "sources": [
+    {
+      "ai_use": true,
+      "pinned_fallback": 0,
+      "redistribution": true,
+      "snapshots_ok": 1,
+      "source_id": "ecb_eurofxref",
+      "storage": true,
+      "terms_status": "read",
+      "unavailable": 0
+    },
+    {
+      "ai_use": true,
+      "pinned_fallback": 0,
+      "redistribution": true,
+      "snapshots_ok": 27,
+      "source_id": "sec_edgar",
+      "storage": true,
+      "terms_status": "read",
+      "unavailable": 0
+    },
+    {
+      "ai_use": true,
+      "pinned_fallback": 0,
+      "redistribution": true,
+      "snapshots_ok": 1,
+      "source_id": "us_treasury",
+      "storage": true,
+      "terms_status": "read",
+      "unavailable": 0
+    }
+  ],
+  "stages": [
+    {
+      "at_lisbon": "2026-11-09T08:17:23+00:00",
+      "cpu_s": 8.2,
+      "failures": [],
+      "pinned_fallbacks": 0,
+      "reused": false,
+      "stage": "inputs",
+      "status": "ok",
+      "wall_s": 317.736
+    },
+    {
+      "at_lisbon": "2026-11-09T08:26:13+00:00",
+      "cpu_s": 786.216,
+      "dac_packet": "debate/2026-11-09/00_pacote.json",
+      "evidence": 42,
+      "stage": "bundle",
+      "status": "ok",
+      "tool_outputs": 843,
+      "wall_s": 530.138
+    },
+    {
+      "at_lisbon": "2026-11-09T08:26:13+00:00",
+      "cpu_s": 0.047,
+      "layers": [
+        [
+          "macro_analyst",
+          "quant_analyst",
+          "technical_analyst",
+          "geopolitical_analyst",
+          "news_verifier",
+          "portfolio_analyst"
+        ],
+        [
+          "challenger",
+          "risk_officer"
+        ],
+        [
+          "forecast_auditor"
+        ],
+        [
+          "executive_synthesis"
+        ]
+      ],
+      "memories": [
+        "MEM-00006",
+        "MEM-00005",
+        "MEM-00004",
+        "MEM-00003",
+        "MEM-00002",
+        "MEM-00001"
+      ],
+      "pending": [
+        "d7538d137f7117ae9fa98b52",
+        "990ba5cc2fb70d496ba7d15d",
+        "0a8d91ec94331c8de4487489",
+        "067bf27e7d68f4cf0643effc",
+        "25248ae05a15577f6e8b9cb1",
+        "ab0c9dbf1a04873968ec305a"
+      ],
+      "stage": "agents",
+      "status": "awaiting_host_response",
+      "wall_s": 0.046
+    }
+  ],
+  "started_at_lisbon": "2026-11-09T08:12:05+00:00",
+  "status": "awaiting_host_response"
+}

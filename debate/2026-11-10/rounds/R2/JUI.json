@@ -1,0 +1,9 @@
+{
+ "role": "JUI",
+ "round": 2,
+ "doctrine_version": "2026-11-09-f881049929ac",
+ "defences": [],
+ "revisions": [],
+ "attacks": [],
+ "note": "No new material attack: both live theses are unchanged from R1 (same p, resolution, levels), the delta shows no history or revision, and repeating JUI-R1-A1/A2/N1 would not count. jui_checks still [] for both."
+}

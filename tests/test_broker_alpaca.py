@@ -13,7 +13,7 @@ from agent.broker.alpaca_paper import AlpacaPaper, round_limit
 from agent.broker.cycle import Cycle, session_info
 from agent.broker.http import Client, HTTPError
 from agent.broker.ledger import BrokerLedger
-from agent.broker.market_data import AlpacaData, reference_price
+from agent.broker.market_data import AlpacaData, quote_for_risk, reference_price
 from agent.paper.ledger import PaperLedger
 
 KID, SEC = "PKUNITTESTKEYID0000", "unit-test-secret-value-0000000000"
@@ -93,7 +93,16 @@ class FakeAlpaca:
             return 200, self.orders[path.rsplit("/", 1)[1]]
         if path.endswith("/v2/stocks/snapshots"):
             syms = q["symbols"].replace("%2C", ",").split(",")
-            return 200, {s: {"dailyBar": {"c": self.prices[s], "t": "2026-10-21T04:00:00Z"}} for s in syms if s in self.prices}
+            out = {}
+            for s in syms:
+                if s not in self.prices:
+                    continue
+                snap = {"dailyBar": {"c": self.prices[s], "t": "2026-10-21T04:00:00Z"}}
+                quotes = getattr(self, "quotes", None) or {}
+                if s in quotes:
+                    snap["latestQuote"] = dict(quotes[s])
+                out[s] = snap
+            return 200, out
         if path.endswith("/v2/stocks/bars"):
             return 200, {"bars": {"SPY": [{"t": "2026-10-20T04:00:00Z", "c": 770.0}, {"t": "2026-10-21T04:00:00Z", "c": 773.13}]},
                          "next_page_token": None}
@@ -202,6 +211,10 @@ class Adapter(unittest.TestCase):
         self.assertEqual(reference_price({"dailyBar": {"c": 5, "t": "2026"}})[0], 5.0)
         self.assertEqual(reference_price({"latestTrade": {"p": 6, "t": "x"}})[0], 6.0)
         self.assertEqual(reference_price({})[0], None)
+        touch, ts, note = quote_for_risk({"latestQuote": {"bp": 29.04, "ap": 29.05, "t": "2026-11-09T15:27:00Z"}}, "buy")
+        self.assertAlmostEqual(touch, 29.05)
+        self.assertIn("ask", note)
+        self.assertIsNone(quote_for_risk({"latestQuote": {"bp": 8.0, "ap": 11.0, "t": "2026-11-09T15:27:00Z"}}, "buy")[0])
 
     def test_market_data_in_memory_only(self):
         src = (ROOT / "agent/broker/market_data.py").read_text()
@@ -511,6 +524,63 @@ class UsdCryptoFeeRecon(unittest.TestCase):
         c, rec = self.sync_and_recon(submit=False)
         self.assertTrue(rec["ok"], rec)
         self.assertEqual(len(self.led.entries()), n)
+
+    def test_cash_dividend_and_late_fee_close_recon_gap(self):
+        """9 Nov incident: COKE cash DIV +0.24 posted 6 Nov; REG/CAT FEE of 2 Nov (−0.03) not yet booked.
+        sync_fees must fetch DIV (and INT) as well as CFEE/FEE so ledger cash matches broker without widening tol."""
+        # Drop the ETH lot from setUp so this case is a plain equity cash book.
+        self.led = BrokerLedger(self.p / "broker-div.jsonl")
+        self.led.append({"record_type": "open", "start_cash": self.START, "start_equity": self.START})
+        qty, px = 0.953925, 105.0
+        self.led.append({"record_type": "intent", "cid": "ia-coke", "trading_date": "2026-10-22", "symbol": "COKE",
+                         "side": "buy", "qty": qty, "limit_price": px})
+        self.led.append({"record_type": "fill", "cid": "ia-coke", "symbol": "COKE", "side": "buy", "qty": qty, "price": px})
+        self.led.append({"record_type": "order_end", "cid": "ia-coke", "status": "filled"})
+        cash0 = self.led.state()["cash"]
+        self.fa = FakeAlpaca()
+        self.fa.cash = cash0
+        self.fa.positions["COKE"] = {"qty": qty, "cls": "us_equity", "cost": qty * px}
+        # broker posts late fees + dividend; ledger has not yet synced them
+        self.fa.activities = [
+            {"id": "20261102000000000::reg", "activity_type": "FEE", "activity_sub_type": "REG",
+             "date": "2026-11-02", "net_amount": "-0.02", "status": "executed", "description": "REG fee"},
+            {"id": "20261102000000000::cat", "activity_type": "FEE", "activity_sub_type": "CAT",
+             "date": "2026-11-02", "net_amount": "-0.01", "status": "executed", "description": "CAT fee"},
+            {"id": "20261106000000000::coke-div", "activity_type": "DIV", "activity_sub_type": "CDIV",
+             "date": "2026-11-06", "symbol": "COKE", "net_amount": "0.24", "per_share_amount": "0.25",
+             "status": "executed",
+             "description": "Cash DIV @ 0.25, Pos QTY: 0.953925, Rec Date: 2026-10-23"},
+        ]
+        self.fa.cash = round(cash0 - 0.02 - 0.01 + 0.24, 2)
+        from agent.broker import cycle as cycle_mod
+        old_types = cycle_mod.FEE_ACTIVITY_TYPES
+        all_acts = list(self.fa.activities)
+        try:
+            cycle_mod.FEE_ACTIVITY_TYPES = "CFEE,FEE"
+            # FakeAlpaca returns all activities; filter like the real API so the regression is meaningful
+            self.fa.activities = [a for a in all_acts if a["activity_type"] in ("CFEE", "FEE")]
+            c = self.cyc(submit=False)
+            rec = c.reconcile(extra=c.sync_fees())
+            self.assertFalse(rec["ok"], rec)
+            self.assertAlmostEqual(rec["diffs"][0]["cash_broker"] - rec["diffs"][0]["cash_ledger"], 0.24, delta=0.02)
+        finally:
+            cycle_mod.FEE_ACTIVITY_TYPES = old_types
+            self.fa.activities = all_acts
+        c, rec = self.sync_and_recon(submit=True)
+        self.assertTrue(rec["ok"], rec)
+        booked = [e for e in self.led.entries() if e.get("record_type") == "cash_fee" and e.get("kind") == "activity"]
+        types = {e["activity_type"] for e in booked}
+        self.assertIn("DIV", types)
+        self.assertIn("FEE", types)
+        div = next(e for e in booked if e["activity_type"] == "DIV")
+        self.assertAlmostEqual(div["amount_usd"], 0.24, places=4)
+        self.assertEqual(div["symbol"], "COKE")
+        self.assertLess(abs(self.led.state()["cash"] - self.fa.cash), 0.05)
+        n = len(self.led.entries())
+        c, rec = self.sync_and_recon(submit=True)   # idempotent
+        self.assertEqual(len(self.led.entries()), n)
+        self.assertTrue(rec["ok"], rec)
+
 
 
 class PublicationGate(unittest.TestCase):

@@ -1,0 +1,32 @@
+{
+ "role": "ADV",
+ "round": 5,
+ "attacks": [
+  {
+   "attack_id": "ADV-R5-M8",
+   "target_thesis_id": "MAC-20261110-IEF-R4-BASE",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "The R4 revision creates the fill-dependent-bracket defect that ADV-R3-Q8 raised against QNT. TP 92.27 and stop 91.31 are fixed while the fill floats in the band [91.55, 92.03]. Zero-drift P(TP before stop) ~ d_stop/(d_stop+d_tp) runs from 0.24/0.96 = 0.25 at a 91.55 fill to 0.72/0.96 = 0.75 at a 92.03 fill. The constant p 0.5 is therefore miscalibrated for most fills, and the Brier score on the scored y measures where the open landed. Payoff and P(YES) also move in opposite directions: at a 92.03 fill the win is +0.24 and the loss -0.72. Fix: express p as a function of the fill, or anchor TP and stop symmetrically to the fill.",
+   "p_materializes": 0.5,
+   "resolution": "Using the actual 14:30 UTC fill, compute the zero-drift d_stop/(d_stop+d_tp) with d_stop = fill-91.31 and d_tp = 92.27-fill. The attack holds if it differs from 0.5 by more than 0.10, i.e. the fill is outside ~[91.69, 91.89]."
+  },
+  {
+   "attack_id": "ADV-R5-Q8p",
+   "target_thesis_id": "QNT-2026-11-10-R3-IEF-long",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "Pointer, not a new attack: ADV-R4-Q8c on this live id is still unanswered. The R4 delta has no QNT defence, concession or revision. Under D-156 rule 3 an unanswered material attack eliminates the thesis unless it is revised."
+  },
+  {
+   "attack_id": "ADV-R5-M9n",
+   "target_thesis_id": "MAC-20261110-IEF-R4-BASE",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "The fallback y (IEX close > IEX 14:30 open when no order is placed) is a different event from the trade y, scored under the same p 0.5. That is acceptable at zero drift (both ~0.5), but JUI should record which branch scored. Not decision-changing."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": []
+}

@@ -1,0 +1,22 @@
+{
+  "role": "ADV",
+  "thesis_id": "QNT-2026-11-09-r0c-UUP-long",
+  "round": 3,
+  "attacks_sha256": "b7c756eece3872069c2d136d29eb052703c2458f725e3d088b64c8367391a8f4",
+  "objection": "R3 convergence check. No new material objection, no new evidence id, no probability change requested. Residual (monitor only): single-sleeve concentration in USD; UUP base se 0.042 means the bet is a protocol bet at the base rate, not demonstrated skill; EUR short crowding (CFTC TFF) is a squeeze risk handled by the stop. IEF/TLT recent base < 0.5 noted for future days (catalogue candidate).",
+  "fresh_context": true,
+  "lenses": {
+    "correct": {
+      "material": false,
+      "note": "p at base; vehicle chosen by the tool base"
+    },
+    "current": {
+      "material": false,
+      "note": "live quote gate + gap skip"
+    },
+    "source_real": {
+      "material": false,
+      "note": "all ids in the packet"
+    }
+  }
+}

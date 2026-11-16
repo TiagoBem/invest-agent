@@ -1,0 +1,10 @@
+{
+ "role": "RSK",
+ "round": 7,
+ "doctrine": "2026-11-09-f881049929ac",
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "notes": "No attacks on RSK. MAC-20261110-IEF-R4-BASE withdrawn; sole survivor QNT-2026-11-10-R5-IEF-close (p 0.5, no order, size 0). Non-material remark: its kind is still 'trade' while it states no order; RSK will size it at 0 (veto, net edge after modelled cost <= 0, profile rule 2) with stop_price = invalidation 91.43 (D-160) if it is the winner. No new material attack. Limits unchanged."
+}

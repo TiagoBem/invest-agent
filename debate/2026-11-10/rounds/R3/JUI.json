@@ -1,0 +1,33 @@
+{
+ "role": "JUI",
+ "round": 3,
+ "attacks": [
+  {
+   "attack_id": "JUI-R3-A1",
+   "target_thesis_id": "QNT-2026-11-10-R2-IEF-long",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "The R2 resolution is path-dependent: it needs the 14:30 UTC open (void band [91.61, 91.97] and fill), the intraday order of a touch of 92.15 versus 91.43, and the close. The only price source the thesis cites, T:price:series:iex:IEF, is described in the packet as 'IEX HIST venue closes only. Alpaca series are not stored.' No open, high, low or ordering is in any cited evidence id. On 2026-11-09 the IEX HIST cache was also empty and 4 IEF forecasts ended unresolved. As written, y cannot be computed from the named sources except through a broker fill log that exists only if this thesis wins and is filled. Fix: name one source that prints open and intraday path for 2026-11-10, or resolve on closes only.",
+   "evidence_ids": [
+    "T:price:series:iex:IEF"
+   ],
+   "p_materializes": 0.6,
+   "resolution": "Right if at the 2026-11-10 settle this forecast is recorded unresolved/void for lack of an open or intraday path, or is settled from a source not named in the thesis. Wrong if it settles with y from a cited source that carries the open and the touch order."
+  },
+  {
+   "attack_id": "JUI-R3-A2",
+   "target_thesis_id": "QNT-2026-11-10-R2-IEF-long",
+   "lens": "base_rate",
+   "material": true,
+   "claim": "p = baseline = 0.5393 keeps the 5-obs 10y-yield proxy that the R2 ruling on ADV-R1-Q1 held inadmissible for this bracket event (different event and horizon, no printed base for it, no qualified direction channel). The new thesis id carries the same defect. Under D-144 p and baseline must be 0.5; at 0.5 the gross edge is 0 and the net is -2 bp on the assumed cost.",
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-09"
+   ],
+   "p_materializes": 0.9,
+   "resolution": "Right if 00_pacote.json prints no base rate for the IEF one-session bracket event (or 1-session IEF/10y direction) and no qualified channel scores it; then p and baseline = 0.5. Wrong if such a printed line exists."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": []
+}

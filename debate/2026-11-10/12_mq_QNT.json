@@ -1,0 +1,60 @@
+{
+ "role": "QNT",
+ "date": "2026-11-10",
+ "doctrine": "2026-11-09-f881049929ac",
+ "questions": {
+  "ust10y_vol_5d": {
+   "p": 0.6697,
+   "model_p_use": 0.6697,
+   "pit_climatology": 0.4922,
+   "evidence": [
+    "mq:ust10y_vol_5d:2026-11-09"
+   ],
+   "note": "Copied model p_use (verdict better); no evidence beyond the model to move it."
+  },
+  "eurusd_vol_5d": {
+   "p": 0.5913,
+   "model_p_use": 0.5913,
+   "pit_climatology": 0.4735,
+   "evidence": [
+    "mq:eurusd_vol_5d:2026-11-09"
+   ],
+   "note": "Copied model p_use (verdict better); no evidence beyond the model to move it."
+  },
+  "ust2y_vol_5d": {
+   "p": 0.6361,
+   "model_p_use": 0.6361,
+   "pit_climatology": 0.4813,
+   "evidence": [
+    "mq:ust2y_vol_5d:2026-11-09"
+   ],
+   "note": "Copied model p_use (verdict better); no evidence beyond the model to move it."
+  },
+  "us2s10s_vol_5d": {
+   "p": 0.6198,
+   "model_p_use": 0.6198,
+   "pit_climatology": 0.4874,
+   "evidence": [
+    "mq:us2s10s_vol_5d:2026-11-09"
+   ],
+   "note": "Copied model p_use (verdict better); no evidence beyond the model to move it."
+  },
+  "usdjpy_vol_5d": {
+   "p": 0.4298,
+   "model_p_use": 0.4298,
+   "pit_climatology": 0.4686,
+   "evidence": [
+    "mq:usdjpy_vol_5d:2026-11-09"
+   ],
+   "note": "Copied model p_use (verdict better); no evidence beyond the model to move it."
+  },
+  "ust10y_vol_5d_cpi": {
+   "p": null,
+   "status": "ABSENT in packet; not filled"
+  },
+  "eurusd_vol_5d_cpi": {
+   "p": null,
+   "status": "ABSENT in packet; not filled"
+  }
+ }
+}

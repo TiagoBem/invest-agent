@@ -21,6 +21,8 @@ def main(argv=None) -> int:
     ap.add_argument("--as-of", required=True)
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--no-rss", action="store_true")
+    ap.add_argument("--no-mq", action="store_true", help="skip the D-148 live model questions")
+    ap.add_argument("--no-mq-refresh", action="store_true", help="use the PIT cache on disk (no Treasury/ECB/NY Fed fetch)")
     a = ap.parse_args(argv)
     os.environ.setdefault("INVEST_AGENT_DAILY_BOX_ENV", "1")
     from agent.cli import maybe_load_box_env
@@ -51,6 +53,17 @@ def main(argv=None) -> int:
     inputs["information_cutoff"] = cutoff
     inputs["free_evidence"] = collect_live(base, a.as_of, fetch, cutoff, universe=inputs.get("universe"))
     inputs["free_evidence_refreshed_at_lisbon"] = cutoff
+    mq = None
+    if not a.no_mq:
+        # D-148: live model-only questions (Fed cut/hike 20d, 5d vol, 5d direction at climatology). With --write they
+        # are registered in debate/model_questions/ledger.jsonl before the debate and matured ones are settled.
+        from agent.evaluation import model_questions as MQ
+        mq = {"refresh": None if a.no_mq_refresh else MQ.refresh_cache()}
+        if a.write:
+            mq.update(MQ.run_day(base, a.as_of))
+        else:
+            mq["block"] = MQ.live_block(a.as_of)
+        inputs["free_evidence"] = {**(inputs["free_evidence"] or {}), "model_questions": mq["block"]}
     bundle, _ = B.build(base, inputs)
     bsha = sha256_hex(canonical_json(bundle))
     packet = build_day_packet(inputs, bundle, bsha)
@@ -71,7 +84,12 @@ def main(argv=None) -> int:
         dest.write_text(body)
     print(json.dumps({"packet": str(dest.relative_to(base)), "sha256": psha, "bundle_sha256": bsha, "cutoff": cutoff,
                       "rss": rss, "ecb_latest_policy_press": (packet.get("ecb_policy") or {}).get("latest_policy_press"),
-                      "gaps": packet.get("gaps")}, indent=1, default=str))
+                      "gaps": packet.get("gaps"),
+                      "model_questions": None if mq is None else {
+                          "status": mq["block"].get("status"), "gaps": mq["block"].get("gaps"),
+                          "register": mq.get("register"), "settle": mq.get("settle"), "portfolio": mq.get("portfolio"),
+                          "p_use": {q: v["p_use"] for q, v in (mq["block"].get("questions") or {}).items()}}},
+                     indent=1, default=str))
     return 0
 
 

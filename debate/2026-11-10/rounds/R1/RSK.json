@@ -1,0 +1,63 @@
+{
+ "role": "RSK",
+ "round": 1,
+ "doctrine": "2026-11-09-f881049929ac",
+ "defences": [],
+ "revisions": [],
+ "attacks": [
+  {
+   "attack_id": "RSK-R1-A1",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "lens": "sizing",
+   "material": true,
+   "claim": "Stop 91.55 is 0.24 below the 91.79 reference (~26 bp, ~0.68 x the thesis's own daily stdev 38.4 bp from T:price:rvol20:iex:IEF) in a high-vol regime (mq:ust10y_vol_5d p_use 0.6697, better) on a CPI day. A zero-drift reflection estimate gives touch probability ~2*Phi(-0.68) ~ 0.50 over a full day; the session is shorter but the 13:30 print plus elevated vol push it back up. The p=0.545 is P(close > entry), not P(target before stop), so the sized bet's win probability is materially below 0.545 and the edge per unit risk the size would rest on is overstated. RSK will size on p_stop_hit, not on p(close>entry).",
+   "p_materializes": 0.45,
+   "resolution": "Right if IEF trades at or below 91.55 (IEX/SIP) at any time between the 14:30 UTC entry fill and 21:00 UTC on 2026-11-10; wrong if it never trades at or below 91.55 in that window. Void if no entry (open outside [91.55, 92.27])."
+  },
+  {
+   "attack_id": "RSK-R1-A2",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "lens": "costs",
+   "material": true,
+   "claim": "Edge after costs is not shown positive. expected_move_bps 3.5 = (2p-1) x 38.4 uses the full distance from 0.5, but under D-144 the edge is the tilt over the base rate: +0.006 (tilt_reason), i.e. ~0.5 bp gross vs cost_bps 1.5. The base rate 0.539 itself is a 5-day 10y-yield proxy (baseline_note), not a printed 1-session IEF open-to-close rate, so it cannot be counted as edge for this horizon. With the tilt channel (mq:cpi_mm_accel_cle) scoring the print and not the bond reaction, and cpi_mm_above_nowcast at climatology 0.5613 leaning against, net expected P&L after the 1.5 bp cost is <= 0. Per RSK profile rule 2, size 0 (veto) if this stands.",
+   "p_materializes": 0.6,
+   "resolution": "Right if the realised paper P&L of this trade on 2026-11-10 (fill to exit, net of the modelled 1.5 bp cost) is <= 0, or if no qualified channel scoring IEF 1-session direction is cited by R2; wrong if realised net P&L > 0."
+  },
+  {
+   "attack_id": "RSK-R1-A3",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "Resolution (win iff close > fill) and refutation (also refuted if it trades at/below 91.55) disagree: a stop-out followed by a close above entry scores a win while the trade lost. Align resolution with the stop (stopped = loss) before sizing; D-160 ties RSK stop_price to 91.55.",
+   "resolution": "Fixed if R2 states that a touch of 91.55 before the close resolves as a loss."
+  },
+  {
+   "attack_id": "RSK-R1-A4",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "lens": "costs",
+   "material": true,
+   "claim": "The thesis's own edge_after_cost_bps_note gives ~2.3 bp gross and ~0 after the assumed 2 bp cost, and the 2 bp is an assumption (cost_basis), not a printed cost line. RSK profile rule 2: size 0 (veto) when edge after costs is not positive. Further, p=0.53 is P(close > 91.79 prior close), not P(target 92.15 before stop 91.43) from the 14:30 entry, so the (2p-1)*39 bp formula does not describe the bracket trade's payoff. As written it cannot be sized above 0.",
+   "p_materializes": 0.6,
+   "resolution": "Right if the realised paper P&L of this trade on 2026-11-10 (fill to exit, net of 2 bp) is <= 0, or if no printed cost line and no qualified 1-session direction channel are cited by R2; wrong if realised net P&L > 0."
+  },
+  {
+   "attack_id": "RSK-R1-A5",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "Question and resolution score IEF close vs the 2026-11-09 close (91.79), but the trade enters at the 14:30 UTC open after the 13:30 CPI print. The scored outcome includes the overnight/CPI gap that the trade does not hold, so the thesis can score YES while the trade loses (gap up, fade) or NO while it wins. The probability being scored is not the probability being sized.",
+   "p_materializes": 0.3,
+   "resolution": "Right if on 2026-11-10 sign(IEX close - 91.79) differs from sign(IEX close - entry fill at/after 14:30 UTC), or the trade is stopped at 91.43 while the close is > 91.79; wrong otherwise."
+  },
+  {
+   "attack_id": "RSK-R1-A6",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "lens": "sizing",
+   "material": true,
+   "claim": "Stop 91.43 is ~39 bp (~1.0 x daily stdev 38.4 bp) below the reference in a regime both vol channels call elevated (ust10y_vol_5d 0.6697, ust2y_vol_5d 0.6361, better) on a CPI day; zero-drift touch estimate ~0.3. High vol p_use is a reason to cut size or widen the stop, never to add; the risk per share must be sized from this stop with p_stop_hit, not from p(close up).",
+   "p_materializes": 0.33,
+   "resolution": "Right if IEF trades at or below 91.43 (IEX/SIP) between the entry fill and 21:00 UTC on 2026-11-10; wrong otherwise. Void if no entry."
+  }
+ ],
+ "notes": "RSK has no live thesis. Attacks are on risk lenses only (sizing, costs, scoreability); no asset choice for return reasons. Touch probabilities are derived from packet numbers in the theses (rvol20, stop distances) by a zero-drift reflection approximation, not tool-printed. Limits ALPACA-PAPER-001 / Protocol 002 unchanged (<=5% weight, <=0.5% risk, day-trade)."
+}

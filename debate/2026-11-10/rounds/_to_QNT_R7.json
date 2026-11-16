@@ -1,0 +1,44 @@
+{
+ "attacks_on_you": [
+  {
+   "attack_id": "MAC-R6-A1",
+   "by": "MAC",
+   "claim": "Stale fields after the close-only revision: refutation still reads 'stop hit first, or close <= fill without target', exit still describes a bracket, and range_note still cites the void band, all contradicting the close-only resolution and size 0. Clean-up only; resolution and resolution_source are what count.",
+   "lens": "scoreability",
+   "material": false,
+   "target_thesis_id": "QNT-2026-11-10-R5-IEF-close"
+  },
+  {
+   "attack_id": "ADV-R6-Q10",
+   "by": "ADV",
+   "claim": "The R5 thesis contradicts itself on what is scored and whether anything trades. The resolution is closes only (IEX close > 91.79, no fill, no VOID). But refutation still reads 'stop hit first, or close <= fill without target', range_note still cites the void band, exit still specifies a bracket TP 92.15 / stop 91.43, and kind is still 'trade' with target and invalidation. Two scoring rules disagree whenever IEF touches 91.43 and then closes > 91.79. If this thesis wins the head-to-head, finalize copies target.price 92.15 into orders_intent.target_price while sizing says 'no order', which leaves an ambiguous order intent. A size-0 forecast should be kind non-trade (or the trade fields should be removed), and refutation should match resolution.",
+   "lens": "scoreability",
+   "material": true,
+   "p_materializes": 0.85,
+   "resolution": "The attack holds if QNT's live thesis at the close of the debate still has a refutation or exit clause that references a fill, a stop touch or a bracket while resolution is closes-only, or still has kind 'trade' with sizing 'no order'. It fails if QNT aligns these fields.",
+   "target_thesis_id": "QNT-2026-11-10-R5-IEF-close"
+  },
+  {
+   "attack_id": "JUI-R6-N1",
+   "by": "JUI",
+   "claim": "resolution_source is T:price:series:iex:IEF but that id is not in evidence_ids (only T:price:validated:iex:IEF:2026-11-09 is). Housekeeping: add it so the settle source is a cited id. Scoreability otherwise passes: closes-only event, one named source that carries the field.",
+   "lens": "evidence_real",
+   "material": false,
+   "target_thesis_id": "QNT-2026-11-10-R5-IEF-close"
+  }
+ ],
+ "history_since_last": [
+  {
+   "event": "withdrawn",
+   "round": 6,
+   "thesis_id": "MAC-20261110-IEF-R4-BASE"
+  }
+ ],
+ "live_theses_of_others": {},
+ "phase": "R7",
+ "role": "QNT",
+ "rule": "Defend each attack on your theses (rebut with evidence, concede, or revise with a new thesis_id); attack the others' live theses as hard as possible (lenses: lookahead, base_rate, evidence_real, horizon, sizing, costs, scoreability, mechanism). A material attack carries p_materializes and a resolution rule. Repeated attacks do not count. Write R<n>/<ROLE>.json.",
+ "your_live_theses": [
+  "QNT-2026-11-10-R5-IEF-close"
+ ]
+}

@@ -16,7 +16,10 @@ def main(argv: list[str] | None = None) -> int:
     doc = ensure_recent(args.through, fetch=args.fetch)
     json.dump(doc, sys.stdout, indent=1)
     sys.stdout.write("\n")
-    return 0 if not doc.get("errors") else 2
+    # 0 = up to date, 2 = a real error, 3 = only the newest session is not published yet (D-149)
+    if doc.get("errors"):
+        return 2
+    return 3 if doc.get("pending") else 0
 
 
 if __name__ == "__main__":

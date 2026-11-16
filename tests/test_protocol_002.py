@@ -234,5 +234,38 @@ class Protocol002(unittest.TestCase):
         self.assertFalse(any("postmortem" in v for v in risk.check_order(o, ctx, risk.LIMITS)))
 
 
+
+    def test_tactical_stop_uses_live_ask_not_thin_daily_bar(self):
+        """9 Nov UUP: stop 29.04 sat above thin IEX dailyBar 29.025 but below live ask 29.05.
+        The cycle must pass the ask into risk as fresh_price so the stop is not voided."""
+        self._intent(symbol="UUP", weight=0.00179, stop_price=29.04,
+                     pre_debate_p=0.54, post_debate_p=0.5108,
+                     change_reason="tool base; no second channel", new_evidence=[])
+        fa = FakeAlpaca()
+        fa.prices["UUP"] = 29.025
+        fa.quotes = {"UUP": {"bp": 29.04, "ap": 29.05, "t": "2026-10-21T22:25:00Z"}}
+        out = self.cycle(fa, session_phase="open").run()
+        self.assertFalse(out["killed"], out["recon"])
+        tac = [p for p in out["plan"] if p["symbol"] == "UUP" and p["side"] == "buy"]
+        self.assertEqual(len(tac), 1, out["blocked"])
+        self.assertAlmostEqual(tac[0]["stop_price"], 29.04, places=4)
+        self.assertAlmostEqual(tac[0]["fresh_price"], 29.05, places=4)
+        self.assertFalse(any(b.get("symbol") == "UUP" for b in out["blocked"]), out["blocked"])
+
+    def test_tactical_stop_still_voids_when_live_ask_at_or_below_stop(self):
+        """RSK entry gate: if the live ask has already fallen through the stop, do not buy."""
+        self._intent(symbol="UUP", weight=0.00179, stop_price=29.04,
+                     pre_debate_p=0.54, post_debate_p=0.5108,
+                     change_reason="tool base; no second channel", new_evidence=[])
+        fa = FakeAlpaca()
+        fa.prices["UUP"] = 29.025
+        fa.quotes = {"UUP": {"bp": 28.90, "ap": 28.92, "t": "2026-10-21T22:25:00Z"}}
+        out = self.cycle(fa, session_phase="open").run()
+        self.assertFalse(any(p["symbol"] == "UUP" and p["side"] == "buy" for p in out["plan"]))
+        self.assertTrue(any(b.get("symbol") == "UUP" and "not below entry" in b.get("reason", "")
+                            for b in out["blocked"]), out["blocked"])
+
+
+
 if __name__ == "__main__":
     unittest.main()

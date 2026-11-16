@@ -129,9 +129,9 @@ def base_rate_section(role: str, doc: dict | None) -> str:
 LEVERS_FOCUS = {
     "QNT": ("ust10y_vol_5d", "eurusd_vol_5d", "ust10y_band80", "eurusd_band80", "ust10y_dir_5d", "eurusd_dir_5d",
             "ust10y_dir_20d", "eurusd_dir_20d"),
-    "MAC": ("fed_hike_20d", "fed_cut_20d", "cpi_yoy_up", "ust10y_dir_20d", "eurusd_dir_20d"),
+    "MAC": ("fed_hike_20d_pool", "fed_cut_20d_pool", "fed_hike_20d", "fed_cut_20d", "cpi_yoy_up", "ust10y_dir_20d", "eurusd_dir_20d"),
     "ADV": ("ust10y_dir_5d", "eurusd_dir_5d", "ust10y_dir_20d", "eurusd_dir_20d", "fed_hike_20d", "fed_cut_20d"),
-    "JUI": ("ust10y_vol_5d", "ust10y_band80", "fed_hike_20d", "fed_cut_20d", "cpi_yoy_up", "ust10y_dir_5d"),
+    "JUI": ("ust10y_vol_5d", "ust10y_band80", "fed_hike_20d_pool", "fed_cut_20d_pool", "cpi_yoy_up", "ust10y_dir_5d"),
     "RSK": ("ust10y_vol_5d", "eurusd_vol_5d", "ust10y_band80", "eurusd_band80"),
     "EXE": ("ust10y_vol_5d", "eurusd_vol_5d"),
 }
@@ -162,6 +162,44 @@ def levers_section(role: str, doc: dict | None) -> str:
     out.append("- Direction combiners (stack / Brier-weighted pool / temperature / gate): "
                + (", ".join(promo) + " promotable" if promo else "none promotable; direction stays at ACTUAL / base rate"))
     out += ["", "- " + LEVERS_USE[role]]
+    return "\n".join(out) + "\n" + live_questions_section(role, doc)
+
+
+# D-148: live model-only questions (packet key `model_questions`, evidence ids mq:<question>:<made>).
+LIVE_USE = {
+    "QNT": "Cite mq:ust10y_vol_5d / mq:eurusd_vol_5d p_use for the expected-move regime. Direction: mq:*_dir_5d p_use is "
+           "the PIT base rate; a direction probability away from it needs packet evidence beyond momentum.",
+    "MAC": "Before any Fed-path claim, copy mq:fed_cut_20d_pool / mq:fed_hike_20d_pool p_use as your probability for "
+           "'FOMC target lower / higher 20 observations after made'; deviate only with a cited evidence id that is "
+           "newer than `made` (e.g. a statement or Polymarket move) and say by how much.",
+    "ADV": "Attack any thesis whose Fed or vol probability deviates from mq:* p_use without a newer cited evidence id, "
+           "and any direction probability away from the base rate built on momentum.",
+    "JUI": "Every day: confirm the mq:* forecasts are in debate/model_questions/ledger.jsonl (registered before the "
+           "debate, sha256), score settled ones from scoreboard.json by their own BSS, and report the portfolio BSS "
+           "(each question once). Never report the raw pooled Brier as skill.",
+    "RSK": "High mq:*_vol_5d p_use = wider expected moves: smaller size or wider stops. A low mq:fed_* p_use is not a "
+           "licence for size.",
+    "EXE": "Context only; size comes from RSK.",
+}
+
+
+def live_questions_section(role: str, doc: dict | None) -> str:
+    pf = (doc or {}).get("portfolio") or {}
+    full = (doc or {}).get("questions_full_corpus") or {}
+    out = ["", "## Live model questions (D-148, scoreable every day)", "",
+           "Packet `model_questions` (mq:<question>:<made>), registered in debate/model_questions/ledger.jsonl before "
+           "the debate and scored by JUI when the label exists. Fed questions add the published FOMC schedule "
+           "(equal pool with the D-146 learner)."]
+    for k in ("fed_cut_20d_pool", "fed_hike_20d_pool", "ust10y_vol_5d", "eurusd_vol_5d", "ust10y_dir_5d",
+              "eurusd_dir_5d"):
+        r = full.get(k)
+        if r and r.get("n"):
+            out.append(f"- {k}: BSS {r['bss']:+.3f} 2000-now (n {r['n']}, {r['verdict']})")
+    lv = pf.get("live_set_full_corpus") or pf.get("live_set")
+    if lv and lv.get("n_questions"):
+        out.append(f"- Portfolio BSS of the live set (each question once): {lv['portfolio_bss']:+.3f}; "
+                   "direction contributes 0 (climatology).")
+    out += ["", "- " + LIVE_USE[role]]
     return "\n".join(out) + "\n"
 
 

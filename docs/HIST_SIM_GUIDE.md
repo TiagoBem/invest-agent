@@ -280,6 +280,12 @@ Backtesting runs inside the simulation, not beside it. When a bet settles, `scri
 - **Conformal:** adaptive conformal inference on the EWMA-scaled change, nominal 80%, coverage reported.
 - **Runner (next restart):** host packet `model_questions` (`bt:levers`) with p_model, PIT climatology, p_use and BSS so far; forecasts made strictly before the as-of day. `progress_advanced.json` carries `brier_levers`.
 
+### 7.5 FOMC schedule, GDELT archive and portfolio BSS (D-148)
+
+- `python3 -m scripts.historical_sim.prepare_events --fetch` → `agg/fomc_calendar.json` (scheduled decision days only are features). `--gdelt-zip <GDELT.MASTERREDUCEDV2.1979-2013.zip>` (HTTPS download from data.gdeltproject.org; the plain-HTTP endpoint returns 500) → `agg/gdelt_daily.json` (event date + 1 day publication; research PIT status).
+- New questions in `brier_levers.py`: `fed_*_20d_cal`, `fed_*_20d_pool`, `*_vol_5d_cal`, `*_dir_5d_g`, `*_vol_5d_g`. Only the Fed pool is used live; the others are reported.
+- `--full` adds `questions_full_corpus` (2000 to the newest label); `portfolio` gives BSS with each question weighted once. The packet block `bt:levers` is unchanged in shape.
+
 ---
 
 ## 8. From simulation to the live team: expertise distillation and injection

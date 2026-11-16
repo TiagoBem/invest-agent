@@ -54,6 +54,55 @@ def _str(doc: dict, key: str, errors: list[str]) -> None:
         errors.append(f"{key} must be a non-empty string")
 
 
+
+def validate_pitch_levels(doc: dict, errors: list[str], *, required: bool) -> None:
+    """D-160 stock-pitch levels: target {price, horizon}, invalidation price, catalysts, key_risks.
+
+    Tournament seal requires them on every trade thesis. Legacy live 10_tese_* files stay readable:
+    when required=False, a partial pitch is rejected but a fully absent pitch is allowed.
+    """
+    target = doc.get("target")
+    inv = doc.get("invalidation")
+    cats = doc.get("catalysts")
+    risks = doc.get("key_risks")
+    present = any(x is not None for x in (target, inv, cats, risks))
+    if not required and not present:
+        return
+    if not isinstance(target, dict):
+        errors.append("target must be an object {price, horizon}")
+    else:
+        try:
+            price = float(target["price"])
+            if price <= 0:
+                errors.append("target.price must be > 0")
+        except (KeyError, TypeError, ValueError):
+            errors.append("target.price must be a number > 0")
+        if not isinstance(target.get("horizon"), str) or not target.get("horizon", "").strip():
+            errors.append("target.horizon must be a non-empty string")
+    try:
+        inv_f = float(inv)
+        if inv_f <= 0:
+            errors.append("invalidation must be > 0")
+    except (TypeError, ValueError):
+        errors.append("invalidation must be a number > 0")
+        inv_f = None
+    if not isinstance(cats, list) or not cats or not all(isinstance(x, str) and x.strip() for x in cats):
+        errors.append("catalysts must be a non-empty list of short strings")
+    if not isinstance(risks, list) or not risks or not all(isinstance(x, str) and x.strip() for x in risks):
+        errors.append("key_risks must be a non-empty list of short strings")
+    direction = doc.get("direction")
+    if inv_f is not None and isinstance(target, dict):
+        try:
+            tp = float(target["price"])
+        except (KeyError, TypeError, ValueError):
+            tp = None
+        if tp is not None:
+            if direction == "long" and not (tp > inv_f):
+                errors.append("long thesis: target.price must be above invalidation")
+            if direction == "short" and not (tp < inv_f):
+                errors.append("short thesis: target.price must be below invalidation")
+
+
 def validate_thesis(doc: dict) -> dict:
     errors: list[str] = []
     if doc.get("role") not in ("QNT", "MAC"):
@@ -75,6 +124,9 @@ def validate_thesis(doc: dict) -> dict:
             errors.append("abstain_reason must be no_capital_under_brakes:<brake> or hold_thesis:<id>")
     elif doc.get("direction") not in ("long", "short"):
         errors.append("direction must be long or short unless abstaining under the two allowed reasons")
+    else:
+        # D-160: shape-check when present; tournament path enforces required=True
+        validate_pitch_levels(doc, errors, required=False)
     if errors:
         raise SchemaError(errors)
     return doc
@@ -209,6 +261,12 @@ def validate_orders_intent(doc: dict) -> dict:
             for key in ("symbol", "thesis_id", "stop_price", "pre_debate_p", "post_debate_p"):
                 if key not in row:
                     errors.append(f"orders[{i}] missing {key}")
+            if "target_price" in row:
+                try:
+                    if float(row["target_price"]) <= 0:
+                        errors.append(f"orders[{i}] target_price must be > 0")
+                except (TypeError, ValueError):
+                    errors.append(f"orders[{i}] target_price must be a number")
     if errors:
         raise SchemaError(errors)
     return doc

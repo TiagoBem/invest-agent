@@ -151,9 +151,10 @@ def fetch_treasury(cache: Path) -> dict:
             "note": "Treasury daily par-yield CSV is empty before 1990 (verified 1980 and earlier return 0 bytes). Not filled from FRED."}
 
 
-def fetch_ecb(cache: Path) -> dict:
+def fetch_ecb(cache: Path, force: bool = False) -> dict:
+    """force (D-148 live refresh): re-download the full ECB history; a failed fetch keeps the previous file."""
     dest = cache / "agg" / "eurusd.json"
-    if dest.exists() and dest.stat().st_size > 10:
+    if not force and dest.exists() and dest.stat().st_size > 10:
         rows = json.loads(dest.read_text(encoding="utf-8"))
         return {"ok": True, "n": len(rows), "cached": True, "first": rows[0]["obs"], "last": rows[-1]["obs"]}
     try:

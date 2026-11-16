@@ -1,0 +1,41 @@
+{
+  "role": "QNT",
+  "responds_to": "20_critica_ADV_QNT.json",
+  "responds_to_sha256": "c1200157c6aac259e97210d281d5e5d5899a4708de71e62767a2b6bc9354ac9d",
+  "thesis_id": "QNT-2026-11-09-r0b-IEF-long",
+  "actions": [
+    {
+      "adv_point": 1,
+      "fix": "incorporated: p 0.53 -> 0.5054"
+    },
+    {
+      "adv_point": 2,
+      "fix": "accepted open: 1y regime kept as risk"
+    },
+    {
+      "adv_point": 3,
+      "fix": "accepted open"
+    },
+    {
+      "adv_point": 4,
+      "fix": "accepted"
+    },
+    {
+      "adv_point": 5,
+      "fix": "accepted counter"
+    },
+    {
+      "adv_point": 6,
+      "fix": "incorporated: floor size"
+    },
+    {
+      "adv_point": 7,
+      "fix": "accepted"
+    }
+  ],
+  "p_change": {
+    "from": 0.53,
+    "to": 0.5054,
+    "baseline": 0.5054
+  }
+}

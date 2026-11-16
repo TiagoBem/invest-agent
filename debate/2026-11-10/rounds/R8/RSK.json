@@ -1,0 +1,10 @@
+{
+ "role": "RSK",
+ "round": 8,
+ "doctrine": "2026-11-09-f881049929ac",
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "notes": "No attacks on RSK. Sole survivor QNT-2026-11-10-R7-IEF-close is now kind non_trade, p 0.5, with no invalidation or target. A non_trade carries no order, so RSK sizes it at 0 (veto=true, qty 0, max_loss 0): there is no invalidation for stop_price under D-160, and net edge after modelled cost is <= 0 (profile rule 2). No new material attack. Limits unchanged."
+}

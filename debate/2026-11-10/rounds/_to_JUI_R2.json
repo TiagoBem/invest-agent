@@ -1,0 +1,117 @@
+{
+ "attacks_on_you": [],
+ "history_since_last": [],
+ "live_theses_of_others": {
+  "MAC-20261110-IEF-CPIDECEL": {
+   "abstain": false,
+   "baseline": 0.539,
+   "baseline_note": "1 - p_use(ust10y_dir_5d)=1-0.4607 (PIT climatology of 10y yield up over 5d; used as proxy for bond-up since no 1d base rate is printed).",
+   "catalysts": [
+    "BLS CPI Oct-2026 at 13:30 UTC (headline/core m/m vs Sep 0.6485/0.3348 and vs nowcast 0.242/0.211)",
+    "BLS Real Earnings 13:30 UTC (same release slot)"
+   ],
+   "cost_bps": 1.5,
+   "direction": "long",
+   "evidence_ids": [
+    "mq:cpi_mm_accel_cle:2026-11-09",
+    "mq:cpicore_mm_accel_cle:2026-11-09",
+    "mq:cpi_mm_above_nowcast:2026-11-09",
+    "mq:ust10y_dir_5d:2026-11-09",
+    "mq:ust10y_vol_5d:2026-11-09",
+    "T:nowcast:cle:cpi_mm:2026-10",
+    "T:nowcast:cle:core_cpi_mm:2026-10",
+    "T:macro:bls:CUSR0000SA0:2026-09",
+    "T:macro:bls:CUSR0000SA0L1E:2026-09",
+    "T:price:validated:iex:IEF:2026-11-09",
+    "T:price:atr20:iex:IEF",
+    "T:price:rvol20:iex:IEF",
+    "T:rates:ust:10Yr:2026-11-09"
+   ],
+   "exit": "Stop 91.55; take-profit 92.27; otherwise market-on-close / flat by 21:00 UTC.",
+   "expected_move_bps": 3.5,
+   "expected_move_note": "(2p-1) x IEF daily stdev 38.4bp (T:price:rvol20:iex:IEF 0.003838) ~ 3.5bp",
+   "horizon": "intraday 2026-11-10, entry 14:30 UTC open, flat by 21:00 UTC (day-trade, Protocol 002)",
+   "invalidation": 91.55,
+   "invalidation_basis": "91.79 - 0.5 x ATR20 (0.24); RSK stop_price must equal 91.55",
+   "key_risks": [
+    "Print above the nowcast: cpi_mm_above_nowcast climatology 0.5613 means upside surprises are the more frequent outcome; a hot-vs-nowcast print reprices the Dec hike (Polymarket hike context ~0.84 vs model 0.1435) and sells IEF",
+    "Deceleration already priced: the Cleveland nowcast is public; the open at 14:30 UTC already reflects the 13:30 print, so the edge may be in the gap, not the session",
+    "Direction skill not promoted: ust10y_dir_5d verdict worse, so p is near base rate",
+    "Gap through levels: open outside [91.55, 92.27] voids entry",
+    "ust10y_vol_5d p_use 0.6697 (high vol regime): a 0.5 ATR stop can be hit by noise"
+   ],
+   "kind": "trade",
+   "mechanism": "The Oct-2026 CPI prints at 13:30 UTC today. The Sep print was hot (headline 0.6485% m/m, core 0.3348%; T:macro:bls:*:2026-09). Cleveland nowcasts for Oct are 0.242 headline / 0.211 core. The qualified model question cpi_mm_accel_cle (verdict better, BSS 0.228, t_hac -7.66, n=155) gives P(headline accelerates)=0.2249, so P(deceleration)~0.78; core accel p_use 0.4397 (better). A decelerating print after a hot month lowers near-term inflation pressure on a curve where 10y is 4.88%, which leans 10y yields down and IEF (7-10y) up over the session. Rates/bonds shape, not the blocked 'rates up -> USD up' shape. Honest limit: the 5d direction question ust10y_dir_5d is NOT promoted (verdict worse) and the CPI accel channel scores the print, not the bond reaction; a public nowcast is partly priced, and the intraday reaction follows the surprise vs expectations, for which cpi_mm_above_nowcast is not_demonstrated (climatology 0.5613 leans to prints ABOVE nowcast). Hence only a small tilt over the base rate.",
+   "p": 0.545,
+   "pre_debate_p": 0.545,
+   "question": "Will IEF close the 2026-11-10 regular session (21:00 UTC) above its entry price at the 14:30 UTC open?",
+   "refutation": "Refuted if IEF closes 2026-11-10 at or below entry, or trades at/below 91.55; mechanism refuted specifically if Oct headline CPI m/m >= 0.6485 (acceleration) or prints above 0.242 nowcast with IEF down.",
+   "resolution": "Win if the IEF regular-session close on 2026-11-10 (IEX/SIP) > fill price of the entry at/after 14:30 UTC; loss otherwise. Void (no entry) if the 14:30 UTC open is outside [91.55, 92.27].",
+   "role": "MAC",
+   "symbol": "IEF",
+   "target": {
+    "basis": "last close 91.79 + 1.0 x ATR20 0.477",
+    "horizon": "2026-11-10 21:00 UTC (session close)",
+    "price": 92.27
+   },
+   "thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "tilt_reason": "+0.006 over base from qualified channel mq:cpi_mm_accel_cle (better); small because transmission print->bond move is not itself scored."
+  },
+  "QNT-2026-11-10-R0-IEF-long": {
+   "abstain": false,
+   "baseline": 0.5393,
+   "catalysts": [
+    "BLS CPI Oct-2026 release 2026-11-10T13:30Z (vehicles.next_events)",
+    "BLS Real Earnings 2026-11-10T13:30Z"
+   ],
+   "cost_basis": "ASSUMPTION, no cost line in the packet: liquid Treasury ETF round-trip on paper; RSK/ADV may replace with a printed cost.",
+   "cost_bps": 2,
+   "direction": "long",
+   "edge_after_cost_bps_note": "Symmetric 39 bps target/stop with p 0.53 gives (2p-1)*39 = ~2.3 bps gross, ~0 after the 2 bps assumed cost: near-baseline bet, size minimal.",
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-09",
+    "mqml:ust10y_dir_5d:rf:2026-11-09",
+    "mq:ust10y_vol_5d:2026-11-09",
+    "mqml:ust10y_vol_5d:rf:2026-11-09",
+    "mqml:ust10y_vol_5d:xgb:2026-11-09",
+    "mq:ust2y_vol_5d:2026-11-09",
+    "mq:cpi_mm_accel_cle:2026-11-09",
+    "mq:cpi_mm_above_nowcast:2026-11-09",
+    "mq:fed_hike_20d_pool:2026-11-06",
+    "T:price:series:iex:IEF",
+    "T:price:atr20:iex:IEF",
+    "T:price:rvol20:iex:IEF"
+   ],
+   "exit": "Take profit at 92.15, stop at 91.43 (RSK stop_price must equal), else flat at session close before 21:00 Lisbon.",
+   "expected_move_basis": "IEF ATR20 pct_of_close 0.005199 (T:price:atr20:iex:IEF); vol regime elevated: ust10y_vol_5d p_use 0.6697 and ust2y_vol_5d 0.6361 vs climatology ~0.49/0.48 (both better).",
+   "expected_move_bps": 52,
+   "horizon": "1 session (day-trade, flat by 21:00 Lisbon)",
+   "invalidation": 91.43,
+   "key_risks": [
+    "CPI m/m above the Cleveland nowcast (0.242) is slightly more likely than not at climatology 0.5613 (mq:cpi_mm_above_nowcast) -> yields up, IEF down",
+    "Hawkish path: mq:fed_hike_20d_pool p_use 0.1435 above climatology 0.1156; Polymarket Dec-2026 hike 0.84 vs model 0.1435 in policy_odds_disagreement (context only, not a channel) - if the market is right, duration sells off",
+    "Horizon mismatch: base rate printed for 5 obs, thesis resolves on 1 session; no intraday base rate printed in this packet",
+    "Elevated vol regime (ust10y/ust2y vol_5d better > climatology) makes a stop-out at 91.43 more likely than in a calm regime",
+    "IEX venue close vs consolidated; H.15 session 2026-11-06 stale vs cutoff"
+   ],
+   "kind": "trade",
+   "mechanism": "Outside view only. Printed PIT base rate for US10y yield higher in 5 obs is 0.4607 (mq:ust10y_dir_5d:2026-11-09, verdict worse for the model, so p_use = climatology), i.e. yield-not-up 0.5393: a duration long carries the base-rate side. No qualified direction channel (ust10y_dir_5d rf/xgb promoted=false). CPI today: promoted mq:cpi_mm_accel_cle p_use 0.2249 (better) says the Oct m/m print is likely below the prior 0.649, but the surprise-sign question mq:cpi_mm_above_nowcast is at climatology 0.5613 (not_demonstrated), so the deceleration is already in the nowcast and gives no direction tilt. No momentum used (D-155). p shrunk from 0.539 toward 0.5 because the printed rate is 5-obs, not one session.",
+   "p": 0.53,
+   "pre_debate_p": 0.53,
+   "question": "IEF IEX close 2026-11-10 > IEF IEX close 2026-11-09 (91.79)?",
+   "refutation": "Wrong if IEF closes 2026-11-10 at or below 91.79, or touches 91.43 intraday (stop).",
+   "resolution": "Scored YES if T:price:series:iex:IEF close for session 2026-11-10 > 91.79; flat (equal print) = NO.",
+   "role": "QNT",
+   "symbol": "IEF",
+   "target": {
+    "horizon": "close 2026-11-10 (by 21:00 Lisbon)",
+    "price": 92.15
+   },
+   "thesis_id": "QNT-2026-11-10-R0-IEF-long"
+  }
+ },
+ "phase": "R2",
+ "role": "JUI",
+ "rule": "Defend each attack on your theses (rebut with evidence, concede, or revise with a new thesis_id); attack the others' live theses as hard as possible (lenses: lookahead, base_rate, evidence_real, horizon, sizing, costs, scoreability, mechanism). A material attack carries p_materializes and a resolution rule. Repeated attacks do not count. Write R<n>/<ROLE>.json.",
+ "your_live_theses": []
+}

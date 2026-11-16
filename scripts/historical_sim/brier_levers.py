@@ -64,7 +64,7 @@ if str(_REPO) not in sys.path:
     sys.path.insert(0, str(_REPO))
 from agent.hypotheses.multiple_testing import _hac_sd, romano_wolf  # noqa: E402
 
-BL_VERSION = "hist-sim-brier-levers-1"
+BL_VERSION = "hist-sim-brier-levers-3"  # D-153: extra questions; D-146/D-148 rows unchanged
 # fixed in advance (D-146); not tuned on evaluated outcomes
 WINDOW = 250
 EWMA_LAMBDA = 0.94
@@ -151,21 +151,36 @@ def verdict(t: float | None, n: int) -> str:
 def walk(rows: list[dict], nfeat: int, naive: tuple[int, ...] = ()) -> list[dict]:
     """PIT online forecast. rows sorted by made; each has made, settle, x, y. Label released when settle <= made.
     `naive` = feature indices of a persistence-type reference learner (same updates), reported as a second
-    reference so that a BSS earned by plain persistence is not read as model skill."""
+    reference so that a BSS earned by plain persistence is not read as model skill.
+
+    D-148: a row may carry `g` (a group known at the made-day, e.g. "a scheduled FOMC decision falls in the window").
+    The model offset is then the PIT climatology of that group (`cclim`, once the group has MIN_CLIM settled
+    labels; the unconditional climatology before), while `clim` (the BSS reference) stays unconditional and the
+    naive learner keeps the unconditional offset, so a gain from the calendar shows in BSS vs clim and vs naive.
+    A row with y None (open tail, label not yet known) is forecast and never enters any learner."""
     lm, nv, cl, pend, out = OnlineLogit(nfeat), OnlineLogit(len(naive)), Clim(), [], []
+    gcl: dict = {}
     for i, r in enumerate(rows):
         while pend and pend[0][0] <= r["made"]:
             _, j = heapq.heappop(pend)
             q = rows[j]
-            lm.update(q["x"], q["y"], logit(q["_clim"]))
+            lm.update(q["x"], q["y"], logit(q["_off"]))
             nv.update([q["x"][k] for k in naive], q["y"], logit(q["_clim"]))
             cl.add(q["y"])
+            if "g" in q:
+                gcl.setdefault(q["g"], Clim()).add(q["y"])
         c = cl.p()
         r["_clim"] = c
-        out.append({"made": r["made"], "settle": r["settle"], "y": r["y"], "clim": c, "half": 0.5,
-                    "p": lm.p(r["x"], logit(c)),
+        cc = c
+        if "g" in r:
+            g = gcl.get(r["g"])
+            cc = g.p() if g is not None and g.n >= MIN_CLIM else c
+        r["_off"] = cc
+        out.append({"made": r["made"], "settle": r["settle"], "y": r["y"], "clim": c, "half": 0.5, "cclim": cc,
+                    "p": lm.p(r["x"], logit(cc)),
                     "naive": nv.p([r["x"][k] for k in naive], logit(c)) if naive else c})
-        heapq.heappush(pend, (r["settle"], i))
+        if r["y"] is not None and r["settle"] is not None:
+            heapq.heappush(pend, (r["settle"], i))
     return out
 
 
@@ -191,8 +206,13 @@ def _asof(pts: list[tuple[str, float]], day: str):
 
 
 def series_questions(name: str, pts: list[tuple[str, float]], logret: bool,
-                     aux: list[tuple[str, float]] | None = None) -> dict[str, list[dict]]:
-    """Direction 5d/20d, 5d vol and 80% band rows for one daily series. Features use obs <= made only."""
+                     aux: list[tuple[str, float]] | None = None, *, fomc: list[str] | None = None,
+                     gdelt: "GdeltFeat | None" = None, open_tail: bool = False) -> dict[str, list[dict]]:
+    """Direction 5d/20d, 5d vol and 80% band rows for one daily series. Features use obs <= made only.
+    D-148: with `fomc` (scheduled decision days) adds `<name>_vol_5d_cal` (group = a scheduled FOMC decision in the
+    next 5 weekdays); with `gdelt` adds `<name>_dir_5d_g` / `<name>_vol_5d_g` (news-tone z-scores from event dates
+    strictly before the made-day). `open_tail` also emits the newest rows whose label is not yet known (y None),
+    which is what a live registration needs; default False leaves the D-146 rows unchanged."""
     obs = [o for o, _ in pts]
     v = [x for _, x in pts]
     ch = _chg(v, logret)  # ch[k] is the change ending at obs[k+1]
@@ -200,7 +220,12 @@ def series_questions(name: str, pts: list[tuple[str, float]], logret: bool,
     akeys = [o for o, _ in aux] if aux else []
     out: dict[str, list[dict]] = {f"{name}_dir_5d": [], f"{name}_dir_20d": [], f"{name}_vol_5d": [],
                                   f"{name}_band80": []}
-    for t in range(WINDOW + 70, len(v) - 1):
+    if fomc is not None:
+        out[f"{name}_vol_5d_cal"] = []
+    if gdelt is not None:
+        out[f"{name}_dir_5d_g"] = []
+        out[f"{name}_vol_5d_g"] = []
+    for t in range(WINDOW + 70, len(v) if open_tail else len(v) - 1):
         k = t - 1  # last change known at obs[t]
         sd = _ewma_sd(ch, k)
         ab = sorted(abs(x) for x in ch[k - WINDOW + 1:k + 1])
@@ -220,37 +245,120 @@ def series_questions(name: str, pts: list[tuple[str, float]], logret: bool,
                 ax20 = (aux[i][1] - aux[i - 20][1]) / (asd * math.sqrt(20))
         clipz = lambda z: max(-4.0, min(4.0, z))  # noqa: E731
         xd = [clipz(mom5), clipz(mom20), clipz(mom60), clipz(ax20)]
+        gx = gdelt.x(obs[t]) if gdelt is not None else None
         for h, key in ((5, f"{name}_dir_5d"), (20, f"{name}_dir_20d")):
             if t + h < len(v):
-                out[key].append({"made": obs[t], "settle": obs[t + h], "x": xd, "y": 1 if v[t + h] > v[t] else 0})
+                row = {"made": obs[t], "settle": obs[t + h], "x": xd, "y": 1 if v[t + h] > v[t] else 0}
+            elif open_tail:
+                row = {"made": obs[t], "settle": None, "x": xd, "y": None}
+            else:
+                continue
+            out[key].append(row)
+            if h == 5 and gx is not None:
+                out[f"{name}_dir_5d_g"].append({**row, "x": xd + gx})
         r5 = rv5[max(0, k - 4 - WINDOW + 1):k - 4 + 1]
-        if t + 5 < len(v) and len(r5) >= 100:
+        if (t + 5 < len(v) or open_tail) and len(r5) >= 100:
             m5 = sorted(r5)[len(r5) // 2] + 1e-18
-            fut = sum(x * x for x in ch[t:t + 5])
-            out[f"{name}_vol_5d"].append({"made": obs[t], "settle": obs[t + 5],
-                                          "x": [math.log(5 * sd * sd / m5), math.log(rv5[k - 4] / m5 + 1e-6) / 3.0],
-                                          "y": 1 if fut > m5 else 0})
-        out[f"{name}_band80"].append({"made": obs[t], "settle": obs[t + 1],
-                                      "x": [math.log(sd / q80), math.log(abs(ch[k]) / q80 + 1e-3) / 5.0],
-                                      "y": 1 if abs(ch[t]) <= q80 else 0})
+            done = t + 5 < len(v)
+            fut = sum(x * x for x in ch[t:t + 5]) if done else None
+            xv = [math.log(5 * sd * sd / m5), math.log(rv5[k - 4] / m5 + 1e-6) / 3.0]
+            row = {"made": obs[t], "settle": obs[t + 5] if done else None, "x": xv,
+                   "y": (1 if fut > m5 else 0) if done else None}
+            out[f"{name}_vol_5d"].append(row)
+            if fomc is not None:
+                f5 = fomc_in_window(fomc, obs[t], 5, include_made=False)
+                out[f"{name}_vol_5d_cal"].append({**row, "x": xv + [float(f5)], "g": f5})
+            if gx is not None:
+                out[f"{name}_vol_5d_g"].append({**row, "x": xv + gx})
+        if t + 1 < len(v):
+            out[f"{name}_band80"].append({"made": obs[t], "settle": obs[t + 1],
+                                          "x": [math.log(sd / q80), math.log(abs(ch[k]) / q80 + 1e-3) / 5.0],
+                                          "y": 1 if abs(ch[t]) <= q80 else 0})
     return out
 
 
-def fed_questions(target: list[tuple[str, float]], bill3m, ust2y, h: int = 20) -> dict[str, list[dict]]:
+def fed_questions(target: list[tuple[str, float]], bill3m, ust2y, h: int = 20, *, fomc: list[str] | None = None,
+                  open_tail: bool = False) -> dict[str, list[dict]]:
+    """FOMC target (upper) higher / lower h observations ahead. D-148: with `fomc` (scheduled decision days) adds
+    `fed_hike_20d_cal` / `fed_cut_20d_cal`: group m = a scheduled decision on a weekday in [made, made + h weekdays)
+    (the schedule is published before the year starts), market-pricing features interacted with m, offset = the
+    PIT climatology of the group. Unscheduled moves stay in the label (they are what the no-meeting group learns)."""
     obs = [o for o, _ in target]
     tv = [x for _, x in target]
-    hk, ck = [], []
-    for t in range(25, len(tv) - h):
+    out: dict[str, list[dict]] = {"fed_hike_20d": [], "fed_cut_20d": []}
+    if fomc is not None:
+        out["fed_hike_20d_cal"], out["fed_cut_20d_cal"] = [], []
+    for t in range(25, len(tv) if open_tail else len(tv) - h):
         b3, b3l, y2 = _asof(bill3m, obs[t]), _asof(bill3m, obs[t - 20]), _asof(ust2y, obs[t])
         if b3 is None or b3l is None or y2 is None:
             continue
         s3, s2, d3 = b3 - tv[t], y2 - tv[t], b3 - b3l
         recent = tv[t] - tv[t - 20]
         x = [s3, s2, d3, max(-1.0, min(1.0, recent))]
-        base = {"made": obs[t], "settle": obs[t + h], "x": x}
-        hk.append({**base, "y": 1 if tv[t + h] > tv[t] + 1e-9 else 0})
-        ck.append({**base, "y": 1 if tv[t + h] < tv[t] - 1e-9 else 0})
-    return {"fed_hike_20d": hk, "fed_cut_20d": ck}
+        done = t + h < len(tv)
+        base = {"made": obs[t], "settle": obs[t + h] if done else None, "x": x}
+        yh = (1 if tv[t + h] > tv[t] + 1e-9 else 0) if done else None
+        yc = (1 if tv[t + h] < tv[t] - 1e-9 else 0) if done else None
+        out["fed_hike_20d"].append({**base, "y": yh})
+        out["fed_cut_20d"].append({**base, "y": yc})
+        if fomc is not None:
+            m = fomc_in_window(fomc, obs[t], h, include_made=True)
+            xc = [a * m for a in x] + [float(m), x[3]]
+            out["fed_hike_20d_cal"].append({**base, "x": xc, "g": m, "y": yh})
+            out["fed_cut_20d_cal"].append({**base, "x": xc, "g": m, "y": yc})
+    return out
+
+
+def add_weekdays(day: str, n: int) -> str:
+    d = date.fromisoformat(day)
+    while n > 0:
+        d = d.fromordinal(d.toordinal() + 1)
+        if d.weekday() < 5:
+            n -= 1
+    return d.isoformat()
+
+
+def fomc_in_window(fomc: list[str], made: str, n: int, include_made: bool) -> int:
+    """1 if a scheduled FOMC decision day falls in [made, made+n weekdays) (include_made) or (made, made+n wd]."""
+    hi = add_weekdays(made, n)
+    if include_made:
+        i = bisect.bisect_left(fomc, made)
+        return int(i < len(fomc) and fomc[i] < hi)
+    i = bisect.bisect_right(fomc, made)
+    return int(i < len(fomc) and fomc[i] <= hi)
+
+
+class GdeltFeat:
+    """Daily GDELT aggregates -> 3 z-scores (5-day mean vs trailing 250 days), event dates strictly before made."""
+    METRICS = ("conflict_share", "us_goldstein", "us_share")
+
+    def __init__(self, rows: list[dict]):
+        self.days = [r["obs"] for r in rows]
+        cols = []
+        for r in rows:
+            tot = r["events"] or 1.0
+            ut = r["us_events"] or 0.0
+            cols.append((r["conflict"] / tot, (r["us_goldstein_sum"] / ut) if ut else 0.0, ut / tot))
+        self.ps = [[0.0] for _ in self.METRICS]
+        self.ps2 = [[0.0] for _ in self.METRICS]
+        for c in cols:
+            for j, val in enumerate(c):
+                self.ps[j].append(self.ps[j][-1] + val)
+                self.ps2[j].append(self.ps2[j][-1] + val * val)
+        self.last = self.days[-1] if self.days else None
+
+    def x(self, made: str) -> list[float] | None:
+        i = bisect.bisect_left(self.days, made)  # rows [0, i) have event date < made
+        if i < 260 or (self.last and made > add_weekdays(self.last, 5)):
+            return None
+        out = []
+        for j in range(len(self.METRICS)):
+            s5 = (self.ps[j][i] - self.ps[j][i - 5]) / 5
+            n = 250
+            m = (self.ps[j][i] - self.ps[j][i - n]) / n
+            var = max(1e-12, (self.ps2[j][i] - self.ps2[j][i - n]) / n - m * m)
+            out.append(max(-4.0, min(4.0, (s5 - m) / math.sqrt(var))))
+        return out
 
 
 def cpi_questions(cpi_raw: list[dict]) -> dict[str, list[dict]]:
@@ -300,7 +408,7 @@ def aci_band(pts: list[tuple[str, float]], logret: bool, lo: str, hi: str | None
 
 
 def score_rows(fc: list[dict], lo: str, hi: str | None, key: str = "p", ref: str = "clim") -> dict:
-    sel = [r for r in fc if r["made"] >= lo and (hi is None or r["settle"] <= hi)]
+    sel = [r for r in fc if r["y"] is not None and r["made"] >= lo and (hi is None or r["settle"] <= hi)]
     if not sel:
         return {"n": 0}
     n = len(sel)
@@ -342,32 +450,89 @@ def holm(qres: dict, alpha: float = RW_ALPHA) -> None:
 def load_corpus(cache: Path) -> dict:
     agg = cache / "agg"
     ext = json.loads((agg / "pit_ext.json").read_text(encoding="utf-8"))["series"]
-    return {"ust10y": _sorted_pts(json.loads((agg / "ust_10y.json").read_text(encoding="utf-8"))),
-            "eurusd": _sorted_pts(json.loads((agg / "eurusd.json").read_text(encoding="utf-8"))),
-            "ust2y": _sorted_pts(ext["ust2y"]), "ust3m": _sorted_pts(ext["ust3m"]),
-            "fed_target_hi": _sorted_pts(ext["fed_target_hi"]),
-            "cpi": json.loads((agg / "cpi_nsa.json").read_text(encoding="utf-8"))}
-
-
-def truncate(corpus: dict, day: str) -> dict:
-    """Corpus as observed by `day` (obs <= day; CPI by pub date). Used by the PIT invariance test."""
-    out = {k: [p for p in v if p[0] <= day] for k, v in corpus.items() if k != "cpi"}
-    out["cpi"] = [r for r in corpus["cpi"] if r["pub"][:10] <= day]
+    out = {"ust10y": _sorted_pts(json.loads((agg / "ust_10y.json").read_text(encoding="utf-8"))),
+           "eurusd": _sorted_pts(json.loads((agg / "eurusd.json").read_text(encoding="utf-8"))),
+           "ust2y": _sorted_pts(ext["ust2y"]), "ust3m": _sorted_pts(ext["ust3m"]),
+           "fed_target_hi": _sorted_pts(ext["fed_target_hi"]),
+           "cpi": json.loads((agg / "cpi_nsa.json").read_text(encoding="utf-8"))}
+    # D-148 optional channels (prepare_events.py): scheduled FOMC decision days, GDELT daily aggregates
+    try:
+        cal = json.loads((agg / "fomc_calendar.json").read_text(encoding="utf-8"))
+        out["fomc"] = sorted(r["decision"] for r in cal["scheduled"])
+    except (OSError, ValueError, KeyError):
+        pass
+    try:
+        out["gdelt"] = json.loads((agg / "gdelt_daily.json").read_text(encoding="utf-8"))["rows"]
+    except (OSError, ValueError, KeyError):
+        pass
+    # D-153 channels (prepare_d153.py): more PIT series already in pit_ext, Cleveland Fed nowcast vintages, SEC Form 4
+    for k in ("ust30y", "usdjpy", "effr", "fed_target_lo"):
+        if k in ext:
+            out[k] = _sorted_pts(ext[k])
+    try:
+        out["cle"] = json.loads((agg / "cle_nowcast.json").read_text(encoding="utf-8"))["rows"]
+        out["cle_days"] = sorted({(d, 0.0) for r in out["cle"] for d, _ in r.get("nowcast_cpi") or []})
+    except (OSError, ValueError, KeyError):
+        pass
+    try:
+        out["insider"] = [(r["obs"], float(r["buy_issuers"]), float(r["sell_issuers"])) for r in
+                          json.loads((agg / "sec_insider.json").read_text(encoding="utf-8"))["rows"]]
+    except (OSError, ValueError, KeyError):
+        pass
     return out
 
 
-def question_forecasts(corpus: dict) -> dict[str, list[dict]]:
+def truncate(corpus: dict, day: str) -> dict:
+    """Corpus as observed by `day` (obs <= day; CPI by pub date; GDELT by event date < day). Used by the PIT
+    invariance test. The FOMC schedule is not truncated: it is published before the year starts."""
+    out = {k: [p for p in v if p[0] <= day] for k, v in corpus.items() if k not in ("cpi", "fomc", "gdelt", "cle")}
+    if "cle" in corpus:  # D-153: vintages dated <= day; an actual only once its release day is <= day
+        out["cle"] = [{**r, "nowcast_cpi": [x for x in r.get("nowcast_cpi") or [] if x[0] <= day],
+                       "nowcast_core": [x for x in r.get("nowcast_core") or [] if x[0] <= day],
+                       **({} if r.get("release") and r["release"] <= day else
+                          {"release": None, "actual_cpi": None, "actual_core": None})}
+                      for r in corpus["cle"]]
+    out["cpi"] = [r for r in corpus["cpi"] if r["pub"][:10] <= day]
+    if "fomc" in corpus:
+        out["fomc"] = list(corpus["fomc"])
+    if "gdelt" in corpus:
+        out["gdelt"] = [r for r in corpus["gdelt"] if r["obs"] < day]
+    return out
+
+
+def question_forecasts(corpus: dict, open_tail: bool = False) -> dict[str, list[dict]]:
     qs: dict[str, list[dict]] = {}
-    qs.update(series_questions("ust10y", corpus["ust10y"], False, corpus["ust2y"]))
-    qs.update(series_questions("eurusd", corpus["eurusd"], True, corpus["ust2y"]))
-    qs.update(fed_questions(corpus["fed_target_hi"], corpus["ust3m"], corpus["ust2y"]))
+    fomc = corpus.get("fomc")
+    gd = GdeltFeat(corpus["gdelt"]) if corpus.get("gdelt") else None
+    qs.update(series_questions("ust10y", corpus["ust10y"], False, corpus["ust2y"], fomc=fomc, gdelt=gd,
+                               open_tail=open_tail))
+    qs.update(series_questions("eurusd", corpus["eurusd"], True, corpus["ust2y"], fomc=fomc, gdelt=gd,
+                               open_tail=open_tail))
+    qs.update(fed_questions(corpus["fed_target_hi"], corpus["ust3m"], corpus["ust2y"], fomc=fomc, open_tail=open_tail))
     qs.update(cpi_questions(corpus["cpi"]))
-    return {k: walk(r, len(r[0]["x"]), NAIVE.get(k.split("_", 1)[1] if not k.startswith(("fed", "cpi")) else k, ()))
-            if r else [] for k, r in qs.items()}
+    try:  # D-153 questions; a failure never removes the D-146 / D-148 set
+        from .d153_questions import add_questions
+        add_questions(qs, corpus, open_tail=open_tail)
+    except (KeyError, ValueError, IndexError, ZeroDivisionError, TypeError):
+        pass
+    out = {k: walk(r, len(r[0]["x"]), NAIVE.get(k.split("_", 1)[1] if not k.startswith(("fed", "cpi")) else k, ()))
+           if r else [] for k, r in qs.items()}
+    # D-148: equal linear pool of the D-146 Fed learner and its calendar variant (fixed 1/2 weights, no tuning).
+    # Both inputs are PIT forecasts of the same row, so the pool is PIT. Disclosure: the pool was chosen after the
+    # calendar variant was seen to help hikes and hurt cuts in 2001; its live record from D-148 is the clean test.
+    for q in ("fed_cut_20d", "fed_hike_20d"):
+        a, b = out.get(q), out.get(q + "_cal")
+        if a and b and len(a) == len(b) and all(x["made"] == y["made"] for x, y in zip(a, b)):
+            out[q + "_pool"] = [{**x, "p": _clip(0.5 * (x["p"] + y["p"])), "cclim": y["cclim"]} for x, y in zip(a, b)]
+    return out
 
 
 # persistence-type reference per question (feature indices into x); direction has none (reference = CLIM)
-NAIVE = {"vol_5d": (1,), "band80": (1,), "fed_hike_20d": (3,), "fed_cut_20d": (3,), "cpi_yoy_up": (1,)}
+NAIVE = {"vol_5d": (1,), "band80": (1,), "fed_hike_20d": (3,), "fed_cut_20d": (3,), "cpi_yoy_up": (1,),
+         "vol_5d_cal": (1,), "vol_5d_g": (1,), "fed_hike_20d_cal": (5,), "fed_cut_20d_cal": (5,),
+         # D-153
+         "cpi_mm_accel_cle": (0,), "cpicore_mm_accel_cle": (0,), "cpi_mm_above_nowcast": (0,), "move_5d": (3,),
+         "vol_5d_cpi": (1,)}
 
 
 QUESTION_DOC = {
@@ -378,11 +543,28 @@ QUESTION_DOC = {
     "fed_hike_20d": "FOMC target (upper) higher 20 observations ahead",
     "fed_cut_20d": "FOMC target (upper) lower 20 observations ahead",
     "cpi_yoy_up": "next CPI-U NSA print has a higher YoY than the current print",
+    "fed_hike_20d_cal": "FOMC target (upper) higher 20 observations ahead; scheduled-meeting calendar (D-148)",
+    "fed_cut_20d_cal": "FOMC target (upper) lower 20 observations ahead; scheduled-meeting calendar (D-148)",
+    "vol_5d_cal": "next 5-day realized variance > trailing-250 median; FOMC decision in the window (D-148)",
+    "vol_5d_g": "next 5-day realized variance > trailing-250 median; GDELT news z-scores (D-148, research)",
+    "dir_5d_g": "level higher 5 observations ahead; GDELT news z-scores (D-148, research)",
+    "fed_hike_20d_pool": "FOMC target higher in 20 obs; equal pool of fed_hike_20d and fed_hike_20d_cal (D-148)",
+    "fed_cut_20d_pool": "FOMC target lower in 20 obs; equal pool of fed_cut_20d and fed_cut_20d_cal (D-148)",
 }
 
 
+QUESTION_DOC.update({
+    "effr_move_5d": "EFFR minus target floor changes by >= 1 bp over the next 5 obs (D-153)",
+    "cpi_mm_accel_cle": "next CPI m/m print > previous print; Cleveland Fed nowcast feature (D-153)",
+    "cpicore_mm_accel_cle": "next core CPI m/m print > previous print; Cleveland Fed nowcast feature (D-153)",
+    "cpi_mm_above_nowcast": "next CPI m/m print > Cleveland Fed nowcast on the eve (surprise sign; D-153)",
+    "vol_5d_cpi": "next 5-day realized variance > trailing-250 median; CPI release in the window (D-153)",
+    "dir_20d_ins": "level higher 20 obs ahead; SEC Form 4 purchase-breadth z feature (D-153, research)",
+})
+
+
 def _qdoc(k: str) -> str:
-    for suf, d in QUESTION_DOC.items():
+    for suf, d in sorted(QUESTION_DOC.items(), key=lambda kv: -len(kv[0])):
         if k.endswith(suf):
             return d
     return ""
@@ -509,7 +691,7 @@ def prev_day(day: str) -> str:
     return date.fromordinal(date.fromisoformat(day).toordinal() - 1).isoformat()
 
 
-def run(cache: Path, root: Path | None, hi: str | None, rw: bool = True) -> dict:
+def run(cache: Path, root: Path | None, hi: str | None, rw: bool = True, full_sample: bool = False) -> dict:
     """hi = the tree's last as-of day. Model questions use labels with settle < hi (an observation dated on the
     as-of day is not yet published at the 21:00 UTC decision instant for UST / FOMC series); lived rows use the
     tree's own settle_day <= hi."""
@@ -529,6 +711,20 @@ def run(cache: Path, root: Path | None, hi: str | None, rw: bool = True) -> dict
                 extra[f"verdict_vs_{ref}"] = e["verdict"]
         qres[k] = {"doc": _qdoc(k), **s, **extra}
     holm(qres)
+    # D-148: one BSS per question, then a portfolio BSS where each question weighs once (never row-pooled)
+    from agent.evaluation.model_questions import offline_portfolio
+    port = {"live_set": offline_portfolio({"questions": qres}),
+            "all_questions": offline_portfolio({"questions": qres}, tuple(sorted(qres))),
+            "rule": "p_use = model where the question verdict is `better`, else climatology (BSS 0); "
+                    "portfolio BSS = 1 - sum_q Brier_q / sum_q Brier_ref_q"}
+    full = {}
+    if full_sample:
+        for k, fc in qf.items():
+            sf = score_rows(fc, EVAL_FROM, None)
+            sf.pop("_d", None)
+            sf.pop("by_year", None)
+            full[k] = sf
+        port["live_set_full_corpus"] = offline_portfolio({"questions": full})
     conf = {s: aci_band(corpus[s], s == "eurusd", EVAL_FROM, qhi) for s in ("ust10y", "eurusd")}
     comb = {}
     if root is not None and (root / "backtest" / "counterfactual.jsonl").exists():
@@ -542,11 +738,14 @@ def run(cache: Path, root: Path | None, hi: str | None, rw: bool = True) -> dict
             fc = combine(R)
             comb[s] = {"levers": score_levers(fc, hi, rw=rw and len(R) >= 200),
                        "gate_share_non_clim": round(sum(1 for x in fc if x["_gate_src"] != "CLIM") / len(fc), 4)}
-    return {"questions": qres, "conformal": conf, "combiners": comb}
+    out = {"questions": qres, "conformal": conf, "combiners": comb, "portfolio": port}
+    if full_sample:
+        out["questions_full_corpus"] = full
+    return out
 
 
 def render_md(res: dict, meta: dict) -> str:
-    L = ["# Brier levers (D-146)", "",
+    L = ["# Brier levers (D-146, D-148)", "",
          f"- labels revealed through {meta['through']}; evaluation from {EVAL_FROM}; generated (Lisbon) {meta['generated_at_lisbon']}; {BL_VERSION}",
          "- Every row is point-in-time: features, thresholds, learner weights and the climatology reference use only "
          "data observed / labels settled on or before the made-day. Hyper-parameters fixed in advance.",
@@ -570,6 +769,21 @@ def render_md(res: dict, meta: dict) -> str:
     L += ["", "Naive reference = online logistic on the persistence feature only (recent vol / recent target move / "
           "recent CPI trend); for direction questions it equals CLIM. Skill counts as model skill only where BSS vs "
           "naive is also positive."]
+    pf = res.get("portfolio") or {}
+    if pf:
+        L += ["", "## Portfolio BSS (D-148; each question weighs once, never a row-pooled Brier)", ""]
+        for name, v in pf.items():
+            if isinstance(v, dict) and v.get("n_questions"):
+                L.append(f"- {name}: portfolio BSS {v['portfolio_bss']:+.4f} (equal-weight mean BSS "
+                         f"{v['mean_bss_equal_weight']:+.4f}; {v['n_questions']} questions: {', '.join(v['members'])})")
+        L.append("- " + pf.get("rule", ""))
+    if res.get("questions_full_corpus"):
+        L += ["", f"## Full corpus ({EVAL_FROM} to the newest label; live-relevant, not lived-clock PIT)", "",
+              "| question | n | Brier | PIT clim | BSS | t (HAC) | verdict |", "|---|---|---|---|---|---|---|"]
+        for k, r in sorted(res["questions_full_corpus"].items()):
+            if r.get("n"):
+                L.append(f"| {k} | {r['n']} | {r['brier']:.5f} | {r['brier_ref']:.5f} | {r['bss']:+.4f} | "
+                         f"{r['t_hac']} | {r['verdict']} |")
     L += ["", "## Conformal band (ACI, nominal 80%)", "",
           "| series | n | coverage ACI | coverage unscaled | width ratio ACI/unscaled |", "|---|---|---|---|---|"]
     for s, c in res["conformal"].items():
@@ -639,6 +853,8 @@ def main(argv=None) -> int:
     ap.add_argument("--cache", default=None)
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--no-rw", action="store_true")
+    ap.add_argument("--full", action="store_true",
+                    help="also score every question through the end of the corpus (live-relevant; not for lived bots)")
     a = ap.parse_args(argv)
     root = resolve_root(a.root)
     hi = a.through
@@ -647,7 +863,7 @@ def main(argv=None) -> int:
             hi = json.loads((root / "state.json").read_text(encoding="utf-8")).get("last_day")
         except (OSError, ValueError):
             hi = None
-    res = run(Path(a.cache or CACHE), root, hi, rw=not a.no_rw)
+    res = run(Path(a.cache or CACHE), root, hi, rw=not a.no_rw, full_sample=a.full)
     meta = {"schema": "hist_sim_brier_levers/1", "version": BL_VERSION, "root": str(root), "through": hi,
             "generated_at_lisbon": datetime.now(LISBON).strftime("%Y-%m-%d %H:%M %Z"),
             "hyper": {"window": WINDOW, "lr": LR, "l2": L2, "min_clim": MIN_CLIM, "pool_eta": POOL_ETA,

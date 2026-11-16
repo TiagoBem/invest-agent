@@ -1,0 +1,10 @@
+{
+ "role": "RSK",
+ "round": 5,
+ "doctrine": "2026-11-09-f881049929ac",
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "notes": "No attacks on RSK. MAC-20261110-IEF-R4-BASE changes only the scored event (p unchanged 0.5, levels unchanged, net EV -1.5 bp accepted by MAC). Its band [91.55, 92.03] with fixed stop 91.31 / target 92.27 has the same fill-dependent risk/reward as noted in RSK-R3-A1 (e.g. fill 92.03: risk 0.72 vs reward 0.24); this does not change the sizing outcome (size 0 / veto at net edge <= 0, profile rule 2), so no new material attack. Limits unchanged."
+}

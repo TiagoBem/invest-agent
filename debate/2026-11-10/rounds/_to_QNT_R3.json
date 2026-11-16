@@ -1,0 +1,211 @@
+{
+ "attacks_on_you": [],
+ "history_since_last": [
+  {
+   "event": "revised",
+   "new": "QNT-2026-11-10-R2-IEF-long",
+   "p_change": true,
+   "reason": "Concede scoreability (MAC-R1-A1, ADV-R1-Q2, RSK-R1-A5, JUI-R1-A2): resolution now fill-to-close, stop included. Concede the ad-hoc shrink (MAC-R1-A4, JUI-R1-N1): p = printed proxy base 0.5393 with no tilt. Concede the gap risk (MAC-R1-A3): void band added. Concede expected_move field (MAC-R1-A2): now the edge, not the ATR.",
+   "round": 2,
+   "thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "upheld": [
+    {
+     "attack_id": "MAC-R1-A1",
+     "by": "MAC",
+     "lens": "scoreability",
+     "why": "conceded"
+    },
+    {
+     "attack_id": "MAC-R1-A2",
+     "by": "MAC",
+     "lens": "costs",
+     "why": "conceded"
+    },
+    {
+     "attack_id": "MAC-R1-A3",
+     "by": "MAC",
+     "lens": "horizon",
+     "why": "conceded"
+    },
+    {
+     "attack_id": "ADV-R1-Q1",
+     "by": "ADV",
+     "lens": "base_rate",
+     "why": "QNT concedes 0.53 had no tool line. On the proxy: the R2 question is a bracket outcome (TP 92.15 before stop 91.43, else close > fill) from the 14:30 UTC open. 0.5393 = 1 - p_use(mq:ust10y_dir_5d) is the PIT base for a 5-obs 10y-yield rise, a different event and horizon; the packet prints no base for this event. Under D-144 the honest p with no printed base for the scored event and no qualified direction channel is 0.5. Proxy inadmissible as baseline; p = 0.5 (same standard MAC conceded under ADV-R1-M2). Upheld."
+    },
+    {
+     "attack_id": "ADV-R1-Q2",
+     "by": "ADV",
+     "lens": "scoreability",
+     "why": "conceded"
+    },
+    {
+     "attack_id": "ADV-R1-Q3",
+     "by": "ADV",
+     "lens": "costs",
+     "why": "QNT concedes the 2 bp cost is an assumption with no printed line. At the ruled p 0.5 the gross edge is 0 and the net is -2 bp. Upheld."
+    },
+    {
+     "attack_id": "RSK-R1-A4",
+     "by": "RSK",
+     "lens": "costs",
+     "why": "QNT concedes the payoff formula and that p described P(close > 91.79), not the bracket. The resolution clause 'no printed cost line and no qualified 1-session direction channel cited by R2' is met: R2 cites neither. Upheld (sizing consequence is RSK's call)."
+    },
+    {
+     "attack_id": "RSK-R1-A5",
+     "by": "RSK",
+     "lens": "scoreability",
+     "why": "conceded"
+    },
+    {
+     "attack_id": "RSK-R1-A6",
+     "by": "RSK",
+     "lens": "sizing",
+     "why": "conceded"
+    },
+    {
+     "attack_id": "JUI-R1-A2",
+     "by": "JUI",
+     "lens": "scoreability",
+     "why": "conceded"
+    }
+   ]
+  },
+  {
+   "event": "revised",
+   "new": "MAC-20261110-IEF-R2-BASE",
+   "p_change": true,
+   "reason": "Conceded QNT-R1-A1, QNT-R1-A3, ADV-R1-M1 (CPI tilt not a qualified channel for this question; info is in the gap), ADV-R1-M2 (5-obs base rate not valid for 1 session), QNT-R1-A2/ADV-R1-M3/RSK-R1-A1 (stop too tight; now 1 ATR20, anchored to an entry band), RSK-R1-A3 and JUI-R1-A1 (resolution on a single named print independent of the fill). ADV-R1-M4 / RSK-R1-A2 accepted: net EV at p 0.5 is negative by the cost.",
+   "round": 2,
+   "thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "upheld": [
+    {
+     "attack_id": "QNT-R1-A1",
+     "by": "QNT",
+     "lens": "base_rate",
+     "why": "conceded"
+    },
+    {
+     "attack_id": "QNT-R1-A2",
+     "by": "QNT",
+     "lens": "sizing",
+     "why": "conceded"
+    },
+    {
+     "attack_id": "QNT-R1-A3",
+     "by": "QNT",
+     "lens": "mechanism",
+     "why": "conceded"
+    },
+    {
+     "attack_id": "ADV-R1-M1",
+     "by": "ADV",
+     "lens": "mechanism",
+     "why": "conceded"
+    },
+    {
+     "attack_id": "ADV-R1-M2",
+     "by": "ADV",
+     "lens": "base_rate",
+     "why": "conceded"
+    },
+    {
+     "attack_id": "ADV-R1-M3",
+     "by": "ADV",
+     "lens": "sizing",
+     "why": "conceded"
+    },
+    {
+     "attack_id": "ADV-R1-M4",
+     "by": "ADV",
+     "lens": "costs",
+     "why": "conceded"
+    },
+    {
+     "attack_id": "RSK-R1-A1",
+     "by": "RSK",
+     "lens": "sizing",
+     "why": "conceded"
+    },
+    {
+     "attack_id": "RSK-R1-A2",
+     "by": "RSK",
+     "lens": "costs",
+     "why": "conceded"
+    },
+    {
+     "attack_id": "JUI-R1-A1",
+     "by": "JUI",
+     "lens": "scoreability",
+     "why": "conceded"
+    }
+   ]
+  }
+ ],
+ "live_theses_of_others": {
+  "MAC-20261110-IEF-R2-BASE": {
+   "abstain": false,
+   "baseline": 0.5,
+   "baseline_note": "D-144: no printed 1-session base rate -> 0.5 (conceding ADV-R1-M2).",
+   "catalysts": [
+    "BLS CPI Oct-2026 13:30 UTC",
+    "BLS Real Earnings 13:30 UTC"
+   ],
+   "change_reason": "Conceded QNT-R1-A1, QNT-R1-A3, ADV-R1-M1 (CPI tilt not a qualified channel for this question; info is in the gap), ADV-R1-M2 (5-obs base rate not valid for 1 session), QNT-R1-A2/ADV-R1-M3/RSK-R1-A1 (stop too tight; now 1 ATR20, anchored to an entry band), RSK-R1-A3 and JUI-R1-A1 (resolution on a single named print independent of the fill). ADV-R1-M4 / RSK-R1-A2 accepted: net EV at p 0.5 is negative by the cost.",
+   "cost_bps": 1.5,
+   "direction": "long",
+   "entry_band": [
+    91.55,
+    92.03
+   ],
+   "entry_band_note": "No entry if the 14:30 UTC open is outside 91.79 +/- 0.5 x ATR20; guarantees entry - stop >= 0.24 (0.5 x ATR20).",
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-09",
+    "mq:cpi_mm_accel_cle:2026-11-09",
+    "mq:cpi_mm_above_nowcast:2026-11-09",
+    "mq:ust10y_vol_5d:2026-11-09",
+    "T:price:series:iex:IEF",
+    "T:price:validated:iex:IEF:2026-11-09",
+    "T:price:atr20:iex:IEF",
+    "T:price:rvol20:iex:IEF"
+   ],
+   "exit": "Stop 91.31; take-profit 92.27; else flat by 21:00 UTC.",
+   "expected_move_bps": 0.0,
+   "expected_net_bps": -1.5,
+   "horizon": "1 session 2026-11-10; entry at/after 14:30 UTC open, flat by 21:00 UTC",
+   "invalidation": 91.31,
+   "invalidation_basis": "91.79 - 1.0 x ATR20 (0.477); RSK stop_price must equal 91.31",
+   "key_risks": [
+    "Net EV after cost <= 0 at p 0.5: RSK veto expected and accepted",
+    "Hot-vs-nowcast CPI (climatology 0.5613) reprices Dec hike (Polymarket context ~0.84 vs model 0.1435) and sells duration",
+    "Gap outside entry band voids the trade",
+    "Same exposure as QNT-2026-11-10-R0-IEF-long: not an independent confirmation (ADV-R1-X1 accepted)"
+   ],
+   "kind": "trade",
+   "mechanism": "Outside view only, no tilt. The CPI-deceleration channel (mq:cpi_mm_accel_cle, better) scores the print, not the bond reaction, and the surprise question mq:cpi_mm_above_nowcast is not_demonstrated (climatology 0.5613 leans hawkish), so it is context, not a channel. No base rate is printed for 1-session IEF/10y direction (only ust10y_dir_5d, 5 obs), so under D-144 p = 0.5 and size stays minimal. Long side is kept only to meet the always-bet duty with correct geometry; MAC accepts an RSK veto / no-trade if net EV <= 0.",
+   "p": 0.5,
+   "p_stop_touch_basis": "stop 1.0 x ATR20 (0.477) ~ 1.24 daily sd (38.4 bp x 91.79 = 0.35); zero-drift reflection 2*Phi(-1.24) ~ 0.21 over a full day; session shorter, vol regime high -> ~0.2",
+   "p_stop_touch_est": 0.2,
+   "pre_debate_p": 0.545,
+   "question": "Is the IEF IEX close for session 2026-11-10 > 91.79 (IEX close 2026-11-09)? Single source: T:price:series:iex:IEF.",
+   "refutation": "Forecast wrong if IEX close 2026-11-10 <= 91.79. Trade loses if IEF trades <= 91.31 after entry or closes below the fill.",
+   "replaces": "MAC-20261110-IEF-CPIDECEL",
+   "resolution": "YES if the T:price:series:iex:IEF close for session 2026-11-10 > 91.79; equal or lower = NO. Exists whether or not a fill happens (JUI-R1-A1). Trade P&L is recorded separately from fill to exit and counts a touch of the stop as a loss (RSK-R1-A3).",
+   "role": "MAC",
+   "supersedes": "MAC-20261110-IEF-CPIDECEL",
+   "symbol": "IEF",
+   "target": {
+    "basis": "91.79 + 1.0 x ATR20",
+    "horizon": "2026-11-10 21:00 UTC (session close)",
+    "price": 92.27
+   },
+   "thesis_id": "MAC-20261110-IEF-R2-BASE"
+  }
+ },
+ "phase": "R3",
+ "role": "QNT",
+ "rule": "Defend each attack on your theses (rebut with evidence, concede, or revise with a new thesis_id); attack the others' live theses as hard as possible (lenses: lookahead, base_rate, evidence_real, horizon, sizing, costs, scoreability, mechanism). A material attack carries p_materializes and a resolution rule. Repeated attacks do not count. Write R<n>/<ROLE>.json.",
+ "your_live_theses": [
+  "QNT-2026-11-10-R2-IEF-long"
+ ]
+}

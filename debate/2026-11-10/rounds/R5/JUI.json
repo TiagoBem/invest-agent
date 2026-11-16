@@ -1,0 +1,22 @@
+{
+ "role": "JUI",
+ "round": 5,
+ "attacks": [
+  {
+   "attack_id": "JUI-R5-A1",
+   "target_thesis_id": "MAC-20261110-IEF-R4-BASE",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "Both branches of the R4 resolution need data the named source does not carry. The main branch (92.27 before 91.31, else close > fill) needs the intraday path and a fill; the void band [91.55, 92.03] and the fallback (IEX close > IEX 14:30 UTC open) need the session open. The fallback names 'T:price:series:iex:IEF plus the session open from the same IEX feed', but the packet describes that feed as 'IEX HIST venue closes only. Alpaca series are not stored.', and resolution_source is null. So the void test and the fallback cannot be computed from a cited source, and without an order (loses head-to-head or RSK veto) y is unresolved, the failure JUI-R1-A1 was meant to prevent. Fix: name one source that prints the 2026-11-10 open (and path for the main branch), or score a close-only event.",
+   "evidence_ids": [
+    "T:price:series:iex:IEF"
+   ],
+   "p_materializes": 0.6,
+   "resolution": "Right if at the 2026-11-10 settle this forecast is recorded unresolved/void for lack of an open or intraday path, or is settled from a source not cited in the thesis. Wrong if it settles with y from a cited source that carries the open (and the touch order when the main branch applies)."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "note": "No new attack on QNT-2026-11-10-R3-IEF-long: JUI-R4-A1 (scoreability, same open/path gap) is pending its R5 defence and is not repeated."
+}

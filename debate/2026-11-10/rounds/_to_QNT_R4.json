@@ -1,0 +1,80 @@
+{
+ "attacks_on_you": [],
+ "history_since_last": [
+  {
+   "event": "revised",
+   "new": "QNT-2026-11-10-R3-IEF-long",
+   "p_change": true,
+   "reason": "Accept the ADV-R1-Q1 ruling (proxy base inadmissible -> p 0.5) and ADV-R1-Q3/RSK-R1-A4 upheld (net EV <= 0 at p 0.5). Same bracket, void band and resolution as R2; only p/baseline/edge fields change.",
+   "round": 3,
+   "thesis_id": "QNT-2026-11-10-R2-IEF-long",
+   "upheld": []
+  }
+ ],
+ "live_theses_of_others": {
+  "MAC-20261110-IEF-R2-BASE": {
+   "abstain": false,
+   "baseline": 0.5,
+   "baseline_note": "D-144: no printed 1-session base rate -> 0.5 (conceding ADV-R1-M2).",
+   "catalysts": [
+    "BLS CPI Oct-2026 13:30 UTC",
+    "BLS Real Earnings 13:30 UTC"
+   ],
+   "change_reason": "Conceded QNT-R1-A1, QNT-R1-A3, ADV-R1-M1 (CPI tilt not a qualified channel for this question; info is in the gap), ADV-R1-M2 (5-obs base rate not valid for 1 session), QNT-R1-A2/ADV-R1-M3/RSK-R1-A1 (stop too tight; now 1 ATR20, anchored to an entry band), RSK-R1-A3 and JUI-R1-A1 (resolution on a single named print independent of the fill). ADV-R1-M4 / RSK-R1-A2 accepted: net EV at p 0.5 is negative by the cost.",
+   "cost_bps": 1.5,
+   "direction": "long",
+   "entry_band": [
+    91.55,
+    92.03
+   ],
+   "entry_band_note": "No entry if the 14:30 UTC open is outside 91.79 +/- 0.5 x ATR20; guarantees entry - stop >= 0.24 (0.5 x ATR20).",
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-09",
+    "mq:cpi_mm_accel_cle:2026-11-09",
+    "mq:cpi_mm_above_nowcast:2026-11-09",
+    "mq:ust10y_vol_5d:2026-11-09",
+    "T:price:series:iex:IEF",
+    "T:price:validated:iex:IEF:2026-11-09",
+    "T:price:atr20:iex:IEF",
+    "T:price:rvol20:iex:IEF"
+   ],
+   "exit": "Stop 91.31; take-profit 92.27; else flat by 21:00 UTC.",
+   "expected_move_bps": 0.0,
+   "expected_net_bps": -1.5,
+   "horizon": "1 session 2026-11-10; entry at/after 14:30 UTC open, flat by 21:00 UTC",
+   "invalidation": 91.31,
+   "invalidation_basis": "91.79 - 1.0 x ATR20 (0.477); RSK stop_price must equal 91.31",
+   "key_risks": [
+    "Net EV after cost <= 0 at p 0.5: RSK veto expected and accepted",
+    "Hot-vs-nowcast CPI (climatology 0.5613) reprices Dec hike (Polymarket context ~0.84 vs model 0.1435) and sells duration",
+    "Gap outside entry band voids the trade",
+    "Same exposure as QNT-2026-11-10-R0-IEF-long: not an independent confirmation (ADV-R1-X1 accepted)"
+   ],
+   "kind": "trade",
+   "mechanism": "Outside view only, no tilt. The CPI-deceleration channel (mq:cpi_mm_accel_cle, better) scores the print, not the bond reaction, and the surprise question mq:cpi_mm_above_nowcast is not_demonstrated (climatology 0.5613 leans hawkish), so it is context, not a channel. No base rate is printed for 1-session IEF/10y direction (only ust10y_dir_5d, 5 obs), so under D-144 p = 0.5 and size stays minimal. Long side is kept only to meet the always-bet duty with correct geometry; MAC accepts an RSK veto / no-trade if net EV <= 0.",
+   "p": 0.5,
+   "p_stop_touch_basis": "stop 1.0 x ATR20 (0.477) ~ 1.24 daily sd (38.4 bp x 91.79 = 0.35); zero-drift reflection 2*Phi(-1.24) ~ 0.21 over a full day; session shorter, vol regime high -> ~0.2",
+   "p_stop_touch_est": 0.2,
+   "pre_debate_p": 0.545,
+   "question": "Is the IEF IEX close for session 2026-11-10 > 91.79 (IEX close 2026-11-09)? Single source: T:price:series:iex:IEF.",
+   "refutation": "Forecast wrong if IEX close 2026-11-10 <= 91.79. Trade loses if IEF trades <= 91.31 after entry or closes below the fill.",
+   "replaces": "MAC-20261110-IEF-CPIDECEL",
+   "resolution": "YES if the T:price:series:iex:IEF close for session 2026-11-10 > 91.79; equal or lower = NO. Exists whether or not a fill happens (JUI-R1-A1). Trade P&L is recorded separately from fill to exit and counts a touch of the stop as a loss (RSK-R1-A3).",
+   "role": "MAC",
+   "supersedes": "MAC-20261110-IEF-CPIDECEL",
+   "symbol": "IEF",
+   "target": {
+    "basis": "91.79 + 1.0 x ATR20",
+    "horizon": "2026-11-10 21:00 UTC (session close)",
+    "price": 92.27
+   },
+   "thesis_id": "MAC-20261110-IEF-R2-BASE"
+  }
+ },
+ "phase": "R4",
+ "role": "QNT",
+ "rule": "Defend each attack on your theses (rebut with evidence, concede, or revise with a new thesis_id); attack the others' live theses as hard as possible (lenses: lookahead, base_rate, evidence_real, horizon, sizing, costs, scoreability, mechanism). A material attack carries p_materializes and a resolution rule. Repeated attacks do not count. Write R<n>/<ROLE>.json.",
+ "your_live_theses": [
+  "QNT-2026-11-10-R3-IEF-long"
+ ]
+}

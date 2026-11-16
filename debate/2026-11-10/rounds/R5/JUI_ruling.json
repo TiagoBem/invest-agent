@@ -1,0 +1,21 @@
+{
+ "role": "JUI",
+ "round": 5,
+ "kind": "ruling",
+ "doctrine_version": "2026-11-09-f881049929ac",
+ "rulings": [
+  {
+   "attack_id": "ADV-R4-Q8c",
+   "target_thesis_id": "QNT-2026-11-10-R3-IEF-long",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R5; QNT revised to QNT-2026-11-10-R5-IEF-close."
+  },
+  {
+   "attack_id": "JUI-R4-A1",
+   "target_thesis_id": "QNT-2026-11-10-R3-IEF-long",
+   "upheld": true,
+   "reason": "Conceded by the thesis owner in R5 (JUI's own attack; no JUI judgement needed since it was conceded); QNT revised to QNT-2026-11-10-R5-IEF-close."
+  }
+ ],
+ "notes": "Only two material R4 attacks targeted a live thesis; both conceded. No material R4 attack targeted MAC-20261110-IEF-R4-BASE (ADV-R4-M6n targeted the superseded R2 id and is non-material). ADV-R4-Q9n and MAC-R4-A1 are non-material. Scoreability observation: QNT-2026-11-10-R5-IEF-close resolves on IEX close 2026-11-10 > 91.79 from T:price:series:iex:IEF alone, a closes-only source that carries that field, so it is scoreable as written."
+}

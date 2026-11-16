@@ -1,0 +1,21 @@
+{
+  "protocol": "ALPACA-PAPER-002",
+  "trading_date": "2026-11-09",
+  "verdict": "approved",
+  "rsk_ok": true,
+  "orders": [
+    {
+      "symbol": "UUP",
+      "side": "buy",
+      "weight": 0.00179,
+      "stop_price": 29.04,
+      "thesis_id": "SLEEVE-2026-11-09-UUP-long",
+      "day_trade": true,
+      "exit": "stop_limit",
+      "pre_debate_p": 0.54,
+      "post_debate_p": 0.5108,
+      "change_reason": "ADV R1-R3: no qualifying second channel (D-144); MAC 0.54 -> 0.5108 tool base; QNT moved from IEF (0.53) to the same UUP sleeve at 0.5108. Sleeve pre = MAC blind 0.54 on UUP.",
+      "new_evidence": []
+    }
+  ]
+}

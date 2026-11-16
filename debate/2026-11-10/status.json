@@ -1,0 +1,92 @@
+{
+ "coverage": {
+  "available": [
+   "bls",
+   "cftc_tff",
+   "ecb_policy",
+   "fed_policy",
+   "fx_ecb",
+   "holdings",
+   "news",
+   "nyfed",
+   "polymarket",
+   "prices_iex",
+   "rates_ust",
+   "x_narrative"
+  ],
+  "per_thesis": {
+   "QNT": {
+    "cited": [
+     "prices_iex"
+    ],
+    "uncited_available": [
+     "bls",
+     "cftc_tff",
+     "ecb_policy",
+     "fed_policy",
+     "fx_ecb",
+     "holdings",
+     "news",
+     "nyfed",
+     "polymarket",
+     "rates_ust",
+     "x_narrative"
+    ]
+   },
+   "MAC": {
+    "cited": [
+     "bls",
+     "prices_iex",
+     "rates_ust"
+    ],
+    "uncited_available": [
+     "cftc_tff",
+     "ecb_policy",
+     "fed_policy",
+     "fx_ecb",
+     "holdings",
+     "news",
+     "nyfed",
+     "polymarket",
+     "x_narrative"
+    ]
+   }
+  },
+  "team_uncited": [
+   "cftc_tff",
+   "ecb_policy",
+   "fed_policy",
+   "fx_ecb",
+   "holdings",
+   "news",
+   "nyfed",
+   "polymarket",
+   "x_narrative"
+  ],
+  "warnings": [
+   "cftc_tff: available in the packet but cited by no thesis (ADV attacks with it or JUI records why)",
+   "ecb_policy: available in the packet but cited by no thesis (ADV attacks with it or JUI records why)",
+   "fed_policy: available in the packet but cited by no thesis (ADV attacks with it or JUI records why)",
+   "fx_ecb: available in the packet but cited by no thesis (ADV attacks with it or JUI records why)",
+   "holdings: available in the packet but cited by no thesis (ADV attacks with it or JUI records why)",
+   "news: available in the packet but cited by no thesis (ADV attacks with it or JUI records why)",
+   "nyfed: available in the packet but cited by no thesis (ADV attacks with it or JUI records why)",
+   "polymarket: available in the packet but cited by no thesis (ADV attacks with it or JUI records why)",
+   "x_narrative: available in the packet but cited by no thesis (ADV attacks with it or JUI records why)"
+  ]
+ },
+ "schema": "dac_day_status/1",
+ "status": "COMPLETE",
+ "reasons": [],
+ "trading_date": "2026-11-10",
+ "decision": "D-156",
+ "mode": "torneio",
+ "winner": "QNT-2026-11-10-R7-IEF-close",
+ "eliminated": [],
+ "rounds": 8,
+ "session_log": {
+  "status": "appended",
+  "sha256": "aa0b5df729fb71ed7d211e67fd3c2c08e9b67e48d0a3735f0343cd1da969e939",
+  "chain": "0d91378b4261926e8a1b15c61ee78fb561ad1a75198b6f53f3e9d631e2d532d2"
+ }
+}

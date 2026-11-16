@@ -1,0 +1,17 @@
+{
+  "role": "QNT",
+  "responds_to": "20_critica_ADV_QNT_r2.json",
+  "responds_to_sha256": "5339c2a83f1c54db2fbb10e2ba887660743a766cf1c0c5bead7346bd72271dae",
+  "thesis_id": "QNT-2026-11-09-r0c-UUP-long",
+  "actions": [
+    {
+      "adv_point": 1,
+      "fix": "incorporated: IEF long dropped; switch to UUP long at the base, netted with MAC (no additive notional)"
+    }
+  ],
+  "p_change": {
+    "from": 0.5054,
+    "to": 0.5108,
+    "baseline": 0.5108
+  }
+}

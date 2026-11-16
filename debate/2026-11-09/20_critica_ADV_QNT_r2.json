@@ -1,0 +1,22 @@
+{
+  "role": "ADV",
+  "thesis_id": "QNT-2026-11-09-r0b-IEF-long",
+  "round": 2,
+  "attacks_sha256": "a5657a082bd838736ecde0eebdb6c143c7ad30a66e45bd109c683bf26dd1fc18",
+  "objection": "R2 QNT r0b. NEW material: the response treats the 1y subsample as 'same series, open risk', but it is the most recent PIT evidence on the scored question itself: IEF p_1y 0.3896 on n_1y=77 (t vs 0.5 = (0.3896-0.5)/sqrt(0.25/77) = -1.94, borderline |t|<2 but on the wrong side for a long), TLT 0.3766. A precision-weighted reading of the same tool puts IEF below 0.5, so a buy-only long on IEF is a bet against the tool's own recent base. Arena test: among the paper-tradable vehicles in the packet (TLT, IEF, UUP, FXE) and the core names, only UUP has a tool base above 0.5 in both windows (0.5108 full, 0.5333 1y). Decision-changing: keep IEF at <=0.5 (a negative-edge long) or move to the most resilient vehicle.",
+  "fresh_context": true,
+  "lenses": {
+    "correct": {
+      "material": true,
+      "note": "long thesis whose recent base is < 0.5"
+    },
+    "current": {
+      "material": true,
+      "note": "1y window is the current regime"
+    },
+    "source_real": {
+      "material": false,
+      "note": "numbers from the tool file"
+    }
+  }
+}

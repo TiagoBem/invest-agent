@@ -1,0 +1,28 @@
+{
+ "role": "RSK",
+ "round": 3,
+ "doctrine": "2026-11-09-f881049929ac",
+ "attacks": [
+  {
+   "attack_id": "RSK-R3-A1",
+   "target_thesis_id": "QNT-2026-11-10-R2-IEF-long",
+   "lens": "sizing",
+   "material": true,
+   "claim": "Fixed stop 91.43 and target 92.15 with an entry band [91.61, 91.97] make the risk/reward depend on the fill: at 91.97 the risk is 0.54 for a reward of 0.18 (break-even win rate ~0.75); at 91.61 it is 0.18 for 0.54. The single p 0.5393 is a 5-obs yield-not-up proxy for a close-vs-close event, not P(bracket wins) for any fill, so it gives no expected value for the bracket. expected_move 3.0 bp = (2p-1) x sd assumes a symmetric payoff, which this bracket only has at a fill near 91.79. With no printed 1-session base rate (proxy ruled inadmissible under ADV-R1-Q1, so p 0.5) and the 2 bp assumed cost, net edge is <= 0 at every fill in the band. Under RSK profile rule 2 this sizes to 0 (veto) if it wins.",
+   "p_materializes": 0.6,
+   "resolution": "Right if the realised paper P&L of the bracket on 2026-11-10 (fill at the 14:30 UTC open to exit, net of 2 bp) is <= 0; wrong if > 0. Not scored if VOID (open outside [91.61, 91.97])."
+  },
+  {
+   "attack_id": "RSK-R3-N1",
+   "target_thesis_id": "MAC-20261110-IEF-R2-BASE",
+   "lens": "costs",
+   "material": false,
+   "claim": "Notice, not a new objection: at p 0.5 with expected_move 0.0 bp and cost 1.5 bp, the thesis's own key_risks admit net EV < 0. If it wins the head-to-head, RSK sizes it under profile rule 2 (size 0 / veto when edge after modelled costs is not positive) with stop_price = invalidation 91.31 (D-160).",
+   "resolution": "Settled in SIZE/RSK.json if this thesis wins."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "notes": "RSK has no live thesis and no attacks against it. Limits unchanged (<=5% weight, <=0.5% risk, day-trade, paper)."
+}

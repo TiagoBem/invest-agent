@@ -107,3 +107,20 @@ Reading: the large, honest Brier gains are on questions with real information (p
 What enters the runner at the next restart: packet block `model_questions` (`bt:levers`), the `brier_levers` headline in `progress_advanced.json`. INJECT briefs already carry `## Brier levers (D-146)`. JUI live: `agent/evaluation/metrics.brier_skill` per question.
 
 Remaining OUT: GDELT 1.0 archive (HTTP 500 from the box; backfile PIT status to review), Polymarket / X before their existence, historical BEA/BLS calendars, SEC 8-K in the lived window. Next candidates: score the fed/vol questions inside the runner state as targets the host also answers (host tokens), a vol model with curve / EFFR-target features, and live-side versions of `fed_*` and `*_vol_5d` in the DAC packet.
+
+
+## 8. Status (D-148, 2 Nov 2026 evening): live questions and portfolio BSS
+
+| question (live set) | BSS lived window (≤ 2006-03-15) | BSS 2000-now | live p_use rule |
+|---|---|---|---|
+| fed_cut_20d_pool | +0.419 | +0.389 (t −9.4) | model |
+| fed_hike_20d_pool | +0.473 | +0.370 (t −7.0) | model |
+| ust10y_vol_5d | +0.049 | +0.088 (t −7.1) | model |
+| eurusd_vol_5d | +0.010 (n.d.) | +0.091 (t −7.1) | model while running verdict `better` |
+| ust10y_dir_5d / eurusd_dir_5d | −0.04 / −0.04 (worse) | −0.03 / −0.03 (worse) | climatology (BSS 0) |
+| **portfolio (each question once)** | **+0.123** | **+0.100** | |
+
+What moved: the published FOMC schedule (no scheduled decision in the window → the cut / hike probability falls toward the inter-meeting rate). What did not: FOMC-week flag for 5-day vol, GDELT news tone for direction or vol. Direction remains at climatology: Brier ≈ 0.25 there is the honest floor with the current channels, so the overall number falls only through the weight of questions that carry information, scored by BSS rather than a pooled Brier.
+
+Still OUT: GDELT daily 1.0 files after 2013-04 for a live news channel (≈ 50 GB; not needed after the negative offline result), historical BEA/BLS release-time calendars (CPI and payroll release days would be the next vol feature), Polymarket / X before their existence, SEC 8-K in the lived window, VIX (blocked). The hist-sim resume does not lower live Brier by itself; it lengthens the lived record on which host-answered questions can be scored.
+

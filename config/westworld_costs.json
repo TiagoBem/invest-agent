@@ -1,0 +1,7 @@
+{
+ "decision": "D-155",
+ "cutover": "2016-03-15",
+ "cutover_note": "last lived Westworld day when the cost model was switched on (state.json last_day, 9 Nov 2026 ~10:50 Lisbon). Days up to and including the cutover are never rewritten.",
+ "round_trip_bps": {"eurusd": 3.0, "ust10y": 2.0, "us_mkt": 1.5, "default": 3.0},
+ "basis": "ETF-vehicle round trip (half-spread x2 + 1 bp slippage): FXE/UUP ~3 bp, IEF ~2 bp, SPY ~1.5 bp; conservative, not fitted"
+}

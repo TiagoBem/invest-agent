@@ -1,0 +1,102 @@
+{
+ "role": "ADV",
+ "round": 1,
+ "fresh_context": true,
+ "doctrine": "2026-11-09-f881049929ac",
+ "attacks": [
+  {
+   "attack_id": "ADV-R1-M1",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "lens": "mechanism",
+   "material": true,
+   "claim": "Mechanism and entry timing do not match. CPI prints at 13:30 UTC and entry is the 14:30 UTC open, so the CPI outcome (deceleration P~0.78 per mq:cpi_mm_accel_cle) is public and in the entry price before the position exists. The scored question (close > 14:30 entry) depends only on the post-open path, and nothing in the packet ties that path to the print. MAC's own key_risks concede this ('the open already reflects the 13:30 print'). The +0.006 tilt is credited to a channel that scores the print, not the open-to-close bond path, so it has no qualified second channel for this question.",
+   "p_materializes": 0.75,
+   "resolution": "JUI checks the R0 packet's qualified-channel list. The attack holds if no printed channel with verdict better scores IEF (or 10y yield) open-to-close direction after a CPI release; then p must revert to the base rate."
+  },
+  {
+   "attack_id": "ADV-R1-M2",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "lens": "base_rate",
+   "material": true,
+   "claim": "Wrong baseline. 0.539 is 1 - p_use(ust10y_dir_5d), the base rate for the 10y yield over 5 observations. The thesis resolves on a single 6.5-hour session (open to close), and MAC's baseline_note admits 'no 1d base rate is printed'. Under D-144, when no base rate is printed for the question, p stays at 0.5 and size stays minimal. Using the 5-obs rate puts an unearned +0.039 above 0.5 before any tilt.",
+   "p_materializes": 0.8,
+   "resolution": "The attack holds if the packet prints no base rate for IEF (or 10y) one-session/open-to-close direction. JUI then resets MAC baseline/p to 0.5."
+  },
+  {
+   "attack_id": "ADV-R1-M3",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "lens": "sizing",
+   "material": true,
+   "claim": "The stop is too tight for the regime and horizon. Invalidation 91.55 is 0.24 (0.5 x ATR20 0.477) below the prior close 91.79, about 0.69 of the daily stdev (38.4bp, about 0.35). That is on a CPI-release session flagged high-vol (ust10y_vol_5d p_use 0.6697 vs climatology ~0.49, verdict better). A reflection-principle estimate of P(touch) over the session is roughly 0.4-0.5. The trade can lose on a stop-out even when the scored close>entry question resolves YES, so p does not describe the P&L.",
+   "p_materializes": 0.4,
+   "resolution": "The attack holds if IEF trades at or below 91.55 on IEX between 14:30 and 21:00 UTC on 2026-11-10, after entry is filled."
+  },
+  {
+   "attack_id": "ADV-R1-M4",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "lens": "costs",
+   "material": true,
+   "claim": "The edge does not survive costs once the tilt is removed. expected_move_bps 3.5 = (2p-1) x 38.4bp uses p 0.545. At the D-144-correct p 0.5 (see M2) the gross edge is 0 and the net edge is -1.5bp. Even at the 0.539 baseline the net is about 1.5bp, inside the error of an unprinted cost line. The owner-usefulness ranking should prefer no trade over a negative-expectancy long.",
+   "p_materializes": 0.7,
+   "resolution": "The attack holds if JUI, recomputing expected_move_bps - cost_bps from printed numbers with p at the ruled baseline, gets <= 0."
+  },
+  {
+   "attack_id": "ADV-R1-Q1",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "lens": "base_rate",
+   "material": true,
+   "claim": "p 0.53 is not a printed number. QNT takes the 5-obs base rate 0.5393 (1 - p_use ust10y_dir_5d 0.4607), admits the horizon mismatch, and then 'shrinks toward 0.5' by an arbitrary amount with no tool line behind 0.53. Under D-144 a question with no printed base rate has p = 0.5 and minimal size. An interpolated p is invented.",
+   "p_materializes": 0.8,
+   "resolution": "The attack holds if no packet/tool line prints 0.53 (or a one-session base rate) for IEF close-to-close; JUI then sets p 0.5."
+  },
+  {
+   "attack_id": "ADV-R1-Q2",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "The scored question and the trade differ. The question is close(11-10) > close(11-09) = 91.79 (close-to-close), which includes the overnight move and the 13:30 UTC CPI gap. The trade is a day-trade entered in-session and flat by 21:00, so it cannot capture that gap. Target 92.15 and stop 91.43 are set from the prior close, not from the fill. If CPI gaps IEF, the score sign and the P&L sign can disagree, so the Brier credit would not measure the bet that is sized.",
+   "p_materializes": 0.3,
+   "resolution": "The attack holds if the sign of (IEF IEX close 2026-11-10 - 91.79) differs from the sign of the realized paper P&L of the executed trade, or if the fill is more than 0.5 x ATR20 from 91.79."
+  },
+  {
+   "attack_id": "ADV-R1-Q3",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "lens": "costs",
+   "material": true,
+   "claim": "QNT reports no edge after costs: edge_after_cost_bps_note says ~0 after the 2bp cost, and the 2bp is labelled ASSUMPTION with no printed cost line (evidence_real). A trade thesis with zero or negative expected net value after costs is not useful for the owner and should lose the head-to-head to no-trade. With p at 0.5 (Q1), the net expectancy is -2bp.",
+   "p_materializes": 0.75,
+   "resolution": "The attack holds if JUI computes (2p-1) x 39bp - cost_bps <= 0 with p at the ruled baseline, or if the paper fill shows a round-trip cost >= 2bp."
+  },
+  {
+   "attack_id": "ADV-R1-Q4",
+   "target_thesis_id": "QNT-2026-11-10-R0-IEF-long",
+   "lens": "evidence_real",
+   "material": false,
+   "claim": "Currentness caveats QNT already concedes. The H.15 session of 2026-11-06 is stale against the cutoff, mq:fed_hike_20d_pool is dated 2026-11-06 while the other mq lines are 2026-11-09, and the IEX venue close is not the consolidated close. Polymarket hike 0.84 vs model 0.1435 is context only, and it is correctly not used as a channel. Not decision-changing by itself."
+  },
+  {
+   "attack_id": "ADV-R1-X1",
+   "target_thesis_id": "MAC-20261110-IEF-CPIDECEL",
+   "lens": "horizon",
+   "material": false,
+   "claim": "Both live theses are the same exposure (IEF long, same session, same CPI catalyst, the same mq evidence), so they are not two independent confirmations. In the head-to-head, being repeated must not be read as more conviction (D-151: do not extremize roles that share a packet). Noted for F ranking; it does not change MAC's p on its own."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "objection": "Neither IEF long has a qualified second channel for its actual question (one-session IEF direction). Both borrow a 5-obs 10y base rate (0.539), and both show ~0 or negative edge after costs once p reverts to the D-144 value of 0.5. MAC's CPI channel is priced before the 14:30 entry. MAC's stop is ~0.69 sd on a high-vol CPI day. QNT's 0.53 is interpolated, and its close-to-close question is not the day-trade it sizes. No lookahead found: neither uses the 13:30 print outcome.",
+ "lenses": {
+  "correct": {
+   "material": true,
+   "note": "p above 0.5 rests on a 5-obs base rate for a 1-session question (M2, Q1); the MAC tilt credits a print-scoring channel to the post-print path (M1)."
+  },
+  "current": {
+   "material": false,
+   "note": "No outcome after the cutoff is used. Stale H.15 2026-11-06 and fed_hike_20d_pool 2026-11-06 are caveats, not decisive."
+  },
+  "source_real": {
+   "material": true,
+   "note": "cost_bps is an unprinted ASSUMPTION (QNT) or unsourced (MAC), and the edge sign depends on it (M4, Q3). No printed one-session base rate exists."
+  }
+ }
+}

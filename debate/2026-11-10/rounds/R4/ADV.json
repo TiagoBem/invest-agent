@@ -1,0 +1,32 @@
+{
+ "role": "ADV",
+ "round": 4,
+ "attacks": [
+  {
+   "attack_id": "ADV-R4-Q8c",
+   "target_thesis_id": "QNT-2026-11-10-R3-IEF-long",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "CARRIED, not new: ADV-R3-Q8 re-filed on the live id because QNT's R3 revision changed only the p, baseline and edge fields and left the same bracket and void band. The R3 history shows no defence of Q8. TP 92.15 and stop 91.43 are fixed while the fill floats in [91.61, 91.97], so the zero-drift P(YES) ~ d_stop/(d_stop+d_tp) runs from ~0.25 to ~0.75 with the fill. A constant p 0.5 is miscalibrated at most fills, and the Brier score then measures where the open landed. Fix: state p as a function of the fill, or anchor TP and stop symmetrically to the fill.",
+   "p_materializes": 0.5,
+   "resolution": "Using the actual 14:30 UTC fill, compute the zero-drift d_stop/(d_stop+d_tp) with d_stop = fill-91.43 and d_tp = 92.15-fill. The attack holds if it differs from 0.5 by more than 0.10, i.e. the fill is outside ~[91.72, 91.86]."
+  },
+  {
+   "attack_id": "ADV-R4-M6n",
+   "target_thesis_id": "MAC-20261110-IEF-R2-BASE",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "Pointer, not a new attack: ADV-R3-M6 (the close-vs-91.79 forecast is not the 14:30 fill-to-exit trade P&L) targets this same live id. The R3 delta shows no defence, concession or revision by MAC. Under D-156 rule 3, an unanswered material attack eliminates the thesis unless MAC revises it."
+  },
+  {
+   "attack_id": "ADV-R4-Q9n",
+   "target_thesis_id": "QNT-2026-11-10-R3-IEF-long",
+   "lens": "evidence_real",
+   "material": false,
+   "claim": "Housekeeping: key_risks still say 'net edge ~+1 bp is within the cost uncertainty', which contradicts the revised p 0.5 / expected_move_bps 0 (net = -2bp). The stale line should be removed. This does not change the decision."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": []
+}

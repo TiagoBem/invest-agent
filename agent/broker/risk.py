@@ -200,12 +200,24 @@ def assess_order(o: dict, ctx: dict, L: Limits = LIMITS, now: datetime | None = 
         if o["tier"] == "tactical" and L.max_bet_frac is not None and notional > L.max_bet_frac * eq + 1e-6:
             v.append(f"tactical bet > {L.max_bet_frac:.0%} of equity")
         if o["tier"] == "tactical" and L.max_risk_per_bet is not None:
-            if not stop or float(stop) <= 0 or float(stop) >= float(risk_ref):
+            # Stop must sit below the live executable entry. Prefer the fresh ask when the cycle
+            # attached one (quote_for_risk); otherwise the plan reference. Do not use max(plan, fresh)
+            # here: a gap-down ask below the stop must void the bet (RSK entry gate).
+            if not stop or float(stop) <= 0:
                 v.append("tactical buy needs a stop below the reference (stop-limit exit)")
             else:
-                risk_frac = ((float(risk_ref) - float(stop)) / float(risk_ref)) * (notional / eq)
-                if risk_frac > L.max_risk_per_bet + 1e-12:
-                    v.append(f"risk per bet {risk_frac:.3%} > {L.max_risk_per_bet:.1%}")
+                if o.get("fresh_price") is not None and not stale:
+                    entry_for_stop = float(o["fresh_price"])
+                else:
+                    entry_for_stop = float(risk_ref)
+                if float(stop) >= entry_for_stop - 1e-12:
+                    v.append(f"tactical stop {float(stop):.4g} not below entry {entry_for_stop:.4g} "
+                             f"(stop-limit exit; void if live <= stop)")
+                else:
+                    # max-loss / risk-frac still use risk_ref (higher of plan and fresh when wired)
+                    risk_frac = ((float(risk_ref) - float(stop)) / float(risk_ref)) * (notional / eq)
+                    if risk_frac > L.max_risk_per_bet + 1e-12:
+                        v.append(f"risk per bet {risk_frac:.3%} > {L.max_risk_per_bet:.1%}")
     else:
         if order_type != "stop_limit" and o["limit_price"] < ref * (1 - L.limit_band) - 1e-9:
             v.append("sell limit below reference -0.5%")
