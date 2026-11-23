@@ -1,0 +1,55 @@
+{
+ "role": "MAC",
+ "as_of": "2026-11-16",
+ "doctrine": "2026-11-09-f881049929ac",
+ "questions": {
+  "fed_cut_20d_pool": {
+   "p": 0.02,
+   "model_p_use": 0.02,
+   "evidence": [
+    "mq:fed_cut_20d_pool:2026-11-12"
+   ],
+   "note": "copied model p_use; no evidence beyond the model justifies |p-model|>0.02"
+  },
+  "fed_hike_20d_pool": {
+   "p": 0.5664,
+   "model_p_use": 0.5664,
+   "evidence": [
+    "mq:fed_hike_20d_pool:2026-11-12"
+   ],
+   "note": "copied model p_use; no evidence beyond the model justifies |p-model|>0.02 (Polymarket 2026-12 hike 0.96217 vs model 0.5664, delta 0.39577: policy_odds_disagreement is a hypothesis only, not a channel, D-151)"
+  },
+  "effr_move_5d": {
+   "p": 0.0528,
+   "model_p_use": 0.0528,
+   "evidence": [
+    "mq:effr_move_5d:2026-11-12"
+   ],
+   "note": "copied model p_use; no evidence beyond the model justifies |p-model|>0.02"
+  },
+  "cpi_mm_accel_cle": {
+   "p": 0.3357,
+   "model_p_use": 0.3357,
+   "evidence": [
+    "mq:cpi_mm_accel_cle:2026-11-13"
+   ],
+   "note": "copied model p_use; no evidence beyond the model justifies |p-model|>0.02"
+  },
+  "cpicore_mm_accel_cle": {
+   "p": 0.4725,
+   "model_p_use": 0.4725,
+   "evidence": [
+    "mq:cpicore_mm_accel_cle:2026-11-13"
+   ],
+   "note": "copied model p_use; no evidence beyond the model justifies |p-model|>0.02"
+  },
+  "cpi_mm_above_nowcast": {
+   "p": 0.5641,
+   "model_p_use": 0.5641,
+   "evidence": [
+    "mq:cpi_mm_above_nowcast:2026-11-13"
+   ],
+   "note": "copied model p_use; no evidence beyond the model justifies |p-model|>0.02"
+  }
+ }
+}

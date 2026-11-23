@@ -28,6 +28,8 @@ Part of the onboarding set; hub: [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md). Wri
 | 1 Nov 2026 00:15 (one-shot) | Quota check only | Read `control/status.json`. If `phase` is `paused_quota`, leave the runner stopped (D-129). Do not set `phase: running` from this job | The hold stays until a person lifts it | One message only if the phase was already `running` |
 | Saturday | Weekly review | Scoreboard, matured forecasts, loss post-mortems, objection catalogue | Learning loop | Report section |
 
+D-169: every EXE slot runs `--dry-run` first and then `--submit` within 45 minutes with the same `--session-phase`; the submit sends only orders the dry-run showed (exit 4 = refused unplanned orders; re-run the dry-run, read it, then submit). D-170: `scripts/ensure_venv.sh --check` verifies the project venv; `daily_routine.sh` and `sync_github.sh` repair it once if it is missing.
+
 The US-hour shift (14:00 → 15:00 etc.) is because Europe left summer time on 25 Oct 2026 while the US leaves on 1 Nov 2026; the US open is 13:30 Lisbon during 26–30 Oct and 14:30 from 2 Nov, and the US close is 21:00 Lisbon from 2 Nov (checked 2 Nov: close at 20:30 = 30 min before the bell; midday 17:45 = 11:45 ET; both Lisbon and New York stay on standard time until 29 Mar / 8 Mar 2027, so the next shift is 8 Mar 2027, when US hours move one hour earlier in Lisbon for three weeks). The 07:30, 09:00 and 09:30 slots do not depend on US time.
 
 Routines that existed before and have ended: the 7-day pilot (20–26 Oct, `/workspace/invest-research`, never touched) and the unattended daily-report test week (21–27 Oct). Their history is in `CHANGELOG.md` and `DAILY_ROUTINE_RUNBOOK.md`.

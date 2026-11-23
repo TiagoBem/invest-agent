@@ -1,0 +1,63 @@
+{
+  "id": "NT-BAND-D167",
+  "registered_utc": "2026-11-10T17:35:47+00:00",
+  "registered_lisbon": "2026-11-10T17:35:47+00:00",
+  "registered_by": "ORQ executor, owner direction t353u (10 Nov 2026): test a no-transaction band for protocol 002 core/buyback rebalancing in backtest only, inspired by Imaki et al. No-Transaction Band Network. Live path stays off until a later explicit enable.",
+  "hypothesis": "Skipping protocol-002 core and dev_supported (buyback) rebalance lots when absolute weight drift is inside a no-transaction band lowers total D-162 modelled execution cost, without a material worsening of tracking error versus target weights or of net return, relative to the current default (band 0, min_trade_usd 25 only).",
+  "motivation": "The 10 Nov 2026 15:00 Lisbon cycle planned three tiny rebalances (sell 0.125736 QQQ, buy 1.48714 PEGA, buy 0.75858 TEAM), each above the 25 USD floor but well under 0.2% of equity, paying D-162 cost for little tracking-error reduction.",
+  "inspiration": "Imaki et al., No-Transaction Band Network (option hedging). Only the band idea is used. The paper's option-hedging network, RL market-making, and JAX-LOB execution are out of scope (no options book, no book-level data on the free Alpaca paper path).",
+  "scope": {
+    "applies_to": "protocol 002 tiers core and dev_supported only",
+    "does_not_apply": "tactical sleeve, target-weight 0 exits, initial entries (current qty including pending is 0 and target > 0), protocol 001 (keeps max(25 USD, 25% of target value))",
+    "live_default": "core_rebalance_band = 0 (OFF). This trial must not enable a non-zero band on the live cycle."
+  },
+  "rule": {
+    "skip_when": "For an already-held core or buyback name with target_weight > 0: skip the lot if |current_weight - target_weight| < band. Equivalently, skip if |delta_qty * ref_price| < band * equity. min_trade_usd = 25 still applies in all cases.",
+    "initial_entry": "Not skipped by the band (held+pending qty == 0 and target > 0).",
+    "exit": "target_weight == 0 is never skipped by the band (existing flatten / drop-from-basket path).",
+    "cost_vs_te_diagnostic": "A second, non-promotional diagnostic is reported at band 0: skip if modelled_cost_usd > 1.0 * equity * (weight_drift)^2. This is the pre-registered 'cost exceeds expected tracking-error reduction' proxy (quadratic weight error in dollars). It is not in the promotion grid."
+  },
+  "grid": {
+    "band_absolute_weight": [0.0, 0.005, 0.01, 0.02],
+    "te_cost_frac_for_promotion": null,
+    "control": 0.0
+  },
+  "data": {
+    "source": "IEX HIST daily bars already in /workspace/data-cache/iex/daily (venue regular-session last trade as close). No new downloads. No Yahoo, yFinance, or Stooq.",
+    "primary_window": "2026-07-31 to 2026-11-09 inclusive, every cached session in that range (the only dense daily run on disk; earlier years are month-end only and are not used).",
+    "primary_universe": "SPY 30%, QQQ 30%, cash 40%. Protocol 002 core, known a priori, no membership look-ahead.",
+    "secondary_window": "2026-10-28 (first protocol 002 paper session) to 2026-11-09. Descriptive only; too short to promote on.",
+    "secondary_universe": "Same core plus the first 25 H-EV3M names from the 2026-10-21 PAPER-v3-001 screen (KROS, RUM, GRND, FICO, COKE, DBX, CARG, MEDP, IBTA, MSCI, DOCS, ADBE, CART, MANH, INTA, IDXX, EXEL, WING, NVR, PEGA, YELP, APP, TEAM, DECK, CHE) at 0.40% each, cash 30%. Membership frozen before 28 Oct. A name missing an IEX close on 2026-10-28 would be skipped and not backfilled; coverage was checked as a precondition, not as a result.",
+    "price_field": "close (IEX venue last regular-session trade). official_close is not used.",
+    "missing_bar": "If a name has no close on a session, hold last quantity and last mark; do not trade that name that day. Do not invent a price."
+  },
+  "backtest": {
+    "start_cash_usd": 100000.0,
+    "fill": "Same-session IEX close used to measure drift. Limitation: optimistic on timing; applied equally to every band.",
+    "costs": "D-162 agent.broker.cost_model.cost_bps with no live quote and no ADV (10 bps for the published liquid-ETF list, 25 bps single-name prior, 15 bps crypto — none of the universe is crypto). cost_usd = notional * bps / 1e4, deducted from cash at fill.",
+    "min_trade_usd": 25.0,
+    "max_order_frac": 0.10,
+    "fractional": true,
+    "cash_interest": 0.0,
+    "tactical": "off (size 0)",
+    "tranches": "Initial build-up and any later buy whose notional exceeds 10% of equity is sliced into 10% tranches across sessions, matching protocol 002."
+  },
+  "metrics": {
+    "trades": "Count of symbol-session lots actually traded, split into build (until every primary/secondary target with a price has been entered at least once) and rebalance (after that).",
+    "modelled_cost_usd": "Sum of D-162 costs on all lots, including the initial build.",
+    "net_return": "End equity / 100000 - 1, after costs.",
+    "gross_return": "Same if costs had been zero (mark at last close, no cost deduction).",
+    "mean_l1_weight_deviation": "Mean over sessions, after that session's trades, of sum_i |w_i - w*_i| including the cash residual.",
+    "te_rmse": "RMSE of the strategy's daily simple return versus a zero-cost book that is rebalanced to exact target weights at every close (same fill assumption, cost 0).",
+    "turnover_usd": "Sum of traded notionals."
+  },
+  "decision_rule": {
+    "promotion_window": "primary only",
+    "materially_worse": "A candidate is worse, and cannot be promoted, if (a) net return is more than 5 basis points below the control over the primary window, or (b) te_rmse exceeds the control te_rmse by more than 5 basis points, or (c) mean_l1_weight_deviation exceeds 1.5 times the control.",
+    "clearly_better": "Total modelled_cost_usd at least 20% below the control, and not materially worse on return or tracking error.",
+    "pick": "Among clearly-better candidates, choose the one with the highest net return; ties go to the smaller band (closer to the default). If none are clearly better, keep band 0 (OFF) as the live default.",
+    "secondary": "The 28 Oct–9 Nov core+buyback window is reported for the recommended band versus control, but cannot promote or veto by itself. A large cost increase or a blow-up there is noted as a caution only."
+  },
+  "not_done": "No fit of a learned band network, no per-name optimized band, no use of month-end history, no live enable, no Alpaca orders, no new data download.",
+  "analysis_code": "agent/broker/nt_band.py and scripts/nt_band_d167_backtest.py (frozen at the commit that adds this file and the results)"
+}

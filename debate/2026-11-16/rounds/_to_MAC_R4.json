@@ -1,0 +1,134 @@
+{
+ "attacks_on_you": [
+  {
+   "attack_id": "QNT-R3-N1",
+   "by": "QNT",
+   "claim": "Agree that the question, p and baseline are the exact promoted D-148 question (mq:fed_hike_20d_pool:2026-11-12, p_use 0.5664, pit_climatology 0.1155); no material objection. Timing note: counting NY Fed business days after 2026-11-12 with 2026-11-26 (Thanksgiving) closed, the 20th observation is 2026-12-11, while a 2026-12-09 decision is effective 2026-12-10, so the margin is one observation (my count; the packet does not print the observation calendar). Suggest the resolution pins the count to EFFR effective_date (not publication date) and names the 2026-12-09 statement fallback as decisive if the 20th effective date lands before 2026-12-10.",
+   "lens": "horizon",
+   "material": false,
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v1"
+  },
+  {
+   "attack_id": "ADV-R3-F1",
+   "by": "ADV",
+   "claim": "Unregistered channel selection. Three PROMOTED channels print for the exact question (fed_target_hi higher in 20 obs): mq:fed_hike_20d_pool 0.5664 (bss_so_far 0.3661, n 6580) and mqml:fed_hike_20d_pool rf 0.75 (bss 0.489, n 6439) / xgb 0.802 (bss 0.482). MAC picks the one with the LOWEST full-sample skill, and keeps the higher-skill ones as context only. The rule printed with the ML channels forbids automatic overwrite; it does not say the D-148 pool wins, so the choice is a free parameter picked after seeing the numbers (forking path). The selection matters: the gap is 0.18-0.24 in p. The packet's recent-regime evidence cuts both ways: ML by_year 2026 BSS is -0.392 (rf) and -0.542 (xgb) on n 197, i.e. both ML channels have been worse than climatology this year, while the pool's 2026 BSS is not printed at all, so there is no evidence the pool is better in the current regime either. Pre-mortem: a liquid, not-thin prediction market (T:odds:polymarket:fed:2026-12 hike25 0.871 + hike50p 0.091 = 0.962; hike25 liquidity ~$653k, 1c spread) and the H.15 bill proxy (1m +22 bp and 3m +42 bp over SOFR; 3m6m fwd +64.5 bp over range mid) point to a December hike. D-151 forbids using them to overwrite p, and ADV does not ask for that. But if they are right, the expected Brier of the chosen p is 0.193 vs 0.082 at 0.75 and 0.062 at 0.802, so the selection, not the outcome, decides the score.",
+   "lens": "evidence_real",
+   "material": true,
+   "p_materializes": 0.5,
+   "resolution": "Pre-registered test (PIT, data through 2026-11-12 only): compute 2026-YTD and the 'scheduled FOMC decision inside the 20-obs window' subset BSS for mq:fed_hike_20d_pool and for mqml rf/xgb on the same rows. Upheld if the pool is not better than the ML channels on both subsets: MAC must then revise (new thesis_id) to a channel chosen by a rule written before the result (e.g. highest subset BSS among promoted channels), or JUI pins a standing rule for choosing between promoted D-148 and ML channels. Rebutted if a printed doctrine rule already gives D-148 pool precedence (cite the D-number), or if the pool wins both subsets.",
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v1"
+  },
+  {
+   "attack_id": "ADV-R3-F2",
+   "by": "ADV",
+   "claim": "Thin post-decision margin in the resolution window. Counting NY Fed EFFR business days after 2026-11-12 (Thanksgiving 11-26 closed): 11-13, 16, 17, 18, 19, 20, 23, 24, 25, 27, 30, 12-01, 02, 03, 04, 07, 08, 09, 10, 11, so the 20th obs = 2026-12-11. The 12-09 decision takes effect on 12-10, so only 2 of 20 obs can show a changed range. Any count convention difference (obs indexed by publication date T+1 vs effective date, a non-publication day, or 11-12 counted as obs 0 vs 1) moves the end to 12-09/12-10 and can turn a real hike into a NO. The learner's training labels may use a different convention from the one JUI will use.",
+   "lens": "scoreability",
+   "material": true,
+   "p_materializes": 0.1,
+   "resolution": "Upheld unless MAC or JUI pins the 20 observation dates now (list them, effective-date basis, as above) and confirms they match the label construction of mq:fed_hike_20d_pool (source_series fed_target_hi). Upheld outright if the pinned 20th date is before 2026-12-10.",
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v1"
+  },
+  {
+   "attack_id": "ADV-R3-F3n",
+   "by": "ADV",
+   "claim": "Context consistency, not a direction claim: EFFR 3.88 in [3.75, 4.00] with 2y 4.88% and 10y 5.15%, and H.15 forwards 1y2y +119 bp over range mid. The curve prices a hiking cycle, which is consistent with p well above the 0.1155 climatology. No change requested beyond ADV-R3-F1; weight 0 is correct (no vehicle).",
+   "lens": "mechanism",
+   "material": false,
+   "p_materializes": 0.0,
+   "resolution": "Non-material note; no change to p required.",
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v1"
+  },
+  {
+   "attack_id": "RSK-R3-N1",
+   "by": "RSK",
+   "claim": "Notice, not an objection to the forecast: weight 0 with no trade vehicle, and a 20-observation horizon (~2026-12-11) that no Alpaca-paper day-trade (flat by 21:00 Lisbon, Protocol 002) can express. If it wins, SIZE is size 0 (veto: no vehicle, no invalidation, horizon beyond the day-trade limit). This holds even though the channel is promoted. Brier scoring of the forecast is unaffected.",
+   "lens": "sizing",
+   "material": false,
+   "resolution": "Settled in SIZE/RSK.json if this thesis wins.",
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v1"
+  }
+ ],
+ "history_since_last": [],
+ "live_theses_of_others": {
+  "QNT-2026-11-16-R2-EURUSD-5d": {
+   "abstain": false,
+   "baseline": 0.5027,
+   "catalysts": [
+    "Eurostat HICP 2026-11-18",
+    "Eurostat industrial production 2026-11-16"
+   ],
+   "context_ids": [
+    "mq:eurusd_vol_5d:2026-11-13",
+    "T:fx:ecb:eurusd:chg:1w"
+   ],
+   "evidence_ids": [
+    "mq:eurusd_dir_5d:2026-11-13",
+    "mqml:eurusd_dir_5d:rf:2026-11-13",
+    "mqml:eurusd_dir_5d:xgb:2026-11-13",
+    "T:fx:ecb:eurusd:2026-11-13"
+   ],
+   "horizon": "5 ECB fixings (to ~2026-11-20)",
+   "key_risks": [
+    "p is within 0.003 of a coin; any edge is unconditional drift only",
+    "Elevated FX vol regime (eurusd_vol_5d p_use 0.6042)"
+   ],
+   "kind": "forecast",
+   "mechanism": "Outside view, D-144: p = baseline = printed PIT climatology of mq:eurusd_dir_5d:2026-11-13 (pit_climatology 0.5027). Model not promoted (verdict worse; mqml:eurusd_dir_5d:rf:2026-11-13 promoted=false, bss -0.0097), so no tilt. No events content filled from memory. Vol promotions (ust10y_vol_5d p_use 0.7758, ust2y_vol_5d 0.741, eurusd_vol_5d 0.6042, all better) and Fed-pool promotions (fed_hike_20d_pool 0.5664, fed_cut_20d_pool 0.02) are regime context, not direction (D-149). policy_odds_disagreement is hypothesis only, not a second channel. COT/TFF descriptive_only; X narrative and momentum are not channels. The -1.01% 1w move (T:fx:ecb:eurusd:chg:1w) is momentum, context only. Weight-0 forecast only: not to be promoted to a trade or used to size FXE/UUP without a qualified second channel (MAC-R1-A03, RSK-R1-N1).",
+   "p": 0.5027,
+   "pre_debate_p": 0.5027,
+   "question": "ECB reference EUR/USD (T:fx:ecb:eurusd) at the 5th observation after 2026-11-13 (expected 2026-11-20) higher than 1.1052 (T:fx:ecb:eurusd:2026-11-13)?",
+   "refutation": "YES if the ECB EUR/USD reference rate at the 5th observation after 2026-11-13 (expected 2026-11-20) > 1.1052; lower = NO; an exact tie at 1.1052 is SCORED as NO (not flat_unscored), matching the mq:eurusd_dir_5d tie rule.",
+   "resolution": "YES if the ECB EUR/USD reference rate at the 5th observation after 2026-11-13 (expected 2026-11-20) > 1.1052; lower = NO; an exact tie at 1.1052 is SCORED as NO (not flat_unscored), matching the mq:eurusd_dir_5d tie rule.",
+   "role": "QNT",
+   "series": "eurusd",
+   "thesis_id": "QNT-2026-11-16-R2-EURUSD-5d",
+   "weight": 0
+  },
+  "QNT-2026-11-16-R2-UST10Y-5d": {
+   "abstain": false,
+   "baseline": 0.4609,
+   "catalysts": [
+    "BLS U.S. Import and Export Price Indexes 2026-11-17T13:30Z",
+    "Eurostat HICP 2026-11-18",
+    "BEA GDP 2nd estimate and Personal Income 2026-11-25 (outside horizon)"
+   ],
+   "context_ids": [
+    "mq:ust10y_vol_5d:2026-11-13",
+    "mq:ust2y_vol_5d:2026-11-13",
+    "mq:fed_hike_20d_pool:2026-11-12",
+    "mq:fed_cut_20d_pool:2026-11-12",
+    "T:rates:ust:chg:10Yr:1w"
+   ],
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-13",
+    "mqml:ust10y_dir_5d:rf:2026-11-13",
+    "mqml:ust10y_dir_5d:xgb:2026-11-13",
+    "T:rates:ust:series:10Yr",
+    "T:rates:ust:10Yr:2026-11-13"
+   ],
+   "horizon": "5 Treasury observations (to ~2026-11-20)",
+   "key_risks": [
+    "Elevated vol regime (ust10y_vol_5d p_use 0.7758) widens outcome dispersion, not direction",
+    "Hawkish Fed path (fed_hike_20d_pool p_use 0.5664) could keep yields rising; context only, not a promoted direction channel",
+    "Climatology is unconditional; recent +29 bp week is not modelled"
+   ],
+   "kind": "forecast",
+   "mechanism": "Outside view, D-144: p = baseline = printed PIT climatology of the exact question mq:ust10y_dir_5d:2026-11-13 (doc 'level higher 5 observations ahead (ties = not up)', pit_climatology 0.4609, n_scored 6715). The model is not promoted: verdict worse (t_hac 4.88, bss_so_far -0.0326), mqml:ust10y_dir_5d rf/xgb promoted=false, so p_use = climatology and no tilt. Direction NO (yield not up) is the base-rate side. No events content filled from memory. Vol promotions (ust10y_vol_5d p_use 0.7758, ust2y_vol_5d 0.741, eurusd_vol_5d 0.6042, all better) and Fed-pool promotions (fed_hike_20d_pool 0.5664, fed_cut_20d_pool 0.02) are regime context, not direction (D-149). policy_odds_disagreement is hypothesis only, not a second channel. COT/TFF descriptive_only; X narrative and momentum are not channels. The +29 bp 1w rise (T:rates:ust:chg:10Yr:1w) is momentum, context only. Weight 0: this is a scorable forecast, not a trade (the 11-10 debate showed ETF-proxy trades on a 5-obs base rate are horizon/proxy mismatched; IEX series is stale at 2026-11-09 after the IEX HIST 403 in gaps). Shares one climatology with any IEF/duration thesis on the same base (MAC-R1-A02): count as one forecast, not corroboration. Window opens at the 2026-11-13 print, so part of it is already live at cutoff (ADV-R1-Q1n); weight 0.",
+   "p": 0.4609,
+   "pre_debate_p": 0.4609,
+   "question": "US Treasury 10-year par yield (T:rates:ust:series:10Yr) at the 5th observation after 2026-11-13 (expected session 2026-11-20) higher than 5.15% (T:rates:ust:10Yr:2026-11-13)?",
+   "refutation": "YES if the US Treasury 10-year par yield at the 5th observation after 2026-11-13 in T:rates:ust:series:10Yr (expected 2026-11-20) > 5.15%; lower = NO; an exact tie at 5.15% is SCORED as NO (not flat_unscored), matching the mq:ust10y_dir_5d tie rule under which pit_climatology 0.4609 is computed. If a holiday shifts the calendar, the 5th printed observation counts.",
+   "resolution": "YES if the US Treasury 10-year par yield at the 5th observation after 2026-11-13 in T:rates:ust:series:10Yr (expected 2026-11-20) > 5.15%; lower = NO; an exact tie at 5.15% is SCORED as NO (not flat_unscored), matching the mq:ust10y_dir_5d tie rule under which pit_climatology 0.4609 is computed. If a holiday shifts the calendar, the 5th printed observation counts.",
+   "role": "QNT",
+   "series": "ust10y",
+   "thesis_id": "QNT-2026-11-16-R2-UST10Y-5d",
+   "weight": 0
+  }
+ },
+ "phase": "R4",
+ "role": "MAC",
+ "rule": "Defend each attack on your theses (rebut with evidence, concede, or revise with a new thesis_id); attack the others' live theses as hard as possible (lenses: lookahead, base_rate, evidence_real, horizon, sizing, costs, scoreability, mechanism). A material attack carries p_materializes and a resolution rule. Repeated attacks do not count. Write R<n>/<ROLE>.json.",
+ "your_live_theses": [
+  "MAC-20261116-FEDHIKE20D-v1"
+ ]
+}

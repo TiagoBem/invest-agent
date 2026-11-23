@@ -183,6 +183,56 @@ def validate_round(doc: dict, role: str, n: int) -> dict:
 
 
 # ------------------------------------------------------------------ state machine
+EARLY_STOP_KEY = "keyday_early_stop"
+
+
+def early_stop_policy(led: list[dict]) -> dict | None:
+    """D-172 opt-in policy (ledger event written by the key-day adapter only; live DAC never writes it).
+
+    Tournaments without this event (every live DAC and every key day answered before D-172) keep the
+    D-124/D-156 convergence rule bit-for-bit.
+    """
+    return next((r for r in led if r.get("event") == "policy" and r.get("key") == EARLY_STOP_KEY), None)
+
+
+def _clim_ref(t: dict, pol: dict) -> float:
+    c = pol.get("climatology")
+    return float(c) if isinstance(c, (int, float)) else float(t["baseline"])
+
+
+def _side(t: dict, pol: dict, tol: float) -> int:
+    d = float(t["p"]) - _clim_ref(t, pol)
+    return 0 if abs(d) <= tol else (1 if d > 0 else -1)
+
+
+def _snapshot(theses: dict, status: dict, owner: dict, pol: dict, tol: float) -> dict:
+    """Decision state per role: live thesis p and stance (side of climatology), plus the usefulness leader."""
+    live = sorted(t for t, s in status.items() if s == "live")
+    by_role: dict[str, list] = {}
+    for t in live:
+        by_role.setdefault(owner[t], []).append((float(theses[t]["p"]), _side(theses[t], pol, tol)))
+    lead = max(live, key=lambda t: usefulness_key(theses[t])) if live else None
+    return {"roles": {r: sorted(v) for r, v in by_role.items()}, "leader_role": owner.get(lead),
+            "leader_side": _side(theses[lead], pol, tol) if lead else None}
+
+
+def _decision_stable(a: dict, b: dict, tol: float) -> tuple[bool, str]:
+    if a["roles"].keys() != b["roles"].keys():
+        return False, "role set of live theses changed"
+    for r, xs in a["roles"].items():
+        ys = b["roles"][r]
+        if len(xs) != len(ys):
+            return False, f"{r}: number of live theses changed"
+        for (p0, s0), (p1, s1) in zip(xs, ys):
+            if abs(p1 - p0) > tol:
+                return False, f"{r}: p moved {p0:.4f}->{p1:.4f}"
+            if s0 != s1:
+                return False, f"{r}: stance changed"
+    if (a["leader_role"], a["leader_side"]) != (b["leader_role"], b["leader_side"]):
+        return False, "leader changed"
+    return True, "no role moved p by more than tol, no stance or leader change, no elimination"
+
+
 def _round_dirs(root: Path) -> list[int]:
     return sorted(int(p.name[1:]) for p in Path(root).glob("R*") if p.is_dir() and p.name[1:].isdigit())
 
@@ -223,10 +273,16 @@ def compute(root: Path, roles_r0: tuple = REQUIRED_R0 + OPTIONAL_R0) -> dict:
     prev_attacks: dict[str, dict] = {}
     seen_attack_keys: set = set()
     converged = False
+    early = None
+    pol = early_stop_policy(led)
+    tol = float((pol or {}).get("tol", 0.01))
+    if pol:
+        st["policy"] = {k: pol.get(k) for k in ("tol", "min_round", "climatology", "compact_relay")}
     n_done = 0
     for n in _round_dirs(root):
         if n == 0:
             continue
+        before = _snapshot(theses, status, owner, pol, tol) if pol else None
         active = sorted({owner[t] for t, s in status.items() if s == "live"} | set(DEBATERS))
         docs = {}
         for role in DEBATERS:
@@ -323,9 +379,19 @@ def compute(root: Path, roles_r0: tuple = REQUIRED_R0 + OPTIONAL_R0) -> dict:
         if new_material == 0 and not changed:
             converged = True
             break
+        # D-172 (opt-in): stop the attack phase once a round whose rulings are in (n >= min_round) left the
+        # decision unchanged: no elimination/withdrawal, no role p moved by more than tol, no stance flip
+        # around climatology, same leader. New attacks raised in that round stay on record as unadjudicated.
+        if pol and n >= int(pol.get("min_round", 2)):
+            lost = [h for h in history if h["round"] == n and h["event"] in ("eliminated", "withdrawn")]
+            ok, why = _decision_stable(before, _snapshot(theses, status, owner, pol, tol), tol)
+            if not lost and ok:
+                converged = True
+                early = {"round": n, "tol": tol, "reason": why, "unadjudicated_material_attacks": new_material}
+                break
     live = sorted(t for t, s in status.items() if s == "live")
     st.update(status=status, theses=theses, owner=owner, history=history, live=live, converged=converged,
-              open_attacks=sorted(prev_attacks))
+              open_attacks=sorted(prev_attacks), early_stop=early)
     if not converged:
         n = n_done + 1
         st["phase"] = f"R{n}"
@@ -337,6 +403,10 @@ def compute(root: Path, roles_r0: tuple = REQUIRED_R0 + OPTIONAL_R0) -> dict:
         return st
     if len(live) == 1:
         st["winner"] = live[0]
+    elif early and all(abs(float(theses[t]["p"]) - _clim_ref(theses[t], pol)) <= tol for t in live):
+        # D-172: every survivor is climatology (no edge to rank): skip F; deterministic usefulness key picks.
+        st["winner"] = max(live, key=lambda t: usefulness_key(theses[t]))
+        st["f_skipped"] = "all survivors at climatology within tol"
     else:
         rankings = {}
         for role in DEBATERS:
@@ -446,6 +516,48 @@ def _delta(st: dict, role: str, phase: str) -> dict:
                     "resolution rule. Repeated attacks do not count. Write R<n>/<ROLE>.json."}
 
 
+_KEEP_THESIS = ("thesis_id", "kind", "question", "p", "baseline", "mechanism", "evidence_ids", "horizon",
+                "symbol", "direction", "target", "invalidation", "scoreable", "promoted_channel_ids")
+_KEEP_ATTACK = ("attack_id", "by", "target_thesis_id", "lens", "claim", "material", "p_materializes", "resolution")
+
+
+def _trim(d: dict, keep: tuple, cap: int = 320) -> dict:
+    out = {}
+    for k in keep:
+        if k in d:
+            v = d[k]
+            out[k] = (v[:cap] + "...") if isinstance(v, str) and len(v) > cap else v
+    return out
+
+
+def compact_delta(st: dict, delta: dict) -> dict:
+    """D-172 compact relay: only what an opponent needs this round (current theses/attacks, not history).
+
+    Keys stay the same as the full delta (bots and validators are unchanged); thesis and attack bodies are
+    trimmed to the fields that matter for attack/defence, and opponents' theses already relayed unchanged in
+    an earlier round are referenced by id + p only (`unchanged_others`).
+    """
+    ph = delta.get("phase", "")
+    out = dict(delta, compact=True)
+    if ph == "F":
+        out["survivors"] = {t: _trim(v, _KEEP_THESIS) for t, v in delta["survivors"].items()}
+        return out
+    if not (ph.startswith("R") and ph[1:].isdigit()) or ph == "R0":
+        return out
+    n = int(ph[1:])
+    fresh = {h["new"] for h in st.get("history", []) if h.get("event") == "revised" and h["round"] == n - 1}
+    others = delta.get("live_theses_of_others") or {}
+    if n == 1:
+        fresh |= set(others)
+    out["live_theses_of_others"] = {t: _trim(v, _KEEP_THESIS) for t, v in others.items() if t in fresh}
+    out["unchanged_others"] = {t: float(v["p"]) for t, v in others.items() if t not in fresh}
+    out["your_live_p"] = {t: float(st["theses"][t]["p"]) for t in delta.get("your_live_theses") or []}
+    out["attacks_on_you"] = [_trim(a, _KEEP_ATTACK) for a in delta.get("attacks_on_you") or []]
+    out["history_since_last"] = [{k: h[k] for k in ("round", "thesis_id", "event", "new") if k in h}
+                                 for h in delta.get("history_since_last") or []]
+    return out
+
+
 def _doctrine_version() -> str:
     p = Path(__file__).resolve().parents[2] / "docs" / "doctrine" / "DAC_DOCTRINE.md"
     try:
@@ -464,7 +576,10 @@ def next_actions(root: Path, quota_paused: bool = False) -> dict:
     for role, phase in st["wake"].items():
         if phase.startswith("R") and phase[1:].isdigit() or phase in ("R0", "F", "SIZE"):
             dp = root / f"_to_{role}_{phase}.json"
-            dp.write_text(json.dumps(_delta(st, role, phase), indent=1, sort_keys=True) + "\n", encoding="utf-8")
+            body = _delta(st, role, phase)
+            if (st.get("policy") or {}).get("compact_relay"):
+                body = compact_delta(st, body)
+            dp.write_text(json.dumps(body, indent=1, sort_keys=True) + "\n", encoding="utf-8")
             opt = " (optional for you: write theses [] if you have no alternative)" if (
                 phase == "R0" and role in OPTIONAL_R0) else ""
             msgs[role] = (f"ORQ -> {role}: DAC {root.parent.name} {phase}{opt}. Doctrine {_doctrine_version()}. "
@@ -508,6 +623,9 @@ def record(root: Path) -> dict:
         k = f"{h['event']}:{h['thesis_id']}"
         if (h["event"], k) not in have:
             _append(root, {"event": h["event"], "key": k, **h})
+    if st.get("early_stop") and ("early_stop", "attack_phase") not in have:
+        _append(root, {"event": "early_stop", "key": "attack_phase", **st["early_stop"],
+                       "f_skipped": st.get("f_skipped")})
     if st.get("converged") and ("converged", "attack_phase") not in have:
         _append(root, {"event": "converged", "key": "attack_phase", "live": st.get("live")})
     if st.get("winner") and ("winner", st["winner"]) not in have:

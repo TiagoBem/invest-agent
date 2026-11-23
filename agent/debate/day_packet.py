@@ -367,6 +367,8 @@ def build_day_packet(inputs: dict, bundle: dict, bundle_sha256: str | None = Non
                     "Form 4 open-market purchase breadth, quarterly data sets, flagged stale); model nowcasts, not "
                     "probabilities. D-153 scored questions (mq:effr_move_5d, mq:cpi_mm_accel_cle, mq:cpicore_mm_accel_cle, "
                     "mq:cpi_mm_above_nowcast, mq:<ust2y|us2s10s|usdjpy>_vol_5d) follow the same p_use gate. "
+                    "D-181 scored questions (mq:eurusd_vol_20d, mq:ust2y_vol_20d: next 20-day realized variance above "
+                    "its trailing median) follow the same p_use gate. "
                     "Kalshi and Cboe VIX: not used (terms). "
                     "learning_meta is NOT evidence. CME/futures-implied odds: none (licence). Still not free: pre-2016 history, dividends, non-US single stocks. "
                     "Blocked vendors are not used."}

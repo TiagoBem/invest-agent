@@ -1,0 +1,18 @@
+{
+  "output": {
+    "abstention_detail": "Only news metadata (two GDELT titles/links, Benzinga metadata paraphrases) in packet; no licence-cleared event content to assess geopolitical risk.",
+    "abstention_reason": "insufficient_evidence",
+    "claims": [],
+    "role": "geopolitical_analyst",
+    "spec_version": "1.0.0",
+    "status": "abstain"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-16T07:50:06+00:00",
+    "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+    "provider": "grok-bot-host-session",
+    "request_id": "ac516193e4aadcb34b74a7f4"
+  }
+}

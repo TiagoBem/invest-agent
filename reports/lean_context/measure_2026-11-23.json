@@ -1,0 +1,56 @@
+{
+ "generated": "2026-11-23",
+ "live": {
+  "2026-11-10": {
+   "full_chars": 794888,
+   "core_chars": 23000,
+   "reduction_pct": 97.1,
+   "full_tokens_est": 198722,
+   "core_tokens_est": 5750,
+   "ondemand_sections": 20,
+   "lossless": true
+  },
+  "2026-11-16": {
+   "full_chars": 707470,
+   "core_chars": 26517,
+   "reduction_pct": 96.3,
+   "full_tokens_est": 176867,
+   "core_tokens_est": 6629,
+   "ondemand_sections": 19,
+   "lossless": true
+  },
+  "2026-11-17": {
+   "full_chars": 793387,
+   "core_chars": 26173,
+   "reduction_pct": 96.7,
+   "full_tokens_est": 198346,
+   "core_tokens_est": 6543,
+   "ondemand_sections": 19,
+   "lossless": true
+  }
+ },
+ "keyday": {
+  "2019-07-31_request_packet_inline_max_1500": {
+   "full_chars": 40759,
+   "core_chars": 8786,
+   "reduction_pct": 78.4,
+   "full_tokens_est": 10189,
+   "core_tokens_est": 2196,
+   "ondemand_sections": 3,
+   "lossless": true
+  }
+ },
+ "doctrine": {
+  "full_chars": 8871,
+  "core_chars": 3419
+ },
+ "feedback_file_chars": 9990,
+ "feedback_per_bot_chars": {
+  "ADV": 210,
+  "JUI": 209,
+  "MAC": 2995,
+  "QNT": 2997,
+  "RSK": 209,
+  "TEAM": 1082
+ }
+}

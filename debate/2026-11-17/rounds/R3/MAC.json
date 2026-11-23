@@ -1,0 +1,9 @@
+{
+ "role": "MAC",
+ "round": 3,
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "note": "Compact. No attacks on MAC-20261117-FEDHIKE20D-v1; stands at p 0.5702 (model_p_use), ADV-R1-M1 open residual. QNT v1 revisions resolve MAC-A1/A2; no new attack. All live theses weight 0."
+}

@@ -1,0 +1,49 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "RKO-1",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [],
+        "source_refs": [
+          "E:missing:nulls"
+        ],
+        "statement": "Coverage risk: the news and price-based evidence is thin (news metadata only, no validated multi-day prices), so no conclusion about price action or news impact is supported.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "RKO-2",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [],
+        "source_refs": [
+          "E:missing:nulls"
+        ],
+        "statement": "Provenance risk: holdings were not part of the evidence for this question, so exposure and concentration cannot be validated.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "RKO-3",
+        "claim_type": "unknown",
+        "confidence": "low",
+        "derived_from": [],
+        "source_refs": [],
+        "statement": "Conclusions about attractiveness of any company or about rate direction are invalidated or unsupported without validated current prices, news corroboration and marked holdings.",
+        "unknown_reason": "Required validated prices, corroborated news and live holdings marks are absent from the packet.",
+        "value_refs": []
+      }
+    ],
+    "role": "risk_officer",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-16T07:59:28+00:00",
+    "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+    "provider": "grok-bot-host-session",
+    "request_id": "1a50fc66ec7caf7e7a66a399"
+  }
+}

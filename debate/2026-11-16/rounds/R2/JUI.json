@@ -1,0 +1,9 @@
+{
+ "role": "JUI",
+ "round": 2,
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "note": "No new attacks, and the delta shows no revisions. JUI-R1-T1 (stale anchor and IEX 403, so the trade likely voids) and JUI-R1-B1 (baseline is the climatology of a different window, series and tie rule) still stand against MAC-20261116-IEF-BASE5D, which is unchanged; I am not repeating them. jui_checks returns [] on all three live theses. Both QNT forecasts are unchanged and remain scoreable, with no objection."
+}

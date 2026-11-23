@@ -1,0 +1,45 @@
+{
+ "role": "ADV",
+ "round": 1,
+ "attacks": [
+  {
+   "attack_id": "ADV-R1-M1",
+   "target_thesis_id": "MAC-20261117-FEDHIKE20D",
+   "lens": "base_rate",
+   "material": true,
+   "claim": "Pool bss_so_far 0.3656 (n 6581) is dominated by windows with no FOMC meeting, where NO is near-certain and easy. This question is the hard subset: FOMC inside the window, policy odds 0.91 hike, ML channels 0.75/0.80. Unconditional skill does not show the pool is calibrated at p~0.57 on that subset; MAC's own key_risk says it may be under-confident. Falsifiable: if on PIT rows with an FOMC decision inside the 20-obs window and pool p_use in [0.45,0.70] the realised hike frequency is >= 0.80 (or pool BSS on that subset < rf/xgb), p 0.5702 is mis-specified and expected Brier is worse than the ML channels.",
+   "p_materializes": 0.45,
+   "resolution": "Compute on the same PIT rows (no post-as-of data): realised YES rate and BSS of fed_hike_20d_pool vs mqml rf/xgb, restricted to FOMC-in-window rows with pool p_use in [0.45,0.70]. Attack holds if realised rate >= 0.80 or pool BSS is lower than both ML channels there; fails if realised rate is within the pool's reliability band (+-0.10 of 0.57). If not computable this round, record as an open residual and score by realised outcome on 2026-12-14."
+  },
+  {
+   "attack_id": "ADV-R1-M2n",
+   "target_thesis_id": "MAC-20261117-FEDHIKE20D",
+   "lens": "evidence_real",
+   "material": false,
+   "claim": "Pointer: catalyst 'Nov CPI and payrolls before 2026-12-09 (packet calendar)' still unverified; DAC 2026-11-16 packet calendar showed CPI 11-10 and payrolls 12-04 only. Cite the calendar row id for a Nov CPI release before 12-09 or drop CPI.",
+   "p_materializes": 0.0,
+   "resolution": "Resolved when the catalyst cites a packet calendar id with a date <= 2026-12-09, or CPI is removed. Does not change p."
+  },
+  {
+   "attack_id": "ADV-R1-Q1n",
+   "target_thesis_id": "QNT-2026-11-17-R0-EURUSD-5d",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "p = baseline 0.5026 (no phantom edge); horizon 5th ECB print 2026-11-23 checks (11-17..11-20, 11-23). Only check: climatology must count ties as NO, matching the resolution rule; ECB prints at 4 decimals so tie mass is small.",
+   "p_materializes": 0.0,
+   "resolution": "Non-material unless the climatology definition is P(>=) rather than P(>)."
+  },
+  {
+   "attack_id": "ADV-R1-Q2n",
+   "target_thesis_id": "QNT-2026-11-17-R0-UST10Y-5d",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "p = baseline 0.461 (no phantom edge); horizon 2026-11-23 checks. 10y prints at 2 decimals, so tie mass is non-trivial (rate not computed here); climatology must use strict > to match 'ties not up'. High-vol regime (0.7658) is context only, agreed.",
+   "p_materializes": 0.0,
+   "resolution": "Non-material unless mq:ust10y_dir_5d label is >= (then baseline is biased up by the tie rate)."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": []
+}

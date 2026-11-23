@@ -1,0 +1,11 @@
+{
+ "role": "RSK",
+ "phase": "F",
+ "doctrine": "2026-11-09-f881049929ac",
+ "ranking": [
+  "MAC-20261116-FEDHIKE20D-v2",
+  "QNT-2026-11-16-R2-UST10Y-5d",
+  "QNT-2026-11-16-R2-EURUSD-5d"
+ ],
+ "why": "From the risk lens all three survivors are kind=forecast with weight 0, so none adds P&L or risk. Expected P&L after costs is 0 for each, and the winner sizes to 0 in SIZE: no vehicle within the day-trade limit (RSK-R1-N1/N2, RSK-R3-N1). The ranking therefore rests on scoreability and BSS evidence. FEDHIKE20D-v2 comes first: it is the only survivor whose p comes from a promoted learner on the exact question (bss_so_far 0.3661, n_scored 6580, baseline 0.1155), and v2 pins the 20 rate dates and the fallbacks, so its resolution is unambiguous. Its main risk is a single-event outcome and the wide gap between the model and the market (0.5664 vs ML 0.75-0.80 vs Polymarket 0.962). That only affects Brier and does not change size. UST10Y-5d is second: it sits at PIT climatology 0.4609, about 0.04 from a coin flip, with a clean tie rule. Expected BSS is about 0 but it is fully scorable. EURUSD-5d is last: p 0.5027 is effectively a coin flip, so it carries the least information. Limits unchanged."
+}

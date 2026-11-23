@@ -1,0 +1,21 @@
+{
+ "schema": "debate_gate_config/1",
+ "decision": "D-174",
+ "enabled": true,
+ "mode": {
+  "westworld_keyday": "enforce",
+  "live": "shadow"
+ },
+ "min_n": 30,
+ "t_sig": 2.0,
+ "ci_level": 0.95,
+ "n_boot": 10000,
+ "seed": 19,
+ "cheap_path": "compact_single_round",
+ "notes": [
+  "enforce: the caller follows `route`. shadow: the caller keeps the full debate and logs the route it would have taken.",
+  "Live stays shadow until the owner approves a change of the live DAC protocol (D-156 is owner doctrine).",
+  "Cheap path still forms a directional thesis (QNT and MAC blind round 0, RSK size, JUI check); only the multi-round attack phase is skipped.",
+  "Whenever a full debate runs, it continues while challenge still changes the decision (owner doctrine; D-172 early stop only ends decision-stable rounds)."
+ ]
+}

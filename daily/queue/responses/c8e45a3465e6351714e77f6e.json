@@ -1,0 +1,18 @@
+{
+  "output": {
+    "abstention_detail": "Only title/link metadata (GDELT, Benzinga) in packet; no independent corroboration or primary sources to verify.",
+    "abstention_reason": "insufficient_evidence",
+    "claims": [],
+    "role": "news_verifier",
+    "spec_version": "1.0.0",
+    "status": "abstain"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-17T07:54:20+00:00",
+    "produced_by": "routine turn 2026-11-17 (Relat\u00f3rio di\u00e1rio invest-agent)",
+    "provider": "grok-bot-host-session",
+    "request_id": "c8e45a3465e6351714e77f6e"
+  }
+}

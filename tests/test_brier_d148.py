@@ -151,7 +151,8 @@ class LiveQuestions(unittest.TestCase):
         blk = MQ.live_block(self.as_of, corpus=self.c)
         # D-153 questions may join when their series exist; this test covers the D-148 six
         self.assertTrue(set(MQ.LIVE_QUESTIONS) <= set(blk["questions"]))
-        self.assertTrue(set(blk["questions"]) - set(MQ.LIVE_QUESTIONS) <= set(MQ.D153_QUESTIONS))
+        self.assertTrue(set(blk["questions"]) - set(MQ.LIVE_QUESTIONS)
+                        <= set(MQ.D153_QUESTIONS) | set(MQ.D181_QUESTIONS))
         blk = dict(blk, questions={k: v for k, v in blk["questions"].items() if k in MQ.LIVE_QUESTIONS})
         for q, v in blk["questions"].items():
             self.assertEqual(v["made"], self.last)

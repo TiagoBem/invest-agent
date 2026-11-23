@@ -1,0 +1,81 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "QNT-1",
+        "claim_type": "observed_fact",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [],
+        "statement": "Apple reported revenue for the fiscal year ending 2026-09-26 per its SEC 10-K, and Walmart for the fiscal year ending 2026-01-31.",
+        "value_refs": [
+          "T:sec:obs:320193:revenue:2026-09-26",
+          "T:sec:obs:104169:revenue:2026-01-31"
+        ]
+      },
+      {
+        "claim_id": "QNT-2",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [],
+        "source_refs": [],
+        "statement": "On the screen, Apple shows a much higher operating margin and free-cash-flow margin than Walmart and CVS Health.",
+        "value_refs": [
+          "T:screen:320193:operating_margin",
+          "T:screen:104169:operating_margin",
+          "T:screen:64803:operating_margin",
+          "T:screen:320193:fcf_margin",
+          "T:screen:104169:fcf_margin",
+          "T:screen:64803:fcf_margin"
+        ]
+      },
+      {
+        "claim_id": "QNT-3",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [],
+        "source_refs": [],
+        "statement": "Amazon shows the fastest three-year revenue growth among the names cited here, with UnitedHealth close behind; Walmart and CVS Health grow more slowly.",
+        "value_refs": [
+          "T:screen:1018724:revenue_cagr_3y",
+          "T:screen:731766:revenue_cagr_3y",
+          "T:screen:104169:revenue_cagr_3y",
+          "T:screen:64803:revenue_cagr_3y"
+        ]
+      },
+      {
+        "claim_id": "QNT-4",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "QNT-2",
+          "QNT-3"
+        ],
+        "source_refs": [],
+        "statement": "These rankings are cross-sections of different fiscal year ends and ignore size, survivorship and accounting-choice biases; a high-quality screen is not a statement about price or expected return.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "QNT-5",
+        "claim_type": "unknown",
+        "confidence": "low",
+        "derived_from": [],
+        "source_refs": [],
+        "statement": "Whether any ranked company is attractive cannot be concluded from the screen alone; that needs validated prices, news and holdings.",
+        "unknown_reason": "The screen holds fundamentals only; valuation, news and holdings context are outside this evidence.",
+        "value_refs": []
+      }
+    ],
+    "role": "quant_analyst",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-16T07:50:05+00:00",
+    "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+    "provider": "grok-bot-host-session",
+    "request_id": "e6da994f81e2301d49831d35"
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "role": "JUI",
+ "round": 2,
+ "kind": "ruling",
+ "doctrine_version": "2026-11-09-f881049929ac",
+ "rulings": [
+  {
+   "attack_id": "ADV-R1-M1",
+   "target_thesis_id": "MAC-20261117-FEDHIKE20D",
+   "upheld": false,
+   "reason": "Rejected (not eliminating). The conditional test (FOMC-in-window rows, pool p_use 0.45-0.70, realised YES rate/BSS vs rf/xgb) is fair but not computable from the packet; ADV supplied no in-packet evidence that it materialises. In-packet regime evidence checked: mqml:fed_hike_20d_pool:rf:2026-11-13 by_year 2026 bss -0.423 (n 198) does not support moving toward the ML 0.75/0.80. D-151/D-155 forbid hand overwrite of the owned pool p_use 0.5702. Recorded as open residual, scored by the 2026-12-14 outcome; ADV attack forecast (p_materializes 0.45) stays in the ledger for scoring."
+  }
+ ],
+ "schema_flags": [],
+ "notes": "Non-material items need no ruling; all conceded and cured in v1: JUI-R1-C1 and ADV-R1-M2n (MAC-20261117-FEDHIKE20D-v1 catalysts now BEA PIO 2026-11-25T13:30Z, BLS Employment Situation 2026-12-04T13:30Z, FOMC 2026-12-09T19:00Z; matches packet calendar), MAC-20261117-R1-A1/A2 and ADV-R1-Q1n/Q2n (QNT v1 threshold in series units 0.0512, strict > tie rule), RSK-R1-N1..N3 (weight 0, sizes to 0). jui_checks MAC v1 []. Survivors: MAC-20261117-FEDHIKE20D-v1, QNT-2026-11-17-UST10Y-5d-v1, QNT-2026-11-17-EURUSD-5d-v1."
+}

@@ -1,0 +1,10 @@
+{
+ "role": "JUI",
+ "round": 2,
+ "doctrine_version": "2026-11-09-f881049929ac",
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "notes": "No new attacks; theses unchanged since R1. MAC-20261117-FEDHIKE20D still carries the unsupported catalyst 'Nov CPI and payrolls before 2026-12-09' (JUI-R1-C1, non-material, not repeated). QNT theses unchanged, p = baseline."
+}

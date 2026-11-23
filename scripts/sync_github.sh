@@ -33,6 +33,11 @@ while [ $# -gt 0 ]; do
   esac
 done
 die() { echo "sync_github: REFUSED: $*" >&2; exit 1; }
+if [ ! -x .venv/bin/python ] && [ ! -x .venv/bin/python3 ]; then
+  # D-170 (K21): 22 Nov 21:00 sync failed because a box restore had wiped .venv. One self-heal attempt.
+  echo "sync_github: no .venv; running scripts/ensure_venv.sh" >&2
+  scripts/ensure_venv.sh >&2 || true
+fi
 if [ -x .venv/bin/python ]; then
   PY=.venv/bin/python
 elif [ -x .venv/bin/python3 ]; then

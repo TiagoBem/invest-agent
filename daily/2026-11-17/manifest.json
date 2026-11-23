@@ -1,0 +1,634 @@
+{
+  "as_of": "2026-11-17",
+  "bundle_sha256": "5f1a1a31f75c3d782977199a4ffe0fdfa8cefd2e7390b0d441d29a04c94a0d57",
+  "code_dirty": true,
+  "code_git_commit": "00e86d22326b1924b25c569199d263136d710d10",
+  "dac_packet": "debate/2026-11-17/00_pacote.json",
+  "errors": [],
+  "free_evidence": {
+    "fed": 82,
+    "fx_ecb": 16,
+    "gaps": [
+      "prices: universe CIKs unresolved after the SEC ticker map and the 10-Q/10-K cover-page fallback: 1618921 (no current ticker; e.g. no 10-Q/10-K within 400 d = delisted or private); series covers the names that resolved",
+      "prices: IEX HIST index: HTTPError: HTTP Error 403: Forbidden",
+      "vehicles: FXE has 58 of 60 IEX sessions (no IEX trade in FXE on the missing days: 2026-10-16,2026-10-21; SIP bars are in-memory only under D-102, so not back-filled; rvol/ATR use the 58 IEX sessions)",
+      "fed: CME/futures-implied odds unavailable (licence); Polymarket prediction-market odds present (D-120)",
+      "fed: FOMC statement not yet released (scheduled 2026-12-09T19:00:00+00:00)",
+      "fed_path: latest H.15 session 2026-11-13 is stale vs the cutoff",
+      "x_narrative: STALE drop from 2026-11-16 (1 day(s) old); counts are point-in-time, weigh as background attention",
+      "insider: SEC Form 4 data set ends 2026-09-30 (48 days; quarterly files lag)"
+    ],
+    "holdings": true,
+    "news": 2,
+    "policy_odds": 49,
+    "positioning": 132,
+    "price_series": 55,
+    "prices": 55,
+    "rates_ust": 34
+  },
+  "health": "degraded",
+  "information_cutoff": "2026-11-17T07:45:41+00:00",
+  "invocations": [
+    {
+      "cpu_s": 630.277,
+      "errors": [],
+      "exit_code": 10,
+      "finished_at_lisbon": "2026-11-17T07:53:45+00:00",
+      "label": "routine start",
+      "llm": {
+        "accepted": 0,
+        "answered_by": {},
+        "pending": 6,
+        "provider_error": 0,
+        "rejected": 0,
+        "requests_written": 6,
+        "system_abstentions": 0
+      },
+      "n": 1,
+      "network": {
+        "attempts": 34,
+        "by_host": {
+          "api.gdeltproject.org": 1,
+          "data.sec.gov": 29,
+          "home.treasury.gov": 1,
+          "www.ecb.europa.eu": 1,
+          "www.sec.gov": 2
+        },
+        "bytes": 102721858,
+        "requests": 34
+      },
+      "peak_rss_mb": 444.7,
+      "stages": [
+        {
+          "at_lisbon": "2026-11-17T07:45:41+00:00",
+          "cpu_s": 7.739,
+          "failures": [],
+          "pinned_fallbacks": 0,
+          "reused": false,
+          "stage": "inputs",
+          "status": "ok",
+          "wall_s": 57.147
+        },
+        {
+          "at_lisbon": "2026-11-17T07:53:45+00:00",
+          "cpu_s": 622.475,
+          "dac_packet": "debate/2026-11-17/00_pacote.json",
+          "evidence": 47,
+          "stage": "bundle",
+          "status": "ok",
+          "tool_outputs": 863,
+          "wall_s": 484.721
+        },
+        {
+          "at_lisbon": "2026-11-17T07:53:45+00:00",
+          "cpu_s": 0.047,
+          "layers": [
+            [
+              "macro_analyst",
+              "quant_analyst",
+              "technical_analyst",
+              "geopolitical_analyst",
+              "news_verifier",
+              "portfolio_analyst"
+            ],
+            [
+              "challenger",
+              "risk_officer"
+            ],
+            [
+              "forecast_auditor"
+            ],
+            [
+              "executive_synthesis"
+            ]
+          ],
+          "memories": [
+            "MEM-00006",
+            "MEM-00005",
+            "MEM-00004",
+            "MEM-00003",
+            "MEM-00002",
+            "MEM-00001"
+          ],
+          "pending": [
+            "5992028728d55100e1b1453f",
+            "1cdbb62166087068a1b786a4",
+            "83b59cdd2fa77196fd57c05e",
+            "a47e87e8ac96beec2b4d1b05",
+            "c8e45a3465e6351714e77f6e",
+            "a35765306d069a6111e04f17"
+          ],
+          "stage": "agents",
+          "status": "awaiting_host_response",
+          "wall_s": 0.047
+        }
+      ],
+      "started_at_lisbon": "2026-11-17T07:44:44+00:00",
+      "status": "awaiting_host_response",
+      "wall_s": 541.93
+    },
+    {
+      "cpu_s": 638.953,
+      "errors": [],
+      "exit_code": 10,
+      "finished_at_lisbon": "2026-11-17T08:03:18+00:00",
+      "label": "routine resume 1",
+      "llm": {
+        "accepted": 6,
+        "answered_by": {
+          "routine turn 2026-11-17 (Relat\u00f3rio di\u00e1rio invest-agent)": 6
+        },
+        "pending": 2,
+        "provider_error": 0,
+        "rejected": 0,
+        "requests_written": 8,
+        "system_abstentions": 0
+      },
+      "n": 2,
+      "network": {
+        "note": "inputs reused (pinned)",
+        "requests": 0
+      },
+      "peak_rss_mb": 441.0,
+      "stages": [
+        {
+          "at_lisbon": "2026-11-17T07:55:08+00:00",
+          "cpu_s": 0.009,
+          "failures": [],
+          "pinned_fallbacks": 0,
+          "reused": true,
+          "stage": "inputs",
+          "status": "ok",
+          "wall_s": 0.009
+        },
+        {
+          "at_lisbon": "2026-11-17T08:03:18+00:00",
+          "cpu_s": 638.851,
+          "dac_packet": "debate/2026-11-17/00_pacote.json",
+          "evidence": 47,
+          "stage": "bundle",
+          "status": "ok",
+          "tool_outputs": 863,
+          "wall_s": 489.717
+        },
+        {
+          "at_lisbon": "2026-11-17T08:03:18+00:00",
+          "cpu_s": 0.08,
+          "layers": [
+            [
+              "macro_analyst",
+              "quant_analyst",
+              "technical_analyst",
+              "geopolitical_analyst",
+              "news_verifier",
+              "portfolio_analyst"
+            ],
+            [
+              "challenger",
+              "risk_officer"
+            ],
+            [
+              "forecast_auditor"
+            ],
+            [
+              "executive_synthesis"
+            ]
+          ],
+          "memories": [
+            "MEM-00006",
+            "MEM-00005",
+            "MEM-00004",
+            "MEM-00003",
+            "MEM-00002",
+            "MEM-00001"
+          ],
+          "pending": [
+            "917f65ea50784547b3ba781a",
+            "301664079cc692bbe573b199"
+          ],
+          "stage": "agents",
+          "status": "awaiting_host_response",
+          "wall_s": 0.079
+        }
+      ],
+      "started_at_lisbon": "2026-11-17T07:55:08+00:00",
+      "status": "awaiting_host_response",
+      "wall_s": 489.817
+    },
+    {
+      "cpu_s": 611.592,
+      "errors": [],
+      "exit_code": 10,
+      "finished_at_lisbon": "2026-11-17T08:12:20+00:00",
+      "label": "routine resume 2",
+      "llm": {
+        "accepted": 8,
+        "answered_by": {
+          "routine turn 2026-11-17 (Relat\u00f3rio di\u00e1rio invest-agent)": 8
+        },
+        "pending": 1,
+        "provider_error": 0,
+        "rejected": 0,
+        "requests_written": 9,
+        "system_abstentions": 0
+      },
+      "n": 3,
+      "network": {
+        "note": "inputs reused (pinned)",
+        "requests": 0
+      },
+      "peak_rss_mb": 440.6,
+      "stages": [
+        {
+          "at_lisbon": "2026-11-17T08:04:16+00:00",
+          "cpu_s": 0.008,
+          "failures": [],
+          "pinned_fallbacks": 0,
+          "reused": true,
+          "stage": "inputs",
+          "status": "ok",
+          "wall_s": 0.008
+        },
+        {
+          "at_lisbon": "2026-11-17T08:12:20+00:00",
+          "cpu_s": 611.483,
+          "dac_packet": "debate/2026-11-17/00_pacote.json",
+          "evidence": 47,
+          "stage": "bundle",
+          "status": "ok",
+          "tool_outputs": 863,
+          "wall_s": 483.415
+        },
+        {
+          "at_lisbon": "2026-11-17T08:12:20+00:00",
+          "cpu_s": 0.089,
+          "layers": [
+            [
+              "macro_analyst",
+              "quant_analyst",
+              "technical_analyst",
+              "geopolitical_analyst",
+              "news_verifier",
+              "portfolio_analyst"
+            ],
+            [
+              "challenger",
+              "risk_officer"
+            ],
+            [
+              "forecast_auditor"
+            ],
+            [
+              "executive_synthesis"
+            ]
+          ],
+          "memories": [
+            "MEM-00006",
+            "MEM-00005",
+            "MEM-00004",
+            "MEM-00003",
+            "MEM-00002",
+            "MEM-00001"
+          ],
+          "pending": [
+            "037f8a4c333cf0c91fb05401"
+          ],
+          "stage": "agents",
+          "status": "awaiting_host_response",
+          "wall_s": 0.088
+        }
+      ],
+      "started_at_lisbon": "2026-11-17T08:04:16+00:00",
+      "status": "awaiting_host_response",
+      "wall_s": 483.523
+    },
+    {
+      "cpu_s": 616.336,
+      "errors": [],
+      "exit_code": 10,
+      "finished_at_lisbon": "2026-11-17T08:21:17+00:00",
+      "label": "routine resume 3",
+      "llm": {
+        "accepted": 8,
+        "answered_by": {
+          "routine turn 2026-11-17 (Relat\u00f3rio di\u00e1rio invest-agent)": 8
+        },
+        "pending": 1,
+        "provider_error": 0,
+        "rejected": 0,
+        "requests_written": 9,
+        "system_abstentions": 0
+      },
+      "n": 4,
+      "network": {
+        "note": "inputs reused (pinned)",
+        "requests": 0
+      },
+      "peak_rss_mb": 440.7,
+      "stages": [
+        {
+          "at_lisbon": "2026-11-17T08:13:14+00:00",
+          "cpu_s": 0.007,
+          "failures": [],
+          "pinned_fallbacks": 0,
+          "reused": true,
+          "stage": "inputs",
+          "status": "ok",
+          "wall_s": 0.007
+        },
+        {
+          "at_lisbon": "2026-11-17T08:21:17+00:00",
+          "cpu_s": 616.223,
+          "dac_packet": "debate/2026-11-17/00_pacote.json",
+          "evidence": 47,
+          "stage": "bundle",
+          "status": "ok",
+          "tool_outputs": 863,
+          "wall_s": 482.514
+        },
+        {
+          "at_lisbon": "2026-11-17T08:21:17+00:00",
+          "cpu_s": 0.091,
+          "layers": [
+            [
+              "macro_analyst",
+              "quant_analyst",
+              "technical_analyst",
+              "geopolitical_analyst",
+              "news_verifier",
+              "portfolio_analyst"
+            ],
+            [
+              "challenger",
+              "risk_officer"
+            ],
+            [
+              "forecast_auditor"
+            ],
+            [
+              "executive_synthesis"
+            ]
+          ],
+          "memories": [
+            "MEM-00006",
+            "MEM-00005",
+            "MEM-00004",
+            "MEM-00003",
+            "MEM-00002",
+            "MEM-00001"
+          ],
+          "pending": [
+            "037f8a4c333cf0c91fb05401"
+          ],
+          "stage": "agents",
+          "status": "awaiting_host_response",
+          "wall_s": 0.088
+        }
+      ],
+      "started_at_lisbon": "2026-11-17T08:13:14+00:00",
+      "status": "awaiting_host_response",
+      "wall_s": 482.625
+    },
+    {
+      "cpu_s": 633.722,
+      "errors": [],
+      "exit_code": 10,
+      "finished_at_lisbon": "2026-11-17T08:30:13+00:00",
+      "label": "routine resume 4",
+      "llm": {
+        "accepted": 9,
+        "answered_by": {
+          "routine turn 2026-11-17 (Relat\u00f3rio di\u00e1rio invest-agent)": 9
+        },
+        "pending": 1,
+        "provider_error": 0,
+        "rejected": 0,
+        "requests_written": 10,
+        "system_abstentions": 0
+      },
+      "n": 5,
+      "network": {
+        "note": "inputs reused (pinned)",
+        "requests": 0
+      },
+      "peak_rss_mb": 440.6,
+      "stages": [
+        {
+          "at_lisbon": "2026-11-17T08:22:02+00:00",
+          "cpu_s": 0.009,
+          "failures": [],
+          "pinned_fallbacks": 0,
+          "reused": true,
+          "stage": "inputs",
+          "status": "ok",
+          "wall_s": 0.009
+        },
+        {
+          "at_lisbon": "2026-11-17T08:30:13+00:00",
+          "cpu_s": 633.581,
+          "dac_packet": "debate/2026-11-17/00_pacote.json",
+          "evidence": 47,
+          "stage": "bundle",
+          "status": "ok",
+          "tool_outputs": 863,
+          "wall_s": 491.191
+        },
+        {
+          "at_lisbon": "2026-11-17T08:30:13+00:00",
+          "cpu_s": 0.119,
+          "layers": [
+            [
+              "macro_analyst",
+              "quant_analyst",
+              "technical_analyst",
+              "geopolitical_analyst",
+              "news_verifier",
+              "portfolio_analyst"
+            ],
+            [
+              "challenger",
+              "risk_officer"
+            ],
+            [
+              "forecast_auditor"
+            ],
+            [
+              "executive_synthesis"
+            ]
+          ],
+          "memories": [
+            "MEM-00006",
+            "MEM-00005",
+            "MEM-00004",
+            "MEM-00003",
+            "MEM-00002",
+            "MEM-00001"
+          ],
+          "pending": [
+            "21e59119655122c9de2661d4"
+          ],
+          "stage": "agents",
+          "status": "awaiting_host_response",
+          "wall_s": 0.118
+        }
+      ],
+      "started_at_lisbon": "2026-11-17T08:22:02+00:00",
+      "status": "awaiting_host_response",
+      "wall_s": 491.331
+    }
+  ],
+  "llm": {
+    "accepted": 9,
+    "answered_by": {
+      "routine turn 2026-11-17 (Relat\u00f3rio di\u00e1rio invest-agent)": 9
+    },
+    "pending": 1,
+    "provider_error": 0,
+    "rejected": 0,
+    "requests_written": 10,
+    "system_abstentions": 0
+  },
+  "model_questions": {
+    "gaps": [],
+    "portfolio": {
+      "mean_brier_per_question": 0.19539,
+      "mean_brier_ref_per_question": 0.25604,
+      "mean_bss_equal_weight": 0.2342,
+      "n_questions": 8,
+      "portfolio_bss": 0.2369,
+      "rule": "portfolio BSS = 1 - sum_q Brier_q / sum_q Brier_ref_q, each question once (not row-weighted)"
+    },
+    "register": {
+      "already": 25,
+      "registered": 0
+    },
+    "settle": {
+      "open": 73,
+      "settled": 0
+    },
+    "status": "ok"
+  },
+  "modules": {
+    "excluded": 8,
+    "forecast_proposals": 2,
+    "forecast_proposals_skipped": [],
+    "fx_outputs": 86,
+    "ranked": 17,
+    "rates_outputs": 133,
+    "roles": {
+      "challenger": "ok",
+      "forecast_auditor": "ok",
+      "geopolitical_analyst": "abstain",
+      "macro_analyst": "ok",
+      "news_verifier": "abstain",
+      "portfolio_analyst": "ok",
+      "quant_analyst": "ok",
+      "risk_officer": "ok",
+      "technical_analyst": "abstain"
+    }
+  },
+  "network_this_invocation": {
+    "note": "inputs reused (pinned)",
+    "requests": 0
+  },
+  "provider": "grok-bot-host-session",
+  "queue_dir": "/workspace/invest-agent/daily/queue",
+  "resource_note": "wall/CPU/peak RSS are measured by this process; token usage is NOT measurable from the box; Grok Bot Usage % is readable only by Tiago in his account",
+  "run_id": "daily-2026-11-17",
+  "schema": "daily_manifest/2",
+  "sec_status": "configured",
+  "sources": [
+    {
+      "ai_use": true,
+      "pinned_fallback": 0,
+      "redistribution": true,
+      "snapshots_ok": 1,
+      "source_id": "ecb_eurofxref",
+      "storage": true,
+      "terms_status": "read",
+      "unavailable": 0
+    },
+    {
+      "ai_use": true,
+      "pinned_fallback": 0,
+      "redistribution": true,
+      "snapshots_ok": 27,
+      "source_id": "sec_edgar",
+      "storage": true,
+      "terms_status": "read",
+      "unavailable": 0
+    },
+    {
+      "ai_use": true,
+      "pinned_fallback": 0,
+      "redistribution": true,
+      "snapshots_ok": 1,
+      "source_id": "us_treasury",
+      "storage": true,
+      "terms_status": "read",
+      "unavailable": 0
+    }
+  ],
+  "stages": [
+    {
+      "at_lisbon": "2026-11-17T08:22:02+00:00",
+      "cpu_s": 0.009,
+      "failures": [],
+      "pinned_fallbacks": 0,
+      "reused": true,
+      "stage": "inputs",
+      "status": "ok",
+      "wall_s": 0.009
+    },
+    {
+      "at_lisbon": "2026-11-17T08:30:13+00:00",
+      "cpu_s": 633.581,
+      "dac_packet": "debate/2026-11-17/00_pacote.json",
+      "evidence": 47,
+      "stage": "bundle",
+      "status": "ok",
+      "tool_outputs": 863,
+      "wall_s": 491.191
+    },
+    {
+      "at_lisbon": "2026-11-17T08:30:13+00:00",
+      "cpu_s": 0.119,
+      "layers": [
+        [
+          "macro_analyst",
+          "quant_analyst",
+          "technical_analyst",
+          "geopolitical_analyst",
+          "news_verifier",
+          "portfolio_analyst"
+        ],
+        [
+          "challenger",
+          "risk_officer"
+        ],
+        [
+          "forecast_auditor"
+        ],
+        [
+          "executive_synthesis"
+        ]
+      ],
+      "memories": [
+        "MEM-00006",
+        "MEM-00005",
+        "MEM-00004",
+        "MEM-00003",
+        "MEM-00002",
+        "MEM-00001"
+      ],
+      "pending": [
+        "21e59119655122c9de2661d4"
+      ],
+      "stage": "agents",
+      "status": "awaiting_host_response",
+      "wall_s": 0.118
+    }
+  ],
+  "started_at_lisbon": "2026-11-17T08:22:02+00:00",
+  "status": "awaiting_host_response"
+}

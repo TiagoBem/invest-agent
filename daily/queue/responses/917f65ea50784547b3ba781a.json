@@ -1,0 +1,46 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "CHL-1",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "MAC-2"
+        ],
+        "source_refs": [
+          "E:source_status:us_treasury"
+        ],
+        "statement": "The positive curve spreads are a single-day snapshot and an alternative reading is that short-end moves reflect policy expectations that could reverse; the packet does not test this.",
+        "value_refs": [
+          "T:rates:spread:10y2y:2026-11-16"
+        ]
+      },
+      {
+        "claim_id": "CHL-2",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [
+          "QNT-3"
+        ],
+        "source_refs": [
+          "E:universe:rule"
+        ],
+        "statement": "The filing screen is limited to a small documented universe and cannot show whether results generalise; no out-of-sample or price-based check is in the packet.",
+        "unknown_reason": "Packet holds no validation of the screen against returns.",
+        "value_refs": []
+      }
+    ],
+    "role": "challenger",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-17T08:03:37+00:00",
+    "produced_by": "routine turn 2026-11-17 (Relat\u00f3rio di\u00e1rio invest-agent)",
+    "provider": "grok-bot-host-session",
+    "request_id": "917f65ea50784547b3ba781a"
+  }
+}

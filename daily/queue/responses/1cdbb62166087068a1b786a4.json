@@ -1,0 +1,62 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "QNT-1",
+        "claim_type": "observed_fact",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:company:320193",
+          "E:universe:rule"
+        ],
+        "statement": "SEC annual filings give Apple revenue and screen ratios for the fiscal year ending 2026-09-26.",
+        "value_refs": [
+          "T:sec:obs:320193:revenue:2026-09-26",
+          "T:screen:320193:operating_margin",
+          "T:screen:320193:fcf_margin"
+        ]
+      },
+      {
+        "claim_id": "QNT-2",
+        "claim_type": "observed_fact",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:company:104169",
+          "E:universe:rule"
+        ],
+        "statement": "SEC annual filings give Walmart revenue and screen ratios for the fiscal year ending 2026-01-31.",
+        "value_refs": [
+          "T:sec:obs:104169:revenue:2026-01-31",
+          "T:screen:104169:operating_margin",
+          "T:screen:104169:revenue_cagr_3y"
+        ]
+      },
+      {
+        "claim_id": "QNT-3",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:universe:rule",
+          "E:ranking:rule"
+        ],
+        "statement": "The screen is a documented rule on filings and does not show whether any company is attractively priced or will outperform; valuation needs validated prices.",
+        "unknown_reason": "Screen uses filing ratios only and no price-based valuation.",
+        "value_refs": []
+      }
+    ],
+    "role": "quant_analyst",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-17T07:54:20+00:00",
+    "produced_by": "routine turn 2026-11-17 (Relat\u00f3rio di\u00e1rio invest-agent)",
+    "provider": "grok-bot-host-session",
+    "request_id": "1cdbb62166087068a1b786a4"
+  }
+}

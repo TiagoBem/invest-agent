@@ -1,0 +1,19 @@
+{
+ "role": "RSK",
+ "round": 3,
+ "doctrine": "2026-11-09-f881049929ac",
+ "attacks": [
+  {
+   "attack_id": "RSK-R3-N1",
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v1",
+   "lens": "sizing",
+   "material": false,
+   "claim": "Notice, not an objection to the forecast: weight 0 with no trade vehicle, and a 20-observation horizon (~2026-12-11) that no Alpaca-paper day-trade (flat by 21:00 Lisbon, Protocol 002) can express. If it wins, SIZE is size 0 (veto: no vehicle, no invalidation, horizon beyond the day-trade limit). This holds even though the channel is promoted. Brier scoring of the forecast is unaffected.",
+   "resolution": "Settled in SIZE/RSK.json if this thesis wins."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "notes": "RSK-R1-A1/A2/A3 were conceded with MAC-20261116-IEF-BASE5D withdrawn and replaced. QNT R2 revisions are tie-wording only (p unchanged); R1 notices N1/N2 carry over. No new material risk-lens attack. Limits unchanged."
+}

@@ -1,0 +1,38 @@
+{
+ "role": "JUI",
+ "round": 1,
+ "attacks": [
+  {
+   "attack_id": "JUI-R1-T1",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "As filed, the trade most likely voids and cannot be scored. Its levels (stop 91.31, target 92.27, entry guard [91.31, 92.27]) are anchored on the IEF IEX close 91.79 of 2026-11-09 (T:price:series:iex:IEF, available_at 2026-11-10; the packet's last session). The thesis itself cites the 10y par yield rising from 4.88% to 5.15% (+27 bp) by 2026-11-13. The guard band is +/-0.48 on 91.79, which is +/-0.52%; a 27 bp rise moves a 7-10y Treasury fund by more than that whenever its duration exceeds about 1.9. So the live IEF price is almost certainly below 91.31: the entry guard voids the trade, and an entry would already sit through its own stop. Separately, the resolution needs IEX closes on 2026-11-16 and 2026-11-23 while the packet gaps show 'prices: IEX HIST index: HTTPError 403' (the series stops at 2026-11-09), and the thesis voids when either close is missing. A void thesis adds nothing to the board. Fix: re-anchor target, stop and guard on a fresh validated close, or file it as a weight-0 forecast on a series that is printing.",
+   "evidence_ids": [
+    "T:price:series:iex:IEF",
+    "T:price:atr20:iex:IEF",
+    "T:rates:ust:10Yr:2026-11-13",
+    "T:rates:ust:chg:10Yr:1w"
+   ],
+   "p_materializes": 0.75,
+   "resolution": "Right if the thesis voids: the IEF price at entry on 2026-11-16 is outside [91.31, 92.27], or the IEX close on 2026-11-16 or 2026-11-23 is missing. Wrong if the trade enters inside the band and both IEX closes print, so it settles as filed."
+  },
+  {
+   "attack_id": "JUI-R1-B1",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "lens": "base_rate",
+   "material": true,
+   "claim": "The baseline 0.5391 is the printed PIT climatology of a different question. It is 1 - p_use(mq:ust10y_dir_5d:2026-11-13) = 1 - 0.4609: the Treasury 10y par yield NOT higher at the 5th observation after 2026-11-13 (to about 2026-11-20), with ties counted as bond-up. The trade resolves on IEF IEX closes from 2026-11-16 to 2026-11-23, which is another window (it starts three sessions later), another instrument (a 7-10y fund priced on IEX, carry included) and another tie rule (flat = unscored). BSS against this baseline is scored against a reference that is not the question's own base rate. The packet's own IEF series gives a 5-session up share of 0.545, but that is n 55 overlapping windows, too thin to replace it. Fix: label the baseline as a proxy (baseline_note is not enough, because the board reads the field), or align the question with mq:ust10y_dir_5d's window and series so the printed climatology applies exactly.",
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-13",
+    "T:price:series:iex:IEF"
+   ],
+   "p_materializes": 0.5,
+   "resolution": "Right if the question as filed (IEF IEX close 2026-11-23 vs 2026-11-16) differs in window, series or tie rule from mq:ust10y_dir_5d:2026-11-13, whose pit_climatology is the declared baseline. Wrong if the owner shows a printed PIT base rate for this exact IEF question equal to 0.5391."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "note": "D-160 fields present on MAC-20261116-IEF-BASE5D (target, invalidation, catalysts, key_risks). jui_checks returns [] on all three live theses. QNT-2026-11-16-R0-EURUSD-5d and QNT-2026-11-16-R0-UST10Y-5d are scoreable weight-0 forecasts: p = baseline = the printed pit_climatology of the exact live model question (0.5027 and 0.4609), and the resolution matches the mq question doc, where ties count as not up. That differs on purpose from the Westworld _settle rule, which leaves flat unscored, and it is correct for these questions. No attack on QNT."
+}

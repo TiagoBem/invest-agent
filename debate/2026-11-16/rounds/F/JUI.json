@@ -1,0 +1,9 @@
+{
+ "role": "JUI",
+ "ranking": [
+  "MAC-20261116-FEDHIKE20D-v2",
+  "QNT-2026-11-16-R2-UST10Y-5d",
+  "QNT-2026-11-16-R2-EURUSD-5d"
+ ],
+ "why": "All three survivors are weight-0 forecasts that can be scored. None carries P&L or risk, so I rank them on expected BSS against the point-in-time baseline. MAC-20261116-FEDHIKE20D-v2 is first because it is the only one with p away from climatology (0.5664 vs 0.1155), taken from the promoted D-148 pool, which the delta shows as verdict_vs_climatology better, bss_so_far 0.3661, n_scored 6580. That gives it a positive expected BSS on a resolution pinned to the label code. Its catalysts[] entry 'November CPI and payrolls releases before 2026-12-09' is still wrong in F: per the packet calendar CPI came out 2026-11-10, and the only release left is the Employment Situation on 2026-12-04T13:30Z. This is a text defect and is not material for a weight-0 forecast. Both QNT theses set p = baseline, so their BSS is 0 by construction. They are honest climatology placeholders that add no skill. I put UST10Y above EURUSD only on hygiene: its catalyst list flags the BEA release outside the horizon. The evidence does not separate the two."
+}

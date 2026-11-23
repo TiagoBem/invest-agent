@@ -7,7 +7,9 @@ Order (D-154 protocol blind_r0_reveal_r1 is kept):
      per series under keyday/tournament/<rid>/<series>/R0/<ROLE>.json and seals round 0 (hashes in the ledger).
   4. `... keyday_tournament next <rid>`: which bots to wake (ADV, QNT, MAC, JUI, RSK; EXE writes its usual
      answers/<rid>/EXE.json note) and with which delta file; rounds R1..n until no new material attack, then F, then
-     RSK signs SIZE for each series winner.
+     RSK signs SIZE for each series winner. D-172: tournaments sealed by this adapter carry a ledger `policy`
+     event (early stop after a decision-stable round >= R2, F skipped when every survivor is climatology,
+     compact relay deltas); tournaments sealed before D-172 have no such event and are unchanged.
   5. `... keyday_tournament assemble <rid> --out <file>` builds the answer in keyday.ANSWER_SCHEMA (m0_after = winner
      p, weight = RSK signed weight capped at 0.03) and prints the `keyday answer <rid> <file>` command for ORQ.
 The bot-facing deltas never include the scripted-host shadow, BASE p or rule draft before the reveal; after the
@@ -32,7 +34,14 @@ def troot(rid: str, series: str, kd: Path = KD) -> Path:
     return kd / "tournament" / rid / series / "rounds"
 
 
-def sync(rid: str, kd: Path = KD) -> dict:
+# D-172 early stop (see keyday/README.md): after round >= 2 with rulings in, if no role moved p by more than
+# EARLY_STOP_TOL, no stance/leader change and no elimination, the attack phase ends; all-climatology
+# survivors skip F and go to SIZE. Owner doctrine kept: no round cap while challenge still changes the decision.
+EARLY_STOP_TOL = 0.01
+EARLY_STOP_MIN_ROUND = 2
+
+
+def sync(rid: str, kd: Path = KD, early_stop: bool = True) -> dict:
     ans = kd / "answers" / rid
     led = [json.loads(x) for x in (kd / "ledger.jsonl").read_text().splitlines() if x.strip()]
     if not any(r.get("event") == "revealed" and r.get("request_id") == rid for r in led):
@@ -60,8 +69,24 @@ def sync(rid: str, kd: Path = KD) -> dict:
                 {"role": role, "round": 0, "blind": True, "theses": [th], "source": f"answers/{rid}/{role}.r0.json"}))
         if not any(r.get("event") == "sealed" for r in T.read_ledger(root)):
             T.seal(root)
+            # D-172: only tournaments sealed from now on opt in; answered key days keep their original rule.
+            if early_stop:
+                T._append(root, {"event": "policy", "key": T.EARLY_STOP_KEY, "tol": EARLY_STOP_TOL,
+                                 "min_round": EARLY_STOP_MIN_ROUND, "compact_relay": True,
+                                 "climatology": _climatology(rid, s, kd), "decision": "D-172"})
         out[s] = str(root)
     return out
+
+
+def _climatology(rid: str, series: str, kd: Path = KD):
+    """PIT base rate of the series from the key-day request packet (bt:climatology), or None."""
+    for p in sorted((kd / "requests").glob(f"*_{rid}.json")):
+        try:
+            v = json.loads(p.read_text())["packet"]["climatology"]["series"][series]["base_rate_up"]
+            return float(v)
+        except (KeyError, TypeError, ValueError, json.JSONDecodeError):
+            return None
+    return None
 
 
 def next_all(rid: str, kd: Path = KD) -> dict:
@@ -69,6 +94,8 @@ def next_all(rid: str, kd: Path = KD) -> dict:
     for d in sorted((kd / "tournament" / rid).glob("*/rounds")):
         st = T.next_actions(d)
         res[d.parent.name] = {"phase": st["phase"], "wake": st["wake"], "messages": st.get("messages")}
+        if st.get("early_stop"):
+            res[d.parent.name]["early_stop"] = {**st["early_stop"], "f_skipped": st.get("f_skipped")}
     return res
 
 

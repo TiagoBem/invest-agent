@@ -1,0 +1,92 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "EXS-1",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "MAC-1",
+          "MAC-2",
+          "QNT-2"
+        ],
+        "source_refs": [],
+        "statement": "Evidence supports a description of official rates and ECB reference rates as of 2026-11-13, and an SEC-based fundamental screen; the front-to-long curve spread is positive but small.",
+        "value_refs": [
+          "T:rates:spread:10y3m:2026-11-13",
+          "T:rates:spread:10y2y:2026-11-13"
+        ]
+      },
+      {
+        "claim_id": "EXS-2",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "CHL-1",
+          "CHL-2",
+          "CHL-3",
+          "MAC-1",
+          "MAC-4",
+          "QNT-2"
+        ],
+        "source_refs": [],
+        "statement": "Contested: the challenger disputes whether the curve slope, the euro move and the Apple-versus-retailer margin contrast are strong enough to support the macro and screen readings.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "EXS-3",
+        "claim_type": "unknown",
+        "confidence": "low",
+        "derived_from": [
+          "RKO-3",
+          "QNT-5",
+          "MAC-6"
+        ],
+        "source_refs": [],
+        "statement": "Not actionable: no conclusion about any company, rate direction or portfolio exposure can be drawn without validated current prices, corroborated news and marked holdings.",
+        "unknown_reason": "Validated prices, corroborated news and holdings marks are missing from the packet; news is metadata only.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "EXS-4",
+        "claim_type": "recommendation",
+        "confidence": "medium",
+        "derived_from": [
+          "RKO-1",
+          "RKO-2"
+        ],
+        "source_refs": [],
+        "statement": "Research next steps only: obtain validated recent price series, corroborate the news metadata with primary sources, and obtain marks for the paper holdings before revisiting these readings.",
+        "value_refs": []
+      }
+    ],
+    "conflicts_surfaced": [
+      {
+        "claim_a": "CHL-1",
+        "claim_b": "MAC-1",
+        "resolution": "both_partially"
+      },
+      {
+        "claim_a": "CHL-2",
+        "claim_b": "MAC-4",
+        "resolution": "both_partially"
+      },
+      {
+        "claim_a": "CHL-3",
+        "claim_b": "QNT-2",
+        "resolution": "both_partially"
+      }
+    ],
+    "role": "executive_synthesis",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-16T08:26:05+00:00",
+    "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+    "provider": "grok-bot-host-session",
+    "request_id": "d367e34083d2b8634133f67b"
+  }
+}

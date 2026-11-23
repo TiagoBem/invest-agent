@@ -1,0 +1,27 @@
+{
+ "role": "ADV",
+ "round": 3,
+ "attacks": [
+  {
+   "attack_id": "ADV-R3-M0n",
+   "target_thesis_id": "MAC-20261117-FEDHIKE20D-v1",
+   "lens": "base_rate",
+   "material": false,
+   "claim": "ADV-R1-M2n resolved: CPI removed, BEA PCE 11-25 and BLS payrolls 12-04 cited. ADV-R1-M1 accepted as logged open residual in key_risks (not computable from packet; D-155 owner scored vs printed model_p_use). Residual stays on record: pool 0.5702 vs ML 0.75/0.80 vs Polymarket 0.9095; conditional test to be run on future FOMC-in-window days.",
+   "p_materializes": 0.0,
+   "resolution": "Closed for this DAC; residual scored by the 2026-12-14 outcome and by a future pre-registered conditional calibration test."
+  },
+  {
+   "attack_id": "ADV-R3-Q0n",
+   "target_thesis_id": "QNT-2026-11-17-UST10Y-5d-v1",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "ADV-R1-Q1n/Q2n resolved in v1: strict > tie rule matches mq label; ust10y threshold in decimal units 0.0512. Both QNT v1 at PIT climatology (0.5026, 0.461), no phantom edge. Convergence.",
+   "p_materializes": 0.0,
+   "resolution": "Closed."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": []
+}

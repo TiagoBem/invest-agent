@@ -1,0 +1,10 @@
+{
+ "role": "RSK",
+ "round": 2,
+ "doctrine": "2026-11-09-f881049929ac",
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "notes": "Empty delta: no history, no attacks on RSK, theses unchanged. RSK-R1-A1 (day-trade limit), A2 (stale anchor) and A3 (bracket vs close-vs-close edge, costs) on MAC-20261116-IEF-BASE5D are pending its defence; restating them would be a repeat. No new material attack. Limits unchanged."
+}

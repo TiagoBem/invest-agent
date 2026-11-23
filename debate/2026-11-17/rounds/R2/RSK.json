@@ -1,0 +1,10 @@
+{
+ "role": "RSK",
+ "round": 2,
+ "doctrine": "2026-11-09-f881049929ac",
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "notes": "Compact. Empty delta (no history, no attacks, theses unchanged). R1 notices N1-N3 carry over; not repeated."
+}

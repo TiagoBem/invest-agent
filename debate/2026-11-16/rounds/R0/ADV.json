@@ -1,0 +1,10 @@
+{
+ "role": "ADV",
+ "round": 0,
+ "blind": true,
+ "saw_other_theses": false,
+ "saw_host_answer": false,
+ "saw_rule_draft": false,
+ "theses": [],
+ "note": "ADV proposes no theses (ADV never proposes trades); attacks live theses from R1."
+}

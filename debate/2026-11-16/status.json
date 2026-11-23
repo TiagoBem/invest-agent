@@ -1,0 +1,90 @@
+{
+ "coverage": {
+  "available": [
+   "bls",
+   "cftc_tff",
+   "ecb_policy",
+   "fed_policy",
+   "fx_ecb",
+   "holdings",
+   "news",
+   "nyfed",
+   "polymarket",
+   "prices_iex",
+   "rates_ust",
+   "x_narrative"
+  ],
+  "per_thesis": {
+   "QNT": {
+    "cited": [
+     "fx_ecb",
+     "rates_ust"
+    ],
+    "uncited_available": [
+     "bls",
+     "cftc_tff",
+     "ecb_policy",
+     "fed_policy",
+     "holdings",
+     "news",
+     "nyfed",
+     "polymarket",
+     "prices_iex",
+     "x_narrative"
+    ]
+   },
+   "MAC": {
+    "cited": [
+     "nyfed",
+     "prices_iex",
+     "rates_ust"
+    ],
+    "uncited_available": [
+     "bls",
+     "cftc_tff",
+     "ecb_policy",
+     "fed_policy",
+     "fx_ecb",
+     "holdings",
+     "news",
+     "polymarket",
+     "x_narrative"
+    ]
+   }
+  },
+  "team_uncited": [
+   "bls",
+   "cftc_tff",
+   "ecb_policy",
+   "fed_policy",
+   "holdings",
+   "news",
+   "polymarket",
+   "x_narrative"
+  ],
+  "warnings": [
+   "bls: available in the packet but cited by no thesis (ADV attacks with it or JUI records why)",
+   "cftc_tff: available in the packet but cited by no thesis (ADV attacks with it or JUI records why)",
+   "ecb_policy: available in the packet but cited by no thesis (ADV attacks with it or JUI records why)",
+   "fed_policy: available in the packet but cited by no thesis (ADV attacks with it or JUI records why)",
+   "holdings: available in the packet but cited by no thesis (ADV attacks with it or JUI records why)",
+   "news: available in the packet but cited by no thesis (ADV attacks with it or JUI records why)",
+   "polymarket: available in the packet but cited by no thesis (ADV attacks with it or JUI records why)",
+   "x_narrative: available in the packet but cited by no thesis (ADV attacks with it or JUI records why)"
+  ]
+ },
+ "schema": "dac_day_status/1",
+ "status": "COMPLETE",
+ "reasons": [],
+ "trading_date": "2026-11-16",
+ "decision": "D-156",
+ "mode": "torneio",
+ "winner": "MAC-20261116-FEDHIKE20D-v2",
+ "eliminated": [],
+ "rounds": 5,
+ "session_log": {
+  "status": "appended",
+  "sha256": "3f4b455b18a8eb1f5addbbe6dbc573d15fd4c89d00eb10fe35a46520197770a3",
+  "chain": "c1e9993622e5a7012f12cc2db46e91009bf0a351b8e73b136e0b76c7283e2a2f"
+ }
+}

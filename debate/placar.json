@@ -1,12 +1,51 @@
 {
  "chain": {
-  "entries": 44,
-  "head": "66bf06965e0523a9ecee826a20417e8d4faa0ec9f854323b73420c77d398eb00",
+  "entries": 263,
+  "head": "59d509bc658ef9e5552c4652511fccd87a88afd3905ae035db37c808faa60818",
   "ok": true
  },
  "contexts": {
   "live": {
+   "ADV": {
+    "attack": {
+     "n": 0,
+     "open": 21,
+     "promotion_eligible": false,
+     "ref_kind": "half",
+     "verdict": "not_demonstrated"
+    }
+   },
+   "JUI": {
+    "attack": {
+     "n": 0,
+     "open": 8,
+     "promotion_eligible": false,
+     "ref_kind": "half",
+     "verdict": "not_demonstrated"
+    }
+   },
    "MAC": {
+    "attack": {
+     "n": 0,
+     "open": 8,
+     "promotion_eligible": false,
+     "ref_kind": "half",
+     "verdict": "not_demonstrated"
+    },
+    "thesis_levels": {
+     "brier": 0.29703,
+     "brier_half": 0.25,
+     "brier_ref": 0.25,
+     "bss_vs_ref": -0.1881,
+     "ece": 0.545,
+     "log_loss": 0.78746,
+     "n": 1,
+     "open": 1,
+     "promotion_eligible": false,
+     "ref_kind": "half",
+     "t_hac_vs_ref": null,
+     "verdict": "not_demonstrated"
+    },
     "thesis_post": {
      "brier": 0.26421,
      "brier_half": 0.25,
@@ -34,9 +73,58 @@
      "ref_kind": "baseline",
      "t_hac_vs_ref": 1.7,
      "verdict": "not_demonstrated"
+    },
+    "thesis_r0_blind": {
+     "brier": 0.29703,
+     "brier_half": 0.25,
+     "brier_ref": 0.29052,
+     "bss_vs_ref": -0.0224,
+     "ece": 0.545,
+     "log_loss": 0.78746,
+     "n": 1,
+     "open": 2,
+     "promotion_eligible": false,
+     "ref_kind": "baseline",
+     "t_hac_vs_ref": null,
+     "verdict": "not_demonstrated"
+    },
+    "thesis_revised": {
+     "brier": 0.25,
+     "brier_half": 0.25,
+     "brier_ref": 0.25,
+     "bss_vs_ref": 0.0,
+     "ece": 0.5,
+     "log_loss": 0.69315,
+     "n": 2,
+     "open": 3,
+     "promotion_eligible": false,
+     "ref_kind": "baseline",
+     "t_hac_vs_ref": null,
+     "verdict": "not_demonstrated"
     }
    },
    "QNT": {
+    "attack": {
+     "n": 0,
+     "open": 10,
+     "promotion_eligible": false,
+     "ref_kind": "half",
+     "verdict": "not_demonstrated"
+    },
+    "thesis_levels": {
+     "brier": 0.2809,
+     "brier_half": 0.25,
+     "brier_ref": 0.25,
+     "bss_vs_ref": -0.1236,
+     "ece": 0.53,
+     "log_loss": 0.75502,
+     "n": 1,
+     "open": 0,
+     "promotion_eligible": false,
+     "ref_kind": "half",
+     "t_hac_vs_ref": null,
+     "verdict": "not_demonstrated"
+    },
     "thesis_post": {
      "brier": 0.26181,
      "brier_half": 0.25,
@@ -64,6 +152,43 @@
      "ref_kind": "baseline",
      "t_hac_vs_ref": 3.25,
      "verdict": "not_demonstrated"
+    },
+    "thesis_r0_blind": {
+     "brier": 0.2809,
+     "brier_half": 0.25,
+     "brier_ref": 0.29084,
+     "bss_vs_ref": 0.0342,
+     "ece": 0.53,
+     "log_loss": 0.75502,
+     "n": 1,
+     "open": 4,
+     "promotion_eligible": false,
+     "ref_kind": "baseline",
+     "t_hac_vs_ref": null,
+     "verdict": "not_demonstrated"
+    },
+    "thesis_revised": {
+     "brier": 0.26021,
+     "brier_half": 0.25,
+     "brier_ref": 0.26021,
+     "bss_vs_ref": 0.0,
+     "ece": 0.5098,
+     "log_loss": 0.71361,
+     "n": 4,
+     "open": 4,
+     "promotion_eligible": false,
+     "ref_kind": "baseline",
+     "t_hac_vs_ref": 0.0,
+     "verdict": "not_demonstrated"
+    }
+   },
+   "RSK": {
+    "attack": {
+     "n": 0,
+     "open": 9,
+     "promotion_eligible": false,
+     "ref_kind": "half",
+     "verdict": "not_demonstrated"
     }
    },
    "TEAM": {
@@ -78,6 +203,20 @@
      "open": 0,
      "promotion_eligible": false,
      "ref_kind": "pre_debate",
+     "t_hac_vs_ref": null,
+     "verdict": "not_demonstrated"
+    },
+    "winner_post": {
+     "brier": 0.25,
+     "brier_half": 0.25,
+     "brier_ref": 0.25,
+     "bss_vs_ref": 0.0,
+     "ece": 0.5,
+     "log_loss": 0.69315,
+     "n": 1,
+     "open": 1,
+     "promotion_eligible": false,
+     "ref_kind": "baseline",
      "t_hac_vs_ref": null,
      "verdict": "not_demonstrated"
     }
@@ -99,6 +238,20 @@
      "t_hac_vs_ref": null,
      "verdict": "not_demonstrated"
     },
+    "keyday:eurusd:r0": {
+     "brier": 0.25273,
+     "brier_half": 0.25,
+     "brier_ref": 0.24659,
+     "bss_vs_ref": -0.0249,
+     "ece": 0.1104,
+     "log_loss": 0.69861,
+     "n": 5,
+     "open": 0,
+     "promotion_eligible": false,
+     "ref_kind": "scripted_host_shadow",
+     "t_hac_vs_ref": 1.46,
+     "verdict": "not_demonstrated"
+    },
     "keyday:ust10y": {
      "brier": 0.22629,
      "brier_half": 0.25,
@@ -111,6 +264,20 @@
      "promotion_eligible": false,
      "ref_kind": "scripted_host_shadow",
      "t_hac_vs_ref": null,
+     "verdict": "not_demonstrated"
+    },
+    "keyday:ust10y:r0": {
+     "brier": 0.23808,
+     "brier_half": 0.25,
+     "brier_ref": 0.23609,
+     "bss_vs_ref": -0.0084,
+     "ece": 0.2781,
+     "log_loss": 0.66929,
+     "n": 5,
+     "open": 0,
+     "promotion_eligible": false,
+     "ref_kind": "scripted_host_shadow",
+     "t_hac_vs_ref": 0.76,
      "verdict": "not_demonstrated"
     }
    },
@@ -129,6 +296,20 @@
      "t_hac_vs_ref": null,
      "verdict": "not_demonstrated"
     },
+    "keyday:eurusd:r0": {
+     "brier": 0.25273,
+     "brier_half": 0.25,
+     "brier_ref": 0.24659,
+     "bss_vs_ref": -0.0249,
+     "ece": 0.1104,
+     "log_loss": 0.69861,
+     "n": 5,
+     "open": 0,
+     "promotion_eligible": false,
+     "ref_kind": "scripted_host_shadow",
+     "t_hac_vs_ref": 1.46,
+     "verdict": "not_demonstrated"
+    },
     "keyday:ust10y": {
      "brier": 0.22629,
      "brier_half": 0.25,
@@ -142,19 +323,33 @@
      "ref_kind": "scripted_host_shadow",
      "t_hac_vs_ref": null,
      "verdict": "not_demonstrated"
+    },
+    "keyday:ust10y:r0": {
+     "brier": 0.23808,
+     "brier_half": 0.25,
+     "brier_ref": 0.23609,
+     "bss_vs_ref": -0.0084,
+     "ece": 0.2781,
+     "log_loss": 0.66929,
+     "n": 5,
+     "open": 0,
+     "promotion_eligible": false,
+     "ref_kind": "scripted_host_shadow",
+     "t_hac_vs_ref": 0.76,
+     "verdict": "not_demonstrated"
     }
    }
   }
  },
- "generated_utc": "2026-11-10T07:58:46+00:00",
+ "generated_utc": "2026-11-23T00:08:20+00:00",
  "h_dac_1": {
   "ci95": [
-   0.002855,
-   0.020427
+   0.003835,
+   0.022897
   ],
   "hypothesis": "H-DAC-1",
-  "mean_brier_gain": 0.010877,
-  "n": 7,
+  "mean_brier_gain": 0.01338,
+  "n": 8,
   "n_required": 60,
   "registered": true,
   "status": "accumulating"

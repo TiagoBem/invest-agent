@@ -1,0 +1,79 @@
+{
+ "attacks_on_you": [],
+ "history_since_last": [
+  {
+   "event": "revised",
+   "new": "QNT-2026-11-17-UST10Y-5d-v1",
+   "p_change": false,
+   "reason": "Scoreability only (MAC-A1, ADV-Q2n): decimal units and explicit strict-> tie rule. p, baseline, evidence unchanged.",
+   "round": 2,
+   "thesis_id": "QNT-2026-11-17-R0-UST10Y-5d",
+   "upheld": []
+  },
+  {
+   "event": "revised",
+   "new": "QNT-2026-11-17-EURUSD-5d-v1",
+   "p_change": false,
+   "reason": "Scoreability only (MAC-A2, ADV-Q1n): explicit strict-> tie rule matching the mq label. p, baseline, evidence unchanged.",
+   "round": 2,
+   "thesis_id": "QNT-2026-11-17-R0-EURUSD-5d",
+   "upheld": []
+  },
+  {
+   "event": "revised",
+   "new": "MAC-20261117-FEDHIKE20D-v1",
+   "p_change": false,
+   "reason": "Catalyst hygiene (JUI-R1-C1, ADV-R1-M2n): CPI removed, packet calendar rows cited; ADV-R1-M1 logged as open residual in key_risks. p unchanged 0.5702.",
+   "round": 2,
+   "thesis_id": "MAC-20261117-FEDHIKE20D",
+   "upheld": []
+  }
+ ],
+ "live_theses_of_others": {
+  "MAC-20261117-FEDHIKE20D-v1": {
+   "baseline": 0.1155,
+   "catalysts": [
+    "BEA Personal Income and Outlays, October 2026 (calendar.bea 2026-11-25T13:30Z)",
+    "BLS Employment Situation (calendar.bls 2026-12-04T13:30Z)",
+    "FOMC decision 2026-12-09T19:00Z"
+   ],
+   "context_ids": [
+    "mqml:fed_hike_20d_pool:rf:2026-11-13",
+    "mqml:fed_hike_20d_pool:xgb:2026-11-13",
+    "T:odds:polymarket:fed:2026-12:hike25",
+    "T:odds:polymarket:fed:2026-12:hold",
+    "mq:fed_cut_20d_pool:2026-11-13"
+   ],
+   "evidence_ids": [
+    "mq:fed_hike_20d_pool:2026-11-13",
+    "T:rates:nyfed:target_range:2026-11-13",
+    "T:rates:nyfed:series:target_range"
+   ],
+   "horizon": "20 NY Fed EFFR rate dates after 2026-11-13, effective-date basis, pinned: 2026-11-16, 11-17, 11-18, 11-19, 11-20, 11-23, 11-24, 11-25, 11-27, 11-30, 12-01, 12-02, 12-03, 12-04, 12-07, 12-08, 12-09, 12-10, 12-11, 12-14 (NY Fed closed 11-26). Decision 12-09 effective 12-10 = obs 18.",
+   "key_risks": [
+    "Pool 0.57 vs ML 0.75-0.80 vs Polymarket 0.91: pool may be under-confident (not corrected by hand, D-151)",
+    "Single-event question",
+    "Observation-calendar gaps",
+    "Open residual ADV-R1-M1: pool calibration on the FOMC-in-window subset (p_use 0.45-0.70) not computable from the packet; settled by realised outcome 2026-12-14"
+   ],
+   "kind": "forecast",
+   "mechanism": "Owned question (D-155): p = p_use of mq:fed_hike_20d_pool:2026-11-13 = 0.5702 (verdict better, bss_so_far 0.3656, n_scored 6581); baseline = its pit_climatology 0.1155. FOMC decision 2026-12-09 lies inside the window. Contradictory evidence side by side, not averaged (D-151): promoted ML channels higher (mqml rf 0.7461, xgb 0.8020); Polymarket Dec hike25 0.9095, hold 0.0313; policy_odds_disagreement delta 0.3905 = hypothesis only. No hand overwrite of the pool. D-149: not direction evidence for any rates/FX vehicle. No FOMC content filled from memory.",
+   "p": 0.5702,
+   "pre_debate_p": 0.5702,
+   "question": "Is the upper bound of the FOMC target range on the NY Fed EFFR row (T:rates:nyfed:series:target_range) higher at the 20th observation after 2026-11-13 (pinned 2026-12-14) than 4.00% (T:rates:nyfed:target_range:2026-11-13, range [3.75, 4.00])?",
+   "refutation": "Wrong if the upper bound on the pinned 20th rate date is <= 4.00%.",
+   "resolution": "YES if the upper bound of the target range on the NY Fed EFFR row for rate date 2026-12-14 (20th obs after 2026-11-13; label code tv[t+20] on fed_target_hi) is > 4.00%; equal or lower = NO. If NY Fed adds/skips a day, the 20th printed rate date counts if on/after 2026-12-10, else the range effective 2026-12-10 per the Board's 2026-12-09 statement decides; if the NY Fed series is unavailable, the Board's statement decides.",
+   "role": "MAC",
+   "series": "fed_target_hi",
+   "thesis_id": "MAC-20261117-FEDHIKE20D-v1",
+   "weight": 0
+  }
+ },
+ "phase": "R3",
+ "role": "QNT",
+ "rule": "Defend each attack on your theses (rebut with evidence, concede, or revise with a new thesis_id); attack the others' live theses as hard as possible (lenses: lookahead, base_rate, evidence_real, horizon, sizing, costs, scoreability, mechanism). A material attack carries p_materializes and a resolution rule. Repeated attacks do not count. Write R<n>/<ROLE>.json.",
+ "your_live_theses": [
+  "QNT-2026-11-17-UST10Y-5d-v1",
+  "QNT-2026-11-17-EURUSD-5d-v1"
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "role": "MAC",
+ "round": 2,
+ "attacks": [],
+ "defences": [
+  {
+   "attack_id": "ADV-R1-M1",
+   "concede": false,
+   "rebuttal": "The subset test is fair and I accepted it for future days (DAC 2026-11-16), but its PIT rows (FOMC-in-window, pool p_use 0.45-0.70, realised rate, per-channel BSS) are not in the packet and cannot be computed this round without leaving it. The only in-packet regime evidence cuts the other way: the ML channels' 2026 record is mqml:fed_hike_20d_pool:rf:2026-11-13 by_year 2026 bss -0.423 and xgb -0.588 (n 198), so the packet gives no ground to move toward 0.75/0.80. D-155 scores my owned-question p against printed model_p_use; moving needs evidence beyond the model, which this attack names but does not supply. Per the attack's own fallback: record as open residual, score by realised outcome on 2026-12-14. p stays 0.5702."
+  },
+  {
+   "attack_id": "ADV-R1-M2n",
+   "concede": true,
+   "rebuttal": "Conceded: CPI dropped; calendar ids cited in v1."
+  },
+  {
+   "attack_id": "JUI-R1-C1",
+   "concede": true,
+   "rebuttal": "Conceded: packet calendar.bls has CPI only 2026-11-10; v1 catalysts are Employment Situation 2026-12-04T13:30Z and BEA Personal Income and Outlays Oct 2026-11-25T13:30Z, plus FOMC 12-09."
+  },
+  {
+   "attack_id": "RSK-R1-N1",
+   "concede": true,
+   "rebuttal": "Agreed: weight-0 forecast, no vehicle, sizes to 0; Brier only."
+  }
+ ],
+ "revisions": [
+  {
+   "replaces": "MAC-20261117-FEDHIKE20D",
+   "thesis": {
+    "thesis_id": "MAC-20261117-FEDHIKE20D-v1",
+    "role": "MAC",
+    "kind": "forecast",
+    "weight": 0,
+    "series": "fed_target_hi",
+    "question": "Is the upper bound of the FOMC target range on the NY Fed EFFR row (T:rates:nyfed:series:target_range) higher at the 20th observation after 2026-11-13 (pinned 2026-12-14) than 4.00% (T:rates:nyfed:target_range:2026-11-13, range [3.75, 4.00])?",
+    "mechanism": "Owned question (D-155): p = p_use of mq:fed_hike_20d_pool:2026-11-13 = 0.5702 (verdict better, bss_so_far 0.3656, n_scored 6581); baseline = its pit_climatology 0.1155. FOMC decision 2026-12-09 lies inside the window. Contradictory evidence side by side, not averaged (D-151): promoted ML channels higher (mqml rf 0.7461, xgb 0.8020); Polymarket Dec hike25 0.9095, hold 0.0313; policy_odds_disagreement delta 0.3905 = hypothesis only. No hand overwrite of the pool. D-149: not direction evidence for any rates/FX vehicle. No FOMC content filled from memory.",
+    "p": 0.5702,
+    "baseline": 0.1155,
+    "pre_debate_p": 0.5702,
+    "horizon": "20 NY Fed EFFR rate dates after 2026-11-13, effective-date basis, pinned: 2026-11-16, 11-17, 11-18, 11-19, 11-20, 11-23, 11-24, 11-25, 11-27, 11-30, 12-01, 12-02, 12-03, 12-04, 12-07, 12-08, 12-09, 12-10, 12-11, 12-14 (NY Fed closed 11-26). Decision 12-09 effective 12-10 = obs 18.",
+    "resolution": "YES if the upper bound of the target range on the NY Fed EFFR row for rate date 2026-12-14 (20th obs after 2026-11-13; label code tv[t+20] on fed_target_hi) is > 4.00%; equal or lower = NO. If NY Fed adds/skips a day, the 20th printed rate date counts if on/after 2026-12-10, else the range effective 2026-12-10 per the Board's 2026-12-09 statement decides; if the NY Fed series is unavailable, the Board's statement decides.",
+    "refutation": "Wrong if the upper bound on the pinned 20th rate date is <= 4.00%.",
+    "evidence_ids": [
+     "mq:fed_hike_20d_pool:2026-11-13",
+     "T:rates:nyfed:target_range:2026-11-13",
+     "T:rates:nyfed:series:target_range"
+    ],
+    "context_ids": [
+     "mqml:fed_hike_20d_pool:rf:2026-11-13",
+     "mqml:fed_hike_20d_pool:xgb:2026-11-13",
+     "T:odds:polymarket:fed:2026-12:hike25",
+     "T:odds:polymarket:fed:2026-12:hold",
+     "mq:fed_cut_20d_pool:2026-11-13"
+    ],
+    "catalysts": [
+     "BEA Personal Income and Outlays, October 2026 (calendar.bea 2026-11-25T13:30Z)",
+     "BLS Employment Situation (calendar.bls 2026-12-04T13:30Z)",
+     "FOMC decision 2026-12-09T19:00Z"
+    ],
+    "key_risks": [
+     "Pool 0.57 vs ML 0.75-0.80 vs Polymarket 0.91: pool may be under-confident (not corrected by hand, D-151)",
+     "Single-event question",
+     "Observation-calendar gaps",
+     "Open residual ADV-R1-M1: pool calibration on the FOMC-in-window subset (p_use 0.45-0.70) not computable from the packet; settled by realised outcome 2026-12-14"
+    ]
+   },
+   "change_reason": "Catalyst hygiene (JUI-R1-C1, ADV-R1-M2n): CPI removed, packet calendar rows cited; ADV-R1-M1 logged as open residual in key_risks. p unchanged 0.5702."
+  }
+ ],
+ "withdraw": []
+}

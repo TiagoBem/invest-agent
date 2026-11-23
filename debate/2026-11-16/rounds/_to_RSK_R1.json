@@ -1,0 +1,142 @@
+{
+ "attacks_on_you": [],
+ "history_since_last": [],
+ "live_theses_of_others": {
+  "MAC-20261116-IEF-BASE5D": {
+   "abstain": false,
+   "baseline": 0.5391,
+   "baseline_note": "1 - p_use(ust10y_dir_5d)=1-0.4609, PIT climatology of 10y yield up over 5 obs used as proxy for IEF up (IEF is 7-10y; ties in the yield question count as not-up, a small bias toward bond-up).",
+   "catalysts": [
+    "BLS U.S. Import and Export Price Indexes 2026-11-17 13:30 UTC",
+    "Eurostat HICP 2026-11-18",
+    "No FOMC decision in window (next 2026-12-09 19:00 UTC); BEA GDP 2nd est. and PCE 2026-11-25 are after the horizon"
+   ],
+   "cost_bps": 1.5,
+   "direction": "long",
+   "entry_guard": "Void (no entry) if the IEF price at entry is outside [91.31, 92.27]: the levels are anchored on a stale close (see key_risks).",
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-13",
+    "mq:ust10y_vol_5d:2026-11-13",
+    "mq:fed_hike_20d_pool:2026-11-12",
+    "mq:fed_cut_20d_pool:2026-11-12",
+    "mq:effr_move_5d:2026-11-12",
+    "T:rates:ust:10Yr:2026-11-13",
+    "T:rates:ust:chg:10Yr:1w",
+    "T:rates:ust:2Yr:2026-11-13",
+    "T:price:validated:iex:IEF:2026-11-09",
+    "T:price:series:iex:IEF",
+    "T:price:atr20:iex:IEF",
+    "T:price:rvol20:iex:IEF",
+    "T:nowcast:cle:cpi_mm:2026-11",
+    "T:nowcast:cle:core_cpi_mm:2026-11"
+   ],
+   "exit": "Stop 91.31; take-profit 92.27; otherwise exit at the 2026-11-23 close.",
+   "expected_move_bps": 6.7,
+   "expected_move_note": "(2p-1) x IEF daily stdev 38.38bp (T:price:rvol20:iex:IEF 0.003838) x sqrt(5) ~ 6.7bp",
+   "horizon": "5 sessions: 2026-11-16 close to 2026-11-23 close",
+   "invalidation": 91.31,
+   "invalidation_basis": "91.79 - 1.0 x ATR20 (0.477), 1 ATR not 0.5 because ust10y_vol_5d p_use 0.7758 (high-vol regime); RSK stop_price must equal 91.31",
+   "key_risks": [
+    "STALE ANCHOR: IEF/TLT/FXE/UUP IEX series end 2026-11-09 (gap: IEX HIST 403); 10y rose from 4.88% (11-09) to 5.15% (11-13), so the live IEF price is likely below 91.79 and the entry guard may void the trade; ORQ/RSK should re-anchor levels on a fresh validated close if the packet is refreshed",
+    "Hike repricing: fed_hike_20d_pool 0.5664 and Polymarket Dec hike 0.96217 keep upward pressure on front-end/10y yields",
+    "Direction skill not promoted: ust10y_dir_5d verdict worse, so p = base rate (thin edge 0.039 over coin)",
+    "High-vol regime (ust10y_vol_5d 0.7758, us2s10s_vol_5d 0.6344): a 1-ATR stop can be hit by noise",
+    "Resolution source: if the IEX feed stays down, the 2026-11-16 or 2026-11-23 IEX close may be missing and the thesis voids"
+   ],
+   "kind": "trade",
+   "mechanism": "Outside view only (D-144). Printed PIT base rate for 10y direction over 5 obs: mq:ust10y_dir_5d:2026-11-13 p_use 0.4609 (= pit_climatology; learner verdict worse, so no model tilt). A 10y yield that does not rise over 5 obs is the bond-up side, so p(IEF up over 5 sessions) = 1 - 0.4609 = 0.5391; buy-only vehicle, so the trade side is the base-rate side. No tilt: no qualified second direction channel exists. mq:fed_hike_20d_pool:2026-11-12 p_use 0.5664 (better, FOMC 2026-12-09 inside the 20-obs window) and mq:effr_move_5d 0.0528 are policy-regime context, not 10y direction (D-149); Polymarket Dec hike 0.96217 vs model 0.5664 is policy_odds_disagreement = hypothesis only (D-151). Context only: 10y 5.15% (T:rates:ust:10Yr:2026-11-13), +29 bp over 1w, 2y 4.88%; Oct CPI m/m printed 0.35 vs prior hot month, Nov Cleveland nowcast 0.135 headline / 0.211 core; mq:cpi_mm_accel_cle p_use 0.3357 (better) scores the next CPI print (not in this 5-session window) and does not qualify a bond tilt (lesson 2026-11-10). 'Rates up -> USD up' shape not used. ust10y_vol_5d p_use 0.7758 (better) = high-vol regime: affects stop width and size, not direction.",
+   "p": 0.5391,
+   "pre_debate_p": 0.5391,
+   "question": "Will the IEF IEX close on 2026-11-23 (5 sessions) be above the IEF IEX close on 2026-11-16?",
+   "refutation": "Refuted if the IEF IEX close on 2026-11-23 is below the 2026-11-16 close, or IEF trades at/below 91.31.",
+   "resolution": "Close vs close from one source: T:price:series:iex:IEF close 2026-11-23 vs close 2026-11-16. Higher = YES (win), lower = NO; unchanged = flat_unscored. If either IEX close is missing, void (not scored).",
+   "role": "MAC",
+   "symbol": "IEF",
+   "target": {
+    "basis": "last validated close 91.79 (2026-11-09) + 1.0 x ATR20 0.47725",
+    "horizon": "2026-11-23 21:00 UTC (IEX close)",
+    "price": 92.27
+   },
+   "thesis_id": "MAC-20261116-IEF-BASE5D",
+   "tilt_reason": "none: p = baseline; no qualified second direction channel."
+  },
+  "QNT-2026-11-16-R0-EURUSD-5d": {
+   "abstain": false,
+   "baseline": 0.5027,
+   "catalysts": [
+    "Eurostat HICP 2026-11-18",
+    "Eurostat industrial production 2026-11-16"
+   ],
+   "context_ids": [
+    "mq:eurusd_vol_5d:2026-11-13",
+    "T:fx:ecb:eurusd:chg:1w"
+   ],
+   "evidence_ids": [
+    "mq:eurusd_dir_5d:2026-11-13",
+    "mqml:eurusd_dir_5d:rf:2026-11-13",
+    "mqml:eurusd_dir_5d:xgb:2026-11-13",
+    "T:fx:ecb:eurusd:2026-11-13"
+   ],
+   "horizon": "5 ECB fixings (to ~2026-11-20)",
+   "key_risks": [
+    "p is within 0.003 of a coin; any edge is unconditional drift only",
+    "Elevated FX vol regime (eurusd_vol_5d p_use 0.6042)"
+   ],
+   "kind": "forecast",
+   "mechanism": "Outside view, D-144: p = baseline = printed PIT climatology of mq:eurusd_dir_5d:2026-11-13 (pit_climatology 0.5027). Model not promoted (verdict worse; mqml:eurusd_dir_5d:rf:2026-11-13 promoted=false, bss -0.0097), so no tilt. No events content filled from memory. Vol promotions (ust10y_vol_5d p_use 0.7758, ust2y_vol_5d 0.741, eurusd_vol_5d 0.6042, all better) and Fed-pool promotions (fed_hike_20d_pool 0.5664, fed_cut_20d_pool 0.02) are regime context, not direction (D-149). policy_odds_disagreement is hypothesis only, not a second channel. COT/TFF descriptive_only; X narrative and momentum are not channels. The -1.01% 1w move (T:fx:ecb:eurusd:chg:1w) is momentum, context only.",
+   "p": 0.5027,
+   "pre_debate_p": 0.5027,
+   "question": "ECB reference EUR/USD (T:fx:ecb:eurusd) at the 5th observation after 2026-11-13 (expected 2026-11-20) higher than 1.1052 (T:fx:ecb:eurusd:2026-11-13)?",
+   "refutation": "Same as resolution.",
+   "resolution": "YES if the ECB EUR/USD reference rate at the 5th observation after 2026-11-13 (expected 2026-11-20) > 1.1052; equal or lower = NO (ties = not up).",
+   "role": "QNT",
+   "series": "eurusd",
+   "thesis_id": "QNT-2026-11-16-R0-EURUSD-5d",
+   "weight": 0
+  },
+  "QNT-2026-11-16-R0-UST10Y-5d": {
+   "abstain": false,
+   "baseline": 0.4609,
+   "catalysts": [
+    "BLS U.S. Import and Export Price Indexes 2026-11-17T13:30Z",
+    "Eurostat HICP 2026-11-18",
+    "BEA GDP 2nd estimate and Personal Income 2026-11-25 (outside horizon)"
+   ],
+   "context_ids": [
+    "mq:ust10y_vol_5d:2026-11-13",
+    "mq:ust2y_vol_5d:2026-11-13",
+    "mq:fed_hike_20d_pool:2026-11-12",
+    "mq:fed_cut_20d_pool:2026-11-12",
+    "T:rates:ust:chg:10Yr:1w"
+   ],
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-13",
+    "mqml:ust10y_dir_5d:rf:2026-11-13",
+    "mqml:ust10y_dir_5d:xgb:2026-11-13",
+    "T:rates:ust:series:10Yr",
+    "T:rates:ust:10Yr:2026-11-13"
+   ],
+   "horizon": "5 Treasury observations (to ~2026-11-20)",
+   "key_risks": [
+    "Elevated vol regime (ust10y_vol_5d p_use 0.7758) widens outcome dispersion, not direction",
+    "Hawkish Fed path (fed_hike_20d_pool p_use 0.5664) could keep yields rising; context only, not a promoted direction channel",
+    "Climatology is unconditional; recent +29 bp week is not modelled"
+   ],
+   "kind": "forecast",
+   "mechanism": "Outside view, D-144: p = baseline = printed PIT climatology of the exact question mq:ust10y_dir_5d:2026-11-13 (doc 'level higher 5 observations ahead (ties = not up)', pit_climatology 0.4609, n_scored 6715). The model is not promoted: verdict worse (t_hac 4.88, bss_so_far -0.0326), mqml:ust10y_dir_5d rf/xgb promoted=false, so p_use = climatology and no tilt. Direction NO (yield not up) is the base-rate side. No events content filled from memory. Vol promotions (ust10y_vol_5d p_use 0.7758, ust2y_vol_5d 0.741, eurusd_vol_5d 0.6042, all better) and Fed-pool promotions (fed_hike_20d_pool 0.5664, fed_cut_20d_pool 0.02) are regime context, not direction (D-149). policy_odds_disagreement is hypothesis only, not a second channel. COT/TFF descriptive_only; X narrative and momentum are not channels. The +29 bp 1w rise (T:rates:ust:chg:10Yr:1w) is momentum, context only. Weight 0: this is a scorable forecast, not a trade (the 11-10 debate showed ETF-proxy trades on a 5-obs base rate are horizon/proxy mismatched; IEX series is stale at 2026-11-09 after the IEX HIST 403 in gaps).",
+   "p": 0.4609,
+   "pre_debate_p": 0.4609,
+   "question": "US Treasury 10-year par yield (T:rates:ust:series:10Yr) at the 5th observation after 2026-11-13 (expected session 2026-11-20) higher than 5.15% (T:rates:ust:10Yr:2026-11-13)?",
+   "refutation": "Same as resolution: wrong (NO side) if the 5th observation > 5.15%.",
+   "resolution": "YES if the US Treasury 10-year par yield at the 5th observation after 2026-11-13 in T:rates:ust:series:10Yr (expected 2026-11-20) > 5.15%; equal or lower = NO (ties = not up, as in the mq question doc). If a holiday shifts the calendar, the 5th printed observation counts.",
+   "role": "QNT",
+   "series": "ust10y",
+   "thesis_id": "QNT-2026-11-16-R0-UST10Y-5d",
+   "weight": 0
+  }
+ },
+ "phase": "R1",
+ "role": "RSK",
+ "rule": "Defend each attack on your theses (rebut with evidence, concede, or revise with a new thesis_id); attack the others' live theses as hard as possible (lenses: lookahead, base_rate, evidence_real, horizon, sizing, costs, scoreability, mechanism). A material attack carries p_materializes and a resolution rule. Repeated attacks do not count. Write R<n>/<ROLE>.json.",
+ "your_live_theses": []
+}

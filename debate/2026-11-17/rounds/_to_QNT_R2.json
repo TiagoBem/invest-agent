@@ -1,0 +1,104 @@
+{
+ "attacks_on_you": [
+  {
+   "attack_id": "MAC-20261117-R1-A1",
+   "by": "MAC",
+   "claim": "Units: T:rates:ust:series:10Yr and T:rates:ust:10Yr:2026-11-16 print decimals (0.0512), while resolution says '> 5.12%'. State the threshold as 0.0512 in series units (or say 'value x100'). Tie rule 'equal = NO' should be stated as matching the label of mq:ust10y_dir_5d climatology (ties not-up); in the packet series 0 of 55 five-obs windows were ties, so impact is ~0. p 0.461 unaffected.",
+   "lens": "scoreability",
+   "material": false,
+   "target_thesis_id": "QNT-2026-11-17-R0-UST10Y-5d"
+  },
+  {
+   "attack_id": "MAC-20261117-R1-A2",
+   "by": "MAC",
+   "claim": "Tie rule 'equal = NO' should cite that it matches the mq:eurusd_dir_5d climatology label (ties not-up) and the scorer's convention; if the scorer uses flat_unscored instead, say so. Packet T:fx:ecb:eurusd:series: 0 of 55 five-obs windows tied, so impact ~0. p 0.5026 unaffected.",
+   "lens": "scoreability",
+   "material": false,
+   "target_thesis_id": "QNT-2026-11-17-R0-EURUSD-5d"
+  },
+  {
+   "attack_id": "ADV-R1-Q1n",
+   "by": "ADV",
+   "claim": "p = baseline 0.5026 (no phantom edge); horizon 5th ECB print 2026-11-23 checks (11-17..11-20, 11-23). Only check: climatology must count ties as NO, matching the resolution rule; ECB prints at 4 decimals so tie mass is small.",
+   "lens": "scoreability",
+   "material": false,
+   "p_materializes": 0.0,
+   "resolution": "Non-material unless the climatology definition is P(>=) rather than P(>).",
+   "target_thesis_id": "QNT-2026-11-17-R0-EURUSD-5d"
+  },
+  {
+   "attack_id": "ADV-R1-Q2n",
+   "by": "ADV",
+   "claim": "p = baseline 0.461 (no phantom edge); horizon 2026-11-23 checks. 10y prints at 2 decimals, so tie mass is non-trivial (rate not computed here); climatology must use strict > to match 'ties not up'. High-vol regime (0.7658) is context only, agreed.",
+   "lens": "scoreability",
+   "material": false,
+   "p_materializes": 0.0,
+   "resolution": "Non-material unless mq:ust10y_dir_5d label is >= (then baseline is biased up by the tie rate).",
+   "target_thesis_id": "QNT-2026-11-17-R0-UST10Y-5d"
+  },
+  {
+   "attack_id": "RSK-R1-N2",
+   "by": "RSK",
+   "claim": "Notice: weight-0 base-rate forecast, p 0.5026 (raw even-odds Kelly 0.005), direction channel not promoted; shrunk edge ~0 and negative net of costs; 5-obs horizon breaches day-trade. Sizes to 0 if it wins. Brier unaffected.",
+   "lens": "sizing",
+   "material": false,
+   "resolution": "Settled in SIZE/RSK.json if this thesis wins.",
+   "target_thesis_id": "QNT-2026-11-17-R0-EURUSD-5d"
+  },
+  {
+   "attack_id": "RSK-R1-N3",
+   "by": "RSK",
+   "claim": "Notice: weight-0 base-rate forecast, p 0.461 (raw Kelly 0.078 on NO = unconditional drift only), direction channel not promoted (bss -0.0326); shrunk ~0, not positive net of costs; 5-obs horizon breaches day-trade. Sizes to 0 if it wins. Brier unaffected.",
+   "lens": "sizing",
+   "material": false,
+   "resolution": "Settled in SIZE/RSK.json if this thesis wins.",
+   "target_thesis_id": "QNT-2026-11-17-R0-UST10Y-5d"
+  }
+ ],
+ "history_since_last": [],
+ "live_theses_of_others": {
+  "MAC-20261117-FEDHIKE20D": {
+   "baseline": 0.1155,
+   "catalysts": [
+    "FOMC decision 2026-12-09T19:00Z",
+    "Nov CPI and payrolls before 2026-12-09 (packet calendar)"
+   ],
+   "context_ids": [
+    "mqml:fed_hike_20d_pool:rf:2026-11-13",
+    "mqml:fed_hike_20d_pool:xgb:2026-11-13",
+    "T:odds:polymarket:fed:2026-12:hike25",
+    "T:odds:polymarket:fed:2026-12:hold",
+    "mq:fed_cut_20d_pool:2026-11-13"
+   ],
+   "evidence_ids": [
+    "mq:fed_hike_20d_pool:2026-11-13",
+    "T:rates:nyfed:target_range:2026-11-13",
+    "T:rates:nyfed:series:target_range"
+   ],
+   "horizon": "20 NY Fed EFFR rate dates after 2026-11-13, effective-date basis, pinned: 2026-11-16, 11-17, 11-18, 11-19, 11-20, 11-23, 11-24, 11-25, 11-27, 11-30, 12-01, 12-02, 12-03, 12-04, 12-07, 12-08, 12-09, 12-10, 12-11, 12-14 (NY Fed closed 11-26). Decision 12-09 effective 12-10 = obs 18.",
+   "key_risks": [
+    "Pool 0.57 vs ML 0.75-0.80 vs Polymarket 0.91: pool may be under-confident (not corrected by hand, D-151)",
+    "Single-event question",
+    "Observation-calendar gaps"
+   ],
+   "kind": "forecast",
+   "mechanism": "Owned question (D-155): p = p_use of mq:fed_hike_20d_pool:2026-11-13 = 0.5702 (verdict better, bss_so_far 0.3656, n_scored 6581); baseline = its pit_climatology 0.1155. FOMC decision 2026-12-09 lies inside the window. Contradictory evidence side by side, not averaged (D-151): promoted ML channels higher (mqml rf 0.7461, xgb 0.8020); Polymarket Dec hike25 0.9095, hold 0.0313; policy_odds_disagreement delta 0.3905 = hypothesis only. No hand overwrite of the pool. D-149: not direction evidence for any rates/FX vehicle. No FOMC content filled from memory.",
+   "p": 0.5702,
+   "pre_debate_p": 0.5702,
+   "question": "Is the upper bound of the FOMC target range on the NY Fed EFFR row (T:rates:nyfed:series:target_range) higher at the 20th observation after 2026-11-13 (pinned 2026-12-14) than 4.00% (T:rates:nyfed:target_range:2026-11-13, range [3.75, 4.00])?",
+   "refutation": "Wrong if the upper bound on the pinned 20th rate date is <= 4.00%.",
+   "resolution": "YES if the upper bound of the target range on the NY Fed EFFR row for rate date 2026-12-14 (20th obs after 2026-11-13; label code tv[t+20] on fed_target_hi) is > 4.00%; equal or lower = NO. If NY Fed adds/skips a day, the 20th printed rate date counts if on/after 2026-12-10, else the range effective 2026-12-10 per the Board's 2026-12-09 statement decides; if the NY Fed series is unavailable, the Board's statement decides.",
+   "role": "MAC",
+   "series": "fed_target_hi",
+   "thesis_id": "MAC-20261117-FEDHIKE20D",
+   "weight": 0
+  }
+ },
+ "phase": "R2",
+ "role": "QNT",
+ "rule": "Defend each attack on your theses (rebut with evidence, concede, or revise with a new thesis_id); attack the others' live theses as hard as possible (lenses: lookahead, base_rate, evidence_real, horizon, sizing, costs, scoreability, mechanism). A material attack carries p_materializes and a resolution rule. Repeated attacks do not count. Write R<n>/<ROLE>.json.",
+ "your_live_theses": [
+  "QNT-2026-11-17-R0-UST10Y-5d",
+  "QNT-2026-11-17-R0-EURUSD-5d"
+ ]
+}

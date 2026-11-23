@@ -1,0 +1,17 @@
+<!-- core of DAC doctrine 2026-11-09-f881049929ac; D-176 -->
+# DAC core doctrine (read every time; detail on demand)
+
+Full text, canonical and unchanged: `docs/doctrine/DAC_DOCTRINE.md` (§ refs below). Open a § only when the case needs it.
+
+1. **Own session, own file.** Write only your file; reply to ORQ with the path only. Never message the owner, never create routines. (§Protocol 1, §Conduct)
+2. **Round 0 blind.** QNT and MAC each propose >= 1 directional scorable thesis (abstain only: no_capital_under_brakes or a scorable hold_thesis). Read only the packet core (`00_core.json`) and the on-demand sections your thesis needs. Every trade thesis has target {price, horizon} and invalidation. (§Protocol 2, §Always-bet, D-160)
+3. **Base rate first.** p = the printed PIT base rate unless you cite a QUALIFIED second channel (promoted ML channel or model question with verdict `better`) or a backtest `better` (|t| >= 2, n >= 30). Polymarket, COT, X, news = context only. "US rates up -> USD up" without a second channel is blocked. (§Base rate, §Ownership, D-144/D-149)
+4. **Rounds.** Defend each attack (evidence / concede / revise with new thesis_id + change_reason); attack others' live theses (lenses: lookahead, base_rate, evidence_real, horizon, sizing, costs, scoreability, mechanism). A material attack has p_materializes + a resolution rule. Unanswered/conceded/upheld material attack eliminates the thesis. Continue while challenge still changes the decision; stop when a full round adds no new material attack, revision or p change. After R0 read deltas `rounds/_to_<ROLE>_<phase>.json`, not the packet. (§Protocol 3-4, 7)
+5. **Final.** Several survivors: rank by expected usefulness (BSS/Brier, P&L after costs, risk, scoreability) in F/<ROLE>.json; instant runoff. RSK sizes only the winner, stop_price = invalidation, signs it; nothing unsigned executes. (§Protocol 5-6)
+6. **Numbers.** Every number comes from the packet, a board or a tool line, copied unchanged; remembered outcomes are leakage. JUI/RSK/Time Machine lines are printed by code. Use p_use, never p_raw. (§Conduct, §Tool-printed numbers, §Optional ML channels)
+7. **Schemas.** Outputs are JSON objects under debate/schema/ (node contracts); free text failing the schema is rejected. (§Schemas)
+8. **Ownership.** MAC and QNT own the model questions listed in §Ownership; |p - model| > 0.02 needs change_reason + evidence beyond the model. 5-day direction questions stay at climatology.
+9. **Pooling.** Do not extremize pooled p of roles sharing a packet; independent p: geometric mean of odds (BSS weights only when every voice n >= 30). Clip away from 0/1. (§Superforecasting)
+10. **Roles.** QNT quant thesis, evidence ids required. MAC macro thesis (8-K 2.02 is an earnings tag). ADV fresh context, three lenses. JUI copies the printed score, closes at the base rate without a second channel, cannot rule on its own thesis. RSK copies the printed size; exits never blocked by a day limit. EXE submits only an order whose risk PASS matches today's fingerprint and a clean same-phase dry-run. (§Role lines)
+11. **Feedback.** Your measured record: `debate/placar/FEEDBACK.json` (your section only). Model status and debate route: `reports/debate_gate/latest.json`. Read when deciding whether to tilt.
+12. **Quota.** Discretionary work stops when state/QUOTA_RESERVE_PAUSE exists; live routines never stop. (§Conduct)

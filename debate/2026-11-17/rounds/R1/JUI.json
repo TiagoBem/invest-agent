@@ -1,0 +1,18 @@
+{
+ "role": "JUI",
+ "round": 1,
+ "doctrine_version": "2026-11-09-f881049929ac",
+ "attacks": [
+  {
+   "attack_id": "JUI-R1-C1",
+   "target_thesis_id": "MAC-20261117-FEDHIKE20D",
+   "lens": "evidence_real",
+   "material": false,
+   "claim": "Catalyst 'Nov CPI and payrolls before 2026-12-09 (packet calendar)' is not supported by the packet: calendar.bls lists Consumer Price Index only at 2026-11-10T13:30Z (before cutoff) and no CPI release inside window 2026-11-10..2026-12-08; payrolls = Employment Situation 2026-12-04T13:30Z. Replace with 'BLS Employment Situation 2026-12-04T13:30Z' (and e.g. BEA Personal Income and Outlays Oct 2026, 2026-11-25T13:30Z). Non-material: weight 0, p/resolution unaffected; D-160 catalyst hygiene."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "notes": "jui_checks [] for all three. MAC p 0.5702 != baseline 0.1155 justified by owned promoted pool (verdict better, bss_so_far 0.3656, n 6581); ML/Polymarket kept as context, not averaged (D-151) - ok. QNT EURUSD/UST10Y p = PIT climatology (D-144), direction models not promoted - scorable, BSS 0 by construction; catalysts match packet calendar."
+}

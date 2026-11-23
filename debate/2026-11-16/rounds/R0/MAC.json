@@ -1,0 +1,68 @@
+{
+ "role": "MAC",
+ "round": 0,
+ "blind": true,
+ "as_of": "2026-11-16",
+ "doctrine": "2026-11-09-f881049929ac",
+ "packet_bundle_sha256": "b2c791f0f2521c3259f92857e36d12c65033ee29caf92965e4dafebb13605aac",
+ "theses": [
+  {
+   "role": "MAC",
+   "thesis_id": "MAC-20261116-IEF-BASE5D",
+   "kind": "trade",
+   "symbol": "IEF",
+   "direction": "long",
+   "question": "Will the IEF IEX close on 2026-11-23 (5 sessions) be above the IEF IEX close on 2026-11-16?",
+   "mechanism": "Outside view only (D-144). Printed PIT base rate for 10y direction over 5 obs: mq:ust10y_dir_5d:2026-11-13 p_use 0.4609 (= pit_climatology; learner verdict worse, so no model tilt). A 10y yield that does not rise over 5 obs is the bond-up side, so p(IEF up over 5 sessions) = 1 - 0.4609 = 0.5391; buy-only vehicle, so the trade side is the base-rate side. No tilt: no qualified second direction channel exists. mq:fed_hike_20d_pool:2026-11-12 p_use 0.5664 (better, FOMC 2026-12-09 inside the 20-obs window) and mq:effr_move_5d 0.0528 are policy-regime context, not 10y direction (D-149); Polymarket Dec hike 0.96217 vs model 0.5664 is policy_odds_disagreement = hypothesis only (D-151). Context only: 10y 5.15% (T:rates:ust:10Yr:2026-11-13), +29 bp over 1w, 2y 4.88%; Oct CPI m/m printed 0.35 vs prior hot month, Nov Cleveland nowcast 0.135 headline / 0.211 core; mq:cpi_mm_accel_cle p_use 0.3357 (better) scores the next CPI print (not in this 5-session window) and does not qualify a bond tilt (lesson 2026-11-10). 'Rates up -> USD up' shape not used. ust10y_vol_5d p_use 0.7758 (better) = high-vol regime: affects stop width and size, not direction.",
+   "resolution": "Close vs close from one source: T:price:series:iex:IEF close 2026-11-23 vs close 2026-11-16. Higher = YES (win), lower = NO; unchanged = flat_unscored. If either IEX close is missing, void (not scored).",
+   "horizon": "5 sessions: 2026-11-16 close to 2026-11-23 close",
+   "p": 0.5391,
+   "pre_debate_p": 0.5391,
+   "baseline": 0.5391,
+   "baseline_note": "1 - p_use(ust10y_dir_5d)=1-0.4609, PIT climatology of 10y yield up over 5 obs used as proxy for IEF up (IEF is 7-10y; ties in the yield question count as not-up, a small bias toward bond-up).",
+   "tilt_reason": "none: p = baseline; no qualified second direction channel.",
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-13",
+    "mq:ust10y_vol_5d:2026-11-13",
+    "mq:fed_hike_20d_pool:2026-11-12",
+    "mq:fed_cut_20d_pool:2026-11-12",
+    "mq:effr_move_5d:2026-11-12",
+    "T:rates:ust:10Yr:2026-11-13",
+    "T:rates:ust:chg:10Yr:1w",
+    "T:rates:ust:2Yr:2026-11-13",
+    "T:price:validated:iex:IEF:2026-11-09",
+    "T:price:series:iex:IEF",
+    "T:price:atr20:iex:IEF",
+    "T:price:rvol20:iex:IEF",
+    "T:nowcast:cle:cpi_mm:2026-11",
+    "T:nowcast:cle:core_cpi_mm:2026-11"
+   ],
+   "expected_move_bps": 6.7,
+   "expected_move_note": "(2p-1) x IEF daily stdev 38.38bp (T:price:rvol20:iex:IEF 0.003838) x sqrt(5) ~ 6.7bp",
+   "cost_bps": 1.5,
+   "target": {
+    "price": 92.27,
+    "horizon": "2026-11-23 21:00 UTC (IEX close)",
+    "basis": "last validated close 91.79 (2026-11-09) + 1.0 x ATR20 0.47725"
+   },
+   "invalidation": 91.31,
+   "invalidation_basis": "91.79 - 1.0 x ATR20 (0.477), 1 ATR not 0.5 because ust10y_vol_5d p_use 0.7758 (high-vol regime); RSK stop_price must equal 91.31",
+   "entry_guard": "Void (no entry) if the IEF price at entry is outside [91.31, 92.27]: the levels are anchored on a stale close (see key_risks).",
+   "catalysts": [
+    "BLS U.S. Import and Export Price Indexes 2026-11-17 13:30 UTC",
+    "Eurostat HICP 2026-11-18",
+    "No FOMC decision in window (next 2026-12-09 19:00 UTC); BEA GDP 2nd est. and PCE 2026-11-25 are after the horizon"
+   ],
+   "key_risks": [
+    "STALE ANCHOR: IEF/TLT/FXE/UUP IEX series end 2026-11-09 (gap: IEX HIST 403); 10y rose from 4.88% (11-09) to 5.15% (11-13), so the live IEF price is likely below 91.79 and the entry guard may void the trade; ORQ/RSK should re-anchor levels on a fresh validated close if the packet is refreshed",
+    "Hike repricing: fed_hike_20d_pool 0.5664 and Polymarket Dec hike 0.96217 keep upward pressure on front-end/10y yields",
+    "Direction skill not promoted: ust10y_dir_5d verdict worse, so p = base rate (thin edge 0.039 over coin)",
+    "High-vol regime (ust10y_vol_5d 0.7758, us2s10s_vol_5d 0.6344): a 1-ATR stop can be hit by noise",
+    "Resolution source: if the IEX feed stays down, the 2026-11-16 or 2026-11-23 IEX close may be missing and the thesis voids"
+   ],
+   "refutation": "Refuted if the IEF IEX close on 2026-11-23 is below the 2026-11-16 close, or IEF trades at/below 91.31.",
+   "exit": "Stop 91.31; take-profit 92.27; otherwise exit at the 2026-11-23 close.",
+   "abstain": false
+  }
+ ]
+}

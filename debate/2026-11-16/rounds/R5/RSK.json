@@ -1,0 +1,10 @@
+{
+ "role": "RSK",
+ "round": 5,
+ "doctrine": "2026-11-09-f881049929ac",
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "notes": "No attacks on RSK. MAC-20261116-FEDHIKE20D-v1 -> v2 revision only pins observation dates and channel-selection rule; p 0.5664 and weight 0 unchanged. RSK-R3-N1 (no vehicle, 20-obs horizon beyond day-trade => size 0 if it wins) carries over to v2 unchanged; not repeated as a new attack. QNT EURUSD/UST10Y unchanged; R1-N1/N2 stand. Limits unchanged."
+}

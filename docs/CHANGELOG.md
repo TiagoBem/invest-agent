@@ -2,6 +2,14 @@
 
 Curated by day; the authoritative list is `git log`. Times are Europe/Lisbon. Decisions are in `DECISION_LOG.md`, experiment records in `EXPERIMENT_LEDGER.md`. [repo]
 
+## 23 Nov 2026
+- **D-181, vol_20d live questions.** Pre-registered (5 trials + portfolio gate), evaluated on the dev window only; `eurusd_vol_20d` and `ust2y_vol_20d` passed every gate and join the live model questions (packet key `model_questions`, evidence `mq:<q>:<made>`, same p_use rule, registered and settled daily from Treasury / ECB labels); ust10y, usdjpy and us2s10s failed and are not added. Model-only (no role owner).
+
+## 22 Nov 2026
+- **D-169, dry-run plan guard.** `--submit` sends only orders the same-phase dry-run (≤ 45 min, clean) showed; refused orders are blocked, the phase stays open, exit 4. Incident `reports/alpaca_paper/INCIDENT_2026-11-16_midday_unplanned_carg_trim.md` (16 Nov midday CARG trim of 25.02 USD against the 25 USD floor).
+- **D-167 / D-168 logged.** No-transaction band (pre-registered 10 Nov, backtested, kept OFF) committed with its prereg, results and tests; the 16 Nov key-day `assemble` fix (commit `00e86d2`, labelled D-167 in its subject) is logged as D-168.
+- **D-170, missed days and venv self-heal (K21).** Quota exhaustion 17–21 Nov recorded without back-fill; 17 Nov DAC closed DEGRADED by the fan-in; `scripts/ensure_venv.sh` + `requirements.txt`; the daily and sync wrappers repair a wiped `.venv` once.
+
 ## 2 Nov 2026
 - **D-148, live model questions and portfolio BSS.** `agent/evaluation/model_questions.py`: Fed cut / hike within 20 observations (equal pool with a published-FOMC-schedule variant; BSS 2000-now +0.39 / +0.37), 5-day UST and EUR/USD volatility (+0.09 each) and 5-day direction at climatology, registered before the label exists (`debate/model_questions/ledger.jsonl`), settled and scored per question plus portfolio BSS (each question once). Packet key `model_questions` (`mq:<question>:<made>`) via the pipeline and `dac_repack.py`; INJECT `## Live model questions`. FOMC calendar builder and GDELT reduced-archive aggregation (`prepare_events.py`); GDELT adds no resolution. Clock stays `paused_quota`.
 - **D-146, Brier levers.** `scripts/historical_sim/brier_levers.py`: model-only PIT questions with one BSS each (FOMC cut / hike 20d BSS +0.44 / +0.32, 5-day UST volatility +0.05, momentum direction worse and demoted), online combiners on the lived rows (temperature scaling, Brier-weighted pools, stacking, superior-set gate: none better, nothing promoted), adaptive conformal band, Romano-Wolf / Holm. Packet block `bt:levers` and progress headline from the next runner restart; INJECT `## Brier levers`; `metrics.brier_skill` for JUI. Clock stays `paused_quota`.

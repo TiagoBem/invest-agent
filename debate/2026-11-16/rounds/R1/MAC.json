@@ -1,0 +1,30 @@
+{
+ "role": "MAC",
+ "round": 1,
+ "attacks": [
+  {
+   "attack_id": "MAC-R1-A01",
+   "target_thesis_id": "QNT-2026-11-16-R0-UST10Y-5d",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "Resolution reads a 2-decimal par yield with ties = NO (not up). That matches the mq question doc (pit_climatology 0.4609 is computed under the same tie rule), so p is consistent, but part of the NO mass is exact ties at 5.15. The thesis should state that a tie scores as a NO hit for its stated side, so the scorer does not read it as flat_unscored (the tournament scorer's default for move == 0 is flat_unscored). Non-material: it changes bookkeeping, not p."
+  },
+  {
+   "attack_id": "MAC-R1-A02",
+   "target_thesis_id": "QNT-2026-11-16-R0-UST10Y-5d",
+   "lens": "base_rate",
+   "material": false,
+   "claim": "This is the same exposure as MAC-20261116-IEF-BASE5D (yield not up is roughly IEF up). Both theses rest on the one climatology mq:ust10y_dir_5d:2026-11-13 with no second channel, so JUI should count them as one forecast, not two independent hits, and the board must not read agreement between them as corroboration. Non-material: neither p changes."
+  },
+  {
+   "attack_id": "MAC-R1-A03",
+   "target_thesis_id": "QNT-2026-11-16-R0-EURUSD-5d",
+   "lens": "mechanism",
+   "material": false,
+   "claim": "p 0.5027 is 0.003 from a coin under ties = NO, so the thesis carries no directional content beyond unconditional drift (QNT concedes this in key_risks). It is correctly a weight-0 forecast; I only ask that it is not later promoted to a trade or used to size FXE/UUP without a qualified second channel (D-144; the 'US rates up so USD up' route stays blocked). Non-material."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": []
+}

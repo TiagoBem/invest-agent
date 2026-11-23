@@ -53,6 +53,13 @@ Data usable today (licensing review `/workspace/research-notes/data_sources_revi
 | F2 one-shot holdout (3, H-SF2-*) | PASS: origins 2024-10..2026-09 (20,520): OLS/SRW 0.657 (CI 0.641–0.673), 7/7 quarters; SRWD 0.720; RW 0.758; OLS/SRWD 0.912; coverage80 0.82; holdout consumed | `reports/F2_holdout_2026-10-21.md`, `docs/protocols/F2_HOLDOUT_PROTOCOL.md` |
 | DFCAL (2: H-DFX1-CAL, H-DFR1-BRIER) | DF-FX/1 PASS (coverage 78.0%, IS −0.045 vs range, 25/26 yrs); DF-RATES/1 FAIL (Brier +0.038 vs coin, CI +0.022..+0.055, 6/35 yrs better) | `reports/study_DFCAL_2026-10-21.md`, `reports/dfcal_redteam_2026-10-21.md` |
 
+## Done (22–23 Nov 2026, t579u)
+
+| id | result | report |
+|---|---|---|
+| ML4T-2026-11-22 (12 hyp / 24 trials; IEX HIST month-end + SEC PIT; D-173) | 0/24 SUPPORTED; best H-ML4T-GP q10 net +10.5 %/yr, t 2.52, RW 0.037 but DSR 0.01 (n=221), WF t 1.47, OOS BSS −0.0002; alpha #101 (published sign) −17.5 %/yr; PBO 0.26; no shadow channel | `reports/study_ML4T_2026-11-22.md` |
+| D181-VOL20D-LIVE-2026-11-23 (5 trials; D-181) | 2/5 PASS (eurusd RECENT BSS +0.344, block t 2.89, Holm 0.027; ust2y +0.317, t 3.10, Holm 0.015); ust10y / usdjpy fail Holm only, us2s10s fails t; live portfolio BSS RECENT +0.182 -> +0.203, FULL +0.137 -> +0.153 | `reports/D181_VOL20D_2026-11-23.md` |
+
 ## Proposed (21 Oct 2026) — now registered in PENDING-2026-10-21 (H-COTEQ, H-AUC, H-RST run; H-NT, H-GD1, H-F2REV blocked)
 
 | id | idea | needs |

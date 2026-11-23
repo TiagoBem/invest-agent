@@ -25,6 +25,7 @@ class Limits:
     allow_short: bool = False
     rebalance_band: float = 0.25                                    # trade only if |delta| >= 25% of target value ...
     min_trade_usd: float = 25.0                                     # ... and >= 25 USD
+    core_rebalance_band: float = 0.0                                # D-167: |weight drift| for 002 core/buyback; 0 = OFF
     open_buffer_min: int = 15
     close_buffer_min: int = 15
     # Protocol 002 only. None keeps the 001 gate unchanged.

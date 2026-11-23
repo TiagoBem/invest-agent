@@ -1,0 +1,2 @@
+tournament not done: phase F (waiting on ['ADV', 'JUI', 'MAC', 'QNT', 'RSK'])
+missing veredicto: 90_veredicto.json

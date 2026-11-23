@@ -1,0 +1,70 @@
+{
+ "role": "JUI",
+ "round": 2,
+ "kind": "ruling",
+ "doctrine_version": "2026-11-09-f881049929ac",
+ "rulings": [
+  {
+   "attack_id": "ADV-R1-M1",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "upheld": true,
+   "reason": "Conceded by the owner in R2. On substance, the packet's +27 bp 10y move since the 2026-11-09 anchor puts IEF below the entry band, so the trade voids or enters through its stop."
+  },
+  {
+   "attack_id": "ADV-R1-M2",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "upheld": true,
+   "reason": "Conceded by the owner in R2. The refutation (an intraday touch of 91.31) differed from the resolution (close vs close), and the IEX source returns 403."
+  },
+  {
+   "attack_id": "ADV-R1-M3",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "upheld": true,
+   "reason": "Conceded by the owner in R2 as a base-rate risk. Upheld for this thesis only. The pre-registered regime test it proposes is not run or ruled here, so it does not touch QNT-2026-11-16-R2-UST10Y-5d."
+  },
+  {
+   "attack_id": "JUI-R1-T1",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "upheld": true,
+   "reason": "Conceded by the owner in R2: likely void and unscorable as filed. This is my own attack, and I can rule on it because the thesis is not mine."
+  },
+  {
+   "attack_id": "JUI-R1-B1",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "upheld": true,
+   "reason": "Conceded by the owner in R2: 0.5391 was a proxy baseline from a different window, series and tie rule. This is my own attack on a thesis that is not mine."
+  },
+  {
+   "attack_id": "QNT-R1-A1",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "upheld": true,
+   "reason": "Conceded by the owner in R2. The packet prints no PIT base rate for the IEF IEX 5-session question, so the proxy is inadmissible as a baseline (same standard as ADV-R1-Q1 on 2026-11-10)."
+  },
+  {
+   "attack_id": "QNT-R1-A2",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "upheld": true,
+   "reason": "Conceded by the owner in R2: stale anchor, refutation not equal to resolution, and a dead source."
+  },
+  {
+   "attack_id": "RSK-R1-A1",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "upheld": true,
+   "reason": "Conceded by the owner in R2: a 5-session hold breaks the Protocol 002 rule to be flat by 21:00 Lisbon, as RSK cites it. MAC does not refile an intraday trade."
+  },
+  {
+   "attack_id": "RSK-R1-A2",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "upheld": true,
+   "reason": "Conceded by the owner in R2: a bracket anchored on a stale close cannot be sized."
+  },
+  {
+   "attack_id": "RSK-R1-A3",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "upheld": true,
+   "reason": "Conceded by the owner in R2: the bracket's P(win) is a first-passage probability, not the close-vs-close p, and the net edge after shrink and cost is about 0."
+  }
+ ],
+ "schema_flags": [],
+ "notes": "Every material R1 attack targeted MAC-20261116-IEF-BASE5D, and MAC conceded all of them in R2 (engine schema: defences with concede true, plus a revision). The upheld attacks would eliminate IEF-BASE5D, but MAC replaced it with MAC-20261116-FEDHIKE20D-v1, a different question: it is a forecast, not a trade. No material attack was filed on either QNT thesis; the R1 notes on them are non-material and conceded. Check of the revisions: jui_checks returns [] on MAC-20261116-FEDHIKE20D-v1, QNT-2026-11-16-R2-UST10Y-5d and QNT-2026-11-16-R2-EURUSD-5d. In MAC-FEDHIKE20D-v1, p 0.5664 is the p_use of the promoted D-148 pool question mq:fed_hike_20d_pool:2026-11-12 (verdict better), and its baseline 0.1155 is that question's printed pit_climatology; so its tilt rests on a promoted channel on the exact question, which is admissible. It does not average in or extremize toward the ML 0.75-0.80 or the Polymarket 0.96217 (D-151). Weight 0. The resolution source fallback is named. The QNT revisions only make the tie rule explicit (an exact tie scores NO, as in the mq question docs); p is unchanged."
+}

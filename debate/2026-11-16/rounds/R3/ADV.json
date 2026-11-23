@@ -1,0 +1,54 @@
+{
+ "role": "ADV",
+ "round": 3,
+ "attacks": [
+  {
+   "attack_id": "ADV-R3-F0n",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "lens": "lookahead",
+   "material": false,
+   "claim": "ADV-R1-M1/M2/M3 recorded as upheld (conceded) and the IEF trade withdrawn. ADV closes them; no re-count.",
+   "p_materializes": 0.0,
+   "resolution": "Non-material note; no change to p required."
+  },
+  {
+   "attack_id": "ADV-R3-F1",
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v1",
+   "lens": "evidence_real",
+   "material": true,
+   "claim": "Unregistered channel selection. Three PROMOTED channels print for the exact question (fed_target_hi higher in 20 obs): mq:fed_hike_20d_pool 0.5664 (bss_so_far 0.3661, n 6580) and mqml:fed_hike_20d_pool rf 0.75 (bss 0.489, n 6439) / xgb 0.802 (bss 0.482). MAC picks the one with the LOWEST full-sample skill, and keeps the higher-skill ones as context only. The rule printed with the ML channels forbids automatic overwrite; it does not say the D-148 pool wins, so the choice is a free parameter picked after seeing the numbers (forking path). The selection matters: the gap is 0.18-0.24 in p. The packet's recent-regime evidence cuts both ways: ML by_year 2026 BSS is -0.392 (rf) and -0.542 (xgb) on n 197, i.e. both ML channels have been worse than climatology this year, while the pool's 2026 BSS is not printed at all, so there is no evidence the pool is better in the current regime either. Pre-mortem: a liquid, not-thin prediction market (T:odds:polymarket:fed:2026-12 hike25 0.871 + hike50p 0.091 = 0.962; hike25 liquidity ~$653k, 1c spread) and the H.15 bill proxy (1m +22 bp and 3m +42 bp over SOFR; 3m6m fwd +64.5 bp over range mid) point to a December hike. D-151 forbids using them to overwrite p, and ADV does not ask for that. But if they are right, the expected Brier of the chosen p is 0.193 vs 0.082 at 0.75 and 0.062 at 0.802, so the selection, not the outcome, decides the score.",
+   "p_materializes": 0.5,
+   "resolution": "Pre-registered test (PIT, data through 2026-11-12 only): compute 2026-YTD and the 'scheduled FOMC decision inside the 20-obs window' subset BSS for mq:fed_hike_20d_pool and for mqml rf/xgb on the same rows. Upheld if the pool is not better than the ML channels on both subsets: MAC must then revise (new thesis_id) to a channel chosen by a rule written before the result (e.g. highest subset BSS among promoted channels), or JUI pins a standing rule for choosing between promoted D-148 and ML channels. Rebutted if a printed doctrine rule already gives D-148 pool precedence (cite the D-number), or if the pool wins both subsets."
+  },
+  {
+   "attack_id": "ADV-R3-F2",
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v1",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "Thin post-decision margin in the resolution window. Counting NY Fed EFFR business days after 2026-11-12 (Thanksgiving 11-26 closed): 11-13, 16, 17, 18, 19, 20, 23, 24, 25, 27, 30, 12-01, 02, 03, 04, 07, 08, 09, 10, 11, so the 20th obs = 2026-12-11. The 12-09 decision takes effect on 12-10, so only 2 of 20 obs can show a changed range. Any count convention difference (obs indexed by publication date T+1 vs effective date, a non-publication day, or 11-12 counted as obs 0 vs 1) moves the end to 12-09/12-10 and can turn a real hike into a NO. The learner's training labels may use a different convention from the one JUI will use.",
+   "p_materializes": 0.1,
+   "resolution": "Upheld unless MAC or JUI pins the 20 observation dates now (list them, effective-date basis, as above) and confirms they match the label construction of mq:fed_hike_20d_pool (source_series fed_target_hi). Upheld outright if the pinned 20th date is before 2026-12-10."
+  },
+  {
+   "attack_id": "ADV-R3-F3n",
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v1",
+   "lens": "mechanism",
+   "material": false,
+   "claim": "Context consistency, not a direction claim: EFFR 3.88 in [3.75, 4.00] with 2y 4.88% and 10y 5.15%, and H.15 forwards 1y2y +119 bp over range mid. The curve prices a hiking cycle, which is consistent with p well above the 0.1155 climatology. No change requested beyond ADV-R3-F1; weight 0 is correct (no vehicle).",
+   "p_materializes": 0.0,
+   "resolution": "Non-material note; no change to p required."
+  },
+  {
+   "attack_id": "ADV-R3-Q0n",
+   "target_thesis_id": "QNT-2026-11-16-R2-UST10Y-5d",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "QNT R2 revisions (ties scored NO, matching the mq tie rule under which pit_climatology 0.4609 / 0.5027 are computed) are consistent. No new objection to either QNT forecast (both weight 0, p = printed climatology). ADV-R1-Q1n/Q2n notes acknowledged in the text.",
+   "p_materializes": 0.0,
+   "resolution": "Non-material note; no change to p required."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": []
+}

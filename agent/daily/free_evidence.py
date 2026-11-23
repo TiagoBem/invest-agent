@@ -24,7 +24,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from ..adapters import gdelt as G
-from ..broker.ledger import PORTFOLIO_ID, BrokerLedger
+from ..broker.ledger import DEFAULT as BROKER_LEDGER_DEFAULT, PORTFOLIO_ID, BrokerLedger
 from ..broker.news import evidence_item as benzinga_evidence, metadata_only
 from ..debate.day_packet import calendar_block, calendar_for
 
@@ -417,8 +417,10 @@ def ledger_path(base: Path) -> Path | None:
     local = Path(base) / "studies" / "paper" / "broker_ALPACA-PAPER-001.jsonl"
     if local.exists():
         return local
-    if os.environ.get("INVEST_AGENT_DAILY_BOX_ENV") == "1" and BrokerLedger.DEFAULT.exists():
-        return BrokerLedger.DEFAULT
+    # D-170: DEFAULT is a module constant of agent.broker.ledger, not a class attribute (the old
+    # `BrokerLedger.DEFAULT` raised AttributeError in rehearsal bases that have no local broker ledger).
+    if os.environ.get("INVEST_AGENT_DAILY_BOX_ENV") == "1" and BROKER_LEDGER_DEFAULT.exists():
+        return BROKER_LEDGER_DEFAULT
     return None
 
 

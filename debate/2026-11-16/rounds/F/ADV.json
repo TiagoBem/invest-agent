@@ -1,0 +1,9 @@
+{
+ "role": "ADV",
+ "ranking": [
+  "MAC-20261116-FEDHIKE20D-v2",
+  "QNT-2026-11-16-R2-UST10Y-5d",
+  "QNT-2026-11-16-R2-EURUSD-5d"
+ ],
+ "why": "None of the three is a trade; all have weight 0, so expected P&L after costs is 0 for all and the ranking is on scoreable Brier usefulness. (1) MAC FEDHIKE20D-v2 is the only survivor with promoted out-of-sample skill on its exact question (mq:fed_hike_20d_pool bss_so_far 0.3661, n 6580, t_hac -6.86, verdict better). It has a pinned, label-consistent 20-date resolution (ADV-R3-F2 resolved) and an anchor justified by D-155 (ADV-R3-F1 rebutted). Residuals: one FOMC event dominates; the pool may be under-confident vs the promoted ML channels (0.75/0.80) and a liquid Polymarket (0.962), which is a visible Brier cost if the hike happens (~0.193 vs ~0.082 at 0.75 under q=0.962); the subset test (2026-YTD and FOMC-in-window BSS) is pending for future days; and the catalyst text 'November CPI' is still wrong (ADV-R4-F1n; the packet has only CPI 11-10 and payrolls 12-04). (2) QNT UST10Y-5d: p = PIT climatology 0.4609 (n 6715), directional model not promoted, so expected BSS vs climatology is about 0 by construction. It is ranked above EURUSD only because its base rate is further from 0.5 (expected Brier ~0.2485 vs ~0.25) and its tie rule matches the climatology. Caveat: the climatology spans the secular bond bull market (ADV-R1-M3 test still relevant if it is ever tilted). (3) QNT EURUSD-5d: p 0.5027 is within 0.003 of a coin flip and the model is not promoted (rf bss -0.0097), so it adds no information beyond its scoreability."
+}

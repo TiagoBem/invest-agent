@@ -33,7 +33,14 @@ PY="$REPO/.venv/bin/python"
 if [ ! -x "$PY" ]; then
   PY="$REPO/.venv/bin/python3"
 fi
-[ -x "$PY" ] || { echo "precondition: no Python at $REPO/.venv/bin/python or python3" >&2; exit 3; }
+if [ ! -x "$PY" ]; then
+  # D-170 (K19/K21): a box restore can wipe .venv; try one self-heal before failing.
+  echo "precondition: no Python at $REPO/.venv; running scripts/ensure_venv.sh" >&2
+  "$REPO/scripts/ensure_venv.sh" >&2 || true
+  PY="$REPO/.venv/bin/python"
+  [ -x "$PY" ] || PY="$REPO/.venv/bin/python3"
+fi
+[ -x "$PY" ] || { echo "precondition: no Python at $REPO/.venv/bin/python or python3 (ensure_venv.sh failed)" >&2; exit 3; }
 if [ -n "$REHEARSAL" ]; then
   case "$REHEARSAL" in scratch/*|"$REPO"/scratch/*) ;; *) echo "rehearsal dir must be under scratch/" >&2; exit 3;; esac
   BASE="$(cd "$REPO" && mkdir -p "$REHEARSAL" && cd "$REHEARSAL" && pwd)"
@@ -92,8 +99,14 @@ if [ "$BOX_ENV" = 1 ]; then
   # D-163: once any newly published HIST day is on disk, settle leftover theses (e.g. 9 Nov IEF
   # waited on the empty 2026-11-09 cache bar). Append-only; does not rewrite unresolved notes.
   step_begin board_settle
-  "$PY" -m agent.evaluation.bot_board --refresh >> "$LOG" 2>&1 || echo "board_settle failed (theses wait for HIST)" | tee -a "$LOG"
+  # D-175: IEX HIST is withdrawn (HTTP 403 since ~10 Nov); settle equity theses from two Alpaca feeds in memory
+  # (derived labels only) and cross-check SEC FTD. --base-dir keeps a rehearsal off the real board (D-170 note).
+  "$PY" -m agent.evaluation.bot_board --base-dir "$BASE" --refresh --alpaca-fallback >> "$LOG" 2>&1 || echo "board_settle failed (theses wait for HIST)" | tee -a "$LOG"
   step_end "$?"
+  # D-174: refresh the debate eval gate report (read-only evidence; routes are applied by the callers).
+  "$PY" -m agent.evaluation.debate_gate --base-dir "$BASE" report --write > /dev/null 2>> "$LOG" || echo "debate_gate report failed" | tee -a "$LOG"
+  # D-180: E3 shadow scoring (anchor + DAC average on promoted model questions); shadow only, never fatal.
+  "$PY" -m agent.evaluation.shadow_pool --base-dir "$BASE" refresh > /dev/null 2>> "$LOG" || echo "shadow_pool refresh failed" | tee -a "$LOG"
   # D-148: refresh the free PIT cache (Treasury, ECB, NY Fed target) so the live model questions are made on the
   # newest observation and matured ones can settle. The pipeline registers / settles them (packet key model_questions).
   step_begin model_questions_cache_refresh

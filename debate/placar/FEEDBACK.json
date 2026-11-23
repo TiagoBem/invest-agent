@@ -1,0 +1,414 @@
+{
+ "bots": {
+  "ADV": {
+   "cells": [],
+   "last_settled": [],
+   "open": 21,
+   "takeaway": "No family is demonstrated better than its reference (n >= 30, HAC t <= -2): stay at the base rate / model p unless a qualified second channel exists."
+  },
+  "JUI": {
+   "cells": [],
+   "last_settled": [],
+   "open": 8,
+   "takeaway": "No family is demonstrated better than its reference (n >= 30, HAC t <= -2): stay at the base rate / model p unless a qualified second channel exists."
+  },
+  "MAC": {
+   "cells": [
+    {
+     "brier": 0.29703,
+     "brier_ref": 0.25,
+     "bss": -0.1881,
+     "context": "live",
+     "family": "thesis_levels",
+     "n": 1,
+     "promotion_eligible": false,
+     "ref_kind": "half",
+     "verdict": "not_demonstrated"
+    },
+    {
+     "brier": 0.26421,
+     "brier_ref": 0.25728,
+     "bss": -0.0269,
+     "context": "live",
+     "family": "thesis_post",
+     "n": 3,
+     "promotion_eligible": false,
+     "ref_kind": "baseline",
+     "verdict": "not_demonstrated"
+    },
+    {
+     "brier": 0.27443,
+     "brier_ref": 0.25728,
+     "bss": -0.0667,
+     "context": "live",
+     "family": "thesis_pre",
+     "n": 3,
+     "promotion_eligible": false,
+     "ref_kind": "baseline",
+     "verdict": "not_demonstrated"
+    },
+    {
+     "brier": 0.29703,
+     "brier_ref": 0.29052,
+     "bss": -0.0224,
+     "context": "live",
+     "family": "thesis_r0_blind",
+     "n": 1,
+     "promotion_eligible": false,
+     "ref_kind": "baseline",
+     "verdict": "not_demonstrated"
+    },
+    {
+     "brier": 0.25,
+     "brier_ref": 0.25,
+     "bss": 0.0,
+     "context": "live",
+     "family": "thesis_revised",
+     "n": 2,
+     "promotion_eligible": false,
+     "ref_kind": "baseline",
+     "verdict": "not_demonstrated"
+    },
+    {
+     "brier": 0.23727,
+     "brier_ref": 0.23722,
+     "bss": -0.0002,
+     "context": "westworld_keyday",
+     "family": "keyday:eurusd",
+     "n": 1,
+     "promotion_eligible": false,
+     "ref_kind": "scripted_host_shadow",
+     "verdict": "not_demonstrated"
+    },
+    {
+     "brier": 0.25273,
+     "brier_ref": 0.24659,
+     "bss": -0.0249,
+     "context": "westworld_keyday",
+     "family": "keyday:eurusd:r0",
+     "n": 5,
+     "promotion_eligible": false,
+     "ref_kind": "scripted_host_shadow",
+     "verdict": "not_demonstrated"
+    },
+    {
+     "brier": 0.22629,
+     "brier_ref": 0.22633,
+     "bss": 0.0002,
+     "context": "westworld_keyday",
+     "family": "keyday:ust10y",
+     "n": 1,
+     "promotion_eligible": false,
+     "ref_kind": "scripted_host_shadow",
+     "verdict": "not_demonstrated"
+    },
+    {
+     "brier": 0.23808,
+     "brier_ref": 0.23609,
+     "bss": -0.0084,
+     "context": "westworld_keyday",
+     "family": "keyday:ust10y:r0",
+     "n": 5,
+     "promotion_eligible": false,
+     "ref_kind": "scripted_host_shadow",
+     "verdict": "not_demonstrated"
+    }
+   ],
+   "last_settled": [
+    {
+     "brier": 0.2916,
+     "brier_ref": 0.260917,
+     "context": "live",
+     "date": "2026-11-09",
+     "family": "thesis_post",
+     "p": 0.54,
+     "quality": "primary",
+     "symbol": "UUP",
+     "y": 0
+    },
+    {
+     "brier": 0.297025,
+     "brier_ref": 0.290521,
+     "context": "live",
+     "date": "2026-11-10",
+     "family": "thesis_r0_blind",
+     "p": 0.545,
+     "quality": "alpaca_two_feed",
+     "symbol": "IEF",
+     "y": 0
+    },
+    {
+     "brier": 0.297025,
+     "brier_ref": 0.25,
+     "context": "live",
+     "date": "2026-11-10",
+     "family": "thesis_levels",
+     "p": 0.545,
+     "quality": "alpaca_two_feed",
+     "symbol": "IEF",
+     "y": 0
+    },
+    {
+     "brier": 0.25,
+     "brier_ref": 0.25,
+     "context": "live",
+     "date": "2026-11-10",
+     "family": "thesis_revised",
+     "p": 0.5,
+     "quality": "alpaca_two_feed",
+     "symbol": "IEF",
+     "y": 0
+    },
+    {
+     "brier": 0.25,
+     "brier_ref": 0.25,
+     "context": "live",
+     "date": "2026-11-10",
+     "family": "thesis_revised",
+     "p": 0.5,
+     "quality": "alpaca_two_feed",
+     "symbol": "IEF",
+     "y": 0
+    }
+   ],
+   "open": 14,
+   "takeaway": "No family is demonstrated better than its reference (n >= 30, HAC t <= -2): stay at the base rate / model p unless a qualified second channel exists. Negative BSS so far on: thesis_levels, thesis_post, thesis_pre, thesis_r0_blind."
+  },
+  "QNT": {
+   "cells": [
+    {
+     "brier": 0.2809,
+     "brier_ref": 0.25,
+     "bss": -0.1236,
+     "context": "live",
+     "family": "thesis_levels",
+     "n": 1,
+     "promotion_eligible": false,
+     "ref_kind": "half",
+     "verdict": "not_demonstrated"
+    },
+    {
+     "brier": 0.26181,
+     "brier_ref": 0.25544,
+     "bss": -0.0249,
+     "context": "live",
+     "family": "thesis_post",
+     "n": 4,
+     "promotion_eligible": false,
+     "ref_kind": "baseline",
+     "verdict": "not_demonstrated"
+    },
+    {
+     "brier": 0.27318,
+     "brier_ref": 0.25544,
+     "bss": -0.0694,
+     "context": "live",
+     "family": "thesis_pre",
+     "n": 4,
+     "promotion_eligible": false,
+     "ref_kind": "baseline",
+     "verdict": "not_demonstrated"
+    },
+    {
+     "brier": 0.2809,
+     "brier_ref": 0.29084,
+     "bss": 0.0342,
+     "context": "live",
+     "family": "thesis_r0_blind",
+     "n": 1,
+     "promotion_eligible": false,
+     "ref_kind": "baseline",
+     "verdict": "not_demonstrated"
+    },
+    {
+     "brier": 0.26021,
+     "brier_ref": 0.26021,
+     "bss": 0.0,
+     "context": "live",
+     "family": "thesis_revised",
+     "n": 4,
+     "promotion_eligible": false,
+     "ref_kind": "baseline",
+     "verdict": "not_demonstrated"
+    },
+    {
+     "brier": 0.23727,
+     "brier_ref": 0.23722,
+     "bss": -0.0002,
+     "context": "westworld_keyday",
+     "family": "keyday:eurusd",
+     "n": 1,
+     "promotion_eligible": false,
+     "ref_kind": "scripted_host_shadow",
+     "verdict": "not_demonstrated"
+    },
+    {
+     "brier": 0.25273,
+     "brier_ref": 0.24659,
+     "bss": -0.0249,
+     "context": "westworld_keyday",
+     "family": "keyday:eurusd:r0",
+     "n": 5,
+     "promotion_eligible": false,
+     "ref_kind": "scripted_host_shadow",
+     "verdict": "not_demonstrated"
+    },
+    {
+     "brier": 0.22629,
+     "brier_ref": 0.22633,
+     "bss": 0.0002,
+     "context": "westworld_keyday",
+     "family": "keyday:ust10y",
+     "n": 1,
+     "promotion_eligible": false,
+     "ref_kind": "scripted_host_shadow",
+     "verdict": "not_demonstrated"
+    },
+    {
+     "brier": 0.23808,
+     "brier_ref": 0.23609,
+     "bss": -0.0084,
+     "context": "westworld_keyday",
+     "family": "keyday:ust10y:r0",
+     "n": 5,
+     "promotion_eligible": false,
+     "ref_kind": "scripted_host_shadow",
+     "verdict": "not_demonstrated"
+    }
+   ],
+   "last_settled": [
+    {
+     "brier": 0.2809,
+     "brier_ref": 0.25,
+     "context": "live",
+     "date": "2026-11-10",
+     "family": "thesis_levels",
+     "p": 0.53,
+     "quality": "alpaca_two_feed",
+     "symbol": "IEF",
+     "y": 0
+    },
+    {
+     "brier": 0.290844,
+     "brier_ref": 0.290844,
+     "context": "live",
+     "date": "2026-11-10",
+     "family": "thesis_revised",
+     "p": 0.5393,
+     "quality": "alpaca_two_feed",
+     "symbol": "IEF",
+     "y": 0
+    },
+    {
+     "brier": 0.25,
+     "brier_ref": 0.25,
+     "context": "live",
+     "date": "2026-11-10",
+     "family": "thesis_revised",
+     "p": 0.5,
+     "quality": "alpaca_two_feed",
+     "symbol": "IEF",
+     "y": 0
+    },
+    {
+     "brier": 0.25,
+     "brier_ref": 0.25,
+     "context": "live",
+     "date": "2026-11-10",
+     "family": "thesis_revised",
+     "p": 0.5,
+     "quality": "alpaca_two_feed",
+     "symbol": "IEF",
+     "y": 0
+    },
+    {
+     "brier": 0.25,
+     "brier_ref": 0.25,
+     "context": "live",
+     "date": "2026-11-10",
+     "family": "thesis_revised",
+     "p": 0.5,
+     "quality": "alpaca_two_feed",
+     "symbol": "IEF",
+     "y": 0
+    }
+   ],
+   "open": 18,
+   "takeaway": "No family is demonstrated better than its reference (n >= 30, HAC t <= -2): stay at the base rate / model p unless a qualified second channel exists. Negative BSS so far on: thesis_levels, thesis_post, thesis_pre, keyday:eurusd."
+  },
+  "RSK": {
+   "cells": [],
+   "last_settled": [],
+   "open": 9,
+   "takeaway": "No family is demonstrated better than its reference (n >= 30, HAC t <= -2): stay at the base rate / model p unless a qualified second channel exists."
+  },
+  "TEAM": {
+   "cells": [
+    {
+     "brier": 0.25297,
+     "brier_ref": 0.25391,
+     "bss": 0.0037,
+     "context": "live",
+     "family": "team_post",
+     "n": 2,
+     "promotion_eligible": false,
+     "ref_kind": "pre_debate",
+     "verdict": "not_demonstrated"
+    },
+    {
+     "brier": 0.25,
+     "brier_ref": 0.25,
+     "bss": 0.0,
+     "context": "live",
+     "family": "winner_post",
+     "n": 1,
+     "promotion_eligible": false,
+     "ref_kind": "baseline",
+     "verdict": "not_demonstrated"
+    }
+   ],
+   "last_settled": [
+    {
+     "brier": 0.245025,
+     "brier_ref": 0.216225,
+     "context": "live",
+     "date": "2026-11-02",
+     "family": "team_post",
+     "p": 0.505,
+     "quality": "primary",
+     "symbol": "UUP",
+     "y": 1
+    },
+    {
+     "brier": 0.260917,
+     "brier_ref": 0.2916,
+     "context": "live",
+     "date": "2026-11-09",
+     "family": "team_post",
+     "p": 0.5108,
+     "quality": "primary",
+     "symbol": "UUP",
+     "y": 0
+    },
+    {
+     "brier": 0.25,
+     "brier_ref": 0.25,
+     "context": "live",
+     "date": "2026-11-10",
+     "family": "winner_post",
+     "p": 0.5,
+     "quality": "alpaca_two_feed",
+     "symbol": "IEF",
+     "y": 0
+    }
+   ],
+   "open": 1,
+   "takeaway": "No family is demonstrated better than its reference (n >= 30, HAC t <= -2): stay at the base rate / model p unless a qualified second channel exists."
+  }
+ },
+ "chain_ok": true,
+ "debate_gate": null,
+ "generated_utc": "2026-11-23T00:08:20+00:00",
+ "how_to_read": "Read only your own role section. Copy numbers; do not recompute. westworld_keyday rows are hindsight-selected (learning only).",
+ "schema": "bot_feedback/1"
+}

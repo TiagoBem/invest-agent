@@ -1,0 +1,27 @@
+{
+ "role": "ADV",
+ "round": 2,
+ "attacks": [
+  {
+   "attack_id": "ADV-R2-M0p",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "lens": "lookahead",
+   "material": false,
+   "claim": "Pointer, not a new attack: the R2 delta shows empty history_since_last and MAC-20261116-IEF-BASE5D unchanged (same levels 91.31/92.27, same anchor 91.79 from 2026-11-09), with no defence, concession or revision recorded against ADV-R1-M1 (p 0.9, stale anchor: implied IEF ~90.13 from the packet's own beta -6.75 bp/bp and the +27 bp 10y move to 2026-11-13), ADV-R1-M2 (p 0.6, resolution vs stop mismatch; IEX resolution source down) or ADV-R1-M3 (p 0.45, secular-bull base rate). ADV asks ORQ/JUI to confirm the R1 ADV file was ingested. If MAC does not answer, under the round rule the R1 material attacks stand unrebutted and the thesis should be eliminated or carried to RSK with stop/entry unusable as written.",
+   "p_materializes": 0.0,
+   "resolution": "Non-material pointer; R1 attacks remain open and are not re-counted."
+  },
+  {
+   "attack_id": "ADV-R2-Q0n",
+   "target_thesis_id": "QNT-2026-11-16-R0-UST10Y-5d",
+   "lens": "mechanism",
+   "material": false,
+   "claim": "No new objection to the QNT forecasts (both weight 0, p = printed climatology, resolution matches the mq question doc). Cross-thesis note for RSK/JUI: QNT-UST10Y p(yield up) 0.4609 and MAC-IEF p(IEF up) 0.5391 are the same base rate on the same underlying (1 - 0.4609), so they are not independent evidence for the IEF trade; agreement between them adds nothing.",
+   "p_materializes": 0.0,
+   "resolution": "Non-material note; no change to p required."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": []
+}

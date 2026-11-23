@@ -1,0 +1,30 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "PRT-1",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [],
+        "statement": "Concentration and constraint breaches cannot be assessed because the packet has no current validated market values for the positions.",
+        "unknown_reason": "No validated mark-to-market prices for holdings in this packet.",
+        "value_refs": [
+          "T:portfolio:positions:count",
+          "T:portfolio:cash"
+        ]
+      }
+    ],
+    "role": "portfolio_analyst",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-17T07:54:25+00:00",
+    "produced_by": "routine turn 2026-11-17 (Relat\u00f3rio di\u00e1rio invest-agent)",
+    "provider": "grok-bot-host-session",
+    "request_id": "a35765306d069a6111e04f17"
+  }
+}

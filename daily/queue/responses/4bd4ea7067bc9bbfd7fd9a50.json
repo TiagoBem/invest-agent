@@ -1,0 +1,41 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "PRT-1",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [],
+        "source_refs": [
+          "E:portfolio:holdings"
+        ],
+        "statement": "The paper account holds a number of open positions and a cash balance, taken from the paper holdings snapshot.",
+        "value_refs": [
+          "T:portfolio:positions:count",
+          "T:portfolio:cash"
+        ]
+      },
+      {
+        "claim_id": "PRT-2",
+        "claim_type": "unknown",
+        "confidence": "low",
+        "derived_from": [],
+        "source_refs": [],
+        "statement": "Exposure, concentration and constraint breaches cannot be assessed in this packet because current marks for all holdings are not part of the evidence.",
+        "unknown_reason": "Holdings quantities and average costs are present but no validated marks for every position are tied to them here.",
+        "value_refs": []
+      }
+    ],
+    "role": "portfolio_analyst",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-16T07:50:06+00:00",
+    "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+    "provider": "grok-bot-host-session",
+    "request_id": "4bd4ea7067bc9bbfd7fd9a50"
+  }
+}

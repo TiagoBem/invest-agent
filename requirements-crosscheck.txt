@@ -1,0 +1,4 @@
+# Optional cross-check tools (D-173), installed in a SEPARATE venv, not in .venv:
+#   python3 -m venv /workspace/venvs/ml4t-diag && /workspace/venvs/ml4t-diag/bin/pip install -r requirements-crosscheck.txt
+# ml4t-diagnostic: MIT (PyPI metadata, checked 22 Nov 2026); used only by scripts/ml4t_dsr_crosscheck.py, never as a gate.
+ml4t-diagnostic==0.2.1

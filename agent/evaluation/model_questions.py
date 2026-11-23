@@ -53,6 +53,15 @@ D153_QUESTIONS = {
     "us2s10s_vol_5d": ("ust2y", 5, "vol"),
     "usdjpy_vol_5d": ("usdjpy", 5, "vol"),
 }
+# D-181 (plan D181-VOL20D-LIVE-2026-11-23, reports/D181_VOL20D_2026-11-23.md): 20-day realised-vol questions that
+# passed every pre-registered gate on the dev window (RECENT 2020-01..2024-09 decisive: BSS vs clim > 0, block HAC
+# t >= 2, Holm over all logged trials, verifier; FULL 2014-09.. BSS > 0) and the portfolio gate. Forecasts from
+# agent.evaluation.vol20d_questions (production vol learner at H = 20); same Treasury / ECB sources and labels as
+# vol_5d. ust10y / usdjpy / us2s10s_vol_20d failed (not added). Same p_use rule; gaps go to `gaps_d181`.
+D181_QUESTIONS = {
+    "eurusd_vol_20d": ("eurusd", 20, "vol"),
+    "ust2y_vol_20d": ("ust2y", 20, "vol"),
+}
 # monthly questions: the forecast is re-issued on each nowcast day; staleness allows a long weekend + holiday
 D153_MAX_STALE = {"cle_days": 7}
 # fallback when the FOMC calendar is not on disk (the _pool variants need it)
@@ -80,6 +89,29 @@ def _sha(body: dict) -> str:
     return hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
+def _vol20d_series() -> tuple[str, ...]:
+    from .vol20d_questions import question, SERIES
+    return tuple(s for s in SERIES if question(s) in D181_QUESTIONS)
+
+
+def question_forecasts(corpus: dict, open_tail: bool = False) -> dict:
+    """brier_levers forecasts plus the D-181 vol_20d questions (a failure there never removes the others)."""
+    qf = _bl().question_forecasts(corpus, open_tail=open_tail)
+    try:
+        from .vol20d_questions import forecasts
+        qf.update(forecasts(corpus, open_tail=open_tail, series=_vol20d_series()))
+    except Exception:  # noqa: BLE001 - optional block
+        pass
+    return qf
+
+
+def _doc(name: str) -> str:
+    if name in D181_QUESTIONS:
+        from .vol20d_questions import DOC
+        return DOC
+    return _bl()._qdoc(name)
+
+
 def live_block(as_of: str, cache: Path | None = None, corpus: dict | None = None) -> dict:
     """Forecasts for the live questions. Always returns a dict; `status` is ok, partial or unavailable."""
     bl = _bl()
@@ -88,11 +120,12 @@ def live_block(as_of: str, cache: Path | None = None, corpus: dict | None = None
     except (OSError, ValueError, KeyError) as e:
         return {"id": "mq:live", "status": "unavailable", "reason": f"corpus: {type(e).__name__}: {e}"[:200],
                 "as_of": as_of, "questions": {}}
-    qf = bl.question_forecasts(corpus, open_tail=True)
+    qf = question_forecasts(corpus, open_tail=True)
     hi = bl.prev_day(as_of)
-    out, gaps, gaps153 = {}, [], []
-    for q, (series, h, fam) in list(LIVE_QUESTIONS.items()) + list(D153_QUESTIONS.items()):
-        g = gaps if q in LIVE_QUESTIONS else gaps153
+    out, gaps, gaps153, gaps181 = {}, [], [], []
+    for q, (series, h, fam) in (list(LIVE_QUESTIONS.items()) + list(D153_QUESTIONS.items())
+                                + list(D181_QUESTIONS.items())):
+        g = gaps if q in LIVE_QUESTIONS else (gaps153 if q in D153_QUESTIONS else gaps181)
         name = q if qf.get(q) else FALLBACK.get(q)
         fc = qf.get(name) if name else None
         if not fc or not corpus.get(series):
@@ -120,7 +153,7 @@ def live_block(as_of: str, cache: Path | None = None, corpus: dict | None = None
                   "horizon_obs": h, "made": r["made"], "p_model": round(r["p"], 4),
                   "pit_climatology": round(r["clim"], 4), "p_use": round(r["p"] if use else r["clim"], 4),
                   "verdict_vs_climatology": s.get("verdict"), "bss_so_far": s.get("bss"), "t_hac": s.get("t_hac"),
-                  "n_scored": s.get("n", 0), "doc": bl._qdoc(name)}
+                  "n_scored": s.get("n", 0), "doc": _doc(name)}
     channels = None
     from .ml_channels import enabled_backends, live_channels
     enabled = enabled_backends(context="live")
@@ -135,7 +168,7 @@ def live_block(as_of: str, cache: Path | None = None, corpus: dict | None = None
             channels = {"questions": {}, "gaps": [f"{type(e).__name__}: {e}"[:200]]}
     return {"id": "mq:live", "schema": SCHEMA, "version": VERSION, "learner_version": bl.BL_VERSION,
             "status": "ok" if out and not gaps else ("partial" if out else "unavailable"), "as_of": as_of,
-            "questions": out, "gaps": gaps, "gaps_d153": gaps153, "channels": channels,
+            "questions": out, "gaps": gaps, "gaps_d153": gaps153, "gaps_d181": gaps181, "channels": channels,
             "rule": "Model-only probabilities on free PIT data (no host tokens). p_use = p_model only where the "
                     "running verdict vs PIT climatology is `better`; direction questions stay at climatology while "
                     "their verdict is not `better`. Cite mq:<question>:<made>. Each question is scored by its own "
@@ -232,7 +265,7 @@ def settle(base: Path, cache: Path | None = None, corpus: dict | None = None) ->
         return {"settled": 0, "open": 0}
     bl = _bl()
     corpus = corpus if corpus is not None else bl.load_corpus(Path(cache or _cache()))
-    qf = bl.question_forecasts(corpus)
+    qf = question_forecasts(corpus)
     idx = {k: {r["made"]: r for r in fc if r["y"] is not None} for k, fc in qf.items()}
     new = []
     for f in todo:

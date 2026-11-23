@@ -1,0 +1,36 @@
+{
+ "role": "ADV",
+ "round": 4,
+ "attacks": [
+  {
+   "attack_id": "ADV-R4-F0p",
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v1",
+   "lens": "evidence_real",
+   "material": false,
+   "claim": "Pointer, not a repeat: R4 delta history_since_last is empty and the MAC thesis is unchanged, so ADV-R3-F1 (unregistered choice between promoted channels: pool 0.5664 vs rf 0.75 / xgb 0.802; pre-registered test is 2026-YTD BSS and FOMC-in-window BSS on the same rows) and ADV-R3-F2 (pin the 20 EFFR observation dates; 20th = 2026-12-11, 2 obs after 12-09) have no answer on file. ADV keeps both OPEN. ORQ/JUI: please confirm R3/ADV.json was ingested, and do not count them as conceded by silence.",
+   "p_materializes": 0.0,
+   "resolution": "Non-material note; no change to p required."
+  },
+  {
+   "attack_id": "ADV-R4-F1n",
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v1",
+   "lens": "evidence_real",
+   "material": false,
+   "claim": "Catalyst list does not match the packet: MAC cites 'November CPI and payrolls releases before 2026-12-09 (dates per packet calendar)'. The packet calendar (bls) lists Consumer Price Index on 2026-11-10 (already released, before the cutoff) and Employment Situation on 2026-12-04, with no CPI release between the cutoff and 2026-12-09. Only payrolls (12-04) and import/export prices (11-17) are verified catalysts in the window. p is not affected (it is model-printed), but under D-160 the catalysts[] must be correct. Fix: replace that entry with 'BLS Employment Situation 2026-12-04' (same thesis_id is fine, since it is a text correction only).",
+   "p_materializes": 0.0,
+   "resolution": "Non-material note; no change to p required."
+  },
+  {
+   "attack_id": "ADV-R4-Q0n",
+   "target_thesis_id": "QNT-2026-11-16-R2-EURUSD-5d",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "No change since R3; no new objection to either QNT R2 forecast (p = printed climatology, ties scored NO, weight 0).",
+   "p_materializes": 0.0,
+   "resolution": "Non-material note; no change to p required."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": []
+}

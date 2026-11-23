@@ -1,0 +1,99 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "MAC-1",
+        "claim_type": "observed_fact",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:source_status:us_treasury"
+        ],
+        "statement": "The US Treasury par curve for 2026-11-16 shows the ten-year and two-year tenors as published by the source.",
+        "value_refs": [
+          "T:rates:obs:10Yr:2026-11-16",
+          "T:rates:obs:2Yr:2026-11-16",
+          "T:rates:obs:3Mo:2026-11-16"
+        ]
+      },
+      {
+        "claim_id": "MAC-2",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [],
+        "source_refs": [
+          "E:source_status:us_treasury"
+        ],
+        "statement": "The ten-year minus two-year spread and the ten-year minus three-month spread are positive, so the curve is mildly upward sloping in the front-to-ten-year segment.",
+        "value_refs": [
+          "T:rates:spread:10y2y:2026-11-16",
+          "T:rates:spread:10y3m:2026-11-16"
+        ]
+      },
+      {
+        "claim_id": "MAC-3",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [],
+        "source_refs": [
+          "E:source_status:us_treasury"
+        ],
+        "statement": "Ten-year par yield changes over one week and one month are as listed; this describes past movement and is not a forecast.",
+        "value_refs": [
+          "T:rates:chg:10Yr:1w",
+          "T:rates:chg:10Yr:1m"
+        ]
+      },
+      {
+        "claim_id": "MAC-4",
+        "claim_type": "observed_fact",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:source_status:ecb_eurofxref"
+        ],
+        "statement": "The ECB euro reference rate for USD per EUR on 2026-11-16 is as published.",
+        "value_refs": [
+          "T:fx:obs:USD:2026-11-16"
+        ]
+      },
+      {
+        "claim_id": "MAC-5",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [],
+        "source_refs": [
+          "E:source_status:ecb_eurofxref"
+        ],
+        "statement": "The relative change of USD per EUR over one week and one month is as listed; descriptive only, no FX forecast.",
+        "value_refs": [
+          "T:fx:chg:USD:1w",
+          "T:fx:chg:USD:1m"
+        ]
+      },
+      {
+        "claim_id": "MAC-6",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:missing:nulls"
+        ],
+        "statement": "Conclusions about equity direction, positioning or trades cannot be drawn from rates and FX observations alone without validated prices, news and holdings.",
+        "unknown_reason": "Packet contains only official rates and FX observations for this scope.",
+        "value_refs": []
+      }
+    ],
+    "role": "macro_analyst",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-17T07:54:19+00:00",
+    "produced_by": "routine turn 2026-11-17 (Relat\u00f3rio di\u00e1rio invest-agent)",
+    "provider": "grok-bot-host-session",
+    "request_id": "5992028728d55100e1b1453f"
+  }
+}

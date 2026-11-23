@@ -1,0 +1,27 @@
+{
+ "role": "QNT",
+ "round": 1,
+ "attacks": [
+  {
+   "attack_id": "QNT-R1-A1",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "lens": "base_rate",
+   "material": true,
+   "claim": "The baseline 0.5391 is not a printed base rate for this question. It is 1 - pit_climatology of mq:ust10y_dir_5d:2026-11-13, a different question: (a) a different series (Treasury 10y par yield, not the IEF IEX close; IEF is 7-10y with carry and roll, so yield-not-up does not map one-to-one to price-up); (b) a different window (5 Treasury observations after 2026-11-13, versus IEF closes 2026-11-16 to 2026-11-23); (c) a different tie rule ('ties = not up', so 0.5391 includes the yield-flat mass, while the IEF question scores flat as unscored, which the baseline_note concedes is a bias). This is the same proxy and horizon mismatch upheld on 2026-11-10 (ADV-R1-Q1, IEF long on ust10y_dir_5d). D-144: with no printed base for the exact question, p = 0.5 and size is minimal; 0.5391 is a tilt without a qualified second channel.",
+   "p_materializes": 0.7,
+   "resolution": "Right if JUI/ADV rule that the packet prints no PIT base rate for 'IEF IEX close up over 5 sessions' (so baseline and p must be 0.5), or MAC revises to 0.5 or to the exact yield question. Wrong if MAC cites a printed packet key giving the IEF (or 7-10y price) 5-session up-rate with matching window and tie rule."
+  },
+  {
+   "attack_id": "QNT-R1-A2",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "The trade is likely void or mis-scored as filed. (1) All levels (stop 91.31, target 92.27, entry guard [91.31, 92.27]) are anchored on the stale IEX close 91.79 of 2026-11-09 (gaps: IEX HIST 403). The 10y has since risen from 4.88% (11-09) to 5.15% (11-13), +27 bp (T:rates:ust:series:10Yr). Assuming a modified duration of about 7 for IEF (my assumption, not printed), that is about -1.9%, i.e. IEF near 90.0, below the 91.31 lower guard, so the entry guard more likely voids the trade than not. (2) If entry does happen near a guard edge, the stop or target sits a few bp away, so the bracket base depends on the fill (the same point MAC withdrew MAC-R4-BASE over on 2026-11-10). (3) The refutation adds an intraday touch of 91.31, but the resolution is close-to-close only; refutation and resolution must be equal (conceded on 2026-11-10, MAC-R6-A1 / QNT R7). (4) Resolution needs IEX closes for 11-16 and 11-23, and the IEX feed is currently returning 403.",
+   "p_materializes": 0.6,
+   "resolution": "Right if the trade voids at entry (IEF outside [91.31, 92.27] at entry), or either IEX close is missing, or JUI rules refutation != resolution. Wrong if IEF enters inside the guard with both stop and target at least 0.5 ATR20 from the fill, both IEX closes print, and MAC aligns refutation with the close-to-close resolution."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": []
+}

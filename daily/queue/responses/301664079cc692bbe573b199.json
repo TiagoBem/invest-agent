@@ -1,0 +1,47 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "RKO-1",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [
+          "MAC-6",
+          "QNT-3"
+        ],
+        "source_refs": [
+          "E:missing:nulls"
+        ],
+        "statement": "Coverage risk: news items are metadata only and holdings and validated prices are not current, so conclusions about positions, news impact or technical trend are ruled out for this run.",
+        "unknown_reason": "Packet lacks full news text, current validated prices and mark-to-market holdings.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "RKO-2",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "MAC-1"
+        ],
+        "source_refs": [
+          "E:source_status:us_treasury"
+        ],
+        "statement": "The run's conclusions would be invalidated if the Treasury or ECB observations are revised or if the filing data used in the screen are restated.",
+        "value_refs": [
+          "T:rates:obs:10Yr:2026-11-16"
+        ]
+      }
+    ],
+    "role": "risk_officer",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-17T08:03:37+00:00",
+    "produced_by": "routine turn 2026-11-17 (Relat\u00f3rio di\u00e1rio invest-agent)",
+    "provider": "grok-bot-host-session",
+    "request_id": "301664079cc692bbe573b199"
+  }
+}

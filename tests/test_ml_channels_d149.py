@@ -255,7 +255,8 @@ class LedgerAndPacket(unittest.TestCase):
         with mock.patch.dict("os.environ", {"INVEST_AGENT_ML_CHANNELS": "rf"}), \
              mock.patch.object(ML, "live_channels", side_effect=RuntimeError("test failure")):
             b = MQ.live_block(asof, corpus=c)
-        self.assertEqual(len(b["questions"]), 6)
+        self.assertEqual(len([q for q in b["questions"] if q in MQ.LIVE_QUESTIONS]), 6)
+        self.assertTrue(set(b["questions"]) - set(MQ.LIVE_QUESTIONS) <= set(MQ.D181_QUESTIONS))
         self.assertTrue(b["channels"]["gaps"])
 
     def test_opt_in_dependency_failure_does_not_break_live_questions(self):
@@ -265,7 +266,8 @@ class LedgerAndPacket(unittest.TestCase):
         asof = (date.fromisoformat(c["ust10y"][-1][0]) + timedelta(days=1)).isoformat()
         with mock.patch.dict("os.environ", {"INVEST_AGENT_ML_CHANNELS": "unknown"}):
             b = MQ.live_block(asof, corpus=c)
-        self.assertEqual(len(b["questions"]), 6)
+        self.assertEqual(len([q for q in b["questions"] if q in MQ.LIVE_QUESTIONS]), 6)
+        self.assertTrue(set(b["questions"]) - set(MQ.LIVE_QUESTIONS) <= set(MQ.D181_QUESTIONS))
         self.assertTrue(b["channels"]["gaps"])
 
 

@@ -1,0 +1,30 @@
+{
+ "trading_date": "2026-11-16",
+ "decision": "hold",
+ "tactical_orders": false,
+ "mode": "torneio",
+ "dissent": "QNT-2026-11-16-R0-UST10Y-5d revised; QNT-2026-11-16-R0-EURUSD-5d revised; MAC-20261116-IEF-BASE5D revised; MAC-20261116-FEDHIKE20D-v1 revised",
+ "winner": "MAC-20261116-FEDHIKE20D-v2",
+ "winner_owner": "MAC",
+ "runoff": [
+  {
+   "eliminated": "QNT-2026-11-16-R2-EURUSD-5d",
+   "borda": {
+    "MAC-20261116-FEDHIKE20D-v2": 10,
+    "QNT-2026-11-16-R2-UST10Y-5d": 4,
+    "QNT-2026-11-16-R2-EURUSD-5d": 1
+   }
+  },
+  {
+   "eliminated": "QNT-2026-11-16-R2-UST10Y-5d",
+   "borda": {
+    "MAC-20261116-FEDHIKE20D-v2": 5,
+    "QNT-2026-11-16-R2-UST10Y-5d": 0
+   }
+  }
+ ],
+ "rounds": 5,
+ "ledger_head": "1937de3e1e592b280df360e3556c40b926e1dc631d3e6a7d11cb0d0248140141",
+ "rsk_body_sha256": "c02f38f81606786887e1c800deb561d26e4a5926048612f4c60deb57749166f0",
+ "assembled_by": "agent.debate.tournament.finalize (code)"
+}

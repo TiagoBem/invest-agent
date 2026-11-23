@@ -435,6 +435,62 @@ def live_channels(corpus, as_of, enabled, context="live", *, require_open=None, 
             "rule": "Separate per-question/per-channel BSS only. No automatic DAC override; dummy never promoted."}
 
 _WF_CACHE = {}
+# D-171: the walk-forward prefix cache also lives on disk so a runner restart does not refit every fold
+# from 1999 (cold start ~10 min of RF/XGB fits per restart, observed 22 Nov 23:37 UTC as an apparent stall).
+WF_DISK_SCHEMA = "ml-wf-cache/1"
+_WF_DISK = {"path": None, "loaded": False, "dirty": 0, "save_every": 10}
+
+
+def _wf_fingerprint():
+    """Anything that changes issued forecasts invalidates the disk cache (code version + tree libraries)."""
+    libs = {}
+    for mod in ("sklearn", "xgboost", "numpy"):
+        try:
+            libs[mod] = __import__(mod).__version__
+        except Exception:  # optional dependency absent
+            libs[mod] = None
+    return {"schema": WF_DISK_SCHEMA, "version": VERSION, "libs": libs}
+
+
+def wf_disk_load(path):
+    """Seed the in-memory prefix cache from disk once per process; mismatched fingerprints are ignored."""
+    import pickle
+    from pathlib import Path
+    path = Path(path)
+    _WF_DISK["path"] = path
+    if _WF_DISK["loaded"]:
+        return 0
+    _WF_DISK["loaded"] = True
+    try:
+        with path.open("rb") as fh:
+            blob = pickle.load(fh)
+    except (OSError, EOFError, pickle.UnpicklingError, AttributeError, ValueError):
+        return 0
+    if not isinstance(blob, dict) or blob.get("fingerprint") != _wf_fingerprint():
+        return 0
+    n = 0
+    for key, val in (blob.get("entries") or {}).items():
+        if key not in _WF_CACHE and isinstance(val, dict) and "mades" in val and "fc" in val:
+            _WF_CACHE[key] = val
+            n += 1
+    return n
+
+
+def wf_disk_save(force=False):
+    """Atomic write of the prefix cache (every `save_every` updates, or when forced)."""
+    import os
+    import pickle
+    path = _WF_DISK.get("path")
+    if path is None or not _WF_CACHE or (not force and _WF_DISK["dirty"] < _WF_DISK["save_every"]):
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + f".{os.getpid()}.part")
+    with tmp.open("wb") as fh:
+        pickle.dump({"fingerprint": _wf_fingerprint(), "entries": dict(_WF_CACHE)}, fh,
+                    protocol=pickle.HIGHEST_PROTOCOL)
+    os.replace(tmp, path)
+    _WF_DISK["dirty"] = 0
+    return True
 
 
 def _cached_walk_forward(key, rows, backend, **kwargs):
@@ -490,12 +546,34 @@ def attach_to_host_packet(pk, ch):
     return pk
 
 
-def hist_sim_channel_block(cache, as_of_day, enabled=None):
-    """Westworld daily hook: PIT RF/XGB on the hist-sim cache; pretrained Kronos stays off."""
+def hist_sim_channel_block(cache, as_of_day, enabled=None, wf_cache_path=None):
+    """Westworld daily hook: PIT RF/XGB on the hist-sim cache; pretrained Kronos stays off.
+
+    D-171: `wf_cache_path` (default `<cache>/ml_wf_cache/hist_sim.pkl`; "" disables) persists the
+    walk-forward prefix cache across runner restarts. Only already-issued folds are reused; the same
+    prefix check and label hydration as the in-memory cache apply, so outputs are unchanged.
+    """
+    import atexit
     from pathlib import Path
     from scripts.historical_sim.brier_levers import load_corpus
     enabled = list(enabled) if enabled is not None else hist_sim_enabled()
     if not enabled:
         return None
-    return live_channels(load_corpus(Path(cache)), as_of_day, enabled, context="hist_sim",
-                         use_walk_cache=True)
+    if wf_cache_path is None:
+        wf_cache_path = Path(cache) / "ml_wf_cache" / "hist_sim.pkl"
+    if wf_cache_path:
+        first = not _WF_DISK["loaded"]
+        seeded = wf_disk_load(wf_cache_path)
+        if first:
+            atexit.register(lambda: wf_disk_save(force=True))
+            # a cold start is the expensive case: persist right after it, not 10 days later
+            _WF_DISK["dirty"] = _WF_DISK["save_every"] - 1 if not seeded else 0
+    out = live_channels(load_corpus(Path(cache)), as_of_day, enabled, context="hist_sim",
+                        use_walk_cache=True)
+    if wf_cache_path:
+        _WF_DISK["dirty"] += 1
+        try:
+            wf_disk_save()
+        except OSError:
+            pass  # a cache write must never block a lived day
+    return out

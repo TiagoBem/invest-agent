@@ -1,0 +1,25 @@
+{
+ "best_trial": "H-ML4T-GP|q10",
+ "project_dsr": {
+  "dsr": 0.011250660480491892,
+  "sr_pp": 0.2618011375532621,
+  "sr0_pp": 0.5025333487853763,
+  "n_trials": 221,
+  "n_obs": 93,
+  "skew": 0.011848681736941367,
+  "kurtosis": 2.5819849206629057
+ },
+ "ml4t_dsr_raw_k24": {
+  "probability": 0.03268390277918362,
+  "expected_max_sharpe": 0.3627282027238651
+ },
+ "ml4t_dsr_k_eff": {
+  "probability": 0.5276000527157039,
+  "n_trials_effective": 7.29929486315322
+ },
+ "ml4t_dsr_k221_same_variance": {
+  "probability": 1.4461612121773418e-07,
+  "expected_max_sharpe": 0.5025333487853764
+ },
+ "note": "cross-check only; the project gate is agent.backtest.stats.deflated_sharpe (n_trials=221)"
+}

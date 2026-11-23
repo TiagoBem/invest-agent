@@ -1,0 +1,86 @@
+{
+ "attacks_on_you": [],
+ "history_since_last": [],
+ "live_theses_of_others": {
+  "QNT-2026-11-16-R0-EURUSD-5d": {
+   "abstain": false,
+   "baseline": 0.5027,
+   "catalysts": [
+    "Eurostat HICP 2026-11-18",
+    "Eurostat industrial production 2026-11-16"
+   ],
+   "context_ids": [
+    "mq:eurusd_vol_5d:2026-11-13",
+    "T:fx:ecb:eurusd:chg:1w"
+   ],
+   "evidence_ids": [
+    "mq:eurusd_dir_5d:2026-11-13",
+    "mqml:eurusd_dir_5d:rf:2026-11-13",
+    "mqml:eurusd_dir_5d:xgb:2026-11-13",
+    "T:fx:ecb:eurusd:2026-11-13"
+   ],
+   "horizon": "5 ECB fixings (to ~2026-11-20)",
+   "key_risks": [
+    "p is within 0.003 of a coin; any edge is unconditional drift only",
+    "Elevated FX vol regime (eurusd_vol_5d p_use 0.6042)"
+   ],
+   "kind": "forecast",
+   "mechanism": "Outside view, D-144: p = baseline = printed PIT climatology of mq:eurusd_dir_5d:2026-11-13 (pit_climatology 0.5027). Model not promoted (verdict worse; mqml:eurusd_dir_5d:rf:2026-11-13 promoted=false, bss -0.0097), so no tilt. No events content filled from memory. Vol promotions (ust10y_vol_5d p_use 0.7758, ust2y_vol_5d 0.741, eurusd_vol_5d 0.6042, all better) and Fed-pool promotions (fed_hike_20d_pool 0.5664, fed_cut_20d_pool 0.02) are regime context, not direction (D-149). policy_odds_disagreement is hypothesis only, not a second channel. COT/TFF descriptive_only; X narrative and momentum are not channels. The -1.01% 1w move (T:fx:ecb:eurusd:chg:1w) is momentum, context only.",
+   "p": 0.5027,
+   "pre_debate_p": 0.5027,
+   "question": "ECB reference EUR/USD (T:fx:ecb:eurusd) at the 5th observation after 2026-11-13 (expected 2026-11-20) higher than 1.1052 (T:fx:ecb:eurusd:2026-11-13)?",
+   "refutation": "Same as resolution.",
+   "resolution": "YES if the ECB EUR/USD reference rate at the 5th observation after 2026-11-13 (expected 2026-11-20) > 1.1052; equal or lower = NO (ties = not up).",
+   "role": "QNT",
+   "series": "eurusd",
+   "thesis_id": "QNT-2026-11-16-R0-EURUSD-5d",
+   "weight": 0
+  },
+  "QNT-2026-11-16-R0-UST10Y-5d": {
+   "abstain": false,
+   "baseline": 0.4609,
+   "catalysts": [
+    "BLS U.S. Import and Export Price Indexes 2026-11-17T13:30Z",
+    "Eurostat HICP 2026-11-18",
+    "BEA GDP 2nd estimate and Personal Income 2026-11-25 (outside horizon)"
+   ],
+   "context_ids": [
+    "mq:ust10y_vol_5d:2026-11-13",
+    "mq:ust2y_vol_5d:2026-11-13",
+    "mq:fed_hike_20d_pool:2026-11-12",
+    "mq:fed_cut_20d_pool:2026-11-12",
+    "T:rates:ust:chg:10Yr:1w"
+   ],
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-13",
+    "mqml:ust10y_dir_5d:rf:2026-11-13",
+    "mqml:ust10y_dir_5d:xgb:2026-11-13",
+    "T:rates:ust:series:10Yr",
+    "T:rates:ust:10Yr:2026-11-13"
+   ],
+   "horizon": "5 Treasury observations (to ~2026-11-20)",
+   "key_risks": [
+    "Elevated vol regime (ust10y_vol_5d p_use 0.7758) widens outcome dispersion, not direction",
+    "Hawkish Fed path (fed_hike_20d_pool p_use 0.5664) could keep yields rising; context only, not a promoted direction channel",
+    "Climatology is unconditional; recent +29 bp week is not modelled"
+   ],
+   "kind": "forecast",
+   "mechanism": "Outside view, D-144: p = baseline = printed PIT climatology of the exact question mq:ust10y_dir_5d:2026-11-13 (doc 'level higher 5 observations ahead (ties = not up)', pit_climatology 0.4609, n_scored 6715). The model is not promoted: verdict worse (t_hac 4.88, bss_so_far -0.0326), mqml:ust10y_dir_5d rf/xgb promoted=false, so p_use = climatology and no tilt. Direction NO (yield not up) is the base-rate side. No events content filled from memory. Vol promotions (ust10y_vol_5d p_use 0.7758, ust2y_vol_5d 0.741, eurusd_vol_5d 0.6042, all better) and Fed-pool promotions (fed_hike_20d_pool 0.5664, fed_cut_20d_pool 0.02) are regime context, not direction (D-149). policy_odds_disagreement is hypothesis only, not a second channel. COT/TFF descriptive_only; X narrative and momentum are not channels. The +29 bp 1w rise (T:rates:ust:chg:10Yr:1w) is momentum, context only. Weight 0: this is a scorable forecast, not a trade (the 11-10 debate showed ETF-proxy trades on a 5-obs base rate are horizon/proxy mismatched; IEX series is stale at 2026-11-09 after the IEX HIST 403 in gaps).",
+   "p": 0.4609,
+   "pre_debate_p": 0.4609,
+   "question": "US Treasury 10-year par yield (T:rates:ust:series:10Yr) at the 5th observation after 2026-11-13 (expected session 2026-11-20) higher than 5.15% (T:rates:ust:10Yr:2026-11-13)?",
+   "refutation": "Same as resolution: wrong (NO side) if the 5th observation > 5.15%.",
+   "resolution": "YES if the US Treasury 10-year par yield at the 5th observation after 2026-11-13 in T:rates:ust:series:10Yr (expected 2026-11-20) > 5.15%; equal or lower = NO (ties = not up, as in the mq question doc). If a holiday shifts the calendar, the 5th printed observation counts.",
+   "role": "QNT",
+   "series": "ust10y",
+   "thesis_id": "QNT-2026-11-16-R0-UST10Y-5d",
+   "weight": 0
+  }
+ },
+ "phase": "R1",
+ "role": "MAC",
+ "rule": "Defend each attack on your theses (rebut with evidence, concede, or revise with a new thesis_id); attack the others' live theses as hard as possible (lenses: lookahead, base_rate, evidence_real, horizon, sizing, costs, scoreability, mechanism). A material attack carries p_materializes and a resolution rule. Repeated attacks do not count. Write R<n>/<ROLE>.json.",
+ "your_live_theses": [
+  "MAC-20261116-IEF-BASE5D"
+ ]
+}

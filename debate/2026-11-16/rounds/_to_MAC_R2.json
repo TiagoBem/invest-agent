@@ -1,0 +1,207 @@
+{
+ "attacks_on_you": [
+  {
+   "attack_id": "QNT-R1-A1",
+   "by": "QNT",
+   "claim": "The baseline 0.5391 is not a printed base rate for this question. It is 1 - pit_climatology of mq:ust10y_dir_5d:2026-11-13, a different question: (a) a different series (Treasury 10y par yield, not the IEF IEX close; IEF is 7-10y with carry and roll, so yield-not-up does not map one-to-one to price-up); (b) a different window (5 Treasury observations after 2026-11-13, versus IEF closes 2026-11-16 to 2026-11-23); (c) a different tie rule ('ties = not up', so 0.5391 includes the yield-flat mass, while the IEF question scores flat as unscored, which the baseline_note concedes is a bias). This is the same proxy and horizon mismatch upheld on 2026-11-10 (ADV-R1-Q1, IEF long on ust10y_dir_5d). D-144: with no printed base for the exact question, p = 0.5 and size is minimal; 0.5391 is a tilt without a qualified second channel.",
+   "lens": "base_rate",
+   "material": true,
+   "p_materializes": 0.7,
+   "resolution": "Right if JUI/ADV rule that the packet prints no PIT base rate for 'IEF IEX close up over 5 sessions' (so baseline and p must be 0.5), or MAC revises to 0.5 or to the exact yield question. Wrong if MAC cites a printed packet key giving the IEF (or 7-10y price) 5-session up-rate with matching window and tie rule.",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D"
+  },
+  {
+   "attack_id": "QNT-R1-A2",
+   "by": "QNT",
+   "claim": "The trade is likely void or mis-scored as filed. (1) All levels (stop 91.31, target 92.27, entry guard [91.31, 92.27]) are anchored on the stale IEX close 91.79 of 2026-11-09 (gaps: IEX HIST 403). The 10y has since risen from 4.88% (11-09) to 5.15% (11-13), +27 bp (T:rates:ust:series:10Yr). Assuming a modified duration of about 7 for IEF (my assumption, not printed), that is about -1.9%, i.e. IEF near 90.0, below the 91.31 lower guard, so the entry guard more likely voids the trade than not. (2) If entry does happen near a guard edge, the stop or target sits a few bp away, so the bracket base depends on the fill (the same point MAC withdrew MAC-R4-BASE over on 2026-11-10). (3) The refutation adds an intraday touch of 91.31, but the resolution is close-to-close only; refutation and resolution must be equal (conceded on 2026-11-10, MAC-R6-A1 / QNT R7). (4) Resolution needs IEX closes for 11-16 and 11-23, and the IEX feed is currently returning 403.",
+   "lens": "scoreability",
+   "material": true,
+   "p_materializes": 0.6,
+   "resolution": "Right if the trade voids at entry (IEF outside [91.31, 92.27] at entry), or either IEX close is missing, or JUI rules refutation != resolution. Wrong if IEF enters inside the guard with both stop and target at least 0.5 ATR20 from the fill, both IEX closes print, and MAC aligns refutation with the close-to-close resolution.",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D"
+  },
+  {
+   "attack_id": "ADV-R1-M1",
+   "by": "ADV",
+   "claim": "Levels are anchored on a price that the packet's own data already say is gone. Regressing daily IEF log returns on daily 10y par-yield changes over the packet's overlapping sessions (T:price:series:iex:IEF x T:rates:ust:series:10Yr, n 56, 2026-08..2026-11-09) gives beta -6.75 bp per bp (corr -0.94, residual sd 13 bp/day). The 10y moved 4.88% -> 5.15% (+27 bp) from 2026-11-09 to 2026-11-13 (T:rates:ust:10Yr:2026-11-13), so the implied IEF is ~91.79 x exp(-6.75 x 27bp) = ~90.13, with ~0.26 sd for the 4 missing sessions. That is ~1.2 below the 91.31 stop (~4-5 sd), below the whole entry band [91.31, 92.27]. Scenario A: the entry guard is enforced, the trade voids at entry, and the thesis gives the owner nothing (no scored bet, no P&L). Scenario B: the guard is not applied by EXE/RSK, the order fills ~90.1, which is already through the invalidation, and is stopped at once for a ~-1.3% loss on the position. Either way the target/invalidation as written is not a realistic pitch (D-160).",
+   "lens": "lookahead",
+   "material": true,
+   "p_materializes": 0.9,
+   "resolution": "Upheld if the first validated IEF close available to EXE/RSK (or a refreshed packet close) for 2026-11-16 is < 91.31. Then MAC must withdraw, or revise (new thesis_id) with target/invalidation/entry band re-anchored on a fresh validated close and RSK's stop_price changed to match. Rebutted only if a validated 2026-11-16 IEF close is inside [91.31, 92.27].",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D"
+  },
+  {
+   "attack_id": "ADV-R1-M2",
+   "by": "ADV",
+   "claim": "Resolution and refutation disagree, and the resolution source is down. Resolution is close vs close (2026-11-23 vs 2026-11-16 IEX). Refutation also counts 'IEF trades at/below 91.31' (an intraday stop touch), so the trade can be stopped out (P&L loss) and still score YES on the forecast, or the reverse. With symmetric 1-ATR barriers (0.477) against a 5-session sd of ~0.79 (rvol20 0.003838 x 91.79 x sqrt 5), most paths touch a barrier before the horizon, so the scored forecast and the realised trade are mostly different bets. Separately, the IEX HIST index returns 403 (packet gaps) and the IEF series stops at 2026-11-09; if the 11-16 or 11-23 IEX close is missing, the thesis voids by its own rule.",
+   "lens": "scoreability",
+   "material": true,
+   "p_materializes": 0.6,
+   "resolution": "Upheld unless MAC revises so that a single event both scores and settles the trade (for example, the scored outcome = the trade's exit: stop, target, or time exit, whichever comes first, on one named validated source with a fallback), and names a resolution source that is live today. JUI rules on whether close vs close with an intraday stop is one scoreable question.",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D"
+  },
+  {
+   "attack_id": "ADV-R1-M3",
+   "by": "ADV",
+   "claim": "The long-only 'edge' is 0.0391 over a coin and comes entirely from the unconditional 1991-2026 share of 5-obs 10y rises (mqml:ust10y_dir_5d evaluation first 1991-10-03, n 8777, base_rate 0.4619; p_use 0.4609). That sample is dominated by the ~30-year secular fall in yields. The current regime, per the packet (10y 5.15%, +29 bp in 1w, fed_hike_20d_pool 0.5664, ust10y_vol_5d 0.7758), is a rising-rate, high-vol one, so the bond-up share in this regime may be at or below 0.5, which removes the only edge of a costed (1.5 bp) trade. Also, MAC's own note: yield ties count as 'not up', so 0.5391 includes yield-flat 5-obs windows that are not IEF rises. That is a further upward bias of p for an IEF up/down question. In fairness, IEF carry (~5% / 52 = ~9-10 bp per week of accrual) works for MAC; it is not in the base rate either way.",
+   "lens": "base_rate",
+   "material": true,
+   "p_materializes": 0.45,
+   "resolution": "Pre-registered test (ORQ to schedule, PIT only, no holdout): the share of 5-obs windows with the 10y not up (strictly down) on T:rates:ust:series:10Yr over 2022-01-01..2026-11-13, and separately in windows that start after a +20 bp 1w rise. If the strictly-down share is <= 0.52, the attack is upheld: p must revise to that number (new thesis_id) and the expected move, net of 1.5 bp cost, re-checked for >0. Otherwise rebutted. Without the test, D-144 holds and the attack stays open for RSK sizing (size at the floor).",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D"
+  },
+  {
+   "attack_id": "ADV-R1-M4n",
+   "by": "ADV",
+   "claim": "expected_move_bps 6.7 = (2p-1) x sigma x sqrt5 is a close-to-close expectation; with 1-ATR stop/target barriers the realised P&L is a barrier bet whose expectation is about (p_hit_target - p_hit_stop) x 0.477, and that is not the number used. Cost 1.5 bp is IEF spread only; it should include the stop-exit slippage in a high-vol regime. Re-state the edge net of costs on the barrier payoff.",
+   "lens": "costs",
+   "material": false,
+   "p_materializes": 0.0,
+   "resolution": "Non-material note; no change to p required.",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D"
+  },
+  {
+   "attack_id": "RSK-R1-A1",
+   "by": "RSK",
+   "claim": "The exit rule holds the position up to 5 sessions (exit at the 2026-11-23 close). The frozen Protocol 002 limits (_COMMON.md lines 9-10; RSK.md rule 2) are day-trade only, flat by 21:00 Lisbon. RSK cannot change limits, so this thesis as written cannot be sized above 0. If it wins, SIZE is a veto unless it is revised to an intraday entry and exit, with its own same-day stop and target that keep stop_price = invalidation (D-160).",
+   "lens": "horizon",
+   "material": true,
+   "p_materializes": 0.95,
+   "resolution": "Right if the thesis's exit rule, as finally written, allows the position to be open after 21:00 Lisbon on the entry day; wrong if it is revised to a same-day flat exit.",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D"
+  },
+  {
+   "attack_id": "RSK-R1-A2",
+   "by": "RSK",
+   "claim": "Stop 91.31, target 92.27 and the guard [91.31, 92.27] are anchored on the 2026-11-09 close of 91.79, which the thesis itself flags as STALE. Its own context says the 10y rose from 4.88% to 5.15% (+27 bp) after that close. With IEF duration around 7, the price impact is about -1.9%, an implied IEF of about 90.0, already below the stop. Even at duration 5 and a +15 bp move it is about 91.1, still below 91.31. So the most likely outcomes are a void, or an entry through the stop, where max loss is undefined and stop_price = invalidation cannot hold. A bracket anchored on a stale price cannot be sized.",
+   "lens": "sizing",
+   "material": true,
+   "p_materializes": 0.85,
+   "resolution": "Right if the first validated IEF price available at entry on 2026-11-16 is < 91.31 or outside [91.31, 92.27] (trade void or entry through the stop); wrong if it is inside the guard.",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D"
+  },
+  {
+   "attack_id": "RSK-R1-A3",
+   "by": "RSK",
+   "claim": "expected_move 6.7 bp = (2p-1) x sd x sqrt(5) uses a close-vs-close payoff. The trade is a \u00b11 ATR bracket, and in the thesis's own high-vol regime (rvol 38 bp/day, about 0.35 per day vs ATR 0.477) each barrier is about 0.6 of the 5-day sd. A barrier is touched within 5 sessions with probability around 0.5, so P(win) is a first-passage probability, not the close-vs-close p 0.5391. The edge 0.039 is the unconditional 5-obs yield drift, with ties counted as not-up favouring bond-up, and the learner verdict is worse. Shrunk for that, it is ~0, and net of the 1.5 bp cost the edge is not positive, so RSK profile rule 2 gives size 0 if it wins.",
+   "lens": "costs",
+   "material": true,
+   "p_materializes": 0.6,
+   "resolution": "Right if the realised bracket P&L (stop 91.31 / TP 92.27 / 2026-11-23 close, net of 1.5 bp) is <= 0; wrong if > 0; not scored if the trade voids.",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D"
+  },
+  {
+   "attack_id": "JUI-R1-T1",
+   "by": "JUI",
+   "claim": "As filed, the trade most likely voids and cannot be scored. Its levels (stop 91.31, target 92.27, entry guard [91.31, 92.27]) are anchored on the IEF IEX close 91.79 of 2026-11-09 (T:price:series:iex:IEF, available_at 2026-11-10; the packet's last session). The thesis itself cites the 10y par yield rising from 4.88% to 5.15% (+27 bp) by 2026-11-13. The guard band is +/-0.48 on 91.79, which is +/-0.52%; a 27 bp rise moves a 7-10y Treasury fund by more than that whenever its duration exceeds about 1.9. So the live IEF price is almost certainly below 91.31: the entry guard voids the trade, and an entry would already sit through its own stop. Separately, the resolution needs IEX closes on 2026-11-16 and 2026-11-23 while the packet gaps show 'prices: IEX HIST index: HTTPError 403' (the series stops at 2026-11-09), and the thesis voids when either close is missing. A void thesis adds nothing to the board. Fix: re-anchor target, stop and guard on a fresh validated close, or file it as a weight-0 forecast on a series that is printing.",
+   "evidence_ids": [
+    "T:price:series:iex:IEF",
+    "T:price:atr20:iex:IEF",
+    "T:rates:ust:10Yr:2026-11-13",
+    "T:rates:ust:chg:10Yr:1w"
+   ],
+   "lens": "scoreability",
+   "material": true,
+   "p_materializes": 0.75,
+   "resolution": "Right if the thesis voids: the IEF price at entry on 2026-11-16 is outside [91.31, 92.27], or the IEX close on 2026-11-16 or 2026-11-23 is missing. Wrong if the trade enters inside the band and both IEX closes print, so it settles as filed.",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D"
+  },
+  {
+   "attack_id": "JUI-R1-B1",
+   "by": "JUI",
+   "claim": "The baseline 0.5391 is the printed PIT climatology of a different question. It is 1 - p_use(mq:ust10y_dir_5d:2026-11-13) = 1 - 0.4609: the Treasury 10y par yield NOT higher at the 5th observation after 2026-11-13 (to about 2026-11-20), with ties counted as bond-up. The trade resolves on IEF IEX closes from 2026-11-16 to 2026-11-23, which is another window (it starts three sessions later), another instrument (a 7-10y fund priced on IEX, carry included) and another tie rule (flat = unscored). BSS against this baseline is scored against a reference that is not the question's own base rate. The packet's own IEF series gives a 5-session up share of 0.545, but that is n 55 overlapping windows, too thin to replace it. Fix: label the baseline as a proxy (baseline_note is not enough, because the board reads the field), or align the question with mq:ust10y_dir_5d's window and series so the printed climatology applies exactly.",
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-13",
+    "T:price:series:iex:IEF"
+   ],
+   "lens": "base_rate",
+   "material": true,
+   "p_materializes": 0.5,
+   "resolution": "Right if the question as filed (IEF IEX close 2026-11-23 vs 2026-11-16) differs in window, series or tie rule from mq:ust10y_dir_5d:2026-11-13, whose pit_climatology is the declared baseline. Wrong if the owner shows a printed PIT base rate for this exact IEF question equal to 0.5391.",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D"
+  }
+ ],
+ "history_since_last": [],
+ "live_theses_of_others": {
+  "QNT-2026-11-16-R0-EURUSD-5d": {
+   "abstain": false,
+   "baseline": 0.5027,
+   "catalysts": [
+    "Eurostat HICP 2026-11-18",
+    "Eurostat industrial production 2026-11-16"
+   ],
+   "context_ids": [
+    "mq:eurusd_vol_5d:2026-11-13",
+    "T:fx:ecb:eurusd:chg:1w"
+   ],
+   "evidence_ids": [
+    "mq:eurusd_dir_5d:2026-11-13",
+    "mqml:eurusd_dir_5d:rf:2026-11-13",
+    "mqml:eurusd_dir_5d:xgb:2026-11-13",
+    "T:fx:ecb:eurusd:2026-11-13"
+   ],
+   "horizon": "5 ECB fixings (to ~2026-11-20)",
+   "key_risks": [
+    "p is within 0.003 of a coin; any edge is unconditional drift only",
+    "Elevated FX vol regime (eurusd_vol_5d p_use 0.6042)"
+   ],
+   "kind": "forecast",
+   "mechanism": "Outside view, D-144: p = baseline = printed PIT climatology of mq:eurusd_dir_5d:2026-11-13 (pit_climatology 0.5027). Model not promoted (verdict worse; mqml:eurusd_dir_5d:rf:2026-11-13 promoted=false, bss -0.0097), so no tilt. No events content filled from memory. Vol promotions (ust10y_vol_5d p_use 0.7758, ust2y_vol_5d 0.741, eurusd_vol_5d 0.6042, all better) and Fed-pool promotions (fed_hike_20d_pool 0.5664, fed_cut_20d_pool 0.02) are regime context, not direction (D-149). policy_odds_disagreement is hypothesis only, not a second channel. COT/TFF descriptive_only; X narrative and momentum are not channels. The -1.01% 1w move (T:fx:ecb:eurusd:chg:1w) is momentum, context only.",
+   "p": 0.5027,
+   "pre_debate_p": 0.5027,
+   "question": "ECB reference EUR/USD (T:fx:ecb:eurusd) at the 5th observation after 2026-11-13 (expected 2026-11-20) higher than 1.1052 (T:fx:ecb:eurusd:2026-11-13)?",
+   "refutation": "Same as resolution.",
+   "resolution": "YES if the ECB EUR/USD reference rate at the 5th observation after 2026-11-13 (expected 2026-11-20) > 1.1052; equal or lower = NO (ties = not up).",
+   "role": "QNT",
+   "series": "eurusd",
+   "thesis_id": "QNT-2026-11-16-R0-EURUSD-5d",
+   "weight": 0
+  },
+  "QNT-2026-11-16-R0-UST10Y-5d": {
+   "abstain": false,
+   "baseline": 0.4609,
+   "catalysts": [
+    "BLS U.S. Import and Export Price Indexes 2026-11-17T13:30Z",
+    "Eurostat HICP 2026-11-18",
+    "BEA GDP 2nd estimate and Personal Income 2026-11-25 (outside horizon)"
+   ],
+   "context_ids": [
+    "mq:ust10y_vol_5d:2026-11-13",
+    "mq:ust2y_vol_5d:2026-11-13",
+    "mq:fed_hike_20d_pool:2026-11-12",
+    "mq:fed_cut_20d_pool:2026-11-12",
+    "T:rates:ust:chg:10Yr:1w"
+   ],
+   "evidence_ids": [
+    "mq:ust10y_dir_5d:2026-11-13",
+    "mqml:ust10y_dir_5d:rf:2026-11-13",
+    "mqml:ust10y_dir_5d:xgb:2026-11-13",
+    "T:rates:ust:series:10Yr",
+    "T:rates:ust:10Yr:2026-11-13"
+   ],
+   "horizon": "5 Treasury observations (to ~2026-11-20)",
+   "key_risks": [
+    "Elevated vol regime (ust10y_vol_5d p_use 0.7758) widens outcome dispersion, not direction",
+    "Hawkish Fed path (fed_hike_20d_pool p_use 0.5664) could keep yields rising; context only, not a promoted direction channel",
+    "Climatology is unconditional; recent +29 bp week is not modelled"
+   ],
+   "kind": "forecast",
+   "mechanism": "Outside view, D-144: p = baseline = printed PIT climatology of the exact question mq:ust10y_dir_5d:2026-11-13 (doc 'level higher 5 observations ahead (ties = not up)', pit_climatology 0.4609, n_scored 6715). The model is not promoted: verdict worse (t_hac 4.88, bss_so_far -0.0326), mqml:ust10y_dir_5d rf/xgb promoted=false, so p_use = climatology and no tilt. Direction NO (yield not up) is the base-rate side. No events content filled from memory. Vol promotions (ust10y_vol_5d p_use 0.7758, ust2y_vol_5d 0.741, eurusd_vol_5d 0.6042, all better) and Fed-pool promotions (fed_hike_20d_pool 0.5664, fed_cut_20d_pool 0.02) are regime context, not direction (D-149). policy_odds_disagreement is hypothesis only, not a second channel. COT/TFF descriptive_only; X narrative and momentum are not channels. The +29 bp 1w rise (T:rates:ust:chg:10Yr:1w) is momentum, context only. Weight 0: this is a scorable forecast, not a trade (the 11-10 debate showed ETF-proxy trades on a 5-obs base rate are horizon/proxy mismatched; IEX series is stale at 2026-11-09 after the IEX HIST 403 in gaps).",
+   "p": 0.4609,
+   "pre_debate_p": 0.4609,
+   "question": "US Treasury 10-year par yield (T:rates:ust:series:10Yr) at the 5th observation after 2026-11-13 (expected session 2026-11-20) higher than 5.15% (T:rates:ust:10Yr:2026-11-13)?",
+   "refutation": "Same as resolution: wrong (NO side) if the 5th observation > 5.15%.",
+   "resolution": "YES if the US Treasury 10-year par yield at the 5th observation after 2026-11-13 in T:rates:ust:series:10Yr (expected 2026-11-20) > 5.15%; equal or lower = NO (ties = not up, as in the mq question doc). If a holiday shifts the calendar, the 5th printed observation counts.",
+   "role": "QNT",
+   "series": "ust10y",
+   "thesis_id": "QNT-2026-11-16-R0-UST10Y-5d",
+   "weight": 0
+  }
+ },
+ "phase": "R2",
+ "role": "MAC",
+ "rule": "Defend each attack on your theses (rebut with evidence, concede, or revise with a new thesis_id); attack the others' live theses as hard as possible (lenses: lookahead, base_rate, evidence_real, horizon, sizing, costs, scoreability, mechanism). A material attack carries p_materializes and a resolution rule. Repeated attacks do not count. Write R<n>/<ROLE>.json.",
+ "your_live_theses": [
+  "MAC-20261116-IEF-BASE5D"
+ ]
+}

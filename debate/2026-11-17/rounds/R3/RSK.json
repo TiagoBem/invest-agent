@@ -1,0 +1,10 @@
+{
+ "role": "RSK",
+ "round": 3,
+ "doctrine": "2026-11-09-f881049929ac",
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "notes": "Compact. R2 revisions (all three to v1) are scoreability/catalyst hygiene only; p, weight 0, horizon unchanged. R1 notices N1-N3 carry over to the v1 ids; not repeated."
+}

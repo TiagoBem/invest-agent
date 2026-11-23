@@ -1,0 +1,5 @@
+{"step":"iex_forward_fill","rc":2,"wall_s":1,"end_lisbon":"2026-11-16T08:08:28+00:00"}
+{"step":"board_settle","rc":0,"wall_s":10,"end_lisbon":"2026-11-16T08:08:38+00:00"}
+{"step":"model_questions_cache_refresh","rc":0,"wall_s":17,"end_lisbon":"2026-11-16T08:08:55+00:00"}
+{"step":"pipeline","rc":10,"wall_s":487,"end_lisbon":"2026-11-16T08:17:02+00:00"}
+{"step":"report_pending","rc":0,"wall_s":0,"end_lisbon":"2026-11-16T08:17:02+00:00"}

@@ -1,0 +1,77 @@
+{
+ "role": "MAC",
+ "round": 4,
+ "attacks": [],
+ "defences": [
+  {
+   "attack_id": "QNT-R3-N1",
+   "concede": true,
+   "rebuttal": "Accepted: the count is pinned to NY Fed rate dates (effective-date basis) with the 2026-12-09 statement fallback if the 20th date lands before 2026-12-10. See revision v2."
+  },
+  {
+   "attack_id": "ADV-R3-F1",
+   "concede": false,
+   "rebuttal": "Not a free choice made after seeing the numbers. The doctrine fixes the reference before the day: DAC_DOCTRINE 'Question ownership (D-155)' says the owner writes p with 'the printed model_p_use' and is 'scored against the model p (you must ADD to it)'; D-155 (2) sets the mq:<question> family ref = model p_use; for fed_hike_20d_pool that printed model_p_use is mq:fed_hike_20d_pool:2026-11-12 = 0.5664. D-149 gives the RF/XGB channels a channel-specific scoreboard and says they never auto-overwrite. Moving to 0.75/0.80 would need |p-model| > 0.02 with evidence beyond the model, and the only regime evidence printed cuts against the ML channels: by_year 2026 BSS rf -0.392, xgb -0.542 (n 197), against +0.844/+0.854 in 2025. The pool's own 2026 split is not printed, so I agree no regime claim can be made for it either; that is why I stay at the reference rather than pick a side. Polymarket 0.962 and the H.15 proxy stay hypotheses (D-151). I support ADV's subset test as a pre-registered rule for future days; it cannot be run inside this round from the packet."
+  },
+  {
+   "attack_id": "ADV-R3-F2",
+   "concede": false,
+   "rebuttal": "Rebutted by pinning: the label code (brier_levers.fed_questions, y = tv[t+20] > tv[t]) indexes fed_target_hi by NY Fed rate date ('obs' in prepare_pit.py, publication 'pub' is a separate field), i.e. effective-date basis. The 20 dates are pinned in revision v2 (20th = 2026-12-11, on or after 2026-12-10), matching ADV's own list, with a fallback if the calendar shifts. The margin is 2 observations, disclosed in the horizon."
+  },
+  {
+   "attack_id": "ADV-R3-F3n",
+   "concede": true,
+   "rebuttal": "Agreed: the curve context is consistent with p far above the 0.1155 climatology; no change."
+  },
+  {
+   "attack_id": "RSK-R3-N1",
+   "concede": true,
+   "rebuttal": "Agreed: weight 0, no vehicle; size 0 if it wins. Scored as a forecast only."
+  }
+ ],
+ "revisions": [
+  {
+   "replaces": "MAC-20261116-FEDHIKE20D-v1",
+   "change_reason": "QNT-R3-N1 / ADV-R3-F2: pin the 20 observation dates on the effective-date basis used by the label code, and the fallback. ADV-R3-F1: state the pre-fixed channel-selection rule. p unchanged 0.5664.",
+   "thesis": {
+    "thesis_id": "MAC-20261116-FEDHIKE20D-v2",
+    "role": "MAC",
+    "kind": "forecast",
+    "weight": 0,
+    "series": "fed_target_hi",
+    "question": "Is the upper bound of the FOMC target range, as carried on the NY Fed EFFR row (T:rates:nyfed:series:target_range), higher at the 20th observation after 2026-11-12 (expected ~2026-12-11) than 4.00% (T:rates:nyfed:target_range:2026-11-12, range [3.75, 4.00])?",
+    "mechanism": "Inside view from the promoted D-148 pool: p = p_use of mq:fed_hike_20d_pool:2026-11-12 = 0.5664 (verdict_vs_climatology better, bss_so_far 0.3661, n_scored 6580). This is the exact question the learner is scored on (doc 'FOMC target higher in 20 obs', source_series fed_target_hi), so the baseline is its printed pit_climatology 0.1155. The 2026-12-09 FOMC decision (calendar: statement scheduled 2026-12-09T19:00Z) falls inside the 20-obs window. Contradictory evidence kept side by side, not averaged (D-151, no extremizing): the promoted ML channels print higher (mqml:fed_hike_20d_pool:rf:2026-11-12 p_use 0.75; mqml:fed_hike_20d_pool:xgb:2026-11-12 p_use 0.802), and Polymarket Dec hike25 prints 0.96217 (T:odds:polymarket:fed:2026-12:hike25); policy_odds_disagreement is a hypothesis only. I do not overwrite the pool (ML rule: 'No automatic overwrite of DAC or D-148 probabilities'). D-149: this is not used as direction evidence for any rates or FX vehicle. FOMC statement content is not filled from memory. Channel choice was set by a rule fixed before today's numbers: D-155 (DAC_DOCTRINE 'Question ownership') scores my owned-question p against 'the printed model_p_use', which for this question is mq:fed_hike_20d_pool p_use; ML channels carry their own channel scoreboard (D-149) and moving away from model_p_use needs a change_reason and evidence beyond the model. The ML channels' 2026 record (by_year 2026 bss rf -0.392, xgb -0.542, n 197) does not supply that evidence. I accept ADV-R3-F1's pre-registered subset test as the way to settle the selection for future days.",
+    "p": 0.5664,
+    "baseline": 0.1155,
+    "pre_debate_p": 0.5664,
+    "horizon": "20 NY Fed EFFR rate-date observations after 2026-11-12, effective-date basis, pinned: 2026-11-13, 11-16, 11-17, 11-18, 11-19, 11-20, 11-23, 11-24, 11-25, 11-27, 11-30, 12-01, 12-02, 12-03, 12-04, 12-07, 12-08, 12-09, 12-10, 12-11 (20th = 2026-12-11; NY Fed closed 2026-11-26). The 2026-12-09 decision is effective 2026-12-10, so obs 19 and 20 carry it.",
+    "resolution": "YES if the upper bound of the target range on the NY Fed EFFR row for rate date 2026-12-11 (the 20th observation after 2026-11-12, effective-date basis, as in the label code: brier_levers.fed_questions uses tv[t+20] on fed_target_hi rows indexed by NY Fed rate date 'obs', prepare_pit.py) is > 4.00%; equal or lower = NO. If NY Fed adds or skips a publication day, the 20th printed rate date counts, provided it is on or after 2026-12-10; if that date would fall before 2026-12-10, the range effective 2026-12-10 per the Board's 2026-12-09 FOMC statement decides. If the NY Fed series is unavailable, the Board's 2026-12-09 statement decides.",
+    "refutation": "Same as resolution: wrong if the upper bound for the pinned 20th rate date is <= 4.00% (p 0.5664 on YES).",
+    "evidence_ids": [
+     "mq:fed_hike_20d_pool:2026-11-12",
+     "T:rates:nyfed:target_range:2026-11-12",
+     "T:rates:nyfed:series:target_range"
+    ],
+    "context_ids": [
+     "mqml:fed_hike_20d_pool:rf:2026-11-12",
+     "mqml:fed_hike_20d_pool:xgb:2026-11-12",
+     "T:odds:polymarket:fed:2026-12:hike25",
+     "T:odds:polymarket:fed:2026-12:hold",
+     "mq:fed_cut_20d_pool:2026-11-12",
+     "T:rates:ust:chg:10Yr:1w"
+    ],
+    "catalysts": [
+     "BLS import/export prices 2026-11-17",
+     "FOMC decision 2026-12-09T19:00Z",
+     "November CPI and payrolls releases before 2026-12-09 (dates per packet calendar)"
+    ],
+    "key_risks": [
+     "Model and market disagree widely (pool 0.5664 vs ML 0.75-0.80 vs Polymarket 0.962); the pool may be under-confident, which costs Brier but is not corrected by hand (D-151)",
+     "Single-event question: one FOMC decision dominates the outcome",
+     "20-obs window could end before the decision is reflected if the observation calendar has extra gaps"
+    ]
+   }
+  }
+ ],
+ "withdraw": []
+}

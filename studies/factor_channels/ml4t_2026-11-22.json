@@ -1,0 +1,8 @@
+{
+ "plan": "ML4T-2026-11-22",
+ "generated": "2026-11-23T00:04:51+00:00",
+ "code": "bf3e803",
+ "rule": "D-173: a factor reaches a hist-sim/live packet only if every pre-registered gate passed, and then only as a labelled shadow channel",
+ "candidates": [],
+ "n_trials": 24
+}

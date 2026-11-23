@@ -423,8 +423,11 @@ def _lessons(base: Path) -> dict:
     return out
 
 
-def settle(base: Path, manual: dict | None = None) -> list[dict]:
-    """Settle every open forecast whose outcome is now on disk. Returns new settle rows (not yet appended)."""
+def settle(base: Path, manual: dict | None = None, fallback=None) -> list[dict]:
+    """Settle every open forecast whose outcome is now on disk. Returns new settle rows (not yet appended).
+
+    `fallback` (D-175): optional `settlement.TwoFeedSettler` used only when no IEX HIST bar exists; its labels carry
+    `settle_quality` and are derived-only (no Alpaca price is persisted)."""
     rows = read_ledger(base)
     done = {r["fid"] for r in rows if r.get("kind") == "settle"}
     fc = [r for r in rows if r.get("kind") == "forecast" and r["fid"] not in done]
@@ -438,7 +441,7 @@ def settle(base: Path, manual: dict | None = None) -> list[dict]:
             thesis_y[fids.get(r["fid"], {}).get("thesis_id")] = r.get("y_thesis_up_side")
     out = []
     for f in fc:
-        y, src = None, None
+        y, src, quality = None, None, None
         fam = f["family"]
         if manual and f["fid"] in manual:
             y, src = int(manual[f["fid"]]["y"]), manual[f["fid"]]["source"]
@@ -454,6 +457,10 @@ def settle(base: Path, manual: dict | None = None) -> list[dict]:
                     ref = float(f.get("ref_price") or bar["open"])
                     up = bar["close"] > ref
                     src = f"IEX day bar {f['date']}: close {bar['close']} vs {'ref_price' if f.get('ref_price') else 'open'} {ref} (not traded)"
+                elif fallback is not None and not bar and (t is None or t["status"] != "open"):
+                    fb = fallback.thesis(f)
+                    if fb:
+                        up, src, quality = fb["up"], fb["source"], fb
             if up is not None:
                 y = int(up if f.get("direction") != "short" else not up)
                 thesis_y[f.get("thesis_id")] = y
@@ -494,6 +501,9 @@ def settle(base: Path, manual: dict | None = None) -> list[dict]:
                     ref = float(f.get("ref_price") or bar["open"])
                     lo_out = levels_outcome(ref, float(bar["high"]), float(bar["low"]), float(bar["close"]),
                                             f.get("direction") or "long", float(tgt), float(inv), None)
+                elif fallback is not None and not bar and (tr is None or tr.get("status") != "open"):
+                    lo_out = fallback.levels(f, levels_outcome)
+                    quality = lo_out
                 else:
                     lo_out = None
                 if lo_out and lo_out["y"] is not None:
@@ -515,6 +525,10 @@ def settle(base: Path, manual: dict | None = None) -> list[dict]:
                "y": y, "y_thesis_up_side": y if fam in THESIS_FAMS else None,
                "brier": round((p - y) ** 2, 6), "brier_ref": round((ref - y) ** 2, 6),
                "brier_half": round((0.5 - y) ** 2, 6), "source": src}
+        if quality:
+            row["settle_quality"] = quality.get("quality")
+            row["derived"] = {k: quality[k] for k in ("ret_bps_sip", "ret_bps_iex", "feed_gap_bps", "ref")
+                              if k in quality}
         if fam in THESIS_FAMS or fam == LEVELS_FAM:
             tgt, inv = f.get("target_price"), f.get("invalidation")
             if isinstance(tgt, (int, float)) and isinstance(inv, (int, float)):
@@ -572,7 +586,9 @@ def _cell(pairs: list[tuple[float, float, int]], context: str) -> dict:
 def board(base: Path) -> dict:
     rows = read_ledger(base)
     fc = {r["fid"]: r for r in rows if r.get("kind") == "forecast"}
-    st = {r["fid"]: r for r in rows if r.get("kind") == "settle"}
+    from agent.evaluation.settlement import disputed
+    bad = disputed(rows)  # D-175: a settle the second source disputes is excluded (never rewritten)
+    st = {r["fid"]: r for r in rows if r.get("kind") == "settle" and r["fid"] not in bad}
     cells: dict[tuple, list] = {}
     open_n: dict[tuple, int] = {}
     for fid, f in fc.items():
@@ -679,7 +695,7 @@ def h_dac_1(base: Path, n_boot: int = 10000, seed: int = 19) -> dict:
 
 
 # ------------------------------------------------------------------ CLI
-def refresh(base: Path, kd_root: Path | None = None) -> dict:
+def refresh(base: Path, kd_root: Path | None = None, fallback=None, crosscheck: bool = False) -> dict:
     base = Path(base)
     new = []
     dd = base / "debate"
@@ -689,20 +705,36 @@ def refresh(base: Path, kd_root: Path | None = None) -> dict:
     if kd.exists():
         new.extend(ingest_keyday(kd))
     nf = append(base, new)
-    ns = append(base, settle(base))
+    ns = append(base, settle(base, fallback=fallback))
+    nx = 0
+    if crosscheck:
+        from agent.evaluation.settlement import crosscheck_ftd
+        try:
+            nx = append(base, crosscheck_ftd(base))
+        except Exception:  # noqa: BLE001 - FTD cache missing: try again next run
+            nx = 0
     brd = board(base)
     brd["h_dac_1"] = h_dac_1(base)
     brd["herding_live"] = {p.name: herding(p) for p in sorted(dd.iterdir())
                            if p.is_dir() and p.name[:2] == "20" and list(p.glob("10_tese_*.json"))} if dd.exists() else {}
     out = base / BOARD
     out.write_text(json.dumps(brd, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    return {"forecasts_new": nf, "settles_new": ns, "board": str(out), "chain": brd["chain"]}
+    fb = None
+    try:
+        from agent.evaluation.feedback import write_feedback
+        fb = str(write_feedback(base, brd))
+    except Exception as e:  # noqa: BLE001 - feedback is best-effort, the board is the record
+        fb = f"feedback not written: {type(e).__name__}: {e}"
+    return {"forecasts_new": nf, "settles_new": ns, "crosschecks_new": nx, "board": str(out), "chain": brd["chain"],
+            "feedback": fb, "fallback_open_reasons": (fallback.log[-20:] if fallback is not None else None)}
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Per-bot ledger, settlement and scoreboard (D-155)")
     ap.add_argument("--base-dir", default=str(Path(__file__).resolve().parents[2]))
     ap.add_argument("--refresh", action="store_true", help="ingest, settle and rewrite debate/placar.json")
+    ap.add_argument("--alpaca-fallback", action="store_true",
+                    help="D-175: settle via two Alpaca feeds in memory when no IEX HIST bar exists; cross-check SEC FTD")
     ap.add_argument("--settle-manual", nargs=3, metavar=("FID", "Y", "SOURCE"),
                     help="settle one forecast by hand with a cited source (append-only)")
     a = ap.parse_args(argv)
@@ -712,7 +744,11 @@ def main(argv=None) -> int:
         rows = settle(base, manual={fid: {"y": int(y), "source": src}})
         print(json.dumps({"settled": append(base, [r for r in rows if r["fid"] == fid])}))
         return 0
-    print(json.dumps(refresh(base), indent=1))
+    fb = None
+    if a.alpaca_fallback:
+        from agent.evaluation.settlement import TwoFeedSettler
+        fb = TwoFeedSettler()
+    print(json.dumps(refresh(base, fallback=fb, crosscheck=a.alpaca_fallback), indent=1))
     return 0
 
 

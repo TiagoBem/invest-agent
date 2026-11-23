@@ -1,0 +1,41 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "TEC-1",
+        "claim_type": "model_derived_estimate",
+        "confidence": "medium",
+        "derived_from": [],
+        "source_refs": [],
+        "statement": "Validated IEX session closes are available for Apple and Amazon as of 2026-11-09, cross-checked against an in-memory SIP print with a very small relative difference.",
+        "value_refs": [
+          "T:price:validated:iex:AAPL:2026-11-09",
+          "T:price:validated:iex:AAPL:rel_diff",
+          "T:price:validated:iex:AMZN:2026-11-09",
+          "T:price:validated:iex:AMZN:rel_diff"
+        ]
+      },
+      {
+        "claim_id": "TEC-2",
+        "claim_type": "unknown",
+        "confidence": "low",
+        "derived_from": [],
+        "source_refs": [],
+        "statement": "Trend, momentum and volatility cannot be described from a single stale session close per symbol; no multi-day series is in the packet.",
+        "unknown_reason": "Only one session close per symbol dated 2026-11-09 is in the evidence, which is not enough to describe trend or volatility.",
+        "value_refs": []
+      }
+    ],
+    "role": "technical_analyst",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-16T07:50:05+00:00",
+    "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+    "provider": "grok-bot-host-session",
+    "request_id": "7d76337f50671b70747bc01d"
+  }
+}

@@ -29,7 +29,7 @@ from tests.test_daily import AS_OF, Fetch
 ROOT = Path(__file__).resolve().parents[1]
 CUT = "2026-10-28T12:00:00+00:00"
 HEADLINE = "ZZTITLETOKEN-not-stored"
-SIP = 51.25
+SIP = 51.2467  # distinctive sentinel: short values like 51.25 collide with live cached numbers (e.g. Polymarket liquidity)
 
 
 def _now_iso():

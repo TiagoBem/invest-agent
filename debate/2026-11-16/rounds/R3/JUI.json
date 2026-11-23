@@ -1,0 +1,9 @@
+{
+ "role": "JUI",
+ "round": 3,
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "note": "No new attacks; jui_checks returns [] on all three live theses. MAC-20261116-FEDHIKE20D-v1 checked against the packet: mq:fed_hike_20d_pool:2026-11-12 prints p_use 0.5664, pit_climatology 0.1155, verdict_vs_climatology better, bss_so_far 0.3661, n_scored 6580, doc 'FOMC target higher in 20 obs', source_series fed_target_hi. p and baseline match the printed values for the exact question, so the thesis is scoreable at weight 0. Two non-material notes, not attacks. (1) Horizon margin: counting US business days from 2026-11-13 with 2026-11-26 as the only holiday, the 2026-12-09 decision takes effect on 2026-12-10, which is about the 19th observation, and the 20th is 2026-12-11. That leaves about 1 observation of slack; MAC already lists this risk. (2) The fallback source (the Board FOMC statement) should only apply if fed_target_hi is missing, so the scored outcome stays on the learner's own series. The mqml rf channel's by_year 2026 bss is -0.392 (n 197); p uses the pool, not rf, so this is a calibration residual for the board, not a change to p. The QNT R2 theses are unchanged in p and remain scoreable."
+}

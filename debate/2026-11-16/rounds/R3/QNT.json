@@ -1,0 +1,16 @@
+{
+ "role": "QNT",
+ "round": 3,
+ "attacks": [
+  {
+   "attack_id": "QNT-R3-N1",
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v1",
+   "lens": "horizon",
+   "material": false,
+   "claim": "Agree that the question, p and baseline are the exact promoted D-148 question (mq:fed_hike_20d_pool:2026-11-12, p_use 0.5664, pit_climatology 0.1155); no material objection. Timing note: counting NY Fed business days after 2026-11-12 with 2026-11-26 (Thanksgiving) closed, the 20th observation is 2026-12-11, while a 2026-12-09 decision is effective 2026-12-10, so the margin is one observation (my count; the packet does not print the observation calendar). Suggest the resolution pins the count to EFFR effective_date (not publication date) and names the 2026-12-09 statement fallback as decisive if the 20th effective date lands before 2026-12-10."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": []
+}

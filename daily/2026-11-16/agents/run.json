@@ -1,0 +1,855 @@
+{
+  "abstentions": [
+    {
+      "detail": "Only news metadata (two GDELT titles/links, Benzinga metadata paraphrases) in packet; no licence-cleared event content to assess geopolitical risk.",
+      "reason": "insufficient_evidence",
+      "role": "geopolitical_analyst"
+    },
+    {
+      "detail": "Metadata only; no independent primary-source corroboration available in the packet.",
+      "reason": "insufficient_evidence",
+      "role": "news_verifier"
+    }
+  ],
+  "as_of": "2026-11-16",
+  "conflicts": [
+    {
+      "claim": "CHL-1",
+      "contradicts": "MAC-1",
+      "role": "challenger"
+    },
+    {
+      "claim": "CHL-2",
+      "contradicts": "MAC-4",
+      "role": "challenger"
+    },
+    {
+      "claim": "CHL-3",
+      "contradicts": "QNT-2",
+      "role": "challenger"
+    }
+  ],
+  "dag": {
+    "deps": {
+      "challenger": [
+        "macro_analyst",
+        "quant_analyst"
+      ],
+      "executive_synthesis": [
+        "macro_analyst",
+        "quant_analyst",
+        "technical_analyst",
+        "geopolitical_analyst",
+        "news_verifier",
+        "portfolio_analyst",
+        "challenger",
+        "risk_officer",
+        "forecast_auditor"
+      ],
+      "forecast_auditor": [
+        "risk_officer"
+      ],
+      "geopolitical_analyst": [],
+      "macro_analyst": [],
+      "news_verifier": [],
+      "portfolio_analyst": [],
+      "quant_analyst": [],
+      "risk_officer": [
+        "macro_analyst",
+        "quant_analyst"
+      ],
+      "technical_analyst": []
+    },
+    "layers": [
+      [
+        "macro_analyst",
+        "quant_analyst",
+        "technical_analyst",
+        "geopolitical_analyst",
+        "news_verifier",
+        "portfolio_analyst"
+      ],
+      [
+        "challenger",
+        "risk_officer"
+      ],
+      [
+        "forecast_auditor"
+      ],
+      [
+        "executive_synthesis"
+      ]
+    ],
+    "parallel": true,
+    "roles": [
+      "macro_analyst",
+      "quant_analyst",
+      "technical_analyst",
+      "geopolitical_analyst",
+      "news_verifier",
+      "portfolio_analyst",
+      "challenger",
+      "risk_officer",
+      "forecast_auditor",
+      "executive_synthesis"
+    ]
+  },
+  "dependencies": null,
+  "finished_at_lisbon": "2026-11-16T08:26:00+00:00",
+  "finished_at_utc": "2026-11-16T08:26:00Z",
+  "forecast_gate": {
+    "checks": {},
+    "decision": "per_proposal",
+    "items": [
+      {
+        "checks": {
+          "baseline_defined": true,
+          "benchmark_defined": true,
+          "evaluation_date_defined": true,
+          "horizon_defined": true,
+          "outcome_definition_defined": true,
+          "outcome_source_id_defined": true,
+          "outcome_source_validated": true,
+          "question_defined": true,
+          "scoring_method_defined": true
+        },
+        "decision": "register",
+        "key": "rates_10y_above",
+        "reasons": []
+      },
+      {
+        "checks": {
+          "baseline_defined": true,
+          "benchmark_defined": true,
+          "evaluation_date_defined": true,
+          "horizon_defined": true,
+          "outcome_definition_defined": true,
+          "outcome_source_id_defined": true,
+          "outcome_source_validated": true,
+          "question_defined": true,
+          "scoring_method_defined": true
+        },
+        "decision": "register",
+        "key": "fx_eurusd_interval80",
+        "reasons": []
+      }
+    ],
+    "reasons": [
+      "rates_10y_above: register",
+      "fx_eurusd_interval80: register"
+    ]
+  },
+  "information_cutoff": "2026-11-16T07:40:43+00:00",
+  "outputs": [
+    {
+      "claims": [
+        {
+          "claim_id": "MAC-1",
+          "claim_type": "observed_fact",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:source_status:us_treasury"
+          ],
+          "statement": "US Treasury par curve on 2026-11-13: ten-year yield level and two-year yield level are given; the ten-year minus two-year spread is positive, so the two-year to ten-year segment is upward sloping.",
+          "value_refs": [
+            "T:rates:obs:10Yr:2026-11-13",
+            "T:rates:obs:2Yr:2026-11-13",
+            "T:rates:spread:10y2y:2026-11-13"
+          ]
+        },
+        {
+          "claim_id": "MAC-2",
+          "claim_type": "observed_fact",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:source_status:us_treasury"
+          ],
+          "statement": "The ten-year minus three-month spread on 2026-11-13 is positive; the front end (three-month) sits below the long end.",
+          "value_refs": [
+            "T:rates:spread:10y3m:2026-11-13",
+            "T:rates:obs:3Mo:2026-11-13"
+          ]
+        },
+        {
+          "claim_id": "MAC-3",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "MAC-1"
+          ],
+          "source_refs": [
+            "E:source_status:us_treasury"
+          ],
+          "statement": "Over one week to 2026-11-13 the two-year and ten-year par yields both rose; over one month the ten-year yield was roughly unchanged to slightly lower.",
+          "value_refs": [
+            "T:rates:chg:2Yr:1w",
+            "T:rates:chg:10Yr:1w",
+            "T:rates:chg:10Yr:1m"
+          ]
+        },
+        {
+          "claim_id": "MAC-4",
+          "claim_type": "observed_fact",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:source_status:ecb_eurofxref"
+          ],
+          "statement": "ECB euro reference rate USD per EUR on 2026-11-13 and its one-week and one-month relative changes (both negative, i.e. the euro weaker against the dollar).",
+          "value_refs": [
+            "T:fx:obs:USD:2026-11-13",
+            "T:fx:chg:USD:1w",
+            "T:fx:chg:USD:1m"
+          ]
+        },
+        {
+          "claim_id": "MAC-5",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [],
+          "source_refs": [
+            "E:source_status:nyfed_markets",
+            "E:source_status:fed_ddp"
+          ],
+          "statement": "Overnight reference rates (EFFR and SOFR) were published for 2026-11-12, and the two-year Fed constant-maturity yield sits above EFFR; this is a reading of the packet, not a rate forecast.",
+          "value_refs": [
+            "T:rates:nyfed:effr:2026-11-12",
+            "T:rates:nyfed:sofr:2026-11-12",
+            "T:fed:implied:h15:spread:2y_effr:2026-11-12"
+          ]
+        },
+        {
+          "claim_id": "MAC-6",
+          "claim_type": "unknown",
+          "confidence": "low",
+          "derived_from": [],
+          "source_refs": [
+            "E:missing:nulls"
+          ],
+          "statement": "Whether these rate and FX moves have any predictive value, and what caused them, cannot be concluded from this packet; no validated prices, news or holdings are used here.",
+          "unknown_reason": "The packet holds official rates and FX levels only; causes and forecasts would need validated prices, news and holdings that are not in evidence.",
+          "value_refs": []
+        }
+      ],
+      "packet_sha256": "b9e439b2c2323a33cf742c0cf59f2b1835cbd7a481b0e265df9e6176ea57a2d1",
+      "produced_for_cutoff": "2026-11-16T07:40:43+00:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-11-16T07:49:47+00:00",
+        "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+        "provider": "grok-bot-host-session",
+        "request_id": "0ff58de2b4bf658b535fa25a"
+      },
+      "role": "macro_analyst",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "QNT-1",
+          "claim_type": "observed_fact",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [],
+          "statement": "Apple reported revenue for the fiscal year ending 2026-09-26 per its SEC 10-K, and Walmart for the fiscal year ending 2026-01-31.",
+          "value_refs": [
+            "T:sec:obs:320193:revenue:2026-09-26",
+            "T:sec:obs:104169:revenue:2026-01-31"
+          ]
+        },
+        {
+          "claim_id": "QNT-2",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [],
+          "source_refs": [],
+          "statement": "On the screen, Apple shows a much higher operating margin and free-cash-flow margin than Walmart and CVS Health.",
+          "value_refs": [
+            "T:screen:320193:operating_margin",
+            "T:screen:104169:operating_margin",
+            "T:screen:64803:operating_margin",
+            "T:screen:320193:fcf_margin",
+            "T:screen:104169:fcf_margin",
+            "T:screen:64803:fcf_margin"
+          ]
+        },
+        {
+          "claim_id": "QNT-3",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [],
+          "source_refs": [],
+          "statement": "Amazon shows the fastest three-year revenue growth among the names cited here, with UnitedHealth close behind; Walmart and CVS Health grow more slowly.",
+          "value_refs": [
+            "T:screen:1018724:revenue_cagr_3y",
+            "T:screen:731766:revenue_cagr_3y",
+            "T:screen:104169:revenue_cagr_3y",
+            "T:screen:64803:revenue_cagr_3y"
+          ]
+        },
+        {
+          "claim_id": "QNT-4",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [
+            "QNT-2",
+            "QNT-3"
+          ],
+          "source_refs": [],
+          "statement": "These rankings are cross-sections of different fiscal year ends and ignore size, survivorship and accounting-choice biases; a high-quality screen is not a statement about price or expected return.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "QNT-5",
+          "claim_type": "unknown",
+          "confidence": "low",
+          "derived_from": [],
+          "source_refs": [],
+          "statement": "Whether any ranked company is attractive cannot be concluded from the screen alone; that needs validated prices, news and holdings.",
+          "unknown_reason": "The screen holds fundamentals only; valuation, news and holdings context are outside this evidence.",
+          "value_refs": []
+        }
+      ],
+      "packet_sha256": "a8f4f44b1529963d2430e115d4fccfca6d7996191133b7bcd25bc549ca86198a",
+      "produced_for_cutoff": "2026-11-16T07:40:43+00:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-11-16T07:50:05+00:00",
+        "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+        "provider": "grok-bot-host-session",
+        "request_id": "e6da994f81e2301d49831d35"
+      },
+      "role": "quant_analyst",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "TEC-1",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [],
+          "source_refs": [],
+          "statement": "Validated IEX session closes are available for Apple and Amazon as of 2026-11-09, cross-checked against an in-memory SIP print with a very small relative difference.",
+          "value_refs": [
+            "T:price:validated:iex:AAPL:2026-11-09",
+            "T:price:validated:iex:AAPL:rel_diff",
+            "T:price:validated:iex:AMZN:2026-11-09",
+            "T:price:validated:iex:AMZN:rel_diff"
+          ]
+        },
+        {
+          "claim_id": "TEC-2",
+          "claim_type": "unknown",
+          "confidence": "low",
+          "derived_from": [],
+          "source_refs": [],
+          "statement": "Trend, momentum and volatility cannot be described from a single stale session close per symbol; no multi-day series is in the packet.",
+          "unknown_reason": "Only one session close per symbol dated 2026-11-09 is in the evidence, which is not enough to describe trend or volatility.",
+          "value_refs": []
+        }
+      ],
+      "packet_sha256": "c8bc584ddfa0dd93ac532e8edd9de6118d50ba8ed25a3a3c959591b42fa0039d",
+      "produced_for_cutoff": "2026-11-16T07:40:43+00:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-11-16T07:50:05+00:00",
+        "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+        "provider": "grok-bot-host-session",
+        "request_id": "7d76337f50671b70747bc01d"
+      },
+      "role": "technical_analyst",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "abstention_detail": "Only news metadata (two GDELT titles/links, Benzinga metadata paraphrases) in packet; no licence-cleared event content to assess geopolitical risk.",
+      "abstention_reason": "insufficient_evidence",
+      "claims": [],
+      "packet_sha256": "7432003eb4d33c6186ceef9e518ee3b5e70ac935f538481bf12a5dbdfdb077e2",
+      "produced_for_cutoff": "2026-11-16T07:40:43+00:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-11-16T07:50:06+00:00",
+        "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+        "provider": "grok-bot-host-session",
+        "request_id": "ac516193e4aadcb34b74a7f4"
+      },
+      "role": "geopolitical_analyst",
+      "spec_version": "1.0.0",
+      "status": "abstain"
+    },
+    {
+      "abstention_detail": "Metadata only; no independent primary-source corroboration available in the packet.",
+      "abstention_reason": "insufficient_evidence",
+      "claims": [],
+      "packet_sha256": "b8b49fcd3b3b552c28232d9127749ed8892a9c842e6b2bb13bcab38466022c04",
+      "produced_for_cutoff": "2026-11-16T07:40:43+00:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-11-16T07:50:06+00:00",
+        "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+        "provider": "grok-bot-host-session",
+        "request_id": "3be13211c93aedc93c462b5a"
+      },
+      "role": "news_verifier",
+      "spec_version": "1.0.0",
+      "status": "abstain"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "PRT-1",
+          "claim_type": "model_derived_estimate",
+          "confidence": "medium",
+          "derived_from": [],
+          "source_refs": [
+            "E:portfolio:holdings"
+          ],
+          "statement": "The paper account holds a number of open positions and a cash balance, taken from the paper holdings snapshot.",
+          "value_refs": [
+            "T:portfolio:positions:count",
+            "T:portfolio:cash"
+          ]
+        },
+        {
+          "claim_id": "PRT-2",
+          "claim_type": "unknown",
+          "confidence": "low",
+          "derived_from": [],
+          "source_refs": [],
+          "statement": "Exposure, concentration and constraint breaches cannot be assessed in this packet because current marks for all holdings are not part of the evidence.",
+          "unknown_reason": "Holdings quantities and average costs are present but no validated marks for every position are tied to them here.",
+          "value_refs": []
+        }
+      ],
+      "packet_sha256": "2b4b9a7548f8797da9794ff96eb333f6a837547fb800c6de5d8f18cede32ac42",
+      "produced_for_cutoff": "2026-11-16T07:40:43+00:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-11-16T07:50:06+00:00",
+        "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+        "provider": "grok-bot-host-session",
+        "request_id": "4bd4ea7067bc9bbfd7fd9a50"
+      },
+      "role": "portfolio_analyst",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "CHL-1",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "contradicts": [
+            "MAC-1"
+          ],
+          "derived_from": [
+            "MAC-1"
+          ],
+          "source_refs": [
+            "E:source_status:us_treasury"
+          ],
+          "statement": "The upward slope between the two-year and ten-year yields is small, so calling the curve clearly upward sloping overstates the evidence; the one-week moves are of similar size to the spread itself.",
+          "value_refs": [
+            "T:rates:spread:10y2y:2026-11-13",
+            "T:rates:chg:10Yr:1w",
+            "T:rates:chg:2Yr:1w"
+          ]
+        },
+        {
+          "claim_id": "CHL-2",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "contradicts": [
+            "MAC-4"
+          ],
+          "derived_from": [
+            "MAC-4"
+          ],
+          "source_refs": [
+            "E:source_status:ecb_eurofxref"
+          ],
+          "statement": "Reading the euro as weaker against the dollar rests on one reference-rate source; one week and one month moves can reverse and do not establish a trend.",
+          "value_refs": [
+            "T:fx:chg:USD:1w",
+            "T:fx:chg:USD:1m"
+          ]
+        },
+        {
+          "claim_id": "CHL-3",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "contradicts": [
+            "QNT-2"
+          ],
+          "derived_from": [
+            "QNT-2"
+          ],
+          "source_refs": [],
+          "statement": "The fundamental ranking compares companies with different fiscal year ends and sectors; a high margin for Apple versus a retailer reflects business model, not necessarily quality, so the margin contrast is weak evidence of superiority.",
+          "value_refs": [
+            "T:screen:320193:operating_margin",
+            "T:screen:104169:operating_margin"
+          ]
+        },
+        {
+          "claim_id": "CHL-4",
+          "claim_type": "unknown",
+          "confidence": "low",
+          "derived_from": [],
+          "source_refs": [],
+          "statement": "Whether the rate, FX or screen readings would still hold with validated prices, news and holdings cannot be determined here.",
+          "unknown_reason": "Prices, news and holdings are not available in validated form for this question.",
+          "value_refs": []
+        }
+      ],
+      "packet_sha256": "2cec486507e2e2289c11e9a467401c3e4d8950ee775eaae4e60a256ea6b4ac9b",
+      "produced_for_cutoff": "2026-11-16T07:40:43+00:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-11-16T07:59:23+00:00",
+        "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+        "provider": "grok-bot-host-session",
+        "request_id": "d7dd054c941eb2ad3bf7ea08"
+      },
+      "role": "challenger",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "RKO-1",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [],
+          "source_refs": [
+            "E:missing:nulls"
+          ],
+          "statement": "Coverage risk: the news and price-based evidence is thin (news metadata only, no validated multi-day prices), so no conclusion about price action or news impact is supported.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "RKO-2",
+          "claim_type": "interpretation",
+          "confidence": "medium",
+          "derived_from": [],
+          "source_refs": [
+            "E:missing:nulls"
+          ],
+          "statement": "Provenance risk: holdings were not part of the evidence for this question, so exposure and concentration cannot be validated.",
+          "value_refs": []
+        },
+        {
+          "claim_id": "RKO-3",
+          "claim_type": "unknown",
+          "confidence": "low",
+          "derived_from": [],
+          "source_refs": [],
+          "statement": "Conclusions about attractiveness of any company or about rate direction are invalidated or unsupported without validated current prices, news corroboration and marked holdings.",
+          "unknown_reason": "Required validated prices, corroborated news and live holdings marks are absent from the packet.",
+          "value_refs": []
+        }
+      ],
+      "packet_sha256": "0ea864a43f1d8afc5236b578ec213bbbfb61a4a7acde81f9fca73011eb85488a",
+      "produced_for_cutoff": "2026-11-16T07:40:43+00:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-11-16T07:59:28+00:00",
+        "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+        "provider": "grok-bot-host-session",
+        "request_id": "1a50fc66ec7caf7e7a66a399"
+      },
+      "role": "risk_officer",
+      "spec_version": "1.0.0",
+      "status": "ok"
+    },
+    {
+      "claims": [
+        {
+          "claim_id": "AUD-1",
+          "claim_type": "observed_fact",
+          "confidence": "high",
+          "derived_from": [],
+          "source_refs": [
+            "E:gate:forecast"
+          ],
+          "statement": "The deterministic forecast gate passes the proposals listed in the packet: baseline, benchmark, horizon, evaluation date and a validated outcome source are all defined before the outcome is known.",
+          "value_refs": []
+        }
+      ],
+      "forecast_decision": {
+        "decision": "register",
+        "items": [
+          {
+            "decision": "register",
+            "key": "rates_10y_above",
+            "reasons": [
+              "gate_passed"
+            ]
+          },
+          {
+            "decision": "register",
+            "key": "fx_eurusd_interval80",
+            "reasons": [
+              "gate_passed"
+            ]
+          }
+        ],
+        "reasons": [
+          "gate_passed_all_items",
+          "outcome_source_validated"
+        ]
+      },
+      "packet_sha256": "b7526aa7520e21e2d67e8fab3d41b6b3bc02c11cf2ac3204de34b976635d991b",
+      "produced_for_cutoff": "2026-11-16T07:40:43+00:00",
+      "provenance": {
+        "answered_from": "queued evidence packet only",
+        "model": "unreported",
+        "produced_at_lisbon": "2026-11-16T08:08:27+00:00",
+        "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+        "provider": "grok-bot-host-session",
+        "request_id": "ed4c6b5f354e3fcd33d14413"
+      },
+      "role": "forecast_auditor",
+      "spec_version": "1.1.0",
+      "status": "ok"
+    }
+  ],
+  "pending_request_id": "d367e34083d2b8634133f67b",
+  "pending_request_ids": [
+    "d367e34083d2b8634133f67b"
+  ],
+  "provider": "grok-bot-host-session",
+  "question": "Daily intelligence: describe today's official macro data and the SEC-based fundamental screen; state explicitly what cannot be concluded without validated prices, news and holdings.",
+  "schema": "research_run/1",
+  "status": "awaiting_host_response",
+  "steps": [
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-11-16T07:49:47+00:00",
+            "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+            "provider": "grok-bot-host-session",
+            "request_id": "0ff58de2b4bf658b535fa25a"
+          },
+          "request_id": "0ff58de2b4bf658b535fa25a",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "b9e439b2c2323a33cf742c0cf59f2b1835cbd7a481b0e265df9e6176ea57a2d1",
+      "prompt_version": "p1",
+      "role": "macro_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-11-16T07:50:05+00:00",
+            "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+            "provider": "grok-bot-host-session",
+            "request_id": "e6da994f81e2301d49831d35"
+          },
+          "request_id": "e6da994f81e2301d49831d35",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "a8f4f44b1529963d2430e115d4fccfca6d7996191133b7bcd25bc549ca86198a",
+      "prompt_version": "p1",
+      "role": "quant_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-11-16T07:50:05+00:00",
+            "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+            "provider": "grok-bot-host-session",
+            "request_id": "7d76337f50671b70747bc01d"
+          },
+          "request_id": "7d76337f50671b70747bc01d",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "c8bc584ddfa0dd93ac532e8edd9de6118d50ba8ed25a3a3c959591b42fa0039d",
+      "prompt_version": "p1",
+      "role": "technical_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-11-16T07:50:06+00:00",
+            "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+            "provider": "grok-bot-host-session",
+            "request_id": "ac516193e4aadcb34b74a7f4"
+          },
+          "request_id": "ac516193e4aadcb34b74a7f4",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "7432003eb4d33c6186ceef9e518ee3b5e70ac935f538481bf12a5dbdfdb077e2",
+      "prompt_version": "p1",
+      "role": "geopolitical_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-11-16T07:50:06+00:00",
+            "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+            "provider": "grok-bot-host-session",
+            "request_id": "3be13211c93aedc93c462b5a"
+          },
+          "request_id": "3be13211c93aedc93c462b5a",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "b8b49fcd3b3b552c28232d9127749ed8892a9c842e6b2bb13bcab38466022c04",
+      "prompt_version": "p1",
+      "role": "news_verifier",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-11-16T07:50:06+00:00",
+            "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+            "provider": "grok-bot-host-session",
+            "request_id": "4bd4ea7067bc9bbfd7fd9a50"
+          },
+          "request_id": "4bd4ea7067bc9bbfd7fd9a50",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "2b4b9a7548f8797da9794ff96eb333f6a837547fb800c6de5d8f18cede32ac42",
+      "prompt_version": "p1",
+      "role": "portfolio_analyst",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-11-16T07:59:23+00:00",
+            "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+            "provider": "grok-bot-host-session",
+            "request_id": "d7dd054c941eb2ad3bf7ea08"
+          },
+          "request_id": "d7dd054c941eb2ad3bf7ea08",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "2cec486507e2e2289c11e9a467401c3e4d8950ee775eaae4e60a256ea6b4ac9b",
+      "prompt_version": "p1",
+      "role": "challenger",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-11-16T07:59:28+00:00",
+            "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+            "provider": "grok-bot-host-session",
+            "request_id": "1a50fc66ec7caf7e7a66a399"
+          },
+          "request_id": "1a50fc66ec7caf7e7a66a399",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "0ea864a43f1d8afc5236b578ec213bbbfb61a4a7acde81f9fca73011eb85488a",
+      "prompt_version": "p1",
+      "role": "risk_officer",
+      "spec_version": "1.0.0"
+    },
+    {
+      "attempts": [
+        {
+          "errors": [],
+          "provenance": {
+            "answered_from": "queued evidence packet only",
+            "model": "unreported",
+            "produced_at_lisbon": "2026-11-16T08:08:27+00:00",
+            "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+            "provider": "grok-bot-host-session",
+            "request_id": "ed4c6b5f354e3fcd33d14413"
+          },
+          "request_id": "ed4c6b5f354e3fcd33d14413",
+          "result": "accepted"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "b7526aa7520e21e2d67e8fab3d41b6b3bc02c11cf2ac3204de34b976635d991b",
+      "prompt_version": "p2",
+      "role": "forecast_auditor",
+      "spec_version": "1.1.0"
+    },
+    {
+      "attempts": [
+        {
+          "request_id": "d367e34083d2b8634133f67b",
+          "result": "pending"
+        }
+      ],
+      "excluded": [],
+      "packet_sha256": "8ccf886af45a657e1e590b5fb71ce1dc7dae3075c9830449f56123ca0a35f1bc",
+      "prompt_version": "p1",
+      "role": "executive_synthesis",
+      "spec_version": "1.0.0"
+    }
+  ],
+  "ticker": "DAILY"
+}

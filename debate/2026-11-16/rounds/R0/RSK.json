@@ -1,0 +1,11 @@
+{
+ "role": "RSK",
+ "round": 0,
+ "blind": true,
+ "doctrine": "2026-11-09-f881049929ac",
+ "saw_other_theses": false,
+ "saw_host_answer": false,
+ "saw_rule_draft": false,
+ "theses": [],
+ "notes": "RSK proposes no alternative: RSK does not choose assets for return reasons, only whether size/risk is acceptable. It will attack on risk lenses in R1+ and size only the winner in SIZE. Limits unchanged (<=5% weight, <=0.5% risk, half-Kelly, day-trade, paper)."
+}

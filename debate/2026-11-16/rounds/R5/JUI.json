@@ -1,0 +1,9 @@
+{
+ "role": "JUI",
+ "round": 5,
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "note": "No new attacks. jui_checks returns [] on MAC-20261116-FEDHIKE20D-v2, QNT-2026-11-16-R2-EURUSD-5d and QNT-2026-11-16-R2-UST10Y-5d; all three are weight-0 and scoreable. I verified ADV-R4-F1n against the packet calendar, without repeating it as an attack: BLS 'Consumer Price Index' starts 2026-11-10T13:30Z, which is before the information cutoff 2026-11-16T09:10Z, and 'Employment Situation' starts 2026-12-04T13:30Z. No CPI release falls between the cutoff and 2026-12-09. So v2's catalysts[] entry 'November CPI and payrolls releases before 2026-12-09' is partly wrong and should read 'BLS Employment Situation 2026-12-04T13:30Z'. This is a text fix to the same thesis_id and leaves p unchanged. It is non-material for a weight-0 forecast, since D-160's catalyst requirement binds trade theses, but the record should be correct before registration."
+}

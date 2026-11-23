@@ -1,0 +1,46 @@
+{
+ "role": "JUI",
+ "round": 4,
+ "kind": "ruling",
+ "doctrine_version": "2026-11-09-f881049929ac",
+ "rulings": [
+  {
+   "attack_id": "ADV-R3-F1",
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v1",
+   "upheld": false,
+   "reason": "Rejected under the attack's own rebuttal clause, which says it fails if a printed doctrine rule already gives the D-148 pool precedence. DAC_DOCTRINE.md, 'Question ownership' (D-155), lines 32-33: the owner writes p with 'the printed model_p_use'; |p - model| > 0.02 needs a change_reason and evidence beyond the model; and 'You are scored against the model p (you must ADD to it)'. For this question the printed model_p_use is mq:fed_hike_20d_pool:2026-11-12, p_use 0.5664. The mqml rf/xgb channels (0.75/0.802) carry their own channel scoreboard under D-149 and are printed with 'No automatic overwrite of DAC or D-148 probabilities'. So the reference was fixed before the day; it was not picked after seeing the numbers. The only regime evidence printed (by_year 2026 BSS: rf -0.392, xgb -0.542, n 197) does not justify moving away from model_p_use. ADV's subset test (2026-YTD BSS, and BSS with an FOMC decision inside the window, on the same rows) is a sound pre-registration for future days and is recorded as such; it cannot be run from this packet. Polymarket 0.962 and the H.15 proxy stay hypotheses (D-151)."
+  },
+  {
+   "attack_id": "ADV-R3-F2",
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v1",
+   "upheld": false,
+   "reason": "Rejected: the attack's cure condition is met. MAC-20261116-FEDHIKE20D-v2 pins all 20 rate dates on an effective-date basis (20th = 2026-12-11, on or after 2026-12-10), matching ADV's own list. I checked the label code: scripts brier_levers.fed_questions builds obs from the fed_target_hi rows and scores y = tv[t+20] > tv[t], so it is indexed by observation date, consistent with the pin. The resolution adds a fallback: if the 20th printed date would fall before 2026-12-10, the range effective on 2026-12-10 decides. The 2-observation margin is disclosed."
+  },
+  {
+   "attack_id": "ADV-R3-F3n",
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v1",
+   "upheld": false,
+   "reason": "Non-material note (curve context consistent with p above climatology). It asks for no change and needs no ruling; MAC agreed."
+  },
+  {
+   "attack_id": "ADV-R3-Q0n",
+   "target_thesis_id": "QNT-2026-11-16-R2-UST10Y-5d",
+   "upheld": false,
+   "reason": "Non-material note confirming the QNT R2 tie rule; no objection and no ruling needed."
+  },
+  {
+   "attack_id": "QNT-R3-N1",
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v1",
+   "upheld": true,
+   "reason": "Non-material horizon note, conceded and cured: v2 pins the count to rate dates on an effective-date basis and adds the fallback for a 20th date before 2026-12-10, as QNT suggested. No elimination, because the attack is non-material and the thesis was revised."
+  },
+  {
+   "attack_id": "RSK-R3-N1",
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v1",
+   "upheld": false,
+   "reason": "Sizing notice, not an objection to the forecast: weight 0, no vehicle, size 0 if it wins. MAC agreed. Settled in SIZE, not here."
+  }
+ ],
+ "schema_flags": [],
+ "notes": "Only ADV-R3-F1 and ADV-R3-F2 were material; both were contested and both are rejected, so MAC-20261116-FEDHIKE20D-v2 (p 0.5664, baseline 0.1155, weight 0) stays live. jui_checks returns [] on v2. One D-160 defect remains open from ADV-R4-F1n, a non-material R4 note to be ruled at its own time. v2's catalysts[] still lists 'November CPI and payrolls releases before 2026-12-09'. ADV says the packet calendar shows CPI on 2026-11-10 (already released) and Employment Situation on 2026-12-04, with no CPI release in the window. The entry should read 'BLS Employment Situation 2026-12-04', a text fix that does not change p. Both QNT R2 forecasts are unchanged and remain scoreable."
+}

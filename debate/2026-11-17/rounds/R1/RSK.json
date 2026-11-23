@@ -1,0 +1,35 @@
+{
+ "role": "RSK",
+ "round": 1,
+ "doctrine": "2026-11-09-f881049929ac",
+ "attacks": [
+  {
+   "attack_id": "RSK-R1-N1",
+   "target_thesis_id": "MAC-20261117-FEDHIKE20D",
+   "lens": "sizing",
+   "material": false,
+   "claim": "Notice: weight-0 forecast on fed_target_hi, no tradable vehicle (D-149) and a 20-obs horizon to 2026-12-14 that breaches day-trade/flat-by-21:00 Lisbon. Sizes to 0 if it wins (no-vehicle/horizon, not 'no edge'). Brier scoring unaffected.",
+   "resolution": "Settled in SIZE/RSK.json if this thesis wins."
+  },
+  {
+   "attack_id": "RSK-R1-N2",
+   "target_thesis_id": "QNT-2026-11-17-R0-EURUSD-5d",
+   "lens": "sizing",
+   "material": false,
+   "claim": "Notice: weight-0 base-rate forecast, p 0.5026 (raw even-odds Kelly 0.005), direction channel not promoted; shrunk edge ~0 and negative net of costs; 5-obs horizon breaches day-trade. Sizes to 0 if it wins. Brier unaffected.",
+   "resolution": "Settled in SIZE/RSK.json if this thesis wins."
+  },
+  {
+   "attack_id": "RSK-R1-N3",
+   "target_thesis_id": "QNT-2026-11-17-R0-UST10Y-5d",
+   "lens": "sizing",
+   "material": false,
+   "claim": "Notice: weight-0 base-rate forecast, p 0.461 (raw Kelly 0.078 on NO = unconditional drift only), direction channel not promoted (bss -0.0326); shrunk ~0, not positive net of costs; 5-obs horizon breaches day-trade. Sizes to 0 if it wins. Brier unaffected.",
+   "resolution": "Settled in SIZE/RSK.json if this thesis wins."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "notes": "Compact. No theses of my own; sizing notices only. Limits unchanged."
+}

@@ -1,0 +1,7 @@
+# Optional third-party dependencies (D-170). The core pipeline is standard-library Python 3.11+; these packages
+# enable the ML channels (D-149/D-151: scikit-learn, xgboost), Excel source parsing (openpyxl) and fast gzip (isal).
+# Recreate the project venv with: scripts/ensure_venv.sh   (versions as installed on the box, 22 Nov 2026)
+scikit-learn>=1.5
+xgboost>=2.0
+openpyxl>=3.1
+isal>=1.6

@@ -1,0 +1,22 @@
+{
+ "role": "RSK",
+ "schema": "rsk_size/2",
+ "doctrine": "2026-11-09-f881049929ac",
+ "thesis_id": "MAC-20261116-FEDHIKE20D-v2",
+ "symbol": "fed_target_hi",
+ "p_used": 0.5664,
+ "kelly_fraction": 0.0,
+ "weight": 0.0,
+ "risk_pct_equity": 0.0,
+ "qty": 0,
+ "stop_price": 0.0,
+ "max_loss_usd": 0.0,
+ "daily_loss_used_usd": 0.0,
+ "p_stop_hit": 0.0,
+ "veto": true,
+ "veto_reason": "The winner is kind=forecast on the FOMC target upper bound (series fed_target_hi), weight 0, with no tradable symbol and no invalidation price. The thesis itself says D-149 forbids using it as direction evidence for any rates or FX vehicle, so there is no vehicle to size. Its horizon is 20 NY Fed rate-date observations, resolving on about 2026-12-11, which breaches the Protocol 002 day-trade limit (flat by 21:00 Lisbon). This is not a veto solely for 'no edge' (rule of 28 Oct): the promoted pool shows skill (bss_so_far 0.3661). It is a no-vehicle and horizon veto, as flagged in RSK-R3-N1. Kelly, weight and risk are all 0. stop_price 0.0 is a placeholder: the winner has no invalidation to copy under D-160, and with veto=true no order is built. Forecast scoring (Brier/BSS vs baseline 0.1155) is unaffected.",
+ "limits_checked": "weight 0 <= 5%; risk 0 <= 0.5%; half-Kelly; day-trade only; paper only; ALPACA-PAPER-001 / Protocol 002 limits unchanged.",
+ "signed_by": "RSK",
+ "printed": "RSK qty 0 stop 0.0 max_loss_usd 0.00 daily_loss_used_usd 0.00",
+ "body_sha256": "c02f38f81606786887e1c800deb561d26e4a5926048612f4c60deb57749166f0"
+}

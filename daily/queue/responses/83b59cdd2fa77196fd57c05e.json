@@ -1,0 +1,18 @@
+{
+  "output": {
+    "abstention_detail": "Latest validated closes are dated 2026-11-09, stale versus the cutoff.",
+    "abstention_reason": "insufficient_evidence",
+    "claims": [],
+    "role": "technical_analyst",
+    "spec_version": "1.0.0",
+    "status": "abstain"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-17T07:54:25+00:00",
+    "produced_by": "routine turn 2026-11-17 (Relat\u00f3rio di\u00e1rio invest-agent)",
+    "provider": "grok-bot-host-session",
+    "request_id": "83b59cdd2fa77196fd57c05e"
+  }
+}

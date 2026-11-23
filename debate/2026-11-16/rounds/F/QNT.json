@@ -1,0 +1,10 @@
+{
+ "role": "QNT",
+ "round": "F",
+ "ranking": [
+  "MAC-20261116-FEDHIKE20D-v2",
+  "QNT-2026-11-16-R2-EURUSD-5d",
+  "QNT-2026-11-16-R2-UST10Y-5d"
+ ],
+ "why": "All three are weight-0 forecasts, so expected P&L after costs is zero for each and risk is nil; ranking is by expected Brier usefulness and scoreability. 1) MAC FEDHIKE20D-v2 is the only survivor whose p comes from a channel promoted for the exact question (mq:fed_hike_20d_pool, verdict better, bss_so_far 0.3661, n_scored 6580, as printed in the packet); its p 0.5664 departs from the 0.1155 climatology, so it is the only one with expected skill over base; v2 pins the 20 rate dates (20th = 2026-12-11, decision effective 2026-12-10) and has a fallback, so it is cleanly scoreable. Residual risk: single-event outcome, and the pool is far below ML/Polymarket, so it may be under-confident (Brier cost, not to be corrected by hand per D-151). 2) and 3) are my own climatology forecasts (p = printed pit_climatology, no promoted channel, expected BSS ~0 by construction); both are scoreable with ties = NO. EURUSD ranks above UST10Y only as a weak tiebreak: the UST10Y dir channel prints verdict worse, a reminder that this series has had no usable inside view, while EURUSD sits nearer 0.5 with no adverse verdict. Self-ranking disclosed: two of the three ranked ids are mine, and I place them below MAC on the evidence."
+}

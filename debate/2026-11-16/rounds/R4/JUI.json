@@ -1,0 +1,9 @@
+{
+ "role": "JUI",
+ "round": 4,
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "note": "No new attacks and no changes since R3 (history empty). jui_checks returns [] on MAC-20261116-FEDHIKE20D-v1, QNT-2026-11-16-R2-EURUSD-5d and QNT-2026-11-16-R2-UST10Y-5d. All three are weight-0 scoreable forecasts whose p and baseline match the printed mq values for their exact questions. The R3 non-material notes on MAC (about 1 observation of horizon slack, and keeping the fallback source to the case where fed_target_hi is missing) stand and are not repeated as attacks. I have no remaining material objection."
+}

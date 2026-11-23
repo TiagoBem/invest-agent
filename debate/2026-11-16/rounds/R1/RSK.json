@@ -1,0 +1,54 @@
+{
+ "role": "RSK",
+ "round": 1,
+ "doctrine": "2026-11-09-f881049929ac",
+ "attacks": [
+  {
+   "attack_id": "RSK-R1-A1",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "lens": "horizon",
+   "material": true,
+   "claim": "The exit rule holds the position up to 5 sessions (exit at the 2026-11-23 close). The frozen Protocol 002 limits (_COMMON.md lines 9-10; RSK.md rule 2) are day-trade only, flat by 21:00 Lisbon. RSK cannot change limits, so this thesis as written cannot be sized above 0. If it wins, SIZE is a veto unless it is revised to an intraday entry and exit, with its own same-day stop and target that keep stop_price = invalidation (D-160).",
+   "p_materializes": 0.95,
+   "resolution": "Right if the thesis's exit rule, as finally written, allows the position to be open after 21:00 Lisbon on the entry day; wrong if it is revised to a same-day flat exit."
+  },
+  {
+   "attack_id": "RSK-R1-A2",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "lens": "sizing",
+   "material": true,
+   "claim": "Stop 91.31, target 92.27 and the guard [91.31, 92.27] are anchored on the 2026-11-09 close of 91.79, which the thesis itself flags as STALE. Its own context says the 10y rose from 4.88% to 5.15% (+27 bp) after that close. With IEF duration around 7, the price impact is about -1.9%, an implied IEF of about 90.0, already below the stop. Even at duration 5 and a +15 bp move it is about 91.1, still below 91.31. So the most likely outcomes are a void, or an entry through the stop, where max loss is undefined and stop_price = invalidation cannot hold. A bracket anchored on a stale price cannot be sized.",
+   "p_materializes": 0.85,
+   "resolution": "Right if the first validated IEF price available at entry on 2026-11-16 is < 91.31 or outside [91.31, 92.27] (trade void or entry through the stop); wrong if it is inside the guard."
+  },
+  {
+   "attack_id": "RSK-R1-A3",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "lens": "costs",
+   "material": true,
+   "claim": "expected_move 6.7 bp = (2p-1) x sd x sqrt(5) uses a close-vs-close payoff. The trade is a \u00b11 ATR bracket, and in the thesis's own high-vol regime (rvol 38 bp/day, about 0.35 per day vs ATR 0.477) each barrier is about 0.6 of the 5-day sd. A barrier is touched within 5 sessions with probability around 0.5, so P(win) is a first-passage probability, not the close-vs-close p 0.5391. The edge 0.039 is the unconditional 5-obs yield drift, with ties counted as not-up favouring bond-up, and the learner verdict is worse. Shrunk for that, it is ~0, and net of the 1.5 bp cost the edge is not positive, so RSK profile rule 2 gives size 0 if it wins.",
+   "p_materializes": 0.6,
+   "resolution": "Right if the realised bracket P&L (stop 91.31 / TP 92.27 / 2026-11-23 close, net of 1.5 bp) is <= 0; wrong if > 0; not scored if the trade voids."
+  },
+  {
+   "attack_id": "RSK-R1-N1",
+   "target_thesis_id": "QNT-2026-11-16-R0-EURUSD-5d",
+   "lens": "sizing",
+   "material": false,
+   "claim": "Notice: weight-0 forecast with p 0.5027, 0.0027 from a coin. Any trade on it would be negative after costs, so it sizes to 0 (veto) if it wins. Brier scoring is unaffected.",
+   "resolution": "Settled in SIZE/RSK.json if this thesis wins."
+  },
+  {
+   "attack_id": "RSK-R1-N2",
+   "target_thesis_id": "QNT-2026-11-16-R0-UST10Y-5d",
+   "lens": "sizing",
+   "material": false,
+   "claim": "Notice: weight-0 forecast at the PIT climatology p 0.4609, with no promoted direction channel (learner verdict worse). The raw edge 0.039 is unconditional drift, shrunk to ~0, so it sizes to 0 (veto) if it wins. Brier scoring is unaffected.",
+   "resolution": "Settled in SIZE/RSK.json if this thesis wins."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "notes": "RSK has no live thesis and no attacks against it. Limits unchanged (<=5% weight, <=0.5% risk, half-Kelly, day-trade only, paper)."
+}

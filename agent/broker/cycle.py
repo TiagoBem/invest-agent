@@ -25,6 +25,8 @@ from .ledger import BrokerLedger, PORTFOLIO_ID, cid_for, norm
 from .market_data import AlpacaData, quote_for_risk, reference_price
 from . import protocols as PROTO
 from .cost_model import cost_bps as modelled_cost_bps
+from .nt_band import dollar_band, should_skip_lot
+from . import plan_guard
 
 NY = ZoneInfo("America/New_York")
 REPO = Path(__file__).resolve().parents[2]
@@ -125,7 +127,7 @@ def window_drawdowns(st: dict, equity: float, trading_date: str) -> tuple[float,
 class Cycle:
     def __init__(self, broker=None, data=None, ledger: BrokerLedger | None = None, paper_ledger=None, submit=False,
                  kill_file: Path | None = None, summary_dir: Path | None = None, now=None, sleep=time.sleep, limits=None,
-                 basket_n=signals.BASKET_N, protocol="001", session_phase="auto", debate_dir=None):
+                 basket_n=signals.BASKET_N, protocol="001", session_phase="auto", debate_dir=None, plan_dir=None):
         self.broker = broker or AlpacaPaper()
         self.data = data or AlpacaData(self.broker.creds)
         self.ledger = ledger or BrokerLedger()
@@ -147,6 +149,9 @@ class Cycle:
         self.bar_pool = None
         self.timemachine_notes = []
         self.close_stop_cancels = []
+        # D-169: with a plan dir, dry-run saves its plan and submit refuses orders the dry-run did not show.
+        self.plan_dir = Path(plan_dir) if plan_dir else None
+        self.plan_guard = None
 
     # ---------------- helpers ----------------
     def _rec(self, rec):
@@ -547,10 +552,21 @@ class Cycle:
         m = self.mark(acct, sess)
         self._rec({"record_type": "reconcile", **self.recon})
         n_sub = sum(1 for r in self.results if r["status"] not in ("rejected", "error"))
+        pg = self.plan_guard
+        pg_rec = ({"plan_sha256": (pg["plan"] or {}).get("sha256"), "plan_created_at_utc": (pg["plan"] or {}).get("created_at_utc"),
+                   "load_error": pg["reason"], "refused": pg["refused"]} if pg else None)
+        status = "killed" if killed else ("refused_unplanned" if pg and pg["refused"] else "complete")
         if not done:
             self._rec({"record_type": "cycle", "trading_date": sess["trading_date"], "phase": sess["phase"],
                        "mode": "submit" if self.submit else "dry-run", "n_planned": len(self.plan), "n_blocked": len(self.blocked),
-                       "n_submitted": n_sub, "status": "complete" if not killed else "killed", "log": self.log[-20:]})
+                       "n_submitted": n_sub, "status": status, "log": self.log[-20:],
+                       **({"plan_guard": pg_rec} if pg_rec else {})})
+        if not self.submit and self.plan_dir and not done:
+            reasons = ([f"kill: {killed}"] if killed else []) + ([] if (self.recon or {}).get("ok") else ["reconciliation not OK"])
+            pp = plan_guard.save(self.plan_dir, trading_date=sess["trading_date"], phase=sess["phase"],
+                                 protocol_id=self.protocol_id, plan=self.plan, clean=not reasons, reasons=reasons,
+                                 now=self.now())
+            out["plan_file"] = str(pp)
         out.update(mark=m, benchmark=self.benchmark, plan=self.plan, blocked=self.blocked, results=self.results, recon=self.recon, log=self.log, done_before=done,
                    killed=killed, brake=brake, timemachine=self.timemachine_notes,
                    close_stop_cancels=self.close_stop_cancels)
@@ -568,6 +584,12 @@ class Cycle:
 
     def _plan_and_submit(self, acct, sess, dd, brake):
         eq = _f(acct["equity"])
+        if self.submit and self.plan_dir:
+            body, why = plan_guard.load(self.plan_dir, trading_date=sess["trading_date"], phase=sess["phase"],
+                                        protocol_id=self.protocol_id, now=self.now())
+            self.plan_guard = {"plan": body, "reason": why, "refused": [], "used": {}}
+            if why:
+                self.log.append(f"D-169 plan guard: {why} -> no new orders this run")
         targets, notes, refs, info, raw = self.build_targets(brake)
         self.notes = notes
         bpos = {norm(p["symbol"]): p for p in self.broker.positions()}
@@ -632,11 +654,12 @@ class Cycle:
             tgt_qty = t["weight"] * eq / ref
             delta = tgt_qty - cur
             tgt_val = tgt_qty * ref
-            if self.protocol_id == "002" and t["tier"] in ("core", "dev_supported"):
-                band = self.L.min_trade_usd
-            else:
-                band = max(self.L.min_trade_usd, self.L.rebalance_band * tgt_val)
-            if t["weight"] > 0 and abs(delta) * ref < band:
+            band = dollar_band(
+                protocol_id=self.protocol_id, tier=t["tier"], target_weight=t["weight"],
+                current_qty=cur, equity=eq, min_trade_usd=self.L.min_trade_usd,
+                core_rebalance_band=getattr(self.L, "core_rebalance_band", 0.0) or 0.0,
+                rebalance_band=self.L.rebalance_band, target_value=tgt_val)
+            if should_skip_lot(target_weight=t["weight"], delta_qty=delta, ref_price=ref, band_usd=band):
                 continue
             if t["weight"] == 0 and held - ps <= 1e-9:
                 continue
@@ -753,6 +776,15 @@ class Cycle:
             intent["cid"] = cid_for(intent)
             intent["risk_fingerprint"] = risk_fp
             intent["risk_pass_date"] = sess["trading_date"]
+            if self.plan_guard is not None:
+                why = plan_guard.explain(it, self.plan_guard["plan"], self.plan_guard["used"])
+                if why:
+                    self.plan_guard["refused"].append({"symbol": it["symbol"], "side": it["side"], "qty": it["qty"],
+                                                       "order_type": it.get("order_type") or "limit",
+                                                       "notional": round(notional, 2), "reason": why})
+                    self.blocked.append({"symbol": it["symbol"], "side": it["side"], "qty": it["qty"],
+                                         "reason": f"D-169 plan guard: {why}"})
+                    continue
             self.plan.append(intent)
             # running context
             if it["side"] == "buy":

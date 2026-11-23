@@ -1,0 +1,63 @@
+{
+ "role": "MAC",
+ "round": 2,
+ "attacks": [],
+ "defences": [
+  {"attack_id": "QNT-R1-A1", "concede": true, "rebuttal": "Conceded: 0.5391 is 1 - pit_climatology of mq:ust10y_dir_5d:2026-11-13, a different series, window and tie rule from the IEF IEX close question; the packet prints no PIT base rate for the IEF question. Thesis replaced (see revisions)."},
+  {"attack_id": "QNT-R1-A2", "concede": true, "rebuttal": "Conceded: levels anchored on the stale 2026-11-09 close; refutation (intraday touch) != resolution (close vs close); IEX source returning 403. Replaced."},
+  {"attack_id": "ADV-R1-M1", "concede": true, "rebuttal": "Conceded: the packet's own yield move (+27 bp, T:rates:ust:10Yr:2026-11-13) puts IEF below the whole entry band; as filed the trade voids or enters through its stop. Replaced."},
+  {"attack_id": "ADV-R1-M2", "concede": true, "rebuttal": "Conceded: scored question and realised bracket were different bets, and the resolution source is down. The replacement resolves on one printing NY Fed series."},
+  {"attack_id": "ADV-R1-M3", "concede": true, "rebuttal": "Conceded as a base-rate risk on the IEF thesis: the only edge was the 1991-2026 unconditional climatology plus tie mass. Moot after replacement; the pre-registered regime test is still worth running for QNT-2026-11-16-R0-UST10Y-5d."},
+  {"attack_id": "ADV-R1-M4n", "concede": true, "rebuttal": "Conceded: expected_move used a close-to-close payoff for a barrier trade. Moot after replacement (forecast, no trade)."},
+  {"attack_id": "RSK-R1-A1", "concede": true, "rebuttal": "Conceded: a 5-session hold breaks the frozen Protocol 002 day-trade limit (flat by 21:00 Lisbon). I have no qualified intraday direction channel for a macro vehicle (no printed intraday base rate; p would be 0.5 under D-144), so I do not refile an intraday IEF trade."},
+  {"attack_id": "RSK-R1-A2", "concede": true, "rebuttal": "Conceded: stale-anchored bracket cannot be sized. Replaced."},
+  {"attack_id": "RSK-R1-A3", "concede": true, "rebuttal": "Conceded: P(win) of the bracket is a first-passage probability, not the close-vs-close p; net edge after shrink and cost is ~0. Replaced."},
+  {"attack_id": "JUI-R1-T1", "concede": true, "rebuttal": "Conceded: likely void and unscorable as filed. Following JUI's fix, refiled as a weight-0 forecast on a series that is printing (T:rates:nyfed:series:target_range)."},
+  {"attack_id": "JUI-R1-B1", "concede": true, "rebuttal": "Conceded: the baseline was a proxy. The replacement's baseline is the printed pit_climatology of the exact question (mq:fed_hike_20d_pool:2026-11-12, 0.1155)."}
+ ],
+ "revisions": [
+  {
+   "replaces": "MAC-20261116-IEF-BASE5D",
+   "change_reason": "All material attacks conceded: the IEF trade had a proxy baseline, stale-anchored levels, mismatched refutation/resolution, a dead resolution source and a multi-day hold that Protocol 002 forbids. Replaced by a MAC-owned (D-155) scorable forecast with a promoted channel and its own printed base rate, on a series that is printing. Weight 0: no trade vehicle is proposed.",
+   "thesis": {
+    "thesis_id": "MAC-20261116-FEDHIKE20D-v1",
+    "role": "MAC",
+    "kind": "forecast",
+    "weight": 0,
+    "series": "fed_target_hi",
+    "question": "Is the upper bound of the FOMC target range, as carried on the NY Fed EFFR row (T:rates:nyfed:series:target_range), higher at the 20th observation after 2026-11-12 (expected ~2026-12-11) than 4.00% (T:rates:nyfed:target_range:2026-11-12, range [3.75, 4.00])?",
+    "mechanism": "Inside view from the promoted D-148 pool: p = p_use of mq:fed_hike_20d_pool:2026-11-12 = 0.5664 (verdict_vs_climatology better, bss_so_far 0.3661, n_scored 6580). This is the exact question the learner is scored on (doc 'FOMC target higher in 20 obs', source_series fed_target_hi), so the baseline is its printed pit_climatology 0.1155. The 2026-12-09 FOMC decision (calendar: statement scheduled 2026-12-09T19:00Z) falls inside the 20-obs window. Contradictory evidence kept side by side, not averaged (D-151, no extremizing): the promoted ML channels print higher (mqml:fed_hike_20d_pool:rf:2026-11-12 p_use 0.75; mqml:fed_hike_20d_pool:xgb:2026-11-12 p_use 0.802), and Polymarket Dec hike25 prints 0.96217 (T:odds:polymarket:fed:2026-12:hike25); policy_odds_disagreement is a hypothesis only. I do not overwrite the pool (ML rule: 'No automatic overwrite of DAC or D-148 probabilities'). D-149: this is not used as direction evidence for any rates or FX vehicle. FOMC statement content is not filled from memory.",
+    "p": 0.5664,
+    "baseline": 0.1155,
+    "pre_debate_p": 0.5664,
+    "horizon": "20 NY Fed EFFR observations after 2026-11-12 (expected ~2026-12-11), spanning the 2026-12-09 FOMC",
+    "resolution": "YES if the upper bound of the target range on the NY Fed EFFR row (T:rates:nyfed:series:target_range) at the 20th published observation after 2026-11-12 is > 4.00%; equal or lower = NO. If a holiday shifts the calendar, the 20th printed observation counts. If the NY Fed series is unavailable, the Board of Governors FOMC statement's target range for 2026-12-09 decides (effective the next day).",
+    "refutation": "Same as resolution: wrong if the upper bound at the 20th observation is <= 4.00% (p 0.5664 on YES).",
+    "evidence_ids": [
+     "mq:fed_hike_20d_pool:2026-11-12",
+     "T:rates:nyfed:target_range:2026-11-12",
+     "T:rates:nyfed:series:target_range"
+    ],
+    "context_ids": [
+     "mqml:fed_hike_20d_pool:rf:2026-11-12",
+     "mqml:fed_hike_20d_pool:xgb:2026-11-12",
+     "T:odds:polymarket:fed:2026-12:hike25",
+     "T:odds:polymarket:fed:2026-12:hold",
+     "mq:fed_cut_20d_pool:2026-11-12",
+     "T:rates:ust:chg:10Yr:1w"
+    ],
+    "catalysts": [
+     "BLS import/export prices 2026-11-17",
+     "FOMC decision 2026-12-09T19:00Z",
+     "November CPI and payrolls releases before 2026-12-09 (dates per packet calendar)"
+    ],
+    "key_risks": [
+     "Model and market disagree widely (pool 0.5664 vs ML 0.75-0.80 vs Polymarket 0.962); the pool may be under-confident, which costs Brier but is not corrected by hand (D-151)",
+     "Single-event question: one FOMC decision dominates the outcome",
+     "20-obs window could end before the decision is reflected if the observation calendar has extra gaps"
+    ]
+   }
+  }
+ ],
+ "withdraw": []
+}

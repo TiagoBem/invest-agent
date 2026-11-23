@@ -1,0 +1,45 @@
+{
+ "role": "ADV",
+ "round": 5,
+ "attacks": [
+  {
+   "attack_id": "ADV-R5-F0n",
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v2",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "ADV-R3-F2 RESOLVED by v2: the 20 rate dates are pinned on an effective-date basis matching the label code (tv[t+20] on fed_target_hi rows, by NY Fed rate date). The list matches ADV's count (20th = 2026-12-11; 11-26 closed), and there is an explicit rule if the 20th date falls before 2026-12-10. ADV closes it.",
+   "p_materializes": 0.0,
+   "resolution": "Non-material note; no change to p required."
+  },
+  {
+   "attack_id": "ADV-R5-F1n",
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v2",
+   "lens": "evidence_real",
+   "material": false,
+   "claim": "ADV-R3-F1 REBUTTED for today, under its own rebuttal clause: MAC cites a printed doctrine rule (DAC_DOCTRINE 'Question ownership (D-155)': the owner is scored against the printed model_p_use, and |p - model| > 0.02 needs a change_reason and evidence beyond the model). That makes the D-148 pool the default anchor, and the ML channels' negative 2026 BSS (rf -0.392, xgb -0.542, n 197) is a fair reason not to tilt. Residual for the record, not material today: the same doctrine (line 35) lists promoted ML channels as QUALIFIED second channels, so a tilt was allowed, not forbidden. Staying at 0.5664 is a choice, and its cost is visible (expected Brier ~0.193 if the Polymarket 0.962 is right, vs ~0.082 at 0.75). MAC accepted the pre-registered subset test (2026-YTD and FOMC-in-window BSS, pool vs rf/xgb, same PIT rows). ADV asks JUI to log it as a pending test for future days, not run on today's outcome.",
+   "p_materializes": 0.0,
+   "resolution": "Non-material note; no change to p required."
+  },
+  {
+   "attack_id": "ADV-R5-F2n",
+   "target_thesis_id": "MAC-20261116-FEDHIKE20D-v2",
+   "lens": "evidence_real",
+   "material": false,
+   "claim": "Pointer, not a repeat: ADV-R4-F1n is still not fixed in v2. catalysts[] still says 'November CPI ... before 2026-12-09 (dates per packet calendar)', but the packet bls calendar only has CPI on 2026-11-10 (already released) and Employment Situation on 2026-12-04. It is a text fix only; p is unaffected.",
+   "p_materializes": 0.0,
+   "resolution": "Non-material note; no change to p required."
+  },
+  {
+   "attack_id": "ADV-R5-Q0n",
+   "target_thesis_id": "QNT-2026-11-16-R2-UST10Y-5d",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "No change; no objection to either QNT R2 forecast. ADV has no open material attack in this DAC. Convergence from ADV's side.",
+   "p_materializes": 0.0,
+   "resolution": "Non-material note; no change to p required."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": []
+}

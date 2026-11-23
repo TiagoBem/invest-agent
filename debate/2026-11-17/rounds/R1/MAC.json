@@ -1,0 +1,24 @@
+{
+ "role": "MAC",
+ "round": 1,
+ "attacks": [
+  {
+   "attack_id": "MAC-20261117-R1-A1",
+   "target_thesis_id": "QNT-2026-11-17-R0-UST10Y-5d",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "Units: T:rates:ust:series:10Yr and T:rates:ust:10Yr:2026-11-16 print decimals (0.0512), while resolution says '> 5.12%'. State the threshold as 0.0512 in series units (or say 'value x100'). Tie rule 'equal = NO' should be stated as matching the label of mq:ust10y_dir_5d climatology (ties not-up); in the packet series 0 of 55 five-obs windows were ties, so impact is ~0. p 0.461 unaffected."
+  },
+  {
+   "attack_id": "MAC-20261117-R1-A2",
+   "target_thesis_id": "QNT-2026-11-17-R0-EURUSD-5d",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "Tie rule 'equal = NO' should cite that it matches the mq:eurusd_dir_5d climatology label (ties not-up) and the scorer's convention; if the scorer uses flat_unscored instead, say so. Packet T:fx:ecb:eurusd:series: 0 of 55 five-obs windows tied, so impact ~0. p 0.5026 unaffected."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "note": "Compact. No attacks on MAC-20261117-FEDHIKE20D; it stands (p 0.5702 = model_p_use). QNT's two theses are clean base-rate forecasts (D-144). All three live theses are weight 0, so the day currently has no tradable directional thesis; that gap is flagged, not filled without a qualified channel."
+}

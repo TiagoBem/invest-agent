@@ -1,0 +1,65 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "EXS-1",
+        "claim_type": "observed_fact",
+        "confidence": "high",
+        "derived_from": [
+          "MAC-1",
+          "MAC-4",
+          "QNT-1"
+        ],
+        "source_refs": [
+          "E:source_status:us_treasury",
+          "E:source_status:ecb_eurofxref"
+        ],
+        "statement": "Official Treasury and ECB observations for 2026-11-16 and the filing-based screen are available and are described by the macro and quant roles.",
+        "value_refs": [
+          "T:rates:obs:10Yr:2026-11-16",
+          "T:fx:obs:USD:2026-11-16"
+        ]
+      },
+      {
+        "claim_id": "EXS-2",
+        "claim_type": "unknown",
+        "confidence": "high",
+        "derived_from": [
+          "MAC-6",
+          "QNT-3",
+          "RKO-1"
+        ],
+        "source_refs": [],
+        "statement": "Not actionable: without current validated prices, full news evidence and mark-to-market holdings, no conclusion about positions or trades is supported.",
+        "unknown_reason": "Prices are stale, news is metadata only and holdings are not valued in the packet.",
+        "value_refs": []
+      },
+      {
+        "claim_id": "EXS-3",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "AUD-1",
+          "CHL-2"
+        ],
+        "source_refs": [
+          "E:gate:forecast"
+        ],
+        "statement": "Research next steps are to obtain current validated prices, verify news against primary sources and review the screen assumptions; the forecast gate allowed registration of the two baseline-defined proposals.",
+        "value_refs": []
+      }
+    ],
+    "conflicts_surfaced": [],
+    "role": "executive_synthesis",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-17T08:30:24+00:00",
+    "produced_by": "routine turn 2026-11-17 (Relat\u00f3rio di\u00e1rio invest-agent)",
+    "provider": "grok-bot-host-session",
+    "request_id": "21e59119655122c9de2661d4"
+  }
+}

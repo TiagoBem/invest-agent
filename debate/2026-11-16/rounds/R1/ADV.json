@@ -1,0 +1,63 @@
+{
+ "role": "ADV",
+ "round": 1,
+ "attacks": [
+  {
+   "attack_id": "ADV-R1-M1",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "lens": "lookahead",
+   "material": true,
+   "claim": "Levels are anchored on a price that the packet's own data already say is gone. Regressing daily IEF log returns on daily 10y par-yield changes over the packet's overlapping sessions (T:price:series:iex:IEF x T:rates:ust:series:10Yr, n 56, 2026-08..2026-11-09) gives beta -6.75 bp per bp (corr -0.94, residual sd 13 bp/day). The 10y moved 4.88% -> 5.15% (+27 bp) from 2026-11-09 to 2026-11-13 (T:rates:ust:10Yr:2026-11-13), so the implied IEF is ~91.79 x exp(-6.75 x 27bp) = ~90.13, with ~0.26 sd for the 4 missing sessions. That is ~1.2 below the 91.31 stop (~4-5 sd), below the whole entry band [91.31, 92.27]. Scenario A: the entry guard is enforced, the trade voids at entry, and the thesis gives the owner nothing (no scored bet, no P&L). Scenario B: the guard is not applied by EXE/RSK, the order fills ~90.1, which is already through the invalidation, and is stopped at once for a ~-1.3% loss on the position. Either way the target/invalidation as written is not a realistic pitch (D-160).",
+   "p_materializes": 0.9,
+   "resolution": "Upheld if the first validated IEF close available to EXE/RSK (or a refreshed packet close) for 2026-11-16 is < 91.31. Then MAC must withdraw, or revise (new thesis_id) with target/invalidation/entry band re-anchored on a fresh validated close and RSK's stop_price changed to match. Rebutted only if a validated 2026-11-16 IEF close is inside [91.31, 92.27]."
+  },
+  {
+   "attack_id": "ADV-R1-M2",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "lens": "scoreability",
+   "material": true,
+   "claim": "Resolution and refutation disagree, and the resolution source is down. Resolution is close vs close (2026-11-23 vs 2026-11-16 IEX). Refutation also counts 'IEF trades at/below 91.31' (an intraday stop touch), so the trade can be stopped out (P&L loss) and still score YES on the forecast, or the reverse. With symmetric 1-ATR barriers (0.477) against a 5-session sd of ~0.79 (rvol20 0.003838 x 91.79 x sqrt 5), most paths touch a barrier before the horizon, so the scored forecast and the realised trade are mostly different bets. Separately, the IEX HIST index returns 403 (packet gaps) and the IEF series stops at 2026-11-09; if the 11-16 or 11-23 IEX close is missing, the thesis voids by its own rule.",
+   "p_materializes": 0.6,
+   "resolution": "Upheld unless MAC revises so that a single event both scores and settles the trade (for example, the scored outcome = the trade's exit: stop, target, or time exit, whichever comes first, on one named validated source with a fallback), and names a resolution source that is live today. JUI rules on whether close vs close with an intraday stop is one scoreable question."
+  },
+  {
+   "attack_id": "ADV-R1-M3",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "lens": "base_rate",
+   "material": true,
+   "claim": "The long-only 'edge' is 0.0391 over a coin and comes entirely from the unconditional 1991-2026 share of 5-obs 10y rises (mqml:ust10y_dir_5d evaluation first 1991-10-03, n 8777, base_rate 0.4619; p_use 0.4609). That sample is dominated by the ~30-year secular fall in yields. The current regime, per the packet (10y 5.15%, +29 bp in 1w, fed_hike_20d_pool 0.5664, ust10y_vol_5d 0.7758), is a rising-rate, high-vol one, so the bond-up share in this regime may be at or below 0.5, which removes the only edge of a costed (1.5 bp) trade. Also, MAC's own note: yield ties count as 'not up', so 0.5391 includes yield-flat 5-obs windows that are not IEF rises. That is a further upward bias of p for an IEF up/down question. In fairness, IEF carry (~5% / 52 = ~9-10 bp per week of accrual) works for MAC; it is not in the base rate either way.",
+   "p_materializes": 0.45,
+   "resolution": "Pre-registered test (ORQ to schedule, PIT only, no holdout): the share of 5-obs windows with the 10y not up (strictly down) on T:rates:ust:series:10Yr over 2022-01-01..2026-11-13, and separately in windows that start after a +20 bp 1w rise. If the strictly-down share is <= 0.52, the attack is upheld: p must revise to that number (new thesis_id) and the expected move, net of 1.5 bp cost, re-checked for >0. Otherwise rebutted. Without the test, D-144 holds and the attack stays open for RSK sizing (size at the floor)."
+  },
+  {
+   "attack_id": "ADV-R1-M4n",
+   "target_thesis_id": "MAC-20261116-IEF-BASE5D",
+   "lens": "costs",
+   "material": false,
+   "claim": "expected_move_bps 6.7 = (2p-1) x sigma x sqrt5 is a close-to-close expectation; with 1-ATR stop/target barriers the realised P&L is a barrier bet whose expectation is about (p_hit_target - p_hit_stop) x 0.477, and that is not the number used. Cost 1.5 bp is IEF spread only; it should include the stop-exit slippage in a high-vol regime. Re-state the edge net of costs on the barrier payoff.",
+   "p_materializes": 0.0,
+   "resolution": "Non-material note; no change to p required."
+  },
+  {
+   "attack_id": "ADV-R1-Q1n",
+   "target_thesis_id": "QNT-2026-11-16-R0-UST10Y-5d",
+   "lens": "base_rate",
+   "material": false,
+   "claim": "Same unconditional 1991-2026 climatology point as ADV-R1-M3, but QNT is weight 0 (a forecast only), so it is a calibration residual, not a decision change; the resolution (ties = not up) matches the mq question doc. Note for JUI: the 5-obs window starts at the 2026-11-13 print, so 1 session (11-16) of the window is live in the market at as_of (information cutoff 2026-11-16T09:10Z), and an informed counterparty knows more than the packet.",
+   "p_materializes": 0.0,
+   "resolution": "Non-material note; no change to p required."
+  },
+  {
+   "attack_id": "ADV-R1-Q2n",
+   "target_thesis_id": "QNT-2026-11-16-R0-EURUSD-5d",
+   "lens": "horizon",
+   "material": false,
+   "claim": "Forecast is weight 0 and p = printed climatology 0.5027 (within 0.003 of a coin), consistent with the mq question (ties = not up). The window starts at the 2026-11-13 ECB fix while live EURUSD has traded since; a counterparty already knows Friday-to-Monday-morning moves. No change to p; scoreable as written.",
+   "p_materializes": 0.0,
+   "resolution": "Non-material note; no change to p required."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": []
+}

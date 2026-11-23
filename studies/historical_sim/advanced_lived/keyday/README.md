@@ -38,6 +38,42 @@ standing rules, lessons) is scrubbed of ISO dates after the as-of and of years a
 Requests held before D-154 (no `protocol` in the held ledger row) keep the legacy single-file flow: `answer` works
 without `reveal`.
 
+## Tournament early stop and compact relay (D-172)
+Applies only to tournaments sealed by `keyday_tournament sync` after D-172: the sync appends a ledger event
+`{"event": "policy", "key": "keyday_early_stop", "tol": 0.01, "min_round": 2, "compact_relay": true,
+"climatology": <packet bt:climatology base_rate_up of the series>}`. Key days answered before D-172 have no such
+event and their recorded state is unchanged (verified on all 10 answered series). Live DAC tournaments never
+write the event.
+
+Rule, evaluated per series by `agent.debate.tournament.compute` after every complete round n >= 2 (complete
+means every expected bot wrote `R<n>/<ROLE>.json` **and** `R<n>/JUI_ruling.json` exists whenever round n-1 raised
+a material attack; the rule never fires before the rulings are in):
+1. No thesis was eliminated or withdrawn in round n.
+2. For every role, the multiset of its live theses' p moved by at most `tol` (0.01) versus the end of round n-1
+   (a revision with |dp| <= 0.01 counts as unchanged; the number of live theses per role is unchanged).
+3. No stance change: the side of each live thesis relative to climatology (above / within `tol` / below the
+   policy `climatology`, or the thesis `baseline` when absent) is unchanged.
+4. The usefulness leader (`usefulness_key`) is owned by the same role with the same side.
+
+If all four hold, the attack phase closes (`early_stop` ledger event with the round, reason and the count of
+material attacks raised in round n that remain unadjudicated). Then: one survivor -> winner; several survivors
+all within `tol` of climatology -> F is skipped (`f_skipped`) and the deterministic usefulness key picks the
+winner, which goes straight to RSK `SIZE`; otherwise the normal F ranking runs. Any elimination, p move above
+`tol`, stance or leader change keeps the debate going with no round cap (owner doctrine: debate continues while
+more challenge still changes the decision). The D-124 convergence rule (a round with no new material attack and
+no change) still applies first.
+
+Compact relay: `_to_<ROLE>_R<n>.json` keeps the same keys but `live_theses_of_others` carries only opponents'
+theses that are new or revised since the previous round (all of them in R1), trimmed to the fields needed to
+attack (`thesis_id, kind, question, p, baseline, mechanism<=320 chars, evidence_ids, horizon`, trade levels);
+unchanged ones appear as `unchanged_others: {id: p}`. `attacks_on_you` and `history_since_last` are trimmed
+the same way and `your_live_p` lists the bot's own live p. `_to_<ROLE>_F.json` trims survivors likewise.
+Every compact delta has `"compact": true`.
+
+Replay of the answered key days with the policy applied offline (copies only): every series would have
+stopped at R2 with F skipped and the same final p (2016-11-09 ran R1-R6 + F; 2019-06-19 ran R1-R4 + F;
+2018-02-05, 2018-12-19 and 2019-07-31 ran R1-R3 + F).
+
 ## events_today on FOMC days
 The packet as-of is 21:00 UTC; the statement is released ~18:00/19:00 UTC (14:00 ET; 14:15 ET before 2013). The
 scheduled decision is PIT (the Board publishes the calendar before the year), so `evt:fomc_scheduled_decision:<day>`
@@ -97,3 +133,20 @@ Do this **after** `CheckSubscriptionUsage` shows the new week and the live reser
    debate (`scripts.historical_sim.keyday_tournament` / D-156), then `keyday answer`. One key day per
    reserve slice; if the reserve trips again, D-157 defers the next one automatically.
 5. Never rewrite lived days; never clear `fallback`/`answered` ledger rows; never push unless asked.
+
+### Resume after owner-priority pause (23 Nov 2026, 00:02 WET)
+Owner priority t579u: tooling first, then the simulation with everything in place. The runner and drain were
+stopped cleanly between days (`/workspace/hs/keyday_defer_stop.sh`) with `last_day` **2020-03-06**;
+the 2020-03-09 key day (`94fec5eadcc245b42f69594f`) was parked and its hold converted to `defer_until_reset`
+(no timeout; ledger `deferred`, `DEFER_UNTIL_RESET.json`), so it can never fall back to the scripted host.
+No debate was run for it. `control/status.json` phase `paused_quota`, reason
+`owner priority: tooling before key days`. The next selected key days are 2020-03-09, 2020-03-16, 2020-03-23.
+Resume only when the owner says so:
+1. Set `control/status.json` phase `running` (reason + `resumed_at_lisbon`); confirm the quota ceiling in force.
+2. Follow steps 1-3 of "ORQ resume after Sunday 15 Nov" above (stop flags, the `DEFER_UNTIL_RESET.json`
+   marker and the orphan `94fec5eadcc245b42f69594f.hold` are the files involved; per the standing rule, show
+   location + content to the owner before removing them). From D-171 the runner seeds its ML walk-forward cache
+   from `data-cache/historical_sim/ml_wf_cache/hist_sim.pkl` (no ~10 min cold rebuild).
+3. The restarted runner issues a new request id for 2020-03-09; `keyday gate` holds it as an ordinary debate
+   (or defers again if `state/QUOTA_RESERVE_PAUSE` is present). Run it as a tournament: `keyday_tournament sync`
+   now writes the D-172 policy (early stop + compact relay).

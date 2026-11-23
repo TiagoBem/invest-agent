@@ -50,3 +50,10 @@ The full per-source record lives in **`DATA_SOURCES.md`**. It is not renamed bec
 | **Cboe VIX family CSV** | unchanged: storage/derivative works need Cboe consent | none | **Blocked** (unchanged) |
 | **NY Fed Staff Nowcast** | — | none | Skipped: no stable machine-readable vintage file found |
 | **FRED / ALFRED** | unchanged (ADR-0001); no API key on the box | none | Blocked |
+
+## IEX HIST withdrawal and settlement fallback (23 Nov 2026, D-175)
+- `https://iextrading.com/api/1.0/hist` returns HTTP 403 since ~10 Nov 2026; the IEX market-data page (read 22 Nov) says historical PCAP data is not available for direct download and points to Market Operations (contact listed on the IEX market-data page). The cached bars end 2026-11-09. Direct reads of the storage bucket are not used.
+- Forecast settlement fallback: Alpaca Market Data (Basic plan, D-102) stays **in memory only**; two feeds (SIP and IEX) must agree. Only derived quantities are persisted (direction label, returns in basis points, feed gap in basis points), the same treatment as the D-119 benchmark returns. Later cross-check against SEC fails-to-deliver official closes (public domain, D-095).
+
+## Licence review stub: Minneapolis Fed market-based probabilities (23 Nov 2026, E2 of `reports/research_brier_reduction_2026-11-23.md`)
+- **FRB Minneapolis "Market-based Probabilities" (MPD)**: options-implied distributions (EURUSD, UST10y and others). Upstream option prices come from CME / Bloomberg; the page carries a research-use disclaimer that has **not** been read in full here. Status: **BLOCKED pending licence review and Tiago's explicit OK**. No download, no cache file, no contract in `agent/core/contracts.py` (unknown sources are refused by `require`). Review checklist before anything moves: (1) read the MPD page terms and the Bank's general terms of use for storage / AI use / redistribution; (2) check whether the CME / Bloomberg upstream adds restrictions on derived statistics; (3) PIT rule (a weekly row usable from the next business day after its `idt`); (4) owner decision recorded in `docs/DECISION_LOG.md`.

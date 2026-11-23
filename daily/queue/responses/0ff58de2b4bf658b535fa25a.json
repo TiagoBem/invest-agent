@@ -1,0 +1,106 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "MAC-1",
+        "claim_type": "observed_fact",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:source_status:us_treasury"
+        ],
+        "statement": "US Treasury par curve on 2026-11-13: ten-year yield level and two-year yield level are given; the ten-year minus two-year spread is positive, so the two-year to ten-year segment is upward sloping.",
+        "value_refs": [
+          "T:rates:obs:10Yr:2026-11-13",
+          "T:rates:obs:2Yr:2026-11-13",
+          "T:rates:spread:10y2y:2026-11-13"
+        ]
+      },
+      {
+        "claim_id": "MAC-2",
+        "claim_type": "observed_fact",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:source_status:us_treasury"
+        ],
+        "statement": "The ten-year minus three-month spread on 2026-11-13 is positive; the front end (three-month) sits below the long end.",
+        "value_refs": [
+          "T:rates:spread:10y3m:2026-11-13",
+          "T:rates:obs:3Mo:2026-11-13"
+        ]
+      },
+      {
+        "claim_id": "MAC-3",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [
+          "MAC-1"
+        ],
+        "source_refs": [
+          "E:source_status:us_treasury"
+        ],
+        "statement": "Over one week to 2026-11-13 the two-year and ten-year par yields both rose; over one month the ten-year yield was roughly unchanged to slightly lower.",
+        "value_refs": [
+          "T:rates:chg:2Yr:1w",
+          "T:rates:chg:10Yr:1w",
+          "T:rates:chg:10Yr:1m"
+        ]
+      },
+      {
+        "claim_id": "MAC-4",
+        "claim_type": "observed_fact",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:source_status:ecb_eurofxref"
+        ],
+        "statement": "ECB euro reference rate USD per EUR on 2026-11-13 and its one-week and one-month relative changes (both negative, i.e. the euro weaker against the dollar).",
+        "value_refs": [
+          "T:fx:obs:USD:2026-11-13",
+          "T:fx:chg:USD:1w",
+          "T:fx:chg:USD:1m"
+        ]
+      },
+      {
+        "claim_id": "MAC-5",
+        "claim_type": "interpretation",
+        "confidence": "medium",
+        "derived_from": [],
+        "source_refs": [
+          "E:source_status:nyfed_markets",
+          "E:source_status:fed_ddp"
+        ],
+        "statement": "Overnight reference rates (EFFR and SOFR) were published for 2026-11-12, and the two-year Fed constant-maturity yield sits above EFFR; this is a reading of the packet, not a rate forecast.",
+        "value_refs": [
+          "T:rates:nyfed:effr:2026-11-12",
+          "T:rates:nyfed:sofr:2026-11-12",
+          "T:fed:implied:h15:spread:2y_effr:2026-11-12"
+        ]
+      },
+      {
+        "claim_id": "MAC-6",
+        "claim_type": "unknown",
+        "confidence": "low",
+        "derived_from": [],
+        "source_refs": [
+          "E:missing:nulls"
+        ],
+        "statement": "Whether these rate and FX moves have any predictive value, and what caused them, cannot be concluded from this packet; no validated prices, news or holdings are used here.",
+        "unknown_reason": "The packet holds official rates and FX levels only; causes and forecasts would need validated prices, news and holdings that are not in evidence.",
+        "value_refs": []
+      }
+    ],
+    "role": "macro_analyst",
+    "spec_version": "1.0.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-16T07:49:47+00:00",
+    "produced_by": "routine turn Relat\u00f3rio di\u00e1rio invest-agent (grok-bot-host-session)",
+    "provider": "grok-bot-host-session",
+    "request_id": "0ff58de2b4bf658b535fa25a"
+  }
+}

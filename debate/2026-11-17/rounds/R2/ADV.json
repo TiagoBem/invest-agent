@@ -1,0 +1,36 @@
+{
+ "role": "ADV",
+ "round": 2,
+ "attacks": [
+  {
+   "attack_id": "ADV-R2-M0p",
+   "target_thesis_id": "MAC-20261117-FEDHIKE20D",
+   "lens": "base_rate",
+   "material": false,
+   "claim": "Pointer: ADV-R1-M1 (FOMC-in-window conditional calibration of the pool) still open. Delta shows no defence, revision or concession by MAC; thesis unchanged. Not repeated as a new attack.",
+   "p_materializes": 0.0,
+   "resolution": "Closes when MAC rebuts with the conditional realised rate/BSS on PIT rows, concedes, or revises; otherwise remains an open residual scored by the 2026-12-14 outcome."
+  },
+  {
+   "attack_id": "ADV-R2-M1p",
+   "target_thesis_id": "MAC-20261117-FEDHIKE20D",
+   "lens": "evidence_real",
+   "material": false,
+   "claim": "Pointer: ADV-R1-M2n (Nov CPI catalyst without calendar id) unanswered.",
+   "p_materializes": 0.0,
+   "resolution": "Closes when a calendar id is cited or CPI removed. Does not change p."
+  },
+  {
+   "attack_id": "ADV-R2-Q0n",
+   "target_thesis_id": "QNT-2026-11-17-R0-UST10Y-5d",
+   "lens": "scoreability",
+   "material": false,
+   "claim": "QNT theses unchanged; R1 tie-convention notes (Q1n eurusd, Q2n ust10y) unanswered but non-material. No new material attack: p = PIT climatology, no qualified second channel.",
+   "p_materializes": 0.0,
+   "resolution": "Convergence on QNT unless the climatology label is shown to be >= rather than >."
+  }
+ ],
+ "defences": [],
+ "revisions": [],
+ "withdraw": []
+}

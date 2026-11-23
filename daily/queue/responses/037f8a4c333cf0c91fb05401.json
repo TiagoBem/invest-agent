@@ -1,0 +1,47 @@
+{
+  "output": {
+    "claims": [
+      {
+        "claim_id": "AUD-1",
+        "claim_type": "observed_fact",
+        "confidence": "high",
+        "derived_from": [],
+        "source_refs": [
+          "E:gate:forecast"
+        ],
+        "statement": "The deterministic forecast gate returned register for both proposals, with horizon, baseline, benchmark, evaluation date and validated outcome source all defined before the outcome is known.",
+        "value_refs": []
+      }
+    ],
+    "forecast_decision": {
+      "decision": "register",
+      "items": [
+        {
+          "decision": "register",
+          "key": "rates_10y_above",
+          "reasons": []
+        },
+        {
+          "decision": "register",
+          "key": "fx_eurusd_interval80",
+          "reasons": []
+        }
+      ],
+      "reasons": [
+        "rates_10y_above: register",
+        "fx_eurusd_interval80: register"
+      ]
+    },
+    "role": "forecast_auditor",
+    "spec_version": "1.1.0",
+    "status": "ok"
+  },
+  "provenance": {
+    "answered_from": "queued evidence packet only",
+    "model": "unreported",
+    "produced_at_lisbon": "2026-11-17T08:21:25+00:00",
+    "produced_by": "routine turn 2026-11-17 (Relat\u00f3rio di\u00e1rio invest-agent)",
+    "provider": "grok-bot-host-session",
+    "request_id": "037f8a4c333cf0c91fb05401"
+  }
+}

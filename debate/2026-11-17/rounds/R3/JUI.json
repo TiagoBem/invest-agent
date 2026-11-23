@@ -1,0 +1,10 @@
+{
+ "role": "JUI",
+ "round": 3,
+ "doctrine_version": "2026-11-09-f881049929ac",
+ "attacks": [],
+ "defences": [],
+ "revisions": [],
+ "withdraw": [],
+ "notes": "No new attacks. v1 revisions are scoreability/catalyst-hygiene only, p unchanged; jui_checks [] for MAC-20261117-FEDHIKE20D-v1, QNT-2026-11-17-EURUSD-5d-v1, QNT-2026-11-17-UST10Y-5d-v1. MAC v1 catalysts match packet calendar; QNT v1 strict-> tie rule matches mq label. ADV-R1-M1 remains open residual (ruled not upheld in R2), scored by 2026-12-14 outcome."
+}

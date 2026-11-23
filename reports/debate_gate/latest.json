@@ -1,0 +1,158 @@
+{
+ "cells": {
+  "live": {
+   "ALL": {
+    "brier_base": 0.2606,
+    "brier_debate": 0.2612,
+    "brier_scripted": 0.2746,
+    "bss_debate_vs_base": -0.0026,
+    "bss_debate_vs_scripted": 0.0487,
+    "bss_scripted_vs_base": -0.0539,
+    "ci": [
+     0.00384,
+     0.0229
+    ],
+    "debate_losses": 0,
+    "debate_wins": 4,
+    "mean_gain_vs_scripted": 0.01338,
+    "min_n": 30,
+    "n": 8,
+    "t_hac": 3.37,
+    "ties": 4,
+    "verdict": "not_demonstrated"
+   },
+   "live:thesis": {
+    "brier_base": 0.2606,
+    "brier_debate": 0.2612,
+    "brier_scripted": 0.2746,
+    "bss_debate_vs_base": -0.0026,
+    "bss_debate_vs_scripted": 0.0487,
+    "bss_scripted_vs_base": -0.0539,
+    "ci": [
+     0.00384,
+     0.0229
+    ],
+    "debate_losses": 0,
+    "debate_wins": 4,
+    "mean_gain_vs_scripted": 0.01338,
+    "min_n": 30,
+    "n": 8,
+    "t_hac": 3.37,
+    "ties": 4,
+    "verdict": "not_demonstrated"
+   }
+  },
+  "westworld_keyday": {
+   "ALL": {
+    "brier_base": 0.2297,
+    "brier_debate": 0.2431,
+    "brier_scripted": 0.2397,
+    "bss_debate_vs_base": -0.0584,
+    "bss_debate_vs_scripted": -0.0141,
+    "bss_scripted_vs_base": -0.0436,
+    "ci": [
+     -0.00919,
+     0.00225
+    ],
+    "debate_losses": 7,
+    "debate_wins": 5,
+    "mean_gain_vs_scripted": -0.00338,
+    "min_n": 30,
+    "n": 12,
+    "t_hac": -1.7,
+    "ties": 0,
+    "verdict": "not_demonstrated"
+   },
+   "keyday:eurusd": {
+    "brier_base": 0.2586,
+    "brier_debate": 0.2502,
+    "brier_scripted": 0.245,
+    "bss_debate_vs_base": 0.0326,
+    "bss_debate_vs_scripted": -0.0209,
+    "bss_scripted_vs_base": 0.0524,
+    "ci": [
+     -0.01508,
+     0.0054
+    ],
+    "debate_losses": 4,
+    "debate_wins": 2,
+    "mean_gain_vs_scripted": -0.00512,
+    "min_n": 30,
+    "n": 6,
+    "t_hac": -1.59,
+    "ties": 0,
+    "verdict": "not_demonstrated"
+   },
+   "keyday:ust10y": {
+    "brier_base": 0.2009,
+    "brier_debate": 0.2361,
+    "brier_scripted": 0.2345,
+    "bss_debate_vs_base": -0.1755,
+    "bss_debate_vs_scripted": -0.007,
+    "bss_scripted_vs_base": -0.1673,
+    "ci": [
+     -0.00598,
+     0.0023
+    ],
+    "debate_losses": 3,
+    "debate_wins": 3,
+    "mean_gain_vs_scripted": -0.00165,
+    "min_n": 30,
+    "n": 6,
+    "t_hac": -0.75,
+    "ties": 0,
+    "verdict": "not_demonstrated"
+   }
+  }
+ },
+ "config": {
+  "cheap_path": "compact_single_round",
+  "ci_level": 0.95,
+  "min_n": 30,
+  "mode": {
+   "live": "shadow",
+   "westworld_keyday": "enforce"
+  },
+  "n_boot": 10000,
+  "seed": 19,
+  "t_sig": 2.0
+ },
+ "generated_utc": "2026-11-23T00:09:34+00:00",
+ "pooled_all_contexts": {
+  "brier_base": 0.2421,
+  "brier_debate": 0.2504,
+  "brier_scripted": 0.2537,
+  "bss_debate_vs_base": -0.0344,
+  "bss_debate_vs_scripted": 0.0131,
+  "bss_scripted_vs_base": -0.0481,
+  "ci": [
+   -0.00287,
+   0.00988
+  ],
+  "debate_losses": 7,
+  "debate_wins": 9,
+  "mean_gain_vs_scripted": 0.00332,
+  "min_n": 30,
+  "n": 20,
+  "t_hac": 0.91,
+  "ties": 4,
+  "verdict": "not_demonstrated"
+ },
+ "routes": {
+  "live": {
+   "ALL": "cheap_path",
+   "live:thesis": "cheap_path"
+  },
+  "westworld_keyday": {
+   "ALL": "cheap_path",
+   "keyday:eurusd": "cheap_path",
+   "keyday:ust10y": "cheap_path"
+  }
+ },
+ "rules": [
+  "Contexts are never pooled for routing; the pooled row is descriptive only.",
+  "westworld_keyday is hindsight-selected: routes hist-sim key days only, never promotes live.",
+  "Debate better = n >= min_n AND paired HAC t >= t_sig AND bootstrap CI of the Brier gain > 0."
+ ],
+ "schema": "debate_gate/1"
+}

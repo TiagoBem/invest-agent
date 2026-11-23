@@ -1,0 +1,124 @@
+{
+ "role": "QNT",
+ "round": 2,
+ "attacks": [],
+ "defences": [
+  {
+   "attack_id": "MAC-20261117-R1-A1",
+   "concede": true,
+   "rebuttal": "Accepted: threshold restated as 0.0512 in series units; tie rule tied to mq label. p unchanged."
+  },
+  {
+   "attack_id": "MAC-20261117-R1-A2",
+   "concede": true,
+   "rebuttal": "Accepted: tie rule now cites the mq:eurusd_dir_5d label (strict >, ties = NO). p unchanged."
+  },
+  {
+   "attack_id": "ADV-R1-Q1n",
+   "concede": true,
+   "rebuttal": "Accepted: the mq doc defines strict > (ties not up), matching the resolution; stated explicitly in v1."
+  },
+  {
+   "attack_id": "ADV-R1-Q2n",
+   "concede": true,
+   "rebuttal": "Accepted; label is strict > per mq doc, so no upward bias. Packet window tie count: 0 of 55 five-obs windows."
+  },
+  {
+   "attack_id": "RSK-R1-N2",
+   "concede": true,
+   "rebuttal": "Agreed: weight 0, sizes to 0; scored on Brier only."
+  },
+  {
+   "attack_id": "RSK-R1-N3",
+   "concede": true,
+   "rebuttal": "Agreed: weight 0, sizes to 0; scored on Brier only."
+  }
+ ],
+ "revisions": [
+  {
+   "replaces": "QNT-2026-11-17-R0-UST10Y-5d",
+   "thesis": {
+    "role": "QNT",
+    "thesis_id": "QNT-2026-11-17-UST10Y-5d-v1",
+    "kind": "forecast",
+    "series": "ust10y",
+    "question": "UST 10y par yield (T:rates:ust:series:10Yr, decimal units) at the 5th observation after 2026-11-16 (expected 2026-11-23) strictly higher than 0.0512 (= 5.12%, T:rates:ust:10Yr:2026-11-16)?",
+    "mechanism": "D-144 outside view: p = baseline = PIT climatology of mq:ust10y_dir_5d:2026-11-16 (0.461, n 6716). Direction model not promoted (verdict worse, bss -0.0326; ML rf/xgb promoted=false), so no tilt; NO is the base-rate side. Vol (ust10y 0.7658, ust2y 0.7326, eurusd 0.6036) and fed_hike_20d_pool 0.5702 are promoted but are regime context, not direction (D-149). Momentum, COT/TFF, X narrative and policy odds are not channels. Weight 0: scorable forecast, not a trade.",
+    "resolution": "YES if the 5th printed observation after 2026-11-16 in T:rates:ust:series:10Yr > 0.0512 in series units; equal or lower = NO. Ties (equal print) = NO, matching the mq doc 'level higher 5 observations ahead (ties = not up)', i.e. strict >, so climatology and resolution share one label.",
+    "horizon": "5 Treasury observations (~2026-11-23)",
+    "p": 0.461,
+    "pre_debate_p": 0.461,
+    "baseline": 0.461,
+    "weight": 0,
+    "evidence_ids": [
+     "mq:ust10y_dir_5d:2026-11-16",
+     "T:rates:ust:series:10Yr",
+     "T:rates:ust:10Yr:2026-11-16"
+    ],
+    "context_ids": [
+     "mq:ust10y_vol_5d:2026-11-16",
+     "mq:ust2y_vol_5d:2026-11-16",
+     "mq:eurusd_vol_5d:2026-11-16",
+     "mq:fed_hike_20d_pool:2026-11-13",
+     "T:rates:ust:chg:10Yr:1w"
+    ],
+    "catalysts": [
+     "BLS Import/Export Prices 2026-11-17T13:30Z",
+     "Eurostat HICP 2026-11-18",
+     "BLS State Employment 2026-11-20"
+    ],
+    "key_risks": [
+     "Climatology is unconditional; recent trend not modelled",
+     "High-vol regime widens dispersion, not direction",
+     "Hawkish Fed path (fed_hike_20d_pool 0.5702) could lift yields; context only"
+    ],
+    "abstain": false,
+    "refutation": "Wrong (NO side) if that print > 0.0512."
+   },
+   "change_reason": "Scoreability only (MAC-A1, ADV-Q2n): decimal units and explicit strict-> tie rule. p, baseline, evidence unchanged."
+  },
+  {
+   "replaces": "QNT-2026-11-17-R0-EURUSD-5d",
+   "thesis": {
+    "role": "QNT",
+    "thesis_id": "QNT-2026-11-17-EURUSD-5d-v1",
+    "kind": "forecast",
+    "series": "eurusd",
+    "question": "ECB reference EUR/USD (T:fx:ecb:eurusd:series) at the 5th observation after 2026-11-16 (expected 2026-11-23) higher than 1.1014 (T:fx:ecb:eurusd:2026-11-16)?",
+    "mechanism": "D-144 outside view: p = baseline = PIT climatology of mq:eurusd_dir_5d:2026-11-16 (0.5026, n 6812). Direction model not promoted (verdict worse, bss -0.0325; ML rf/xgb promoted=false), so no tilt. Vol (ust10y 0.7658, ust2y 0.7326, eurusd 0.6036) and fed_hike_20d_pool 0.5702 are promoted but are regime context, not direction (D-149). Momentum, COT/TFF, X narrative and policy odds are not channels. The 5-session decline from 1.1214 is momentum, context only. Weight 0: scorable forecast, not a trade.",
+    "resolution": "YES if the 5th ECB reference print after 2026-11-16 in T:fx:ecb:eurusd:series > 1.1014; equal or lower = NO. Ties (equal print) = NO, matching the mq doc 'level higher 5 observations ahead (ties = not up)', i.e. strict >, so climatology and resolution share one label.",
+    "horizon": "5 ECB observations (~2026-11-23)",
+    "p": 0.5026,
+    "pre_debate_p": 0.5026,
+    "baseline": 0.5026,
+    "weight": 0,
+    "evidence_ids": [
+     "mq:eurusd_dir_5d:2026-11-16",
+     "T:fx:ecb:eurusd:series",
+     "T:fx:ecb:eurusd:2026-11-16"
+    ],
+    "context_ids": [
+     "mq:ust10y_vol_5d:2026-11-16",
+     "mq:ust2y_vol_5d:2026-11-16",
+     "mq:eurusd_vol_5d:2026-11-16",
+     "mq:fed_hike_20d_pool:2026-11-13",
+     "T:fx:ecb:eurusd:chg:1w"
+    ],
+    "catalysts": [
+     "Eurostat HICP 2026-11-18",
+     "BLS Import/Export Prices 2026-11-17T13:30Z",
+     "BLS State Employment 2026-11-20"
+    ],
+    "key_risks": [
+     "Climatology is unconditional; recent trend not modelled",
+     "High-vol regime widens dispersion, not direction",
+     "USD strength under hawkish Fed path; context only"
+    ],
+    "abstain": false,
+    "refutation": "Wrong (NO side) if that print > 1.1014."
+   },
+   "change_reason": "Scoreability only (MAC-A2, ADV-Q1n): explicit strict-> tie rule matching the mq label. p, baseline, evidence unchanged."
+  }
+ ],
+ "withdraw": []
+}

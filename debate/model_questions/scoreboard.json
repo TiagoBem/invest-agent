@@ -1,84 +1,241 @@
 {
- "channels": {},
+ "channels": {
+  "eurusd_dir_5d": {
+   "rf": {
+    "base_rate": 0.0,
+    "brier": 0.25291,
+    "brier_half": 0.25,
+    "brier_model": 0.25205,
+    "brier_ref": 0.25291,
+    "bss": 0.0,
+    "bss_model": 0.0033806492428136714,
+    "bss_vs_half": -0.0116,
+    "family": "direction",
+    "n": 2
+   },
+   "xgb": {
+    "base_rate": 0.0,
+    "brier": 0.25291,
+    "brier_half": 0.25,
+    "brier_model": 0.25281,
+    "brier_ref": 0.25291,
+    "bss": 0.0,
+    "bss_model": 0.00041121347514927464,
+    "bss_vs_half": -0.0116,
+    "family": "direction",
+    "n": 2
+   }
+  },
+  "eurusd_vol_5d": {
+   "rf": {
+    "base_rate": 1.0,
+    "brier": 0.31278,
+    "brier_half": 0.25,
+    "brier_model": 0.31278,
+    "brier_ref": 0.27726,
+    "bss": -0.1281,
+    "bss_model": -0.12810155070772788,
+    "bss_vs_half": -0.2511,
+    "family": "vol",
+    "n": 2
+   },
+   "xgb": {
+    "base_rate": 1.0,
+    "brier": 0.35241,
+    "brier_half": 0.25,
+    "brier_model": 0.35241,
+    "brier_ref": 0.27726,
+    "bss": -0.271,
+    "bss_model": -0.27103572272285437,
+    "bss_vs_half": -0.4096,
+    "family": "vol",
+    "n": 2
+   }
+  },
+  "ust10y_dir_5d": {
+   "rf": {
+    "base_rate": 1.0,
+    "brier": 0.29078,
+    "brier_half": 0.25,
+    "brier_model": 0.29362,
+    "brier_ref": 0.29078,
+    "bss": 0.0,
+    "bss_model": -0.009763395006534337,
+    "bss_vs_half": -0.1631,
+    "family": "direction",
+    "n": 1
+   },
+   "xgb": {
+    "base_rate": 1.0,
+    "brier": 0.29078,
+    "brier_half": 0.25,
+    "brier_model": 0.28518,
+    "brier_ref": 0.29078,
+    "bss": 0.0,
+    "bss_model": 0.01927230208404984,
+    "bss_vs_half": -0.1631,
+    "family": "direction",
+    "n": 1
+   }
+  },
+  "ust10y_vol_5d": {
+   "rf": {
+    "base_rate": 1.0,
+    "brier": 0.09308,
+    "brier_half": 0.25,
+    "brier_model": 0.09308,
+    "brier_ref": 0.25793,
+    "bss": 0.6391,
+    "bss_model": 0.63914132406991,
+    "bss_vs_half": 0.6277,
+    "family": "vol",
+    "n": 1
+   },
+   "xgb": {
+    "base_rate": 1.0,
+    "brier": 0.11617,
+    "brier_half": 0.25,
+    "brier_model": 0.11617,
+    "brier_ref": 0.25793,
+    "bss": 0.5496,
+    "bss_model": 0.5496138517128546,
+    "bss_vs_half": 0.5353,
+    "family": "vol",
+    "n": 1
+   }
+  }
+ },
  "channels_note": "Per-question/per-channel live scores; excluded from portfolio and never pooled. bss scores gated p_use; bss_model scores the calibrated candidate.",
- "generated_utc": "2026-11-10T09:57:46+00:00",
- "open": 45,
- "pooled_raw_brier": 0.21035,
+ "generated_utc": "2026-11-17T09:23:24+00:00",
+ "open": 73,
+ "pooled_raw_brier": 0.20169,
  "pooled_raw_brier_note": "row-weighted mean over unlike questions; NOT a skill measure (a lopsided Fed question lowers it without skill). Read portfolio_bss and the per-question BSS.",
  "portfolio": {
-  "mean_brier_per_question": 0.21035,
-  "mean_brier_ref_per_question": 0.25026,
-  "mean_bss_equal_weight": 0.1556,
-  "n_questions": 4,
-  "portfolio_bss": 0.1594,
+  "mean_brier_per_question": 0.19539,
+  "mean_brier_ref_per_question": 0.25604,
+  "mean_bss_equal_weight": 0.2342,
+  "n_questions": 8,
+  "portfolio_bss": 0.2369,
   "rule": "portfolio BSS = 1 - sum_q Brier_q / sum_q Brier_ref_q, each question once (not row-weighted)"
  },
  "portfolio_by_family": {
   "direction": {
-   "mean_brier_per_question": 0.23266,
-   "mean_brier_ref_per_question": 0.23266,
+   "mean_brier_per_question": 0.25225,
+   "mean_brier_ref_per_question": 0.25225,
    "mean_bss_equal_weight": 0.0,
    "n_questions": 2,
    "portfolio_bss": 0.0,
    "rule": "portfolio BSS = 1 - sum_q Brier_q / sum_q Brier_ref_q, each question once (not row-weighted)"
   },
+  "event": {
+   "mean_brier_per_question": 0.14546,
+   "mean_brier_ref_per_question": 0.24201,
+   "mean_bss_equal_weight": 0.3736,
+   "n_questions": 3,
+   "portfolio_bss": 0.399,
+   "rule": "portfolio BSS = 1 - sum_q Brier_q / sum_q Brier_ref_q, each question once (not row-weighted)"
+  },
   "vol": {
-   "mean_brier_per_question": 0.18804,
-   "mean_brier_ref_per_question": 0.26784,
-   "mean_bss_equal_weight": 0.3112,
-   "n_questions": 2,
-   "portfolio_bss": 0.298,
+   "mean_brier_per_question": 0.20742,
+   "mean_brier_ref_per_question": 0.2726,
+   "mean_bss_equal_weight": 0.2509,
+   "n_questions": 3,
+   "portfolio_bss": 0.2391,
    "rule": "portfolio BSS = 1 - sum_q Brier_q / sum_q Brier_ref_q, each question once (not row-weighted)"
   }
  },
  "questions": {
+  "cpi_mm_above_nowcast": {
+   "base_rate": 1.0,
+   "brier": 0.19246,
+   "brier_half": 0.25,
+   "brier_model": 0.13616,
+   "brier_ref": 0.19246,
+   "bss": 0.0,
+   "bss_vs_half": 0.2302,
+   "family": "event",
+   "n": 1
+  },
+  "cpi_mm_accel_cle": {
+   "base_rate": 0.0,
+   "brier": 0.05058,
+   "brier_half": 0.25,
+   "brier_model": 0.05058,
+   "brier_ref": 0.24681,
+   "bss": 0.7951,
+   "bss_vs_half": 0.7977,
+   "family": "event",
+   "n": 1
+  },
+  "cpicore_mm_accel_cle": {
+   "base_rate": 0.0,
+   "brier": 0.19334,
+   "brier_half": 0.25,
+   "brier_model": 0.19334,
+   "brier_ref": 0.28676,
+   "bss": 0.3258,
+   "bss_vs_half": 0.2267,
+   "family": "event",
+   "n": 1
+  },
   "eurusd_dir_5d": {
    "base_rate": 0.0,
-   "brier": 0.25281,
+   "brier": 0.25287,
    "brier_half": 0.25,
-   "brier_model": 0.44743,
-   "brier_ref": 0.25281,
+   "brier_model": 0.45161,
+   "brier_ref": 0.25287,
    "bss": 0.0,
-   "bss_vs_half": -0.0112,
+   "bss_vs_half": -0.0115,
    "family": "direction",
-   "n": 1
+   "n": 3
   },
   "eurusd_vol_5d": {
    "base_rate": 1.0,
-   "brier": 0.29279,
+   "brier": 0.20605,
    "brier_half": 0.25,
-   "brier_model": 0.29279,
-   "brier_ref": 0.27752,
-   "bss": -0.055,
-   "bss_vs_half": -0.1712,
+   "brier_model": 0.20605,
+   "brier_ref": 0.27734,
+   "bss": 0.2571,
+   "bss_vs_half": 0.1758,
+   "family": "vol",
+   "n": 3
+  },
+  "usdjpy_vol_5d": {
+   "base_rate": 1.0,
+   "brier": 0.32513,
+   "brier_half": 0.25,
+   "brier_model": 0.32513,
+   "brier_ref": 0.28239,
+   "bss": -0.1514,
+   "bss_vs_half": -0.3005,
    "family": "vol",
    "n": 1
   },
   "ust10y_dir_5d": {
-   "base_rate": 0.0,
-   "brier": 0.21252,
+   "base_rate": 0.5,
+   "brier": 0.25163,
    "brier_half": 0.25,
-   "brier_model": 0.25654,
-   "brier_ref": 0.21252,
+   "brier_model": 0.26394,
+   "brier_ref": 0.25163,
    "bss": 0.0,
-   "bss_vs_half": 0.1499,
+   "bss_vs_half": -0.0065,
    "family": "direction",
-   "n": 1
+   "n": 2
   },
   "ust10y_vol_5d": {
    "base_rate": 1.0,
-   "brier": 0.08329,
+   "brier": 0.09107,
    "brier_half": 0.25,
-   "brier_model": 0.08329,
-   "brier_ref": 0.25817,
-   "bss": 0.6774,
-   "bss_vs_half": 0.6668,
+   "brier_model": 0.09107,
+   "brier_ref": 0.25806,
+   "bss": 0.6471,
+   "bss_vs_half": 0.6357,
    "family": "vol",
-   "n": 1
+   "n": 2
   }
  },
- "registered": 49,
+ "registered": 99,
  "schema": "dac_model_questions/1/scoreboard",
- "settled": 4,
+ "settled": 26,
  "version": "mq-live-1"
 }
